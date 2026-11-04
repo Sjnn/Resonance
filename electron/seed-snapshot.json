@@ -1,0 +1,2313 @@
+{
+  "version": "1.0.0-seed",
+  "game": "wuwa",
+  "exportedAt": "2026-11-03T13:34:01.714Z",
+  "entities": {
+    "characters": 14,
+    "weapons": 99,
+    "echoes": 9,
+    "bosses": 5,
+    "builds": 14
+  },
+  "data": {
+    "characters": [
+      {
+        "id": "jiyan",
+        "name": "Jiyan",
+        "imageUrl": "/images/wuwa/Jiyan.png",
+        "game": "wuwa",
+        "element": "Aero",
+        "weaponType": "Broadblade",
+        "rarity": "S",
+        "roles": [
+          "main-dps"
+        ],
+        "synergyTags": [
+          "aero-dmg",
+          "broadblade-atk",
+          "coordinated-attack"
+        ],
+        "elementTags": [
+          "aero"
+        ],
+        "rotationType": "sustained",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "notes": "Prefers Mortefi or Aalto as sub-DPS for aero resonance."
+      },
+      {
+        "id": "jinhsi",
+        "name": "Jinhsi",
+        "imageUrl": "/images/wuwa/Jinhsi.png",
+        "game": "wuwa",
+        "element": "Spectro",
+        "weaponType": "Broadblade",
+        "rarity": "S",
+        "roles": [
+          "main-dps"
+        ],
+        "synergyTags": [
+          "spectro-dmg",
+          "forte-gauge-gen",
+          "coordinated-attack"
+        ],
+        "elementTags": [
+          "spectro"
+        ],
+        "rotationType": "sustained",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "notes": "Wants a Spectro Rover or another Spectro unit for resonance."
+      },
+      {
+        "id": "changli",
+        "name": "Changli",
+        "imageUrl": "/images/wuwa/Changli.png",
+        "game": "wuwa",
+        "element": "Fusion",
+        "weaponType": "Sword",
+        "rarity": "S",
+        "roles": [
+          "main-dps",
+          "sub-dps"
+        ],
+        "synergyTags": [
+          "fusion-dmg",
+          "quickswap",
+          "forte-gauge-gen"
+        ],
+        "elementTags": [
+          "fusion"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10"
+      },
+      {
+        "id": "calcharo",
+        "name": "Calcharo",
+        "imageUrl": "/images/wuwa/Calcharo.png",
+        "game": "wuwa",
+        "element": "Electro",
+        "weaponType": "Broadblade",
+        "rarity": "S",
+        "roles": [
+          "main-dps"
+        ],
+        "synergyTags": [
+          "electro-dmg",
+          "death-messenger",
+          "forte-gauge-gen"
+        ],
+        "elementTags": [
+          "electro"
+        ],
+        "rotationType": "sustained",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "notes": "Benefits greatly from Yinlin for electro resonance."
+      },
+      {
+        "id": "encore",
+        "name": "Encore",
+        "imageUrl": "/images/wuwa/Encore.png",
+        "game": "wuwa",
+        "element": "Fusion",
+        "weaponType": "Rectifier",
+        "rarity": "S",
+        "roles": [
+          "main-dps"
+        ],
+        "synergyTags": [
+          "fusion-dmg",
+          "resonance-skill-dmg",
+          "forte-gauge-gen"
+        ],
+        "elementTags": [
+          "fusion"
+        ],
+        "rotationType": "sustained",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10"
+      },
+      {
+        "id": "yinlin",
+        "name": "Yinlin",
+        "imageUrl": "/images/wuwa/Yinlin.png",
+        "game": "wuwa",
+        "element": "Electro",
+        "weaponType": "Rectifier",
+        "rarity": "S",
+        "roles": [
+          "sub-dps",
+          "buffer"
+        ],
+        "synergyTags": [
+          "electro-dmg",
+          "coordinated-attack",
+          "electro-buff",
+          "quickswap"
+        ],
+        "elementTags": [
+          "electro"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "notes": "Best paired with Calcharo for electro resonance."
+      },
+      {
+        "id": "zhezhi",
+        "name": "Zhezhi",
+        "imageUrl": "/images/wuwa/Zhezhi.png",
+        "game": "wuwa",
+        "element": "Glacio",
+        "weaponType": "Rectifier",
+        "rarity": "S",
+        "roles": [
+          "sub-dps",
+          "buffer"
+        ],
+        "synergyTags": [
+          "glacio-dmg",
+          "coordinated-attack",
+          "glacio-buff"
+        ],
+        "elementTags": [
+          "glacio"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10"
+      },
+      {
+        "id": "verina",
+        "name": "Verina",
+        "imageUrl": "/images/wuwa/Verina.png",
+        "game": "wuwa",
+        "element": "Spectro",
+        "weaponType": "Rectifier",
+        "rarity": "S",
+        "roles": [
+          "sustain",
+          "buffer"
+        ],
+        "synergyTags": [
+          "healing",
+          "atk-buff",
+          "spectro",
+          "universal-buffer"
+        ],
+        "elementTags": [
+          "spectro"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "notes": "Best-in-slot sustain for most teams due to universal ATK buff."
+      },
+      {
+        "id": "shorekeeper",
+        "name": "Shorekeeper",
+        "imageUrl": "/images/wuwa/Shorekeeper.png",
+        "game": "wuwa",
+        "element": "Spectro",
+        "weaponType": "Rectifier",
+        "rarity": "S",
+        "roles": [
+          "sustain",
+          "buffer"
+        ],
+        "synergyTags": [
+          "healing",
+          "crit-buff",
+          "spectro",
+          "universal-buffer"
+        ],
+        "elementTags": [
+          "spectro"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "notes": "Provides Crit Rate buff. Stronger than Verina for crit-scaling DPS."
+      },
+      {
+        "id": "mortefi",
+        "name": "Mortefi",
+        "imageUrl": "/images/wuwa/Mortefi.png",
+        "game": "wuwa",
+        "element": "Fusion",
+        "weaponType": "Pistols",
+        "rarity": "A",
+        "roles": [
+          "sub-dps",
+          "buffer"
+        ],
+        "synergyTags": [
+          "fusion-dmg",
+          "coordinated-attack",
+          "fusion-buff",
+          "quickswap"
+        ],
+        "elementTags": [
+          "fusion"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "notes": "Top A-rank sub-DPS. Best paired with Jiyan for aero resonance."
+      },
+      {
+        "id": "sanhua",
+        "name": "Sanhua",
+        "imageUrl": "/images/wuwa/Sanhua.png",
+        "game": "wuwa",
+        "element": "Glacio",
+        "weaponType": "Sword",
+        "rarity": "A",
+        "roles": [
+          "sub-dps"
+        ],
+        "synergyTags": [
+          "glacio-dmg",
+          "quickswap",
+          "basic-atk-chain"
+        ],
+        "elementTags": [
+          "glacio"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10"
+      },
+      {
+        "id": "baizhi",
+        "name": "Baizhi",
+        "imageUrl": "/images/wuwa/Baizhi.png",
+        "game": "wuwa",
+        "element": "Glacio",
+        "weaponType": "Rectifier",
+        "rarity": "A",
+        "roles": [
+          "sustain"
+        ],
+        "synergyTags": [
+          "healing",
+          "glacio",
+          "coordinated-attack"
+        ],
+        "elementTags": [
+          "glacio"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "notes": "F2P sustain option. Less universal than Verina but viable."
+      },
+      {
+        "id": "rover-spectro",
+        "name": "Rover (Spectro)",
+        "imageUrl": "/images/wuwa/Rover-Spectro.png",
+        "game": "wuwa",
+        "element": "Spectro",
+        "weaponType": "Sword",
+        "rarity": "S",
+        "roles": [
+          "main-dps",
+          "sub-dps"
+        ],
+        "synergyTags": [
+          "spectro-dmg",
+          "forte-gauge-gen"
+        ],
+        "elementTags": [
+          "spectro"
+        ],
+        "rotationType": "sustained",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "notes": "Free main character. Decent spectro resonance enabler."
+      },
+      {
+        "id": "rover-havoc",
+        "name": "Rover (Havoc)",
+        "imageUrl": "/images/wuwa/Rover-Havoc.png",
+        "game": "wuwa",
+        "element": "Havoc",
+        "weaponType": "Sword",
+        "rarity": "S",
+        "roles": [
+          "main-dps",
+          "sub-dps"
+        ],
+        "synergyTags": [
+          "havoc-dmg",
+          "forte-gauge-gen",
+          "quickswap"
+        ],
+        "elementTags": [
+          "havoc"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "notes": "Havoc form. Strong quickswap DPS. Pairs well with Danjin."
+      }
+    ],
+    "weapons": [
+      {
+        "id": "21010011",
+        "name": "Training Broadblade",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010012",
+        "name": "Tyro Broadblade",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010013",
+        "name": "Broadblade of Night",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010014",
+        "name": "Ultrasonic Judgement",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010015",
+        "name": "Lustrous Razor",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010023",
+        "name": "Originite: Type I",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010024",
+        "name": "Discord",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010034",
+        "name": "Broadblade#41",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010043",
+        "name": "Broadblade of Voyager",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010053",
+        "name": "Guardian Broadblade",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010054",
+        "name": "T4-5Jinzhou+ Series Greatsword",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010063",
+        "name": "Beguiling Melody",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010064",
+        "name": "Helios Cleaver",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010074",
+        "name": "Autumntrace",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010084",
+        "name": "Waning Redshift",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010094",
+        "name": "Meditations on Mercy",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21010104",
+        "name": "Aureate Zenith",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020011",
+        "name": "Training Sword",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020012",
+        "name": "Tyro Sword",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020013",
+        "name": "Sword of Night",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020014",
+        "name": "Ultrasonic Razor",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020015",
+        "name": "Emerald of Genesis",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020017",
+        "name": "Somnoire Anchor",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020023",
+        "name": "Originite: Type II",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020026",
+        "name": "Red Spring",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020034",
+        "name": "Sword#18",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020036",
+        "name": "Unflickering Valor",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020043",
+        "name": "Sword of Voyager",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020044",
+        "name": "Commando of Conviction",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020046",
+        "name": "Bloodpact's Pledge",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020053",
+        "name": "Guardian Sword",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020054",
+        "name": "T4-5Jinzhou+ series short sword",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020056",
+        "name": "Defier's Thorn",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020064",
+        "name": "Lunar Cutter",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020074",
+        "name": "Lumingloss",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020084",
+        "name": "Endless Collapse",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020094",
+        "name": "Fables of Wisdom",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21020104",
+        "name": "Feather Edge",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030011",
+        "name": "Training Pistols",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030012",
+        "name": "Tyro Pistols",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030013",
+        "name": "Pistols of Night",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030014",
+        "name": "Ultrasonic Roscoe",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030015",
+        "name": "Static Mist",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030016",
+        "name": "The Last Dance",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030023",
+        "name": "Originite: Type III",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030024",
+        "name": "Cadenza",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030034",
+        "name": "Pistols#26",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030043",
+        "name": "Pistols of Voyager",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030044",
+        "name": "Undying Flame",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030053",
+        "name": "Guardian Pistols",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030054",
+        "name": "T4-5Jinzhou+ series pistols",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030056",
+        "name": "Spectral Trigger",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030064",
+        "name": "Novaburst",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030066",
+        "name": "Skull Thrasher",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030074",
+        "name": "Thunderbolt",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030084",
+        "name": "Relativistic Jet",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030094",
+        "name": "Romance in Farewell",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21030104",
+        "name": "Solar Flame",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040011",
+        "name": "Training Gauntlets",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040012",
+        "name": "Tyro Gauntlets",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040013",
+        "name": "Gauntlets of Night",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040014",
+        "name": "Ultrasonic Rockbreaker",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040015",
+        "name": "Abyss Surges",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040023",
+        "name": "Originite: Type IV",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040024",
+        "name": "Marcato",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040026",
+        "name": "Tragicomedy",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040034",
+        "name": "Gauntlets#21D",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040036",
+        "name": "Blazing Justice",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040043",
+        "name": "Gauntlets of Voyager",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040044",
+        "name": "Amity Accord",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040053",
+        "name": "Guardian Gauntlets",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040064",
+        "name": "Hollow Mirage",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040074",
+        "name": "Stonard",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040084",
+        "name": "Celestial Spiral",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040094",
+        "name": "Legend of Drunken Hero",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21040104",
+        "name": "Aether Strike",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050011",
+        "name": "Training Rectifier",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050012",
+        "name": "Tyro Rectifier",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050013",
+        "name": "Rectifier of Night",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050014",
+        "name": "Ultrasonic Matrix",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050015",
+        "name": "Cosmic Ripples",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050016",
+        "name": "Stringmaster",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050023",
+        "name": "Originite: Type V",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050024",
+        "name": "Variation",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050027",
+        "name": "Ocean's Gift",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050034",
+        "name": "Rectifier#25",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050036",
+        "name": "Stellar Symphony",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050043",
+        "name": "Rectifier of Voyager",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050044",
+        "name": "Jinzhou Keeper",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050046",
+        "name": "Luminous Hymn",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050053",
+        "name": "Guardian Rectifier",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050054",
+        "name": "T4-5Jinzhou+ series of law instruments",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050056",
+        "name": "Whispers of Sirens",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050064",
+        "name": "Comet Flare",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050066",
+        "name": "Lethean Elegy",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050084",
+        "name": "Fusion Accretion",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050086",
+        "name": "Freeze Frame",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050094",
+        "name": "Waltz in Masquerade",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      },
+      {
+        "id": "21050104",
+        "name": "Radiant Dawn",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+      }
+    ],
+    "echoes": [
+      {
+        "id": "sierra-gale",
+        "name": "Sierra Gale",
+        "game": "wuwa",
+        "twoPieceBonus": "Aero DMG +10%",
+        "fullSetBonus": "Resonance Skill DMG +30% for 15s after using Resonance Skill. Stacks up to 1 time.",
+        "dataSource": "In-game · Prydwen · 2026-10"
+      },
+      {
+        "id": "molten-rift",
+        "name": "Molten Rift",
+        "game": "wuwa",
+        "twoPieceBonus": "Fusion DMG +10%",
+        "fullSetBonus": "Resonance Liberation DMG +30% for 15s after using Resonance Liberation.",
+        "dataSource": "In-game · Prydwen · 2026-10"
+      },
+      {
+        "id": "void-thunder",
+        "name": "Void Thunder",
+        "game": "wuwa",
+        "twoPieceBonus": "Electro DMG +10%",
+        "fullSetBonus": "Heavy Attack and Resonance Skill DMG +30% for 15s after using Resonance Skill or Heavy Attack.",
+        "dataSource": "In-game · Prydwen · 2026-10"
+      },
+      {
+        "id": "freezing-frost",
+        "name": "Freezing Frost",
+        "game": "wuwa",
+        "twoPieceBonus": "Glacio DMG +10%",
+        "fullSetBonus": "Basic Attack DMG +10% after using Resonance Skill. Stacks up to 3 times.",
+        "dataSource": "In-game · Prydwen · 2026-10"
+      },
+      {
+        "id": "celestial-light",
+        "name": "Celestial Light",
+        "game": "wuwa",
+        "twoPieceBonus": "Spectro DMG +10%",
+        "fullSetBonus": "Resonance Liberation DMG +40% for 15s after using Resonance Liberation. Stacks up to 1 time.",
+        "dataSource": "In-game · Prydwen · 2026-10"
+      },
+      {
+        "id": "sun-sinking-eclipse",
+        "name": "Sun-sinking Eclipse",
+        "game": "wuwa",
+        "twoPieceBonus": "Havoc DMG +10%",
+        "fullSetBonus": "Basic Attack and Heavy Attack DMG +10% after using Resonance Skill. Stacks up to 4 times.",
+        "dataSource": "In-game · Prydwen · 2026-10"
+      },
+      {
+        "id": "lingering-tunes",
+        "name": "Lingering Tunes",
+        "game": "wuwa",
+        "twoPieceBonus": "ATK +10%",
+        "fullSetBonus": "ATK increases by 5% every 1.5s while on the field, up to 4 stacks. Outro Skill DMG +60%.",
+        "dataSource": "In-game · Prydwen · 2026-10"
+      },
+      {
+        "id": "rejuvenating-glow",
+        "name": "Rejuvenating Glow",
+        "game": "wuwa",
+        "twoPieceBonus": "Healing Bonus +10%",
+        "fullSetBonus": "Increases all party members ATK by 15% for 30s after healing a party member.",
+        "dataSource": "In-game · Prydwen · 2026-10"
+      },
+      {
+        "id": "moonlit-clouds",
+        "name": "Moonlit Clouds",
+        "game": "wuwa",
+        "twoPieceBonus": "Energy Regen +10%",
+        "fullSetBonus": "After using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s.",
+        "dataSource": "In-game · Prydwen · 2026-10"
+      }
+    ],
+    "bosses": [
+      {
+        "id": "crownless",
+        "name": "Crownless",
+        "game": "wuwa",
+        "endgameModes": [
+          "tower-of-adversity",
+          "depths-of-illusive-realm"
+        ],
+        "weaknesses": [
+          "spectro",
+          "glacio"
+        ],
+        "resistances": [
+          "havoc"
+        ],
+        "description": "Relentless humanoid boss featuring aggressive spear thrusts, teleporting downward plunges, and winged Havoc sweeps.",
+        "tactics": [
+          "Parry window opens during his glowing spear charge sequence.",
+          "Highly resistant to Havoc damage - avoid bringing Havoc Rover or Danjin as primary DPS.",
+          "Vulnerable to Spectro and Glacio; Jinhsi, Sanhua, and Verina break his vibration shield rapidly.",
+          "When he sprouts wings in Phase 2, dodge sideways to avoid the high-velocity overhead dive."
+        ],
+        "dataSource": "In-game / Prydwen / 2026-10"
+      },
+      {
+        "id": "dreamless",
+        "name": "Dreamless",
+        "game": "wuwa",
+        "endgameModes": [
+          "tower-of-adversity",
+          "depths-of-illusive-realm"
+        ],
+        "weaknesses": [
+          "spectro",
+          "fusion"
+        ],
+        "resistances": [
+          "havoc"
+        ],
+        "description": "Colossal angelic arbiter wielding sweeping Havoc laser beams, dimensional rifts, and floating mirror projectiles.",
+        "tactics": [
+          "Weak against Spectro and Fusion damage; Changli, Jinhsi, and Encore deal amplified damage.",
+          "Save high-burst Liberations for when Dreamless crashes to the ground in a downed state.",
+          "Watch for the red telegraph circle indicating her full-arena shockwave burst.",
+          "Her Havoc laser barrage can be avoided by staying close underneath her model."
+        ],
+        "dataSource": "In-game / Prydwen / 2026-10"
+      },
+      {
+        "id": "thundering-mephis",
+        "name": "Thundering Mephis",
+        "game": "wuwa",
+        "endgameModes": [
+          "tower-of-adversity"
+        ],
+        "weaknesses": [
+          "glacio",
+          "aero"
+        ],
+        "resistances": [
+          "electro"
+        ],
+        "description": "Rapid, agile Electro phantom with dual blades capable of creating clone afterimages and lightning pillars.",
+        "tactics": [
+          "Vulnerable to Glacio and Aero; Jiyan, Sanhua, and Zhezhi are top-tier counter choices.",
+          "Resistant to Electro - avoid Calcharo, Yinlin, and Xiangli Yao as primary carries.",
+          "Parry the second strike of his spinning dual-slash combo to stagger him instantly.",
+          "When he summons shadow clones, maintain distance until he finishes the coordinated slam."
+        ],
+        "dataSource": "In-game / Prydwen / 2026-10"
+      },
+      {
+        "id": "inferno-rider",
+        "name": "Inferno Rider",
+        "game": "wuwa",
+        "endgameModes": [
+          "tower-of-adversity"
+        ],
+        "weaknesses": [
+          "glacio",
+          "electro"
+        ],
+        "resistances": [
+          "fusion"
+        ],
+        "description": "Fast mounted boss wielding a fiery greatsword, performing high-speed motorcycle charges and flame shockwaves.",
+        "tactics": [
+          "Weak against Glacio and Electro; Sanhua, Baizhi, Yinlin, and Calcharo excel here.",
+          "Heavily resists Fusion damage - Encore and Changli deal significantly reduced damage.",
+          "Dodge diagonally through his straight motorcycle charge to punish his recovery frames.",
+          "In Phase 3, he dismounts and gains wider sword swing arcs that require precise parrying."
+        ],
+        "dataSource": "In-game / Prydwen / 2026-10"
+      },
+      {
+        "id": "fallacy-of-no-return",
+        "name": "Fallacy of No Return",
+        "game": "wuwa",
+        "endgameModes": [
+          "tower-of-adversity"
+        ],
+        "weaknesses": [
+          "electro",
+          "spectro"
+        ],
+        "resistances": [],
+        "description": "Dimensional boundary sentinel manipulating temporal stasis fields, cosmic pillars, and gravity shifts.",
+        "tactics": [
+          "Weak against Electro and Spectro; ideal for Yinlin, Calcharo, Jinhsi, and Shorekeeper.",
+          "No elemental resistances, making universal teams viable.",
+          "When the gravity field slows movement, use aerial dodge or grapple hook to reposition.",
+          "Breaking the hovering boundary anchors cancels his ultimate dimensional explosion."
+        ],
+        "dataSource": "In-game / Prydwen / 2026-10"
+      }
+    ],
+    "endgameModes": [
+      {
+        "id": "tower-of-adversity",
+        "name": "Tower of Adversity",
+        "game": "wuwa",
+        "description": "Two-sided endgame challenge requiring two separate teams to clear different floors with Vigor consumption.",
+        "maxTeams": 2,
+        "allowsOverlap": false
+      },
+      {
+        "id": "depths-of-illusive-realm",
+        "name": "Depths of Illusive Realm",
+        "game": "wuwa",
+        "description": "Roguelite endgame mode featuring character blessing upgrades and Metaphor artifacts.",
+        "maxTeams": 1,
+        "allowsOverlap": true
+      }
+    ],
+    "builds": {
+      "jiyan": {
+        "characterId": "jiyan",
+        "characterName": "Jiyan",
+        "roleSummary": "Aero Main DPS specializing in Heavy Attack Qingloong lance sequences.",
+        "bestWeapons": [
+          {
+            "name": "Verdant Summit",
+            "rarity": "S",
+            "isSignature": true,
+            "notes": "Best in slot: +48% Heavy Attack DMG and Crit DMG scaling"
+          },
+          {
+            "name": "Autumntrace",
+            "rarity": "A",
+            "notes": "Best 4-Star: Crit Rate sub-stat and stacking ATK% on Basic/Heavy attacks"
+          },
+          {
+            "name": "Lustrous Razor",
+            "rarity": "S",
+            "notes": "5-Star Standard: High base ATK and Energy Regen"
+          },
+          {
+            "name": "Broadblade#41",
+            "rarity": "A",
+            "notes": "F2P craftable alternative with Energy Regen and healing"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Sierra Gale (5pc)",
+            "description": "+10% Aero DMG, +30% Resonance Skill DMG for 15s after skill",
+            "mainEchoSkill": "Feilian Beringal (4-Cost - grants Aero & Heavy Attack DMG buffs)"
+          },
+          {
+            "setName": "Lingering Tunes (5pc)",
+            "description": "+10% ATK, ramps up to +20% ATK on field, +60% Outro Skill DMG",
+            "mainEchoSkill": "Mech Abomination (4-Cost)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Crit Rate",
+            "Crit DMG"
+          ],
+          "cost3": [
+            "Aero DMG%",
+            "Aero DMG%"
+          ],
+          "cost1": [
+            "ATK%",
+            "ATK%"
+          ],
+          "substats": [
+            "Crit Rate",
+            "Crit DMG",
+            "Heavy Attack DMG%",
+            "ATK%",
+            "Energy Regen (aim ~120%)"
+          ]
+        },
+        "skillPriority": [
+          "Resonance Liberation (Emerald Storm: Finale)",
+          "Forte Circuit (Qingloong Mode)",
+          "Resonance Skill (Windqueller)",
+          "Intro Skill (Tactical Strike)",
+          "Basic Attack"
+        ],
+        "rotationGuide": {
+          "overview": "Buffer teammates set up Outro buffs (Mortefi + Verina), then switch to Jiyan for full Qingloong Lance sequence.",
+          "steps": [
+            "Intro Skill triggers upon swapping from sub-DPS (preferably Mortefi Outro buff).",
+            "Cast Resonance Skill to gain Forte Gauge and trigger Sierra Gale 5pc.",
+            "Activate Feilian Beringal Echo to gain +12% Aero DMG and +12% Heavy Attack DMG bonus.",
+            "Cast Resonance Liberation: Emerald Storm to enter the Qingloong state.",
+            "Perform continuous Heavy Attack Lance sequences while Forte Gauge drains.",
+            "Cast remaining Resonance Skill charges before swapping with Outro Skill ready."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      },
+      "jinhsi": {
+        "characterId": "jinhsi",
+        "characterName": "Jinhsi",
+        "roleSummary": "Spectro Main DPS delivering massive nuke damage via Incandescence-enhanced Resonance Skills.",
+        "bestWeapons": [
+          {
+            "name": "Ages of Harvest",
+            "rarity": "S",
+            "isSignature": true,
+            "notes": "Best in slot: Crit Rate, All-Attribute DMG, and +48% Resonance Skill DMG"
+          },
+          {
+            "name": "Lustrous Razor",
+            "rarity": "S",
+            "notes": "5-Star Standard: High base ATK and Energy Regen"
+          },
+          {
+            "name": "Autumntrace",
+            "rarity": "A",
+            "notes": "4-Star Battle Pass: Crit Rate sub-stat"
+          },
+          {
+            "name": "Helios Cleaver",
+            "rarity": "A",
+            "notes": "4-Star alternative with ATK% ramping"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Celestial Light (5pc)",
+            "description": "+10% Spectro DMG, +40% Resonance Liberation DMG for 15s",
+            "mainEchoSkill": "Jue (4-Cost - continuous Spectro strikes and Skill DMG deepen)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Crit Rate",
+            "Crit DMG"
+          ],
+          "cost3": [
+            "Spectro DMG%",
+            "Spectro DMG%"
+          ],
+          "cost1": [
+            "ATK%",
+            "ATK%"
+          ],
+          "substats": [
+            "Crit Rate",
+            "Crit DMG",
+            "Resonance Skill DMG%",
+            "ATK%",
+            "Energy Regen (aim ~125%)"
+          ]
+        },
+        "skillPriority": [
+          "Resonance Skill (Illuminous Epiphany)",
+          "Forte Circuit (Incandescence Gauge)",
+          "Resonance Liberation (Purge of Light)",
+          "Intro Skill (Loong Descent)",
+          "Basic Attack"
+        ],
+        "rotationGuide": {
+          "overview": "Allies generate Incandescence stacks through coordinated elemental damage (Yinlin/Zhezhi/Verina), then Jinhsi unleashes Illuminous Epiphany.",
+          "steps": [
+            "Allies deploy coordinated attacks and buffs (Verina Outro + Yinlin/Zhezhi Outro).",
+            "Intro Skill into Jinhsi (triggers Incarnation state).",
+            "Cast Basic Attack combo until fourth strike unlocks Resonance Skill: Crescent Divinity.",
+            "Activate Jue Echo skill for sustained Spectro AoE.",
+            "Cast Illuminous Epiphany (Resonance Skill) at max 50 Incandescence stacks for maximum multiplier.",
+            "Cast Resonance Liberation: Purge of Light if available.",
+            "Execute Outro Skill to transition back to support rotation."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      },
+      "changli": {
+        "characterId": "changli",
+        "characterName": "Changli",
+        "roleSummary": "Fusion Dual-DPS / Burst Sub-DPS with fluid True Sight aerial combos.",
+        "bestWeapons": [
+          {
+            "name": "Blazing Brilliance",
+            "rarity": "S",
+            "isSignature": true,
+            "notes": "Best in slot: Crit DMG and stacking Resonance Skill DMG"
+          },
+          {
+            "name": "Emerald of Genesis",
+            "rarity": "S",
+            "notes": "5-Star Standard: Crit Rate, Energy Regen, and ATK%"
+          },
+          {
+            "name": "Commando of Conviction",
+            "rarity": "A",
+            "notes": "4-Star alternative with ATK% upon casting Intro Skill"
+          },
+          {
+            "name": "Lumingloss",
+            "rarity": "A",
+            "notes": "4-Star Battle Pass: Basic and Heavy Attack DMG bonus"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Molten Rift (5pc)",
+            "description": "+10% Fusion DMG, +30% Resonance Liberation DMG for 15s",
+            "mainEchoSkill": "Inferno Rider (4-Cost - Fusion DMG and Basic Attack bonus)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Crit Rate",
+            "Crit DMG"
+          ],
+          "cost3": [
+            "Fusion DMG%",
+            "Fusion DMG%"
+          ],
+          "cost1": [
+            "ATK%",
+            "ATK%"
+          ],
+          "substats": [
+            "Crit Rate",
+            "Crit DMG",
+            "Resonance Skill DMG%",
+            "ATK%",
+            "Energy Regen (aim ~115-125%)"
+          ]
+        },
+        "skillPriority": [
+          "Forte Circuit (Flaming Sacrifice)",
+          "Resonance Liberation (Radiance of Feathers)",
+          "Resonance Skill (Tripartite Flames)",
+          "Basic Attack",
+          "Intro Skill"
+        ],
+        "rotationGuide": {
+          "overview": "Cycle Tripartite Flames and True Sight strikes to accumulate 4 Enflamement stacks, detonating Flaming Sacrifice before Outro.",
+          "steps": [
+            "Intro Skill enters True Sight: Charge mode.",
+            "Cast True Sight attack to gain 1 Enflamement stack.",
+            "Cast Resonance Skill charge into True Sight: Conquest to gain second stack.",
+            "Cast second Resonance Skill charge into True Sight: Charge for third stack.",
+            "Cast Resonance Liberation to instantly gain max 4 Enflamement stacks.",
+            "Execute Heavy Attack: Flaming Sacrifice for huge AoE burst.",
+            "Summon Inferno Rider Echo and swap with Outro Skill (grants +20% Fusion DMG and +25% Resonance Liberation DMG)."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      },
+      "calcharo": {
+        "characterId": "calcharo",
+        "characterName": "Calcharo",
+        "roleSummary": "Electro Sustained DPS executing high-damage Death Messenger combos during Phantom Realm.",
+        "bestWeapons": [
+          {
+            "name": "Lustrous Razor",
+            "rarity": "S",
+            "notes": "5-Star Standard: Ideal synergy with Resonance Liberation"
+          },
+          {
+            "name": "Autumntrace",
+            "rarity": "A",
+            "notes": "4-Star Battle Pass: Crit Rate and stacking ATK"
+          },
+          {
+            "name": "Helios Cleaver",
+            "rarity": "A",
+            "notes": "4-Star accessible option with ATK% scaling"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Void Thunder (5pc)",
+            "description": "+10% Electro DMG, Heavy Attack and Resonance Skill DMG +30% for 15s",
+            "mainEchoSkill": "Thundering Mephis or Tempest Mephis (4-Cost)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Crit Rate",
+            "Crit DMG"
+          ],
+          "cost3": [
+            "Electro DMG%",
+            "Electro DMG%"
+          ],
+          "cost1": [
+            "ATK%",
+            "ATK%"
+          ],
+          "substats": [
+            "Crit Rate",
+            "Crit DMG",
+            "Resonance Liberation DMG%",
+            "ATK%",
+            "Energy Regen (aim ~120%)"
+          ]
+        },
+        "skillPriority": [
+          "Resonance Liberation (Phantom Realm)",
+          "Forte Circuit (Death Messenger)",
+          "Resonance Skill (Exemption)",
+          "Basic Attack",
+          "Intro Skill"
+        ],
+        "rotationGuide": {
+          "overview": "Receive Yinlin Outro buff, enter Phantom Realm, and execute 3 Death Messenger combos with dodge cancels.",
+          "steps": [
+            "Intro Skill enters combat after Yinlin Outro buff (+20% Electro, +25% Liberation DMG).",
+            "Cast Resonance Skill: Exemption x3 to generate Killing Intent stacks.",
+            "Cast Tempest / Thundering Mephis Echo for Electro buffs.",
+            "Activate Resonance Liberation: Phantom Realm.",
+            "Perform Normal Attack combo into Death Messenger heavy strike (repeat up to 3 times).",
+            "Exit on Outro Skill to rotate back to supports."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      },
+      "encore": {
+        "characterId": "encore",
+        "characterName": "Encore",
+        "roleSummary": "Fusion Main DPS alternating between ranged Wooly blasts and close-range Cosmos Rampage.",
+        "bestWeapons": [
+          {
+            "name": "Stringmaster",
+            "rarity": "S",
+            "notes": "5-Star: High Crit Rate and All-Attribute DMG bonus"
+          },
+          {
+            "name": "Cosmic Ripples",
+            "rarity": "S",
+            "notes": "5-Star Standard: Energy Regen and Normal Attack DMG% stacking"
+          },
+          {
+            "name": "Augment",
+            "rarity": "A",
+            "notes": "4-Star Battle Pass: ATK% and Crit Rate upon Liberation"
+          },
+          {
+            "name": "Jinzhou Keeper",
+            "rarity": "A",
+            "notes": "4-Star accessible option with ATK and HP bonus"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Molten Rift (5pc)",
+            "description": "+10% Fusion DMG, +30% Resonance Liberation DMG for 15s",
+            "mainEchoSkill": "Inferno Rider (4-Cost - Fusion DMG amplify)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Crit Rate",
+            "Crit DMG"
+          ],
+          "cost3": [
+            "Fusion DMG%",
+            "Fusion DMG%"
+          ],
+          "cost1": [
+            "ATK%",
+            "ATK%"
+          ],
+          "substats": [
+            "Crit Rate",
+            "Crit DMG",
+            "Basic Attack DMG%",
+            "Resonance Skill DMG%",
+            "ATK%"
+          ]
+        },
+        "skillPriority": [
+          "Basic Attack (Wooly Attack)",
+          "Resonance Liberation (Cosmos: Rampage)",
+          "Forte Circuit (Dissonance Gauge)",
+          "Resonance Skill (Flaming Woolies)",
+          "Intro Skill"
+        ],
+        "rotationGuide": {
+          "overview": "Activate Cosmos Rampage for enhanced strikes and execute swap-cancel on Cosmos Rupture heavy attack.",
+          "steps": [
+            "Intro Skill triggers upon swapping from Sanhua or Changli.",
+            "Cast Resonance Skill: Flaming Woolies for Fusion DMG over time.",
+            "Activate Resonance Liberation: Cosmos: Rampage.",
+            "Execute enhanced 4-strike normal attack sequences.",
+            "At max Dissonance gauge, hold Heavy Attack for Cosmos Rupture (swap-cancelable during windup).",
+            "Trigger Inferno Rider Echo and transition Outro."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      },
+      "yinlin": {
+        "characterId": "yinlin",
+        "characterName": "Yinlin",
+        "roleSummary": "Electro Sub-DPS and Coordinated Attacker providing Electro and Liberation DMG deepen buffs.",
+        "bestWeapons": [
+          {
+            "name": "Stringmaster",
+            "rarity": "S",
+            "isSignature": true,
+            "notes": "Best in slot: +36% Crit Rate, All-Attribute DMG, and off-field ATK%"
+          },
+          {
+            "name": "Cosmic Ripples",
+            "rarity": "S",
+            "notes": "5-Star Standard: Energy Regen and ATK"
+          },
+          {
+            "name": "Augment",
+            "rarity": "A",
+            "notes": "4-Star Battle Pass: Crit Rate and Liberation ATK boost"
+          },
+          {
+            "name": "Variation",
+            "rarity": "A",
+            "notes": "4-Star option for accelerated Concerto energy"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Moonlit Clouds (5pc)",
+            "description": "+10% Energy Regen, Outro gives +22.5% ATK to next resonator for 15s",
+            "mainEchoSkill": "Impermanence Heron (4-Cost - grants +12% All-DMG Amplify)"
+          },
+          {
+            "setName": "Void Thunder (5pc)",
+            "description": "+10% Electro DMG, Heavy Attack and Skill DMG +30% for personal damage",
+            "mainEchoSkill": "Tempest Mephis (4-Cost)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Crit Rate",
+            "Crit DMG"
+          ],
+          "cost3": [
+            "Electro DMG%",
+            "Electro DMG% (or Energy Regen)"
+          ],
+          "cost1": [
+            "ATK%",
+            "ATK%"
+          ],
+          "substats": [
+            "Crit Rate",
+            "Crit DMG",
+            "ATK%",
+            "Energy Regen (aim ~125%)",
+            "Resonance Liberation DMG%"
+          ]
+        },
+        "skillPriority": [
+          "Forte Circuit (Chameleon Execution)",
+          "Resonance Skill (Magnetic Roar)",
+          "Resonance Liberation (Thundering Wrath)",
+          "Basic Attack",
+          "Intro Skill"
+        ],
+        "rotationGuide": {
+          "overview": "Apply Sinner's Mark, cast Liberation and Heron Echo, and Outro into Electro or Liberation-scaling Main DPS.",
+          "steps": [
+            "Intro Skill hits enemy and triggers Zap puppet.",
+            "Cast Resonance Skill: Magnetic Roar to mark enemies with Sinner's Mark.",
+            "Cast Basic Attack combo to fill Judgment Points on Forte gauge.",
+            "Execute Heavy Attack: Chameleon Execution to trigger Judgment strikes.",
+            "Cast Resonance Liberation: Thundering Wrath.",
+            "Summon Impermanence Heron Echo and perform Outro Skill into Calcharo or Xiangli Yao."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      },
+      "zhezhi": {
+        "characterId": "zhezhi",
+        "characterName": "Zhezhi",
+        "roleSummary": "Glacio Sub-DPS providing Coordinated Glacio attacks and Resonance Skill DMG deepen buffs.",
+        "bestWeapons": [
+          {
+            "name": "Rime-Draped Sprouts",
+            "rarity": "S",
+            "isSignature": true,
+            "notes": "Best in slot: Crit DMG, ATK% and +52% Basic/Skill DMG"
+          },
+          {
+            "name": "Stringmaster",
+            "rarity": "S",
+            "notes": "5-Star alternative: Crit Rate and off-field ATK%"
+          },
+          {
+            "name": "Cosmic Ripples",
+            "rarity": "S",
+            "notes": "5-Star Standard: Energy Regen and ATK"
+          },
+          {
+            "name": "Variation",
+            "rarity": "A",
+            "notes": "4-Star accessible option for fast Concerto rotation"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Moonlit Clouds (5pc)",
+            "description": "+10% Energy Regen, Outro grants +22.5% ATK to next character",
+            "mainEchoSkill": "Impermanence Heron (4-Cost - +12% DMG deepen)"
+          },
+          {
+            "setName": "Freezing Frost (5pc)",
+            "description": "+10% Glacio DMG, +30% Basic Attack DMG for personal sub-DPS",
+            "mainEchoSkill": "Lumahoof (4-Cost)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Crit Rate",
+            "Crit DMG"
+          ],
+          "cost3": [
+            "Glacio DMG%",
+            "Glacio DMG% (or Energy Regen)"
+          ],
+          "cost1": [
+            "ATK%",
+            "ATK%"
+          ],
+          "substats": [
+            "Energy Regen (aim ~130%)",
+            "Crit Rate",
+            "Crit DMG",
+            "ATK%",
+            "Resonance Skill DMG%"
+          ]
+        },
+        "skillPriority": [
+          "Forte Circuit (Phantasmic Imprints)",
+          "Resonance Skill (Stroke of Genius)",
+          "Resonance Liberation (Living Canvas)",
+          "Intro Skill",
+          "Basic Attack"
+        ],
+        "rotationGuide": {
+          "overview": "Place 3 Phantasmic Imprints with Skill, trigger Forte teleports, summon Living Canvas, and Outro into Jinhsi or Glacio DPS.",
+          "steps": [
+            "Intro Skill deals Glacio DMG and creates initial Phantasmic Imprint.",
+            "Cast Resonance Skill to deploy second and third Imprints.",
+            "Cast Heavy Attack to consume Imprints for heavy AoE Glacio burst.",
+            "Cast Resonance Liberation: Living Canvas for off-field coordinated Crane summons.",
+            "Activate Impermanence Heron Echo and Outro into Jinhsi (+25% Resonance Skill DMG Deepen, +20% Glacio DMG Deepen)."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      },
+      "verina": {
+        "characterId": "verina",
+        "characterName": "Verina",
+        "roleSummary": "Universal Spectro Healer providing +15% All-Type DMG deepen and +15% Team ATK.",
+        "bestWeapons": [
+          {
+            "name": "Variation",
+            "rarity": "A",
+            "notes": "Best in slot: Generates massive Concerto Energy on Resonance Skill"
+          },
+          {
+            "name": "Cosmic Ripples",
+            "rarity": "S",
+            "notes": "5-Star: High base ATK and Energy Regen"
+          },
+          {
+            "name": "Comet Flare",
+            "rarity": "A",
+            "notes": "4-Star: Healing bonus scaling on HP"
+          },
+          {
+            "name": "Rectifier of Voyager",
+            "rarity": "A",
+            "notes": "3-Star F2P Energy Regen backup"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Rejuvenating Glow (5pc)",
+            "description": "+10% Healing Bonus, +15% ATK to all party members for 30s upon healing",
+            "mainEchoSkill": "Bell-Borne Geochelone (4-Cost - Shield, 10% DMG amp, 50% DMG reduction)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Healing Bonus%"
+          ],
+          "cost3": [
+            "Energy Regen",
+            "Energy Regen"
+          ],
+          "cost1": [
+            "ATK%",
+            "ATK%"
+          ],
+          "substats": [
+            "Energy Regen (aim ~160-180%)",
+            "ATK%",
+            "Flat ATK",
+            "DEF%"
+          ]
+        },
+        "skillPriority": [
+          "Forte Circuit (Photosynthesis Energy)",
+          "Resonance Liberation (Arboreal Flourish)",
+          "Resonance Skill (Sprout Bloom)",
+          "Basic Attack",
+          "Intro Skill"
+        ],
+        "rotationGuide": {
+          "overview": "Fast 3-second cycle to deploy Bell-Borne shield, trigger Arboreal Flourish, and Outro buff for the entire party.",
+          "steps": [
+            "Intro Skill launches Verina into the air.",
+            "Perform Mid-Air Attack string (3 hits) to consume Photosynthesis Energy and generate Concerto.",
+            "Cast Resonance Skill: Sprout Bloom on landing.",
+            "Cast Resonance Liberation: Arboreal Flourish to trigger party heal and mark enemies with Photosynthesis Mark.",
+            "Activate Bell-Borne Geochelone Echo for shield and party DMG boost.",
+            "Execute Outro Skill: Blossom (+15% All-Type DMG Deepen to all teammates for 30s)."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      },
+      "shorekeeper": {
+        "characterId": "shorekeeper",
+        "characterName": "Shorekeeper",
+        "roleSummary": "Premier Universal Healer granting +12.5% Crit Rate, +25% Crit DMG, and Stellarealm domain support.",
+        "bestWeapons": [
+          {
+            "name": "Stellar Symphony",
+            "rarity": "S",
+            "isSignature": true,
+            "notes": "Best in slot: Energy Regen, HP%, and +14% team ATK buff"
+          },
+          {
+            "name": "Variation",
+            "rarity": "A",
+            "notes": "4-Star top tier: accelerated Concerto Energy generation"
+          },
+          {
+            "name": "Rectifier of Voyager",
+            "rarity": "A",
+            "notes": "3-Star Energy Regen budget weapon"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Rejuvenating Glow (5pc)",
+            "description": "+10% Healing Bonus, +15% Team ATK upon heal for 30s",
+            "mainEchoSkill": "Fallacy of No Return (4-Cost - Team Energy and ATK boost)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Healing Bonus%",
+            "Crit DMG"
+          ],
+          "cost3": [
+            "Energy Regen",
+            "Energy Regen"
+          ],
+          "cost1": [
+            "HP%",
+            "HP%"
+          ],
+          "substats": [
+            "Energy Regen (aim ~230-250%)",
+            "HP%",
+            "Flat HP",
+            "DEF%"
+          ]
+        },
+        "skillPriority": [
+          "Resonance Liberation (End-Stella Realm)",
+          "Forte Circuit (Astral Butterfly)",
+          "Resonance Skill (Chaos Theory)",
+          "Intro Skill",
+          "Basic Attack"
+        ],
+        "rotationGuide": {
+          "overview": "Deploy Stellarealm domain, summon Fallacy of No Return, and transfer Crit Rate / Crit DMG buffs to Main DPS.",
+          "steps": [
+            "Intro Skill enters and deploys domain foundation.",
+            "Cast Resonance Skill: Chaos Theory to heal and generate Collapse Cores.",
+            "Perform Basic Attack chain to morph into Astral Butterfly and fill Concerto.",
+            "Activate Resonance Liberation: End-Stella Realm to expand party Crit Rate/DMG domain.",
+            "Summon Fallacy of No Return Echo for team-wide Energy recovery.",
+            "Swap out via Outro Skill: Binary Butterfly for instant team crit enhancements."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      },
+      "mortefi": {
+        "characterId": "mortefi",
+        "characterName": "Mortefi",
+        "roleSummary": "Top-tier Fusion Sub-DPS providing Coordinated Attacks and +38% Heavy Attack DMG Deepen.",
+        "bestWeapons": [
+          {
+            "name": "Static Mist",
+            "rarity": "S",
+            "notes": "5-Star Standard: Crit Rate, Energy Regen, and +10% ATK transfer upon Outro"
+          },
+          {
+            "name": "Cadenza",
+            "rarity": "A",
+            "notes": "4-Star top pick: Concerto Energy regen on Resonance Skill"
+          },
+          {
+            "name": "Undying Flame",
+            "rarity": "A",
+            "notes": "4-Star option: +20% Resonance Liberation DMG"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Moonlit Clouds (5pc)",
+            "description": "+10% Energy Regen, Outro grants +22.5% ATK to next character",
+            "mainEchoSkill": "Impermanence Heron (4-Cost - +12% DMG deepen)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Crit Rate",
+            "Crit DMG"
+          ],
+          "cost3": [
+            "Fusion DMG%",
+            "Fusion DMG% (or Energy Regen)"
+          ],
+          "cost1": [
+            "ATK%",
+            "ATK%"
+          ],
+          "substats": [
+            "Energy Regen (aim ~135%)",
+            "Crit Rate",
+            "Crit DMG",
+            "ATK%",
+            "Resonance Liberation DMG%"
+          ]
+        },
+        "skillPriority": [
+          "Resonance Liberation (Violent Finale)",
+          "Resonance Skill (Passionate Variation)",
+          "Forte Circuit (Annoyance Stacks)",
+          "Intro Skill",
+          "Basic Attack"
+        ],
+        "rotationGuide": {
+          "overview": "Fast concerto rotation to cast Violent Finale and Heron, buffing Jiyan or Heavy Attack DPS by +38%.",
+          "steps": [
+            "Intro Skill enters after healer rotation.",
+            "Cast Resonance Skill: Passionate Variation x2 to fill Annoyance gauge.",
+            "Cast Resonance Liberation: Violent Finale for off-field Coordinated Attacks.",
+            "Summon Impermanence Heron Echo.",
+            "Outro Skill triggers immediately into Jiyan (+38% Heavy Attack DMG Deepen for 14s)."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      },
+      "sanhua": {
+        "characterId": "sanhua",
+        "characterName": "Sanhua",
+        "roleSummary": "Lightning-fast 4-second Quickswap Sub-DPS with +38% Basic Attack DMG Deepen Outro.",
+        "bestWeapons": [
+          {
+            "name": "Emerald of Genesis",
+            "rarity": "S",
+            "notes": "5-Star Standard: Crit Rate, Energy Regen, and ATK%"
+          },
+          {
+            "name": "Commando of Conviction",
+            "rarity": "A",
+            "notes": "4-Star: ATK% upon casting Intro Skill"
+          },
+          {
+            "name": "Lunar Cutter",
+            "rarity": "A",
+            "notes": "4-Star alternative with ATK stacks"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Moonlit Clouds (5pc)",
+            "description": "+10% Energy Regen, Outro gives +22.5% ATK to next resonator",
+            "mainEchoSkill": "Impermanence Heron (4-Cost - +12% All-DMG Amplify)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Crit Rate",
+            "Crit DMG"
+          ],
+          "cost3": [
+            "Glacio DMG%",
+            "Glacio DMG%"
+          ],
+          "cost1": [
+            "ATK%",
+            "ATK%"
+          ],
+          "substats": [
+            "Crit Rate",
+            "Crit DMG",
+            "ATK%",
+            "Energy Regen (aim ~120%)",
+            "Basic Attack DMG%"
+          ]
+        },
+        "skillPriority": [
+          "Forte Circuit (Clarity Burst)",
+          "Resonance Liberation (Glacial Bloom)",
+          "Resonance Skill (Eternal Frost)",
+          "Basic Attack",
+          "Intro Skill"
+        ],
+        "rotationGuide": {
+          "overview": "Ultra-fast 4-second rotation: deploy ice prisms, detonate timing wheel, and Outro into Encore or Lingyang.",
+          "steps": [
+            "Intro Skill creates Ice Thorn.",
+            "Cast Resonance Skill: Eternal Frost to create Ice Glacier.",
+            "Cast Resonance Liberation: Glacial Bloom to create Ice Prism.",
+            "Hold Heavy Attack: Clarity Burst and release when reticle enters the ice zone to shatter all structures.",
+            "Activate Impermanence Heron Echo.",
+            "Outro Skill into Encore (+38% Basic Attack DMG Deepen)."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      },
+      "baizhi": {
+        "characterId": "baizhi",
+        "characterName": "Baizhi",
+        "roleSummary": "Accessible F2P Glacio Sustain providing HP-scaling heals and +15% ATK Euphonia buff.",
+        "bestWeapons": [
+          {
+            "name": "Variation",
+            "rarity": "A",
+            "notes": "Best in slot: Fast Concerto regeneration on Skill"
+          },
+          {
+            "name": "Comet Flare",
+            "rarity": "A",
+            "notes": "4-Star HP-scaling healing bonus weapon"
+          },
+          {
+            "name": "Rectifier of Voyager",
+            "rarity": "A",
+            "notes": "3-Star Energy Regen budget weapon"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Rejuvenating Glow (5pc)",
+            "description": "+10% Healing Bonus, +15% Team ATK on heal for 30s",
+            "mainEchoSkill": "Bell-Borne Geochelone (4-Cost - Shield, 10% DMG amp, 50% DMG reduction)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Healing Bonus%"
+          ],
+          "cost3": [
+            "Energy Regen",
+            "Energy Regen"
+          ],
+          "cost1": [
+            "HP%",
+            "HP%"
+          ],
+          "substats": [
+            "Energy Regen (aim ~170-190%)",
+            "HP%",
+            "Flat HP",
+            "DEF%"
+          ]
+        },
+        "skillPriority": [
+          "Resonance Liberation (Momentary Union)",
+          "Forte Circuit (Euphonia Stacks)",
+          "Resonance Skill (Emergency Call)",
+          "Basic Attack",
+          "Intro Skill"
+        ],
+        "rotationGuide": {
+          "overview": "Summon You'tan, generate Euphonia stacks, cast Liberation and Bell-Borne, leaving an ATK-boosting feather.",
+          "steps": [
+            "Intro Skill enters and summons You'tan.",
+            "Cast Resonance Skill: Emergency Call to heal active member.",
+            "Basic Attack string to accumulate 4 Euphonia stacks.",
+            "Hold Heavy Attack to consume stacks for party heal.",
+            "Cast Resonance Liberation: Momentary Union for continuous off-field healing.",
+            "Activate Bell-Borne Geochelone Echo.",
+            "Outro Skill leaves Euphonia feather granting +15% ATK to the next character."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      },
+      "rover-spectro": {
+        "characterId": "rover-spectro",
+        "characterName": "Rover (Spectro)",
+        "roleSummary": "Versatile Spectro Burst DPS with time-slow field utility and Diminuendo slashes.",
+        "bestWeapons": [
+          {
+            "name": "Emerald of Genesis",
+            "rarity": "S",
+            "notes": "5-Star Standard: Crit Rate, Energy Regen, and ATK%"
+          },
+          {
+            "name": "Commando of Conviction",
+            "rarity": "A",
+            "notes": "4-Star accessible option with ATK% boost"
+          },
+          {
+            "name": "Sword#18",
+            "rarity": "A",
+            "notes": "4-Star craftable weapon with Normal Attack bonus"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Celestial Light (5pc)",
+            "description": "+10% Spectro DMG, +40% Liberation DMG for 15s",
+            "mainEchoSkill": "Mourning Aix (4-Cost - Spectro and Liberation DMG boost)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Crit Rate",
+            "Crit DMG"
+          ],
+          "cost3": [
+            "Spectro DMG%",
+            "Spectro DMG%"
+          ],
+          "cost1": [
+            "ATK%",
+            "ATK%"
+          ],
+          "substats": [
+            "Crit Rate",
+            "Crit DMG",
+            "ATK%",
+            "Resonance Liberation DMG%",
+            "Energy Regen"
+          ]
+        },
+        "skillPriority": [
+          "Resonance Liberation (A World Reborn)",
+          "Forte Circuit (Resonance Energy)",
+          "Resonance Skill (Resonating Slashes)",
+          "Basic Attack",
+          "Intro Skill"
+        ],
+        "rotationGuide": {
+          "overview": "Fill Diminuendo bar, execute heavy resonance slash, unleash Liberation, and time-slow enemies.",
+          "steps": [
+            "Intro Skill enters dealing Spectro DMG.",
+            "Cast Resonance Skill: Resonating Slashes.",
+            "Basic Attack combo until Diminuendo energy is filled.",
+            "Cast Heavy Attack: Resonance to trigger AoE Spectro burst.",
+            "Cast Resonance Liberation: A World Reborn.",
+            "Cast Mourning Aix Echo and Outro to sub-DPS."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      },
+      "rover-havoc": {
+        "characterId": "rover-havoc",
+        "characterName": "Rover (Havoc)",
+        "roleSummary": "Top-tier Havoc Burst DPS with devastating Dark Surge scythe combos and Dreamless cancel.",
+        "bestWeapons": [
+          {
+            "name": "Emerald of Genesis",
+            "rarity": "S",
+            "notes": "5-Star Standard: Crit Rate, Energy Regen, and ATK%"
+          },
+          {
+            "name": "Commando of Conviction",
+            "rarity": "A",
+            "notes": "4-Star option with ATK% upon Intro Skill"
+          },
+          {
+            "name": "Lumingloss",
+            "rarity": "A",
+            "notes": "4-Star Battle Pass: Basic Attack and Heavy Attack bonus"
+          }
+        ],
+        "bestEchoSets": [
+          {
+            "setName": "Sun-sinking Eclipse (5pc)",
+            "description": "+10% Havoc DMG, Basic & Heavy Attack DMG +10% stacking up to 4x after skill",
+            "mainEchoSkill": "Dreamless (4-Cost - deals +50% extra DMG following Rover's Liberation)"
+          }
+        ],
+        "statPriorities": {
+          "cost4": [
+            "Crit Rate",
+            "Crit DMG"
+          ],
+          "cost3": [
+            "Havoc DMG%",
+            "Havoc DMG%"
+          ],
+          "cost1": [
+            "ATK%",
+            "ATK%"
+          ],
+          "substats": [
+            "Crit Rate",
+            "Crit DMG",
+            "ATK%",
+            "Resonance Liberation DMG%",
+            "Basic Attack DMG%"
+          ]
+        },
+        "skillPriority": [
+          "Forte Circuit (Dark Surge Mode)",
+          "Resonance Liberation (Deadening Abyss)",
+          "Resonance Skill (Wingblade)",
+          "Basic Attack",
+          "Intro Skill"
+        ],
+        "rotationGuide": {
+          "overview": "Enter Dark Surge mode, unleash Deadening Abyss, and animation-cancel into Dreamless for massive dual-burst.",
+          "steps": [
+            "Intro Skill triggers upon swapping from Danjin or Sanhua.",
+            "Cast Resonance Skill: Wingblade to gain Umbra gauge.",
+            "Normal Attack combo until Umbra gauge is fully charged.",
+            "Hold Heavy Attack to enter Dark Surge scythe state.",
+            "Perform enhanced Dark Surge Normal Attack chain.",
+            "Cast Resonance Liberation: Deadening Abyss.",
+            "Immediately cast Dreamless Echo Skill to cancel Liberation animation and trigger +50% Dreamless bonus damage.",
+            "Outro Skill transitions into supports."
+          ]
+        },
+        "evidenceTier": "community-consensus",
+        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "lastUpdated": "2026-10-23"
+      }
+    }
+  }
+}

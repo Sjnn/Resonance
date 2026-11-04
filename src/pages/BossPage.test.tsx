@@ -1,0 +1,59 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { render, screen, fireEvent } from '@testing-library/react'
+import { BossPage } from './BossPage'
+import { wuwaAdapter } from '@/engine/adapters/wuwa'
+import { useRosterStore } from '@/store/rosterStore'
+
+describe('BossPage Component', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    useRosterStore.setState({
+      owned: {
+        wuwa: {
+          jinhsi: { characterId: 'jinhsi', sequences: 0, planningOnly: false },
+          rover_spectro: { characterId: 'rover-spectro', sequences: 0, planningOnly: false },
+          verina: { characterId: 'verina', sequences: 0, planningOnly: false },
+        },
+        zzz: {},
+        endfield: {},
+        nte: {},
+      },
+      activeGame: 'wuwa',
+    })
+  })
+
+  it('renders boss list with weaknesses', () => {
+    render(<BossPage adapter={wuwaAdapter} />)
+    expect(screen.getAllByText('Crownless').length).toBeGreaterThan(0)
+    expect(screen.getByText('Dreamless')).toBeInTheDocument()
+    expect(screen.getByText('Thundering Mephis')).toBeInTheDocument()
+  })
+
+  it('displays tactical strategy for selected boss', () => {
+    render(<BossPage adapter={wuwaAdapter} />)
+    expect(screen.getByText(/Tactical Strategy & Encounter Mechanics/i)).toBeInTheDocument()
+    expect(screen.getByText(/Relentless humanoid boss/i)).toBeInTheDocument()
+  })
+
+  it('switches active boss on click', () => {
+    render(<BossPage adapter={wuwaAdapter} />)
+    const dreamlessBtn = screen.getByRole('button', { name: /Dreamless/i })
+    fireEvent.click(dreamlessBtn)
+
+    expect(screen.getByText(/Colossal angelic arbiter/i)).toBeInTheDocument()
+  })
+
+  it('triggers navigation to builder with boss setup', () => {
+    const onNavigate = vi.fn()
+    render(
+      <BossPage
+        adapter={wuwaAdapter}
+        onNavigateToBuilderWithBoss={onNavigate}
+      />
+    )
+
+    const openBtn = screen.getByRole('button', { name: /Open in Optimizer/i })
+    fireEvent.click(openBtn)
+    expect(onNavigate).toHaveBeenCalledWith('crownless')
+  })
+})

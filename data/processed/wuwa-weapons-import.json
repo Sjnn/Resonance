@@ -1,0 +1,718 @@
+{
+  "generatedAt": "2026-10-25T20:21:18.679Z",
+  "source": "yuhkix/wuwa-ids",
+  "sourceFile": "data/processed/wuwa-source-data.json",
+  "count": 100,
+  "duplicateIds": [],
+  "duplicateNames": [],
+  "unknownTypes": [
+    {
+      "id": "20000110",
+      "name": "Test1-Short Sword",
+      "prefix": "2000"
+    }
+  ],
+  "note": "Contains source IDs, names, and inferred weapon types only. Rarity, passive effects, and images have not been verified.",
+  "records": [
+    {
+      "id": "20000110",
+      "name": "Test1-Short Sword",
+      "type": "Unknown",
+      "typeClassification": "unknown",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010011",
+      "name": "Training Broadblade",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010012",
+      "name": "Tyro Broadblade",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010013",
+      "name": "Broadblade of Night",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010014",
+      "name": "Ultrasonic Judgement",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010015",
+      "name": "Lustrous Razor",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010023",
+      "name": "Originite: Type I",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010024",
+      "name": "Discord",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010034",
+      "name": "Broadblade#41",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010043",
+      "name": "Broadblade of Voyager",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010053",
+      "name": "Guardian Broadblade",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010054",
+      "name": "T4-5Jinzhou+ Series Greatsword",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010063",
+      "name": "Beguiling Melody",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010064",
+      "name": "Helios Cleaver",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010074",
+      "name": "Autumntrace",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010084",
+      "name": "Waning Redshift",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010094",
+      "name": "Meditations on Mercy",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21010104",
+      "name": "Aureate Zenith",
+      "type": "Broadblade",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020011",
+      "name": "Training Sword",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020012",
+      "name": "Tyro Sword",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020013",
+      "name": "Sword of Night",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020014",
+      "name": "Ultrasonic Razor",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020015",
+      "name": "Emerald of Genesis",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020017",
+      "name": "Somnoire Anchor",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020023",
+      "name": "Originite: Type II",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020026",
+      "name": "Red Spring",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020034",
+      "name": "Sword#18",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020036",
+      "name": "Unflickering Valor",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020043",
+      "name": "Sword of Voyager",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020044",
+      "name": "Commando of Conviction",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020046",
+      "name": "Bloodpact's Pledge",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020053",
+      "name": "Guardian Sword",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020054",
+      "name": "T4-5Jinzhou+ series short sword",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020056",
+      "name": "Defier's Thorn",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020064",
+      "name": "Lunar Cutter",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020074",
+      "name": "Lumingloss",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020084",
+      "name": "Endless Collapse",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020094",
+      "name": "Fables of Wisdom",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21020104",
+      "name": "Feather Edge",
+      "type": "Sword",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030011",
+      "name": "Training Pistols",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030012",
+      "name": "Tyro Pistols",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030013",
+      "name": "Pistols of Night",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030014",
+      "name": "Ultrasonic Roscoe",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030015",
+      "name": "Static Mist",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030016",
+      "name": "The Last Dance",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030023",
+      "name": "Originite: Type III",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030024",
+      "name": "Cadenza",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030034",
+      "name": "Pistols#26",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030043",
+      "name": "Pistols of Voyager",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030044",
+      "name": "Undying Flame",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030053",
+      "name": "Guardian Pistols",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030054",
+      "name": "T4-5Jinzhou+ series pistols",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030056",
+      "name": "Spectral Trigger",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030064",
+      "name": "Novaburst",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030066",
+      "name": "Skull Thrasher",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030074",
+      "name": "Thunderbolt",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030084",
+      "name": "Relativistic Jet",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030094",
+      "name": "Romance in Farewell",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21030104",
+      "name": "Solar Flame",
+      "type": "Pistols",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040011",
+      "name": "Training Gauntlets",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040012",
+      "name": "Tyro Gauntlets",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040013",
+      "name": "Gauntlets of Night",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040014",
+      "name": "Ultrasonic Rockbreaker",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040015",
+      "name": "Abyss Surges",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040023",
+      "name": "Originite: Type IV",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040024",
+      "name": "Marcato",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040026",
+      "name": "Tragicomedy",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040034",
+      "name": "Gauntlets#21D",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040036",
+      "name": "Blazing Justice",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040043",
+      "name": "Gauntlets of Voyager",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040044",
+      "name": "Amity Accord",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040053",
+      "name": "Guardian Gauntlets",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040064",
+      "name": "Hollow Mirage",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040074",
+      "name": "Stonard",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040084",
+      "name": "Celestial Spiral",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040094",
+      "name": "Legend of Drunken Hero",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21040104",
+      "name": "Aether Strike",
+      "type": "Gauntlets",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050011",
+      "name": "Training Rectifier",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050012",
+      "name": "Tyro Rectifier",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050013",
+      "name": "Rectifier of Night",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050014",
+      "name": "Ultrasonic Matrix",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050015",
+      "name": "Cosmic Ripples",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050016",
+      "name": "Stringmaster",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050023",
+      "name": "Originite: Type V",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050024",
+      "name": "Variation",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050027",
+      "name": "Ocean's Gift",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050034",
+      "name": "Rectifier#25",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050036",
+      "name": "Stellar Symphony",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050043",
+      "name": "Rectifier of Voyager",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050044",
+      "name": "Jinzhou Keeper",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050046",
+      "name": "Luminous Hymn",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050053",
+      "name": "Guardian Rectifier",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050054",
+      "name": "T4-5Jinzhou+ series of law instruments",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050056",
+      "name": "Whispers of Sirens",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050064",
+      "name": "Comet Flare",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050066",
+      "name": "Lethean Elegy",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050084",
+      "name": "Fusion Accretion",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050086",
+      "name": "Freeze Frame",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050094",
+      "name": "Waltz in Masquerade",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    },
+    {
+      "id": "21050104",
+      "name": "Radiant Dawn",
+      "type": "Rectifier",
+      "typeClassification": "inferred-from-id-prefix",
+      "source": "yuhkix/wuwa-ids"
+    }
+  ]
+}

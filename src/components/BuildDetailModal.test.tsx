@@ -1,0 +1,58 @@
+import { describe, it, expect, vi } from 'vitest'
+import { render, screen, fireEvent } from '@testing-library/react'
+import { BuildDetailModal } from './BuildDetailModal'
+import { wuwaCharacters } from '@/engine/adapters/wuwa/characters'
+import { wuwaBuilds } from '@/engine/adapters/wuwa/builds'
+
+describe('BuildDetailModal Component', () => {
+  const character = wuwaCharacters.find((c) => c.id === 'jiyan')!
+  const build = wuwaBuilds['jiyan']
+
+  it('renders nothing when isOpen is false', () => {
+    const { container } = render(
+      <BuildDetailModal
+        character={character}
+        build={build}
+        isOpen={false}
+        onClose={vi.fn()}
+      />
+    )
+    expect(container.firstChild).toBeNull()
+  })
+
+  it('renders complete build data when isOpen is true', () => {
+    const onClose = vi.fn()
+    render(
+      <BuildDetailModal
+        character={character}
+        build={build}
+        isOpen={true}
+        onClose={onClose}
+      />
+    )
+
+    // Character info
+    expect(screen.getByText('Jiyan')).toBeInTheDocument()
+    expect(screen.getAllByText(/Aero/i).length).toBeGreaterThan(0)
+
+    // Weapon recs
+    expect(screen.getByText('Verdant Summit')).toBeInTheDocument()
+    expect(screen.getByText('Autumntrace')).toBeInTheDocument()
+
+    // Echo set
+    expect(screen.getAllByText(/Sierra Gale/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/Feilian Beringal/i).length).toBeGreaterThan(0)
+
+    // Stats
+    expect(screen.getByText('Crit Rate / Crit DMG')).toBeInTheDocument()
+    expect(screen.getByText('Aero DMG% + Aero DMG%')).toBeInTheDocument()
+
+    // Combat rotation
+    expect(screen.getByText(/Combat Rotation Guide/i)).toBeInTheDocument()
+
+    // Close button
+    const closeBtn = screen.getByRole('button', { name: /close modal/i })
+    fireEvent.click(closeBtn)
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+})

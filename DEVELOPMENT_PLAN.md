@@ -1,0 +1,162 @@
+# Resonance - Development Plan & Execution Roadmap
+
+## Task Tracker
+- [x] **Phase Init - Project Memory & State Tracking**
+  - [x] Inspect actual repository structure and document reality ✅ Done
+  - [x] Create `PROJECT_CONTEXT.md` with overview, stack, structure, known issues, and rules ✅ Done
+  - [x] Create `DEVELOPMENT_PLAN.md` with full plan and Task Tracker ✅ Done
+- [x] **Phase -1 - Desktop Shell (Electron)**
+  - [x] Fix the 4 existing react-hooks ESLint errors in BossPage, BuildsPage, RosterPage, TeamsPage ✅ Done
+  - [x] Verify `npx tsc --noEmit`, `npx eslint src/`, `npx vitest run`, and `npm run build` pass ✅ Done
+  - [x] Download and verify Electron Windows binary ✅ Done
+  - [x] Set up Electron main process, preload script, and types (`contextIsolation: true`, `nodeIntegration: false`) ✅ Done
+  - [x] Define typed IPC API bridge in preload (`syncData`, `getDataStatus`, `loadRoster`, `saveRoster`) ✅ Done
+  - [x] Implement atomic roster persistence in `app.getPath('userData')/roster.json` with corrupt-file detection & backup recovery ✅ Done
+  - [x] Integrate HashRouter / fallback handling for Electron `file://` protocol without breaking `npm run dev` ✅ Done
+  - [x] Create seed snapshot builder/bundler so the app operates fully offline on first launch ✅ Done
+  - [x] Configure `electron-builder` and package Windows installer (.exe) ✅ Done
+  - [x] QA & Verification: Run all checks, verify IPC bridge and persistence tests, update TEST_STATUS.md ✅ Done
+- [ ] **Phase 0 - Technical Recon (WuWa Only - Report Only, No Extractors)** ⏳ In Progress
+  - [x] Inspect technical mechanics of `wuwatracker.com` (verify firsthand) ✅ Done
+  - [x] Inspect technical mechanics of `prydwen.gg/wuthering-waves` (verify firsthand) ✅ Done
+  - [x] Inspect technical mechanics of `wuthering.gg` (verify firsthand) ✅ Done
+  - [x] Inspect technical mechanics of `wuwa.akademiya.app` (verify firsthand) ✅ Done
+  - [x] Inspect technical mechanics of `game8.co/games/Wuthering-Waves` (verify firsthand) ✅ Done
+  - [x] Inspect community GitHub datasets (e.g. `yuhkix/wuwa-ids`, `hakush.in`, `arabwuwa`) ✅ Done
+  - [x] Write detailed technical breakdown report for each source (format, endpoints, payloads, rate limits) ✅ Done
+  - [ ] **GATE:** Stop and present report to user for explicit approval before writing any extractors ⏳ In Progress
+- [ ] **Phase 1 - Data Pipeline in Main Process (WuWa Only)**
+  - [ ] Set up main process fetch pipeline (axios + cheerio, hidden BrowserWindow for dynamic pages) 📝 To Do
+  - [ ] Implement polite scraping: identifiable User-Agent, >= 2s delays, response cache, exponential backoff 📝 To Do
+  - [ ] Implement facts-only extractor (IDs, names, element, weapon type, rarity, base stats; no prose/opinions) 📝 To Do
+  - [ ] Asset handler: download missing icons to `userData/assets` with relative path storage and fallback placeholder 📝 To Do
+  - [ ] Schema validator & normalizer into `src/engine/types.ts` with provenance (source, URL, timestamp) 📝 To Do
+  - [ ] Merge engine with explicit source priority, conflict resolution, and `conflicts.json` logger 📝 To Do
+  - [ ] Incomplete character isolation (`dataComplete: false`, excluded from recommendations unless planning mode) 📝 To Do
+  - [ ] Atomic writes (temp file then swap), rollback snapshots, and isolated source cache files 📝 To Do
+  - [ ] Ingest initial local sources (`arabwuwa`, `wuwa-ids`), regenerate cleaned `weapons.ts` 📝 To Do
+  - [ ] QA & Tests: parser tests on saved fixtures, merge tests, incomplete character tests 📝 To Do
+- [ ] **Phase 2 - Sync UI**
+  - [ ] Build Sync Data UI dialog/panel with per-site progress and status indicators 📝 To Do
+  - [ ] Implement diff report display (new / changed / removed) against local snapshot 📝 To Do
+  - [ ] Ensure sync is user-triggered or opt-in on startup (no hidden background scraping) 📝 To Do
+  - [ ] Update TEST_STATUS.md and verify all suites pass 📝 To Do
+- [ ] **Phase 3 - More Sources / Materials**
+  - [ ] Additional sources for cross-verification based on Phase 0 findings 📝 To Do
+  - [ ] Materials and ascension tracking tied directly to consuming UI features 📝 To Do
+  - [ ] Update TEST_STATUS.md and final verification 📝 To Do
+
+---
+
+## Detailed Master Plan
+
+### Phase -1 - Desktop shell (Electron) -- no scraping yet
+- Wrap the existing React/Vite UI in Electron: main process, preload script,
+  contextIsolation: true, nodeIntegration: false. Use HashRouter if file://
+  causes blank renders.
+- Renderer talks to main only through a typed IPC API exposed in preload:
+  `window.api.syncData()`, `getDataStatus()`, `loadRoster()`, `saveRoster()`.
+- Fix the 4 existing react-hooks eslint errors first; then tsc, eslint, vitest
+  and build must all pass.
+- Roster persisted as a JSON file in `app.getPath('userData')` with corrupt-file
+  detection and backup recovery (replaces localStorage).
+- Package a Windows installer (.exe) with electron-builder.
+- Ship a seed snapshot (built from the repo's existing data) so the app works
+  on first launch offline.
+
+### Phase 0 - Technical Recon (report only, no extractors)
+*Note: Phases 0 and 1 are currently restricted to the Wuthering Waves (WuWa) adapter only. Other games will follow later.*
+For `wuwatracker.com`, `prydwen.gg/wuthering-waves`, `wuthering.gg`,
+`wuwa.akademiya.app`, `game8.co/games/Wuthering-Waves`, and any community
+GitHub datasets: inspect and report exact technical mechanics where data lives
+(embedded JSON, XHR endpoints, sitemap + DOM structure, or JS client bundles)
+and its precise format. Do not assume `__NEXT_DATA__` or manifest files; verify
+firsthand. Write a technical breakdown report for each source. Stop and show me
+the report before writing any extractors.
+
+### Phase 1 - Data pipeline in the main process (WuWa Only)
+- Fetching/parsing runs only in the main process: axios + cheerio; for dynamic
+  pages use a hidden Electron BrowserWindow (no Playwright bundle).
+- Identifiable User-Agent (app name + version), >= 2s between requests,
+  response cache, exponential backoff on 429/5xx. On 403 or block, skip that
+  site and mark as "failed/blocked".
+- Extract facts only: IDs, names, element, weapon type, rarity, stats, material
+  lists. No guide prose, no tier-list opinions.
+- Handle assets for new/missing entities: Download character/weapon icons
+  locally into `app.getPath('userData')/assets`. **Store paths relative to
+  `userData/assets` in the JSON schema; resolve to absolute paths only in the
+  main process.** Fall back to a default local placeholder icon if an
+  image fetch fails or is missing.
+- Normalize all sources into `src/engine/types.ts` with a validator. Record
+  source + URL + fetched_at per field. Merge with explicit source priority and
+  write `conflicts.json` on disagreement. Never invent missing fields.
+- New characters are added with `dataComplete: false` and no roles/synergyTags;
+  the optimizer warns or excludes them until reviewed.
+- Writes are atomic (temp file then swap); keep the previous snapshot for
+  rollback; one failing source must not affect the others.
+- **Data Saving:** Save raw fetched data from each source into separate,
+  isolated cache files first. Then, merge these files into the program's
+  default unified local dataset in `app.getPath('userData')`. The UI must only
+  read from this default merged file. Regenerate the data entities (e.g.,
+  weapons, characters) from this final merged dataset.
+- Start with `arabwuwa` + `wuwa-ids` (already in `data/sources`) and add additional
+  sources as identified in Phase 0. Regenerate `weapons.ts` from merged data:
+  drop Training/Tyro/test items, add missing weapons (Verdant Summit, etc.).
+
+### Phase 2 - Sync UI
+- "Sync Data" button: show per-site progress and per-site status (e.g.,
+  "Prydwen: Success", "Game8: Blocked"), displaying actual source names so the
+  user knows exactly which site succeeded or failed. The UI should also
+  reflect a diff report (new / changed / removed) against the local snapshot.
+- Update checks are user-triggered or opt-in on startup. No hidden background
+  scraping.
+
+### Phase 3 - More sources / materials
+- Additional sources for cross-verification (roles, echo sets, builds) based
+  on Phase 0 findings. Materials/ascension only together with a UI feature
+  that uses it.
+
+### QA (every phase)
+- Parser tests run on saved fixtures, never on the live network.
+- Add tests for the IPC bridge, file persistence/corruption recovery, merge and
+  conflict handling, and **incomplete-character handling**.
+- Update `TEST_STATUS.md` with real results only.
+
+---
+
+### Additional Requirements — Reliability, Data Integrity, and Delivery
+
+1. **Protect existing user data:**
+   - Keep the bundled seed data, synchronized game data, and personal user data logically separate.
+   - Sync operations must never overwrite the user's owned roster, character settings, preferences, or other personal data.
+   - Include schema versioning and safe migrations. **If a migration fails, preserve the original data and report the failure.**
+
+2. **Safe synchronization:**
+   - Validate the complete candidate snapshot before replacing the active snapshot.
+   - Write to temporary files, validate them, and use a recoverable commit process.
+   - **Preserve the last known-good snapshot and provide rollback.**
+   - Never interpret an HTTP error, parser failure, timeout, or incomplete response as evidence that an entity was removed. Only report removals when supported by a complete and valid source snapshot.
+   - **If a source fails, preserve its previous data and continue processing independent sources.**
+
+3. **Honest technical source analysis:**
+   - Phase 0 is strictly report-only. Do not implement extractors or modify datasets. Distinguish verified findings from assumptions.
+
+4. **Data provenance and conflict handling:**
+   - Store provenance per field. Define explicit source-priority and conflict-resolution rules.
+   - Record disagreements in `conflicts.json`. Never invent missing fields or silently resolve an unresolved conflict.
+
+5. **Electron security:**
+   - Use `contextIsolation: true` and `nodeIntegration: false`.
+   - **Do not expose unrestricted filesystem access, shell execution, or arbitrary IPC channels to the renderer. Do not bundle source-site credentials, API keys, or private tokens.**
+   - Validate IPC inputs in the main process. Restrict navigation and external URL handling.
+
+6. **Verification and reporting:**
+   - Before each phase, inspect the existing implementation.
+   - Run the required checks and report actual exit codes and results. Keep `TEST_STATUS.md` synchronized.
+
+7. **Phase gates:**
+   - Complete Phase Init and Phase -1, then verify the Electron application before proceeding to Phase 0.
+   - Complete Phase 0 and present the source-by-source technical report for review.
+   - **Stop and wait for explicit approval before starting any part of Phase 1 (including local data processing) and before implementing any extractors.**
+   - The same explicit approval gating applies before proceeding to Phase 2 and Phase 3.
+   - Do not silently proceed to a later phase if the current phase has failing checks.

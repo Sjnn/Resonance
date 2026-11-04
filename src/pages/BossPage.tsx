@@ -1,0 +1,274 @@
+import { useState, useMemo } from 'react'
+import {
+  Crosshair,
+  ShieldAlert,
+  Sparkles,
+  Swords,
+  ChevronRight,
+  Info,
+  CheckCircle2,
+  ExternalLink,
+} from 'lucide-react'
+import type { GameAdapter } from '@/engine/GameAdapter'
+import type { Boss, Character, Element } from '@/engine/types'
+import { useRosterStore } from '@/store/rosterStore'
+import { TeamCard } from '@/components/TeamCard'
+import { ComingSoonPage } from '@/components/ComingSoonPage'
+import { getElementStyle } from '@/components/elementUtils'
+
+interface BossPageProps {
+  adapter: GameAdapter
+  onNavigateToBuilderWithBoss?: (bossId: string) => void
+  onViewBuild?: (character: Character) => void
+}
+
+export function BossPage({
+  adapter,
+  onNavigateToBuilderWithBoss,
+  onViewBuild,
+}: BossPageProps) {
+  const activeGame = useRosterStore((state) => state.activeGame)
+  const setActiveGame = useRosterStore((state) => state.setActiveGame)
+  const ownedMap = useRosterStore((state) => state.owned[activeGame] ?? {})
+  const toggleOwned = useRosterStore((state) => state.toggleOwned)
+
+  const ownedIds = useMemo(() => new Set(Object.keys(ownedMap)), [ownedMap])
+
+  const [selectedBossId, setSelectedBossId] = useState<string>(
+    adapter.bosses[0]?.id ?? ''
+  )
+  const [planningMode, setPlanningMode] = useState<boolean>(false)
+
+  const selectedBoss: Boss | undefined =
+    adapter.bosses.find((b) => b.id === selectedBossId) ?? adapter.bosses[0]
+
+  // Generate counter-teams for selected boss
+  const counterResult = useMemo(() => {
+    if (!selectedBoss || adapter.meta.status !== 'ACTIVE') return { teams: [], warnings: [], excludedModules: [] }
+
+    return adapter.generateTeams({
+      game: activeGame,
+      teamCount: 1,
+      allowOverlap: false,
+      planningMode,
+      bossId: selectedBoss.id,
+      ownedCharacterIds: ownedIds,
+    })
+  }, [adapter, activeGame, selectedBoss, planningMode, ownedIds])
+
+  if (adapter.meta.status !== 'ACTIVE') {
+    return (
+      <ComingSoonPage
+        meta={adapter.meta}
+        onSelectGame={(id) => setActiveGame(id)}
+      />
+    )
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-surface-700/60">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-bold text-game-wuwa tracking-wider uppercase">
+            <Crosshair size={14} />
+            <span>Endgame Encounter Intelligence</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-black text-white mt-1">
+            Boss Encounters & Counter-Teams
+          </h1>
+          <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+            Analyze boss mechanics, elemental vulnerabilities, and generate counter-lineups tailored to specific Tower of Adversity encounters.
+          </p>
+        </div>
+
+        {/* Planning Mode toggle */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setPlanningMode(!planningMode)}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border flex items-center gap-2 transition-all cursor-pointer ${
+              planningMode
+                ? 'bg-game-wuwa/20 text-game-wuwa border-game-wuwa/40 shadow-sm'
+                : 'bg-surface-900 border-surface-700 text-zinc-300 hover:border-surface-600'
+            }`}
+          >
+            <Sparkles size={13} />
+            <span>{planningMode ? 'Planning Mode (All Resonators)' : 'Using Owned Roster'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Main Layout: Boss Grid on Left / Top, Detail & Counter-Teams on Right / Bottom */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Boss Selection List (Left Column) */}
+        <div className="lg:col-span-5 flex flex-col gap-3">
+          <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+            <Swords size={14} />
+            <span>Endgame Boss Directory ({adapter.bosses.length})</span>
+          </div>
+
+          <div className="flex flex-col gap-2.5">
+            {adapter.bosses.map((boss) => {
+              const isSelected = boss.id === selectedBossId
+              return (
+                <button
+                  key={boss.id}
+                  onClick={() => setSelectedBossId(boss.id)}
+                  className={`p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col gap-2 ${
+                    isSelected
+                      ? 'bg-surface-800 border-game-wuwa shadow-lg ring-1 ring-game-wuwa/30'
+                      : 'bg-surface-900/80 border-surface-700/70 hover:border-surface-600 hover:bg-surface-850'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-bold text-sm text-zinc-100 flex items-center gap-2">
+                      <span>{boss.name}</span>
+                      {isSelected && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-game-wuwa animate-ping" />
+                      )}
+                    </h3>
+                    <ChevronRight
+                      size={15}
+                      className={isSelected ? 'text-game-wuwa' : 'text-zinc-600'}
+                    />
+                  </div>
+
+                  {/* Weaknesses and resistances badges */}
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    <span className="text-[10px] font-bold text-zinc-500 uppercase mr-1">
+                      Weak:
+                    </span>
+                    {boss.weaknesses.map((w) => {
+                      const elStyle = getElementStyle(w.charAt(0).toUpperCase() + w.slice(1) as Element)
+                      return (
+                        <span
+                          key={w}
+                          className="px-1.5 py-0.2 rounded text-[9px] font-bold border"
+                          style={{
+                            backgroundColor: elStyle.bg,
+                            borderColor: elStyle.border,
+                            color: elStyle.color,
+                          }}
+                        >
+                          {elStyle.iconSymbol} {w}
+                        </span>
+                      )
+                    })}
+
+                    {boss.resistances.length > 0 && (
+                      <>
+                        <span className="text-[10px] font-bold text-zinc-500 uppercase ml-2 mr-1">
+                          Resist:
+                        </span>
+                        {boss.resistances.map((r) => (
+                          <span
+                            key={r}
+                            className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 uppercase"
+                          >
+                            ✕ {r}
+                          </span>
+                        ))}
+                      </>
+                    )}
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Selected Boss Encounter Brief & Counter-Team (Right Column) */}
+        {selectedBoss ? (
+          <div className="lg:col-span-7 flex flex-col gap-5">
+            {/* Boss Overview Card */}
+            <div className="p-5 rounded-2xl bg-surface-800/90 border border-surface-700/80 shadow-xl flex flex-col gap-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-surface-700/60">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-xl font-black text-white">
+                      {selectedBoss.name}
+                    </h2>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-700 border border-surface-600 text-zinc-300">
+                      Calamity Class
+                    </span>
+                  </div>
+                  <p className="text-xs text-zinc-400 mt-1 max-w-xl leading-relaxed">
+                    {selectedBoss.description}
+                  </p>
+                </div>
+
+                {onNavigateToBuilderWithBoss && (
+                  <button
+                    onClick={() => onNavigateToBuilderWithBoss(selectedBoss.id)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-game-wuwa/20 text-game-wuwa hover:bg-game-wuwa/30 border border-game-wuwa/40 transition-all cursor-pointer"
+                  >
+                    <span>Open in Optimizer</span>
+                    <ExternalLink size={13} />
+                  </button>
+                )}
+              </div>
+
+              {/* Tactical Advice & Combat Mechanics */}
+              {selectedBoss.tactics && selectedBoss.tactics.length > 0 && (
+                <div className="p-4 rounded-xl bg-surface-950/70 border border-surface-800 space-y-2">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
+                    <Info size={13} className="text-sky-400" />
+                    <span>Tactical Strategy & Encounter Mechanics</span>
+                  </div>
+                  <ul className="space-y-1.5 text-xs text-zinc-300 list-disc list-inside">
+                    {selectedBoss.tactics.map((tip, i) => (
+                      <li key={i} className="leading-snug pl-0.5">
+                        <span className="text-zinc-300">{tip}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            {/* Recommended Counter-Team Section */}
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={16} className="text-emerald-400" />
+                  <h3 className="font-bold text-base text-white">
+                    Recommended Counter-Lineup
+                  </h3>
+                </div>
+                <span className="text-xs text-zinc-400">
+                  Optimized for {selectedBoss.name} weaknesses
+                </span>
+              </div>
+
+              {counterResult.teams.length > 0 ? (
+                <TeamCard
+                  teamResult={counterResult.teams[0]}
+                  ownedIds={ownedIds}
+                  onToggleOwned={(id) => toggleOwned(activeGame, id)}
+                  onViewBuild={onViewBuild}
+                />
+              ) : (
+                <div className="p-8 rounded-2xl bg-surface-900/60 border border-dashed border-surface-700 text-center">
+                  <ShieldAlert size={28} className="mx-auto text-zinc-500 mb-2" />
+                  <h4 className="font-bold text-sm text-zinc-300">
+                    No Counter-Team Available
+                  </h4>
+                  <p className="text-xs text-zinc-500 max-w-md mx-auto mt-1 mb-4">
+                    Your owned roster does not have enough characters meeting role minimums to fight this boss. Turn on Planning Mode to test all database resonators.
+                  </p>
+                  <button
+                    onClick={() => setPlanningMode(true)}
+                    className="px-4 py-2 rounded-xl text-xs font-bold bg-game-wuwa text-surface-950 hover:bg-game-wuwa/90 transition-all cursor-pointer"
+                  >
+                    Enable Planning Mode
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  )
+}

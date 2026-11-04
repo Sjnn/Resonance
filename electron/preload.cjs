@@ -1,0 +1,13 @@
+const { contextBridge, ipcRenderer } = require('electron')
+
+/**
+ * Preload script exposing typed, secure IPC bridge to renderer.
+ * Strictly adheres to security rules: contextIsolation: true, nodeIntegration: false.
+ * No arbitrary shell execution or raw filesystem APIs are exposed.
+ */
+contextBridge.exposeInMainWorld('api', {
+  loadRoster: () => ipcRenderer.invoke('roster:load'),
+  saveRoster: (data) => ipcRenderer.invoke('roster:save', data),
+  getDataStatus: () => ipcRenderer.invoke('data:status'),
+  syncData: () => ipcRenderer.invoke('data:sync'),
+})

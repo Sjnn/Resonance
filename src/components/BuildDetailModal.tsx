@@ -1,0 +1,316 @@
+import { X, Sword, Shield, Zap, Sparkles, AlertCircle, ArrowRight, ListOrdered } from 'lucide-react'
+import type { Character, CharacterBuild } from '@/engine/types'
+import { getElementStyle } from './elementUtils'
+
+interface BuildDetailModalProps {
+  character: Character
+  build?: CharacterBuild
+  isOpen: boolean
+  onClose: () => void
+}
+
+export function BuildDetailModal({
+  character,
+  build,
+  isOpen,
+  onClose,
+}: BuildDetailModalProps) {
+  if (!isOpen) return null
+
+  const elementStyle = getElementStyle(character.element)
+  const isS = character.rarity === 'S'
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-3xl max-h-[92vh] flex flex-col rounded-3xl bg-surface-900 border border-surface-700 shadow-2xl overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Top Header */}
+        <div className="relative p-5 sm:p-6 bg-gradient-to-r from-surface-950 via-surface-900 to-surface-950 border-b border-surface-800 flex items-start justify-between gap-4">
+          {/* Accent glow */}
+          <div
+            className="absolute left-0 top-0 w-48 h-full opacity-15 pointer-events-none blur-2xl"
+            style={{ backgroundColor: elementStyle.color }}
+          />
+
+          <div className="flex items-center gap-4 relative z-10">
+            {/* Portrait / Avatar */}
+            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-surface-950 border-2 border-surface-700 flex-shrink-0 flex items-center justify-center shadow-lg">
+              {character.imageUrl ? (
+                <img
+                  src={character.imageUrl}
+                  alt={character.name}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span className="text-2xl font-black" style={{ color: elementStyle.color }}>
+                  {character.name.charAt(0)}
+                </span>
+              )}
+              <span
+                className={`absolute top-1 right-1 px-1.5 py-0.2 rounded text-[9px] font-black uppercase ${
+                  isS ? 'bg-amber-400 text-amber-950' : 'bg-purple-500 text-white'
+                }`}
+              >
+                {character.rarity}
+              </span>
+            </div>
+
+            {/* Title & tags */}
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-xl sm:text-2xl font-black text-white">
+                  {character.name}
+                </h2>
+                <span
+                  className="px-2 py-0.5 rounded text-[10px] font-bold border"
+                  style={{
+                    backgroundColor: elementStyle.bg,
+                    borderColor: elementStyle.border,
+                    color: elementStyle.color,
+                  }}
+                >
+                  {elementStyle.iconSymbol} {character.element}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-zinc-400">
+                <span>{character.weaponType}</span>
+                <span>•</span>
+                <span className="capitalize">{character.roles.join(', ').replace(/-/g, ' ')}</span>
+              </div>
+
+              {build && (
+                <p className="text-xs text-zinc-300 mt-1 max-w-lg leading-relaxed">
+                  {build.roleSummary}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <button
+            onClick={onClose}
+            className="w-9 h-9 rounded-xl bg-surface-800 hover:bg-surface-700 text-zinc-400 hover:text-white border border-surface-700 flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Close modal"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        {/* Modal Scrollable Body */}
+        <div className="p-5 sm:p-6 overflow-y-auto space-y-6">
+          {build ? (
+            <>
+              {/* Section 1: Weapon Recommendations */}
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-3">
+                  <Sword size={14} className="text-game-wuwa" />
+                  <span>Weapon Recommendations</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {build.bestWeapons.map((weapon, idx) => (
+                    <div
+                      key={weapon.name}
+                      className="p-3 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-col justify-between"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-mono font-bold text-zinc-500">
+                            #{idx + 1}
+                          </span>
+                          <strong className="text-xs font-bold text-zinc-100">
+                            {weapon.name}
+                          </strong>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          {weapon.isSignature && (
+                            <span className="px-1.5 py-0.2 rounded text-[8px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">
+                              Signature
+                            </span>
+                          )}
+                          <span
+                            className={`px-1.5 py-0.2 rounded text-[8px] font-bold ${
+                              weapon.rarity === 'S'
+                                ? 'bg-amber-400/10 text-amber-400'
+                                : 'bg-purple-400/10 text-purple-400'
+                            }`}
+                          >
+                            {weapon.rarity === 'S' ? '5★' : '4★'}
+                          </span>
+                        </div>
+                      </div>
+                      {weapon.notes && (
+                        <p className="text-[11px] text-zinc-400 mt-1.5 leading-snug">
+                          {weapon.notes}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Section 2: Echo Sonata Sets & Main Skill */}
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-3">
+                  <Shield size={14} className="text-sky-400" />
+                  <span>Echo Sonata Sets & Main Echo</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {build.bestEchoSets.map((echo) => (
+                    <div
+                      key={echo.setName}
+                      className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-col justify-between gap-2"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <strong className="text-xs font-bold text-sky-300">
+                            {echo.setName}
+                          </strong>
+                          <span className="text-[10px] font-semibold text-zinc-500">
+                            Optimal Set
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-zinc-400 mt-1 leading-snug">
+                          {echo.description}
+                        </p>
+                      </div>
+
+                      {echo.mainEchoSkill && (
+                        <div className="mt-2 pt-2 border-t border-surface-800/80 flex items-start gap-1.5 text-[11px]">
+                          <Sparkles size={12} className="text-amber-400 flex-shrink-0 mt-0.5" />
+                          <span className="text-zinc-300">
+                            <strong className="text-zinc-200">Main Echo:</strong> {echo.mainEchoSkill}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Section 3: Stat & Substat Priorities (4-3-3-1-1) */}
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-3">
+                  <Zap size={14} className="text-yellow-400" />
+                  <span>Echo Stat Priorities (4-3-3-1-1 Setup)</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+                  <div className="p-3 rounded-xl bg-surface-950/60 border border-surface-800">
+                    <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1">
+                      4-Cost Main Stat
+                    </span>
+                    <span className="text-xs font-bold text-amber-300">
+                      {build.statPriorities.cost4.join(' / ')}
+                    </span>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-surface-950/60 border border-surface-800">
+                    <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1">
+                      3-Cost Main Stats (x2)
+                    </span>
+                    <span className="text-xs font-bold text-teal-300">
+                      {build.statPriorities.cost3.join(' + ')}
+                    </span>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-surface-950/60 border border-surface-800">
+                    <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1">
+                      1-Cost Main Stats (x2)
+                    </span>
+                    <span className="text-xs font-bold text-zinc-200">
+                      {build.statPriorities.cost1.join(' + ')}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Substats */}
+                <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 text-xs">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1.5">
+                    Substat Priority Order
+                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5 text-zinc-300">
+                    {build.statPriorities.substats.map((sub, i) => (
+                      <span key={sub} className="inline-flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-md bg-surface-800 border border-surface-700 text-[11px] font-medium">
+                          {sub}
+                        </span>
+                        {i < build.statPriorities.substats.length - 1 && (
+                          <ArrowRight size={11} className="text-zinc-600" />
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Section 4: Skill Upgrade Priority */}
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
+                  <ListOrdered size={14} className="text-emerald-400" />
+                  <span>Skill Level Priority</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-wrap items-center gap-1.5 text-xs">
+                  {build.skillPriority.map((skill, idx) => (
+                    <span key={skill} className="inline-flex items-center gap-1.5">
+                      <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold">
+                        {idx + 1}. {skill}
+                      </span>
+                      {idx < build.skillPriority.length - 1 && (
+                        <ArrowRight size={12} className="text-zinc-600" />
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Section 5: Combat Rotation Walkthrough */}
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
+                  <Sparkles size={14} className="text-purple-400" />
+                  <span>Combat Rotation Guide</span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-surface-950/70 border border-surface-800 space-y-3">
+                  <p className="text-xs text-zinc-400 italic">
+                    {build.rotationGuide.overview}
+                  </p>
+
+                  <ol className="space-y-2 list-decimal list-inside text-xs text-zinc-300">
+                    {build.rotationGuide.steps.map((step, idx) => (
+                      <li key={idx} className="leading-relaxed pl-1">
+                        <span className="text-zinc-200">{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="text-center py-12 text-zinc-500 text-xs">
+              <AlertCircle size={24} className="mx-auto mb-2" />
+              <span>Build and rotation details are in validation for this character.</span>
+            </div>
+          )}
+        </div>
+
+        {/* Footer with citation */}
+        <div className="px-6 py-3 bg-surface-950 border-t border-surface-800 flex items-center justify-between text-[11px] text-zinc-500">
+          <div className="flex items-center gap-2">
+            <span className="px-1.5 py-0.2 rounded bg-sky-500/10 text-sky-400 border border-sky-500/30 text-[9px] font-bold">
+              Community Consensus
+            </span>
+            <span>Source: {build?.dataSource ?? 'Verified Community Data'}</span>
+          </div>
+          <span>Updated: {build?.lastUpdated ?? '2026-10'}</span>
+        </div>
+      </div>
+    </div>
+  )
+}

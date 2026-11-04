@@ -1,0 +1,354 @@
+import { useState, useMemo } from 'react'
+import {
+  Search,
+  Filter,
+  Check,
+  RotateCcw,
+  Sparkles,
+  ShieldAlert,
+} from 'lucide-react'
+import type { GameAdapter } from '@/engine/GameAdapter'
+import type { Character, Element, Rarity, Role } from '@/engine/types'
+import { useRosterStore } from '@/store/rosterStore'
+import { CharacterCard } from '@/components/CharacterCard'
+import { ComingSoonPage } from '@/components/ComingSoonPage'
+import { ELEMENT_STYLES } from '@/components/elementUtils'
+
+interface RosterPageProps {
+  adapter: GameAdapter
+  onNavigateToBuilder?: () => void
+  onViewBuild?: (character: Character) => void
+}
+
+export function RosterPage({
+  adapter,
+  onNavigateToBuilder,
+  onViewBuild,
+}: RosterPageProps) {
+  const activeGame = useRosterStore((state) => state.activeGame)
+  const setActiveGame = useRosterStore((state) => state.setActiveGame)
+  const ownedRoster = useRosterStore((state) => state.owned[activeGame] ?? {})
+  const toggleOwned = useRosterStore((state) => state.toggleOwned)
+  const setSequences = useRosterStore((state) => state.setSequences)
+  const clearRoster = useRosterStore((state) => state.clearRoster)
+
+  const [search, setSearch] = useState('')
+  const [selectedElement, setSelectedElement] = useState<Element | 'ALL'>('ALL')
+  const [selectedRarity, setSelectedRarity] = useState<Rarity | 'ALL'>('ALL')
+  const [selectedRole, setSelectedRole] = useState<Role | 'ALL'>('ALL')
+  const [ownedOnly, setOwnedOnly] = useState(false)
+
+  const ownedCount = Object.keys(ownedRoster).length
+  const totalCharacters = adapter.characters.length
+
+  const filteredCharacters = useMemo(() => {
+    if (adapter.meta.status !== 'ACTIVE') return []
+
+    return adapter.characters.filter((char) => {
+      // Search filter
+      if (
+        search.trim() &&
+        !char.name.toLowerCase().includes(search.toLowerCase().trim()) &&
+        !char.weaponType.toLowerCase().includes(search.toLowerCase().trim())
+      ) {
+        return false
+      }
+
+      // Element filter
+      if (selectedElement !== 'ALL' && char.element !== selectedElement) {
+        return false
+      }
+
+      // Rarity filter
+      if (selectedRarity !== 'ALL' && char.rarity !== selectedRarity) {
+        return false
+      }
+
+      // Role filter
+      if (selectedRole !== 'ALL' && !char.roles.includes(selectedRole)) {
+        return false
+      }
+
+      // Owned only filter
+      if (ownedOnly && !ownedRoster[char.id]) {
+        return false
+      }
+
+      return true
+    })
+  }, [
+    adapter,
+    search,
+    selectedElement,
+    selectedRarity,
+    selectedRole,
+    ownedOnly,
+    ownedRoster,
+  ])
+
+  if (adapter.meta.status !== 'ACTIVE') {
+    return (
+      <ComingSoonPage
+        meta={adapter.meta}
+        onSelectGame={(id) => setActiveGame(id)}
+      />
+    )
+  }
+
+  const elementsList = Object.keys(ELEMENT_STYLES) as Element[]
+  const rolesList: { id: Role; label: string }[] = [
+    { id: 'main-dps', label: 'Main DPS' },
+    { id: 'sub-dps', label: 'Sub DPS' },
+    { id: 'buffer', label: 'Buffer' },
+    { id: 'sustain', label: 'Sustain' },
+  ]
+
+  const hasActiveFilters =
+    search.trim() !== '' ||
+    selectedElement !== 'ALL' ||
+    selectedRarity !== 'ALL' ||
+    selectedRole !== 'ALL' ||
+    ownedOnly
+
+  const resetFilters = () => {
+    setSearch('')
+    setSelectedElement('ALL')
+    setSelectedRarity('ALL')
+    setSelectedRole('ALL')
+    setOwnedOnly(false)
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-surface-700/60">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-bold text-game-wuwa tracking-wider uppercase">
+            <Sparkles size={14} />
+            <span>Character Collection & Inventory</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-black text-white mt-1">
+            My Roster
+          </h1>
+          <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+            Track which resonators you own and their sequence / constellation levels to optimize team generation.
+          </p>
+        </div>
+
+        {/* Ownership Counter Pill & Builder CTA */}
+        <div className="flex items-center gap-3">
+          <div className="px-3.5 py-1.5 rounded-xl bg-surface-900 border border-surface-700 text-xs font-semibold text-zinc-300">
+            Owned: <strong className="text-game-wuwa">{ownedCount}</strong> / {totalCharacters}
+          </div>
+          {onNavigateToBuilder && (
+            <button
+              onClick={onNavigateToBuilder}
+              className="px-4 py-1.5 rounded-xl text-xs font-bold bg-game-wuwa text-surface-950 hover:bg-game-wuwa/90 transition-all shadow-md cursor-pointer"
+            >
+              Build Teams
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Filter and Search Bar */}
+      <section className="bg-surface-800/90 rounded-2xl border border-surface-700/80 p-4 shadow-lg flex flex-col gap-3.5">
+        <div className="flex flex-col sm:flex-row items-center gap-3">
+          {/* Search input */}
+          <div className="relative flex-1 w-full">
+            <Search
+              size={16}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500"
+            />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search by resonator name or weapon type..."
+              className="w-full bg-surface-950 border border-surface-700 rounded-xl pl-9 pr-4 py-2 text-xs text-zinc-200 placeholder:text-zinc-500 outline-none focus:border-game-wuwa"
+            />
+          </div>
+
+          {/* Quick Owned toggle */}
+          <button
+            type="button"
+            onClick={() => setOwnedOnly(!ownedOnly)}
+            className={`px-3 py-2 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition-all w-full sm:w-auto justify-center cursor-pointer ${
+              ownedOnly
+                ? 'bg-game-wuwa/20 text-game-wuwa border-game-wuwa/40'
+                : 'bg-surface-950 text-zinc-400 border-surface-700 hover:text-white'
+            }`}
+          >
+            <Check size={14} className={ownedOnly ? 'text-game-wuwa' : 'opacity-40'} />
+            <span>Owned Only</span>
+          </button>
+
+          {/* Reset button */}
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white bg-surface-950 border border-surface-700 flex items-center gap-1.5 transition-all cursor-pointer"
+              title="Reset all filters"
+            >
+              <RotateCcw size={13} />
+              <span>Reset</span>
+            </button>
+          )}
+        </div>
+
+        {/* Filter Badges Row: Elements, Rarities, Roles */}
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-surface-700/60">
+          <div className="flex items-center gap-1 text-[11px] font-semibold text-zinc-400 mr-1">
+            <Filter size={12} />
+            <span>Filters:</span>
+          </div>
+
+          {/* Element chips */}
+          <div className="flex flex-wrap items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setSelectedElement('ALL')}
+              className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
+                selectedElement === 'ALL'
+                  ? 'bg-surface-600 text-white border-surface-500'
+                  : 'bg-surface-950/80 text-zinc-400 border-surface-800 hover:text-zinc-200'
+              }`}
+            >
+              All Elements
+            </button>
+            {elementsList.map((el) => {
+              const elStyle = ELEMENT_STYLES[el]
+              const isSelected = selectedElement === el
+              return (
+                <button
+                  key={el}
+                  type="button"
+                  onClick={() => setSelectedElement(isSelected ? 'ALL' : el)}
+                  className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
+                    isSelected
+                      ? 'shadow-sm'
+                      : 'bg-surface-950/80 opacity-70 hover:opacity-100'
+                  }`}
+                  style={{
+                    backgroundColor: isSelected ? elStyle.bg : undefined,
+                    borderColor: isSelected ? elStyle.border : undefined,
+                    color: elStyle.color,
+                  }}
+                >
+                  {elStyle.iconSymbol} {el}
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="h-4 w-[1px] bg-surface-700 mx-1 hidden sm:block" />
+
+          {/* Rarity chips */}
+          <div className="flex items-center gap-1">
+            {(['S', 'A'] as const).map((rarity) => {
+              const isSelected = selectedRarity === rarity
+              return (
+                <button
+                  key={rarity}
+                  type="button"
+                  onClick={() => setSelectedRarity(isSelected ? 'ALL' : rarity)}
+                  className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
+                    isSelected
+                      ? rarity === 'S'
+                        ? 'bg-amber-400/20 text-amber-300 border-amber-400/50'
+                        : 'bg-purple-500/20 text-purple-300 border-purple-500/50'
+                      : 'bg-surface-950/80 text-zinc-400 border-surface-800 hover:text-white'
+                  }`}
+                >
+                  {rarity}-Rank
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="h-4 w-[1px] bg-surface-700 mx-1 hidden sm:block" />
+
+          {/* Role chips */}
+          <div className="flex flex-wrap items-center gap-1">
+            {rolesList.map((role) => {
+              const isSelected = selectedRole === role.id
+              return (
+                <button
+                  key={role.id}
+                  type="button"
+                  onClick={() => setSelectedRole(isSelected ? 'ALL' : role.id)}
+                  className={`px-2 py-0.5 rounded-lg text-[10px] font-medium border transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-game-wuwa/20 text-game-wuwa border-game-wuwa/40'
+                      : 'bg-surface-950/80 text-zinc-400 border-surface-800 hover:text-white'
+                  }`}
+                >
+                  {role.label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Grid of Characters */}
+      {filteredCharacters.length > 0 ? (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          {filteredCharacters.map((char) => {
+            const entry = ownedRoster[char.id]
+            const isOwned = !!entry
+            const sequences = entry?.sequences ?? 0
+
+            return (
+              <CharacterCard
+                key={char.id}
+                character={char}
+                isOwned={isOwned}
+                sequences={sequences}
+                onToggleOwned={() => toggleOwned(activeGame, char.id)}
+                onChangeSequences={(seq) => setSequences(activeGame, char.id, seq)}
+                onViewBuild={onViewBuild ? () => onViewBuild(char) : undefined}
+              />
+            )
+          })}
+        </div>
+      ) : (
+        <div className="flex flex-col items-center justify-center p-12 rounded-2xl bg-surface-900/60 border border-dashed border-surface-700 text-center">
+          <ShieldAlert size={28} className="text-zinc-500 mb-2" />
+          <h3 className="font-bold text-sm text-zinc-300">No Resonators Found</h3>
+          <p className="text-xs text-zinc-500 mt-1 max-w-sm">
+            No characters matched your current filter criteria. Try clearing search keywords or resetting filters.
+          </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="mt-4 px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-800 text-zinc-300 hover:bg-surface-700 border border-surface-700 transition-all cursor-pointer"
+          >
+            Reset Filters
+          </button>
+        </div>
+      )}
+
+      {/* Footer Controls */}
+      <div className="flex items-center justify-between text-xs text-zinc-500 pt-4 border-t border-surface-800">
+        <span>
+          Showing {filteredCharacters.length} of {totalCharacters} verified resonators
+        </span>
+        {ownedCount > 0 && (
+          <button
+            type="button"
+            onClick={() => {
+              if (window.confirm('Are you sure you want to clear your owned roster for this game?')) {
+                clearRoster(activeGame)
+              }
+            }}
+            className="text-zinc-500 hover:text-rose-400 text-[11px] underline cursor-pointer"
+          >
+            Clear Roster Data
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}

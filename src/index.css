@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Surface Palette ─── */
+  --color-surface-950: #0a0a0f;
+  --color-surface-900: #0f0f18;
+  --color-surface-800: #16161f;
+  --color-surface-700: #1e1e2a;
+  --color-surface-600: #27273a;
+  --color-surface-500: #32324a;
+  --color-surface-400: #4a4a68;
+
+  /* ─── Rarity Gradients ─── */
+  --color-rarity-s-from: #c8962c;
+  --color-rarity-s-to: #f5d580;
+  --color-rarity-a-from: #7c3aed;
+  --color-rarity-a-to: #a78bfa;
+  --color-rarity-b-from: #1d4ed8;
+  --color-rarity-b-to: #60a5fa;
+
+  /* ─── Element Colors (Wuthering Waves) ─── */
+  --color-element-glacio: #7dd3fc;
+  --color-element-fusion: #fb923c;
+  --color-element-electro: #c084fc;
+  --color-element-aero: #34d399;
+  --color-element-spectro: #fde047;
+  --color-element-havoc: #f472b6;
+
+  /* ─── Game Accent Colors ─── */
+  --color-game-wuwa: #4ecdc4;
+  --color-game-zzz: #ffd700;
+  --color-game-endfield: #3a86ff;
+  --color-game-nte: #8b5cf6;
+
+  /* ─── Typography ─── */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
+
+  /* ─── Border Radius ─── */
+  --radius-card: 0.75rem;
+  --radius-badge: 0.375rem;
+}
+
+/* Base dark defaults */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-surface-950 text-white antialiased;
+  font-family: var(--font-sans);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-surface-600 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-surface-500;
+}
+
+/* Focus ring */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-game-wuwa rounded;
+}
