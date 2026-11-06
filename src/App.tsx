@@ -12,6 +12,7 @@ import {
   Crosshair,
   BookOpen,
   RefreshCw,
+  Gem,
 } from 'lucide-react'
 import { getAllGames } from './engine/registry'
 import { useRosterStore } from './store/rosterStore'
@@ -19,13 +20,14 @@ import { TeamsPage } from './pages/TeamsPage'
 import { RosterPage } from './pages/RosterPage'
 import { BossPage } from './pages/BossPage'
 import { BuildsPage } from './pages/BuildsPage'
+import { MaterialsPage } from './pages/MaterialsPage'
 import { BuildDetailModal } from './components/BuildDetailModal'
 import { SyncModal } from './components/SyncModal'
 import type { Character, GameId } from './engine/types'
 
 const games = getAllGames()
 
-type TabKey = 'teams' | 'roster' | 'bosses' | 'builds'
+type TabKey = 'teams' | 'roster' | 'bosses' | 'builds' | 'materials'
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('teams')
@@ -71,6 +73,8 @@ export default function App() {
         return 'Boss Encounters & Counter-Teams'
       case 'builds':
         return 'Character Builds & Rotations'
+      case 'materials':
+        return 'Ascension Materials Planner'
     }
   }
 
@@ -112,6 +116,12 @@ export default function App() {
           onClick={() => setActiveTab('builds')}
         >
           <BookOpen size={18} /> Build Guides
+        </button>
+        <button
+          className={`nav-item ${activeTab === 'materials' ? 'active' : ''}`}
+          onClick={() => setActiveTab('materials')}
+        >
+          <Gem size={18} /> Materials
         </button>
 
         <div className="sidebar-label games-label">
@@ -248,6 +258,10 @@ export default function App() {
               adapter={game}
               onSelectCharacterBuild={handleOpenBuild}
             />
+          )}
+
+          {activeTab === 'materials' && (
+            <MaterialsPage adapter={game} />
           )}
 
           <footer className="page-footer mt-12 pt-6 border-t border-surface-800/80 flex items-center justify-between text-xs text-zinc-500">

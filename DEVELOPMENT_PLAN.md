@@ -44,8 +44,10 @@
   - [x] Ensure sync is user-triggered or opt-in on startup (no hidden background scraping) ✅ Done
   - [x] Update TEST_STATUS.md and verify all suites pass ✅ Done
 - [ ] **Phase 3 - More Sources / Materials** ⏳ In Progress
-  - [ ] Additional sources for cross-verification based on Phase 0 findings 📝 To Do
-  - [ ] Materials and ascension tracking tied directly to consuming UI features 📝 To Do
+  - [x] Ascension materials added to all 14 verified character builds ✅ Done
+  - [x] BuildDetailModal enriched with materials section ✅ Done
+  - [ ] Cross-verification: integrate wuwa-ids source data to validate character/weapon IDs ⏳ In Progress
+  - [ ] Materials Planner UI: aggregate materials needed for owned roster characters 📝 To Do
   - [ ] Update TEST_STATUS.md and final verification 📝 To Do
 
 ---
