@@ -16,7 +16,7 @@
   - [x] Create seed snapshot builder/bundler so the app operates fully offline on first launch ✅ Done
   - [x] Configure `electron-builder` and package Windows installer (.exe) ✅ Done
   - [x] QA & Verification: Run all checks, verify IPC bridge and persistence tests, update TEST_STATUS.md ✅ Done
-- [ ] **Phase 0 - Technical Recon (WuWa Only - Report Only, No Extractors)** ⏳ In Progress
+- [x] **Phase 0 - Technical Recon (WuWa Only - Report Only, No Extractors)** ✅ Done
   - [x] Inspect technical mechanics of `wuwatracker.com` (verify firsthand) ✅ Done
   - [x] Inspect technical mechanics of `prydwen.gg/wuthering-waves` (verify firsthand) ✅ Done
   - [x] Inspect technical mechanics of `wuthering.gg` (verify firsthand) ✅ Done
@@ -24,24 +24,26 @@
   - [x] Inspect technical mechanics of `game8.co/games/Wuthering-Waves` (verify firsthand) ✅ Done
   - [x] Inspect community GitHub datasets (e.g. `yuhkix/wuwa-ids`, `hakush.in`, `arabwuwa`) ✅ Done
   - [x] Write detailed technical breakdown report for each source (format, endpoints, payloads, rate limits) ✅ Done
-  - [ ] **GATE:** Stop and present report to user for explicit approval before writing any extractors ⏳ In Progress
-- [ ] **Phase 1 - Data Pipeline in Main Process (WuWa Only)**
-  - [ ] Set up main process fetch pipeline (axios + cheerio, hidden BrowserWindow for dynamic pages) 📝 To Do
-  - [ ] Implement polite scraping: identifiable User-Agent, >= 2s delays, response cache, exponential backoff 📝 To Do
-  - [ ] Implement facts-only extractor (IDs, names, element, weapon type, rarity, base stats; no prose/opinions) 📝 To Do
-  - [ ] Asset handler: download missing icons to `userData/assets` with relative path storage and fallback placeholder 📝 To Do
-  - [ ] Schema validator & normalizer into `src/engine/types.ts` with provenance (source, URL, timestamp) 📝 To Do
-  - [ ] Merge engine with explicit source priority, conflict resolution, and `conflicts.json` logger 📝 To Do
-  - [ ] Incomplete character isolation (`dataComplete: false`, excluded from recommendations unless planning mode) 📝 To Do
-  - [ ] Atomic writes (temp file then swap), rollback snapshots, and isolated source cache files 📝 To Do
-  - [ ] Ingest initial local sources (`arabwuwa`, `wuwa-ids`), regenerate cleaned `weapons.ts` 📝 To Do
-  - [ ] QA & Tests: parser tests on saved fixtures, merge tests, incomplete character tests 📝 To Do
-- [ ] **Phase 2 - Sync UI**
-  - [ ] Build Sync Data UI dialog/panel with per-site progress and status indicators 📝 To Do
-  - [ ] Implement diff report display (new / changed / removed) against local snapshot 📝 To Do
-  - [ ] Ensure sync is user-triggered or opt-in on startup (no hidden background scraping) 📝 To Do
-  - [ ] Update TEST_STATUS.md and verify all suites pass 📝 To Do
-- [ ] **Phase 3 - More Sources / Materials**
+  - [x] **GATE:** Report presented and approved by user ✅ Done
+- [x] **Phase 1 - Data Pipeline in Main Process (WuWa Only)** ✅ Done
+  - [x] Install axios + cheerio; set up pipeline module structure in `electron/pipeline/` ✅ Done
+  - [x] Implement polite fetcher: identifiable User-Agent, >= 2s delays, response cache, exponential backoff ✅ Done
+  - [x] Implement Akademiya RSC parser (characters, weapons, echoes, enemies) ✅ Done
+  - [x] Implement ArabWuWa JSON parser (characters, weapons with stat curves) ✅ Done
+  - [x] Save HTML/JSON test fixtures from live sources for offline parser testing ✅ Done
+  - [x] Schema validator & normalizer with provenance (source, URL, timestamp) per field ✅ Done
+  - [x] Merge engine with explicit source priority, conflict resolution, and `conflicts.json` logger ✅ Done
+  - [x] Incomplete character isolation (`dataComplete: false`, excluded unless planning mode) ✅ Done
+  - [x] Atomic writes (temp file then swap), rollback snapshots, and isolated source cache files ✅ Done
+  - [x] Asset handler: download missing icons to `userData/assets` with fallback placeholder ✅ Done
+  - [x] Wire pipeline into `data:sync` IPC handler and update `data:status` ✅ Done
+  - [x] QA & Tests: parser tests on saved fixtures, merge tests, incomplete character tests ✅ Done
+- [x] **Phase 2 - Sync UI** ✅ Done
+  - [x] Build Sync Data UI dialog/panel with per-site progress and status indicators ✅ Done
+  - [x] Implement diff report display (new / changed / removed) against local snapshot ✅ Done
+  - [x] Ensure sync is user-triggered or opt-in on startup (no hidden background scraping) ✅ Done
+  - [x] Update TEST_STATUS.md and verify all suites pass ✅ Done
+- [ ] **Phase 3 - More Sources / Materials** ⏳ In Progress
   - [ ] Additional sources for cross-verification based on Phase 0 findings 📝 To Do
   - [ ] Materials and ascension tracking tied directly to consuming UI features 📝 To Do
   - [ ] Update TEST_STATUS.md and final verification 📝 To Do

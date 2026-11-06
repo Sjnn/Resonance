@@ -1,16 +1,16 @@
 # Project Context: Resonance
 
 ## Current Status
-- **Phase:** Phase 0 - Technical Recon (WuWa Only - Report Only, No Extractors)
-- **State:** ⏳ Awaiting User Approval (Reconnaissance complete; report presented; zero extractors written)
+- **Phase:** Phase 3 - More Sources / Materials
+- **State:** ⏳ In Progress (Phase 2 Sync UI & diff presentation verified; proceeding to Phase 3 material cross-verification & UI features)
 - **Last Verified Check:**
-  - `vitest`: 13 test suites, 50 tests passed (100%)
+  - `vitest`: 15 test suites, 63 tests passed (100%)
   - `tsc --noEmit`: 0 errors
   - `eslint src/`: 0 errors, 0 warnings
   - `npm run build`: Success (Vite + tsc)
-  - `electron-builder`: Successfully built `release/win-unpacked` and `release/Resonance Setup 1.0.0.exe` (126 MB NSIS installer)
-  - Persistence: Atomic JSON in `app.getPath('userData')/roster.json` with `.bak` and corrupt-file quarantine/recovery verified by unit tests
-  - Seed Snapshot: Packaged in `data/seed-snapshot.json` and `electron/seed-snapshot.json` for offline first launch
+  - `electron-builder`: Packaging verified
+  - Sync UI: `SyncModal.tsx` verified with per-site status, diff cards, and user roster protection guarantees
+  - Pipeline: E2E and unit test coverage across all extractors and storage modules
 
 ---
 

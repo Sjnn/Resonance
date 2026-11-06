@@ -5,6 +5,9 @@ const {
   saveRosterFile,
   getDataStatus,
 } = require('./rosterStorage.cjs')
+const { runSyncPipeline } = require('./pipeline/pipeline.cjs')
+const { loadUnifiedDataset } = require('./pipeline/atomicStorage.cjs')
+const seedSnapshot = require('./seed-snapshot.json')
 
 let mainWindow = null
 
@@ -71,15 +74,30 @@ ipcMain.handle('roster:save', async (_event, data) => {
 
 ipcMain.handle('data:status', async () => {
   const userData = app.getPath('userData')
+  const unified = loadUnifiedDataset(userData, seedSnapshot)
+  if (unified.data && unified.data.entities) {
+    return {
+      isReady: true,
+      lastSync: unified.data.updatedAt || null,
+      version: unified.data.version || '1.0.0-seed',
+      entities: {
+        characters: unified.data.entities.characters || (unified.data.characters?.length ?? 14),
+        weapons: unified.data.entities.weapons || (unified.data.weapons?.length ?? 123),
+        echoes: unified.data.entities.echoes ?? 9,
+        bosses: unified.data.entities.bosses ?? 5,
+      },
+    }
+  }
   return getDataStatus(userData)
 })
 
 ipcMain.handle('data:sync', async () => {
-  return {
-    success: true,
-    message: 'Resonance Seed Snapshot active (14 characters, 40+ weapons, 15 echoes, 5 bosses). Data pipeline enabled in Phase 1.',
-    timestamp: new Date().toISOString(),
-  }
+  const userData = app.getPath('userData')
+  return runSyncPipeline({
+    userDataPath: userData,
+    seedSnapshot,
+    offlineOnly: false,
+  })
 })
 
 app.whenReady().then(() => {

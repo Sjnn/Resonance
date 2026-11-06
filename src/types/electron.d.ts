@@ -10,10 +10,29 @@ export interface DataStatus {
   }
 }
 
+export interface SourceSyncReport {
+  name: string
+  status: string
+  count?: number
+  error?: string
+}
+
 export interface SyncResult {
   success: boolean
-  message: string
+  message?: string
   timestamp: string
+  sources?: SourceSyncReport[]
+  summary?: {
+    totalCharacters: number
+    totalWeapons: number
+    totalConflicts: number
+  }
+  diff?: {
+    newCharacters: string[]
+    updatedCharacters: string[]
+    newWeapons: string[]
+    removedCharacters: string[]
+  }
 }
 
 export interface LoadRosterResult {

@@ -4,38 +4,56 @@ All tests below are verified with Vitest (`npx vitest run`), ESLint (`npm run li
 Under project policy, no test is reported as passing unless it executes and passes.
 
 ## Test Summary
-- **Total Test Suites:** 13
-- **Total Executed Tests:** 50
-- **Total Passed:** 50 (100%)
+- **Total Test Suites:** 15
+- **Total Executed Tests:** 63
+- **Total Passed:** 63 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
 - **ESLint Errors:** 0 (`eslint src/` clean, 0 errors, 0 warnings)
-- **Production Build:** Success (`vite build` -> dist/ in ~866ms, relative asset paths verified)
+- **Production Build:** Success (`vite build` -> dist/ in ~628ms)
 - **Packaged Electron Installer:** Success (`release/Resonance Setup 1.0.0.exe` generated)
 
 ---
 
-## 1. Electron & IPC Bridge Tests (`electron/rosterStorage.test.ts`, `src/store/rosterStorageAdapter.test.ts`)
+## 1. Sync UI & Diff Presentation Tests (`src/components/SyncModal.test.tsx`)
+- [x] `modal-visibility`: Renders only when `isOpen` is true (`SyncModal.test.tsx`)
+- [x] `dataset-stats-guarantee`: Displays entity breakdown (Characters, Weapons, Echoes, Bosses) and user roster protection guarantee (`SyncModal.test.tsx`)
+- [x] `per-site-status-and-diff`: Invokes `window.api.syncData()`, displays per-site badges (Akademiya, ArabWuWa, wuwa-ids, Prydwen) and snapshot diff cards (`SyncModal.test.tsx`)
+- [x] `modal-close-action`: Invokes `onClose` callback when user clicks Done or Close (`SyncModal.test.tsx`)
+
+## 2. Main Process Data Pipeline Tests (`electron/pipeline/pipeline.test.ts`)
+- [x] `parser-akademiya-characters`: Extracts and unescapes React Server Components `initialData` into normalized character entities (`pipeline.test.ts`)
+- [x] `parser-akademiya-weapons-echoes`: Parses weapon and echo entities from Akademiya HTML fixtures (`pipeline.test.ts`)
+- [x] `parser-arabwuwa-json`: Parses ArabWuWa JSON entities with stat curves, buffs, and beneficial echo substats (`pipeline.test.ts`)
+- [x] `parser-wuwa-ids-markdown`: Extracts canonical Kuro game IDs from markdown and identifies test/training weapons (`pipeline.test.ts`)
+- [x] `normalizer-seed-preservation`: Preserves established combat roles and synergy tags for existing resonators (`pipeline.test.ts`)
+- [x] `normalizer-incomplete-character-isolation`: Newly synchronized resonators receive `dataComplete: false`, empty roles, and empty synergy tags until community verification (`pipeline.test.ts`)
+- [x] `normalizer-weapon-cleaning`: Drops training, tyro, and test weapons while keeping signature weapons (`pipeline.test.ts`)
+- [x] `merge-conflict-logging`: Logs disagreements to `conflicts.json` and enforces explicit primary source priority (`pipeline.test.ts`)
+- [x] `storage-atomic-rollback`: Atomically writes unified dataset with `.bak` preservation and rolls back if dataset is corrupt (`pipeline.test.ts`)
+- [x] `sync-e2e-roster-isolation`: Executes complete pipeline from fixtures and verifies `roster.json` is never overwritten or modified (`pipeline.test.ts`)
+
+## 3. Electron Roster Persistence Tests (`electron/rosterStorage.test.ts`, `src/store/rosterStorageAdapter.test.ts`)
 - [x] `storage-non-existent`: Loading when no file exists returns `{ success: true, data: null }` (`rosterStorage.test.ts`)
 - [x] `storage-reject-invalid`: Rejects non-object payloads cleanly without saving (`rosterStorage.test.ts`)
 - [x] `storage-atomic-backup`: Atomically saves roster JSON, maintains `.bak` copy on subsequent writes (`rosterStorage.test.ts`)
 - [x] `storage-corruption-recovery`: Detects malformed/corrupt JSON, quarantines file to `roster.corrupt.<timestamp>.json`, restores cleanly from `.bak` copy (`rosterStorage.test.ts`)
 - [x] `storage-unrecoverable-corruption`: Gracefully reports corrupt file when no backup exists without crashing (`rosterStorage.test.ts`)
-- [x] `storage-data-status`: Reports verified offline dataset entity metrics (14 characters, 99 weapons, 9 echo sets, 5 bosses) (`rosterStorage.test.ts`)
+- [x] `storage-data-status`: Reports verified offline dataset entity metrics (14 characters, 123 weapons, 9 echo sets, 5 bosses) (`rosterStorage.test.ts`)
 - [x] `adapter-browser-mode`: Transparently uses `localStorage` when `window.api` is undefined (`rosterStorageAdapter.test.ts`)
 - [x] `adapter-electron-ipc`: Bridges store mutations to `window.api.loadRoster` and `saveRoster` when in Electron shell (`rosterStorageAdapter.test.ts`)
 - [x] `adapter-error-resilience`: Gracefully handles IPC disconnection without breaking state (`rosterStorageAdapter.test.ts`)
 
-## 2. Seed Snapshot Offline Tests (`scripts/exportSeed.test.ts`)
-- [x] `seed-export`: Exports and verifies offline seed snapshot with exact counts (14 characters, 99 weapons, 9 echo sets, 5 bosses) (`exportSeed.test.ts`)
+## 4. Seed Snapshot Offline Tests (`scripts/exportSeed.test.ts`)
+- [x] `seed-export`: Exports and verifies offline seed snapshot with exact counts (14 characters, 123 weapons, 9 echo sets, 5 bosses) (`exportSeed.test.ts`)
 
-## 3. Store & Ownership State Tests (`src/store/rosterStore.test.ts`)
+## 5. Store & Ownership State Tests (`src/store/rosterStore.test.ts`)
 - [x] `ownership-toggle`: Adding and removing characters from owned state (`rosterStore.test.ts`)
 - [x] `per-game-isolation`: WuWa roster state does not bleed into other game profiles (`rosterStore.test.ts`)
 - [x] `sequence-tracking`: Supports sequence / constellation level tracking (S0-S6) (`rosterStore.test.ts`)
 - [x] `active-game-switch`: Switching active game updates state and view (`rosterStore.test.ts`)
 
-## 4. Engine & Optimizer Tests (`src/engine/optimizer.test.ts`, `src/engine/adapters/wuwa/synergy.test.ts`, `src/engine/adapters/wuwa/builds.test.ts`)
+## 6. Engine & Optimizer Tests (`src/engine/optimizer.test.ts`, `src/engine/adapters/wuwa/synergy.test.ts`, `src/engine/adapters/wuwa/builds.test.ts`)
 - [x] `team-generation`: Given owned WuWa characters, generates team of 3 (`synergy.test.ts`)
 - [x] `team-count`: Correctly generates 1, 2, or 3 teams (`synergy.test.ts`)
 - [x] `overlap-enforced`: With `allowOverlap: false`, no character ID is shared between teams (`synergy.test.ts`)
@@ -51,7 +69,7 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] `combinations`: Iterative k-combinations engine handles arbitrary pool sizes (`optimizer.test.ts`)
 - [x] `builds-lookup`: Validates character build recommendation lookups (`builds.test.ts`)
 
-## 5. UI Component & Page Tests
+## 7. UI Component & Page Tests
 - [x] `CharacterCard-unowned`: Unowned card renders element, rarity, and "Add to Roster" action (`CharacterCard.test.tsx`)
 - [x] `CharacterCard-owned`: Owned card displays sequence level (S0-S6) and stepper (`CharacterCard.test.tsx`)
 - [x] `CharacterCard-no-image`: Gracefully falls back to procedural CSS element card when image is absent (`CharacterCard.test.tsx`)

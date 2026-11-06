@@ -11,6 +11,7 @@ import {
   Users,
   Crosshair,
   BookOpen,
+  RefreshCw,
 } from 'lucide-react'
 import { getAllGames } from './engine/registry'
 import { useRosterStore } from './store/rosterStore'
@@ -19,6 +20,7 @@ import { RosterPage } from './pages/RosterPage'
 import { BossPage } from './pages/BossPage'
 import { BuildsPage } from './pages/BuildsPage'
 import { BuildDetailModal } from './components/BuildDetailModal'
+import { SyncModal } from './components/SyncModal'
 import type { Character, GameId } from './engine/types'
 
 const games = getAllGames()
@@ -30,6 +32,7 @@ export default function App() {
   const [search, setSearch] = useState('')
   const [selectedBuildCharacter, setSelectedBuildCharacter] = useState<Character | null>(null)
   const [initialBossId, setInitialBossId] = useState<string>('')
+  const [isSyncModalOpen, setIsSyncModalOpen] = useState(false)
 
   const activeGame = useRosterStore((state) => state.activeGame)
   const setActiveGame = useRosterStore((state) => state.setActiveGame)
@@ -164,6 +167,14 @@ export default function App() {
             <strong>{getBreadcrumbTitle()}</strong>
           </div>
           <div className="topbar-right">
+            <button
+              onClick={() => setIsSyncModalOpen(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-800/80 border border-surface-700/80 text-zinc-300 hover:text-white hover:border-cyan-500/40 text-xs font-semibold transition-all cursor-pointer shadow-sm"
+              title="Synchronize game dataset and view source reports"
+            >
+              <RefreshCw size={13} className="text-cyan-400" />
+              <span>Sync Data</span>
+            </button>
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>ENGINE READY</span>
@@ -257,6 +268,12 @@ export default function App() {
           onClose={() => setSelectedBuildCharacter(null)}
         />
       )}
+
+      {/* Sync Data Modal */}
+      <SyncModal
+        isOpen={isSyncModalOpen}
+        onClose={() => setIsSyncModalOpen(false)}
+      />
     </main>
   )
 }

@@ -47,6 +47,13 @@ describe('BuildDetailModal Component', () => {
     expect(screen.getByText('Crit Rate / Crit DMG')).toBeInTheDocument()
     expect(screen.getByText('Aero DMG% + Aero DMG%')).toBeInTheDocument()
 
+    // Ascension materials
+    expect(screen.getByText(/Ascension & Progression Materials/i)).toBeInTheDocument()
+    expect(screen.getByText('Roaring Grief')).toBeInTheDocument()
+    expect(screen.getByText('Coriolus')).toBeInTheDocument()
+    expect(screen.getByText('Waveworn Residue')).toBeInTheDocument()
+    expect(screen.getByText('Monument Bell')).toBeInTheDocument()
+
     // Combat rotation
     expect(screen.getByText(/Combat Rotation Guide/i)).toBeInTheDocument()
 

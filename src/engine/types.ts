@@ -192,6 +192,17 @@ export interface RotationGuide {
   steps: string[]
 }
 
+export interface AscensionMaterials {
+  /** World boss ascencion item (e.g. Roaring Grief, Elegy Tacet Core) */
+  bossMaterial: string
+  /** Regional gathering specialty (e.g. Coriolus, Belle Poppy) */
+  specialty: string
+  /** Weapon / skill forgery domain material (e.g. Waveworn Residue, Helix) */
+  forgeryMaterial: string
+  /** Weekly challenge boss material (e.g. Monument Bell, Sentinel's Dagger) */
+  weeklyBossMaterial: string
+}
+
 export interface CharacterBuild {
   characterId: string
   characterName: string
@@ -201,6 +212,7 @@ export interface CharacterBuild {
   statPriorities: StatPriorities
   skillPriority: string[]
   rotationGuide: RotationGuide
+  ascensionMaterials?: AscensionMaterials
   evidenceTier: EvidenceTier
   dataSource: string
   lastUpdated: string

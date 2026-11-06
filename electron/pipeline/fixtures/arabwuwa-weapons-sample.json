@@ -1,0 +1,26 @@
+[
+  {
+    "id": "verdant-summit",
+    "name": "Verdant Summit",
+    "image": "/images/weapons/verdant-summit.webp",
+    "rarity": 5,
+    "type": "Broadblade",
+    "buffs": ["ATK", "Crit DMG", "Heavy ATK DMG"],
+    "stats": {
+      "1": [["ATK", "587.50"], ["Crit DMG", "48.60%"]],
+      "90": [["ATK", "587.50"], ["Crit DMG", "48.60%"]]
+    }
+  },
+  {
+    "id": "stringmaster",
+    "name": "Stringmaster",
+    "image": "/images/weapons/stringmaster.webp",
+    "rarity": 5,
+    "type": "Rectifier",
+    "buffs": ["ATK", "Crit Rate", "Resonance Skill DMG"],
+    "stats": {
+      "1": [["ATK", "500.00"], ["Crit Rate", "36.00%"]],
+      "90": [["ATK", "500.00"], ["Crit Rate", "36.00%"]]
+    }
+  }
+]

@@ -169,7 +169,7 @@ function getDataStatus(_userDataPath) {
     version: '1.0.0-seed',
     entities: {
       characters: 14,
-      weapons: 99,
+      weapons: 123,
       echoes: 9,
       bosses: 5,
     },

@@ -1,0 +1,30 @@
+[
+  {
+    "__meta": true,
+    "__type": "echoSubstatReference"
+  },
+  {
+    "id": "jiyan",
+    "name": "Jiyan",
+    "element": "aero",
+    "weapon": "broadblade",
+    "stars": 5,
+    "version": "1.0",
+    "images": {
+      "small": "/images/characters-profile/jiyan.webp"
+    },
+    "beneficialEchoSubstats": ["atkPct", "critRate", "critDmg", "heavyDmg"]
+  },
+  {
+    "id": "yinlin",
+    "name": "Yinlin",
+    "element": "electro",
+    "weapon": "rectifier",
+    "stars": 5,
+    "version": "1.0",
+    "images": {
+      "small": "/images/characters-profile/yinlin.webp"
+    },
+    "beneficialEchoSubstats": ["atkPct", "critRate", "critDmg", "resonanceLiberationDmg"]
+  }
+]

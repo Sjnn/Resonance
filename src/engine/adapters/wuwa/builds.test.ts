@@ -43,4 +43,18 @@ describe('Wuthering Waves Character Builds & Rotation Guides', () => {
     expect(wuwaAdapter.builds).toBeDefined()
     expect(Object.keys(wuwaAdapter.builds!).length).toBe(wuwaCharacters.length)
   })
+
+  it('provides verified ascension materials for Jiyan and Jinhsi', () => {
+    const jiyan = wuwaBuilds['jiyan']
+    expect(jiyan.ascensionMaterials).toBeDefined()
+    expect(jiyan.ascensionMaterials?.bossMaterial).toBe('Roaring Grief')
+    expect(jiyan.ascensionMaterials?.specialty).toBe('Coriolus')
+    expect(jiyan.ascensionMaterials?.forgeryMaterial).toBe('Waveworn Residue')
+    expect(jiyan.ascensionMaterials?.weeklyBossMaterial).toBe('Monument Bell')
+
+    const jinhsi = wuwaBuilds['jinhsi']
+    expect(jinhsi.ascensionMaterials).toBeDefined()
+    expect(jinhsi.ascensionMaterials?.bossMaterial).toBe('Elegy Tacet Core')
+    expect(jinhsi.ascensionMaterials?.specialty).toBe("Loong's Pearl")
+  })
 })

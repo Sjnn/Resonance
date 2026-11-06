@@ -1,0 +1,250 @@
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import fs from 'fs'
+import path from 'path'
+import os from 'os'
+
+// @ts-expect-error CJS modules
+import akademiyaParser from './parsers/akademiyaParser.cjs'
+// @ts-expect-error CJS modules
+import arabwuwaParser from './parsers/arabwuwaParser.cjs'
+// @ts-expect-error CJS modules
+import wuwaIdsParser from './parsers/wuwaIdsParser.cjs'
+// @ts-expect-error CJS modules
+import { normalizeCharacters, normalizeWeapons, toSlug } from './normalizer.cjs'
+// @ts-expect-error CJS modules
+import { mergeDatasets } from './mergeEngine.cjs'
+// @ts-expect-error CJS modules
+import { saveSourceCache, loadSourceCache, saveUnifiedDataset, loadUnifiedDataset, saveConflicts } from './atomicStorage.cjs'
+// @ts-expect-error CJS modules
+import { runSyncPipeline } from './pipeline.cjs'
+import { PoliteFetcher } from './fetcher.cjs'
+
+describe('Data Pipeline — Parsers on Saved Fixtures', () => {
+  const fixturesDir = path.join(__dirname, 'fixtures')
+
+  it('parses Akademiya characters from HTML fixture', () => {
+    const html = fs.readFileSync(path.join(fixturesDir, 'akademiya-characters-sample.html'), 'utf8')
+    const characters = akademiyaParser.parseCharacters(html)
+
+    expect(characters.length).toBe(3)
+    const jiyan = characters.find((c: any) => c.name === 'Jiyan')
+    expect(jiyan).toBeDefined()
+    expect(jiyan.rawId).toBe(1404)
+    expect(jiyan.element).toBe('Aero')
+    expect(jiyan.weaponType).toBe('Broadblade')
+    expect(jiyan.rarity).toBe(5)
+  })
+
+  it('parses Akademiya weapons and echoes from HTML fixtures', () => {
+    const weaponHtml = fs.readFileSync(path.join(fixturesDir, 'akademiya-weapons-sample.html'), 'utf8')
+    const weapons = akademiyaParser.parseWeapons(weaponHtml)
+    expect(weapons.length).toBe(3)
+    expect(weapons.some((w: any) => w.name === 'Verdant Summit')).toBe(true)
+
+    const echoHtml = fs.readFileSync(path.join(fixturesDir, 'akademiya-equipments-sample.html'), 'utf8')
+    const echoes = akademiyaParser.parseEquipments(echoHtml)
+    expect(echoes.length).toBe(2)
+    expect(echoes.some((e: any) => e.name === 'Crownless')).toBe(true)
+  })
+
+  it('parses ArabWuWa characters and weapons from JSON fixtures', () => {
+    const charJson = fs.readFileSync(path.join(fixturesDir, 'arabwuwa-characters-sample.json'), 'utf8')
+    const chars = arabwuwaParser.parseCharacters(charJson)
+    expect(chars.length).toBe(2)
+    expect(chars[0].name).toBe('Jiyan')
+    expect(chars[0].element).toBe('Aero')
+    expect(chars[0].weaponType).toBe('Broadblade')
+
+    const weaponJson = fs.readFileSync(path.join(fixturesDir, 'arabwuwa-weapons-sample.json'), 'utf8')
+    const weapons = arabwuwaParser.parseWeapons(weaponJson)
+    expect(weapons.length).toBe(2)
+    expect(weapons[0].name).toBe('Verdant Summit')
+    expect(weapons[0].weaponType).toBe('Broadblade')
+  })
+
+  it('parses wuwa-ids markdown tables and identifies test weapons', () => {
+    const markdown = '| ID | Name |\n|----|------|\n| `1102` | Sanhua |\n| `1103` | Baizhi |'
+    const parsed = wuwaIdsParser.parseMarkdownTable(markdown)
+    expect(parsed.length).toBe(2)
+    expect(parsed[0].rawId).toBe(1102)
+    expect(parsed[0].name).toBe('Sanhua')
+
+    expect(wuwaIdsParser.isTestOrTrainingWeapon('Training Sword')).toBe(true)
+    expect(wuwaIdsParser.isTestOrTrainingWeapon('Tyro Broadblade')).toBe(true)
+    expect(wuwaIdsParser.isTestOrTrainingWeapon('Test1-Short Sword')).toBe(true)
+    expect(wuwaIdsParser.isTestOrTrainingWeapon('Verdant Summit')).toBe(false)
+  })
+})
+
+describe('Data Pipeline — Normalization & Incomplete Character Handling', () => {
+  it('preserves established roles for seed characters and isolates new characters', () => {
+    const seedMap = {
+      jiyan: {
+        id: 'jiyan',
+        name: 'Jiyan',
+        element: 'Aero',
+        weaponType: 'Broadblade',
+        rarity: 'S',
+        roles: ['main-dps'],
+        synergyTags: ['aero-dmg', 'broadblade-atk'],
+        dataComplete: true,
+      },
+    }
+
+    const rawList = [
+      { rawId: 1404, name: 'Jiyan', element: 'Aero', weaponType: 'Broadblade', rarity: 5 },
+      { rawId: 9999, name: 'Future Unreleased', element: 'Glacio', weaponType: 'Sword', rarity: 5 },
+    ]
+
+    const normalized = normalizeCharacters(rawList, seedMap, 'Akademiya Test')
+    expect(normalized.length).toBe(2)
+
+    // Jiyan (established)
+    const jiyan = normalized.find((c: any) => c.id === 'jiyan')
+    expect(jiyan.dataComplete).toBe(true)
+    expect(jiyan.roles).toEqual(['main-dps'])
+    expect(jiyan.synergyTags).toContain('aero-dmg')
+
+    // Future Unreleased (new resonator)
+    const newChar = normalized.find((c: any) => c.name === 'Future Unreleased')
+    expect(newChar.dataComplete).toBe(false)
+    expect(newChar.roles).toEqual([])
+    expect(newChar.synergyTags).toEqual([])
+    expect(newChar.notes).toMatch(/combat roles and rotation pending community verification/i)
+  })
+
+  it('drops training, tyro, and test weapons during normalization', () => {
+    const rawWeapons = [
+      { name: 'Training Sword', weaponType: 'Sword', rarity: 1 },
+      { name: 'Tyro Broadblade', weaponType: 'Broadblade', rarity: 2 },
+      { name: 'Verdant Summit', weaponType: 'Broadblade', rarity: 5 },
+    ]
+
+    const normalized = normalizeWeapons(rawWeapons, 'Akademiya')
+    expect(normalized.length).toBe(1)
+    expect(normalized[0].name).toBe('Verdant Summit')
+    expect(normalized[0].rarity).toBe('S')
+  })
+})
+
+describe('Data Pipeline — Merge Engine & Conflicts', () => {
+  it('logs conflicts and applies explicit priority rules when sources disagree', () => {
+    const akademiyaChars = [
+      { id: 'jiyan', name: 'Jiyan', element: 'Aero', weaponType: 'Broadblade', rarity: 'S' },
+    ]
+    const arabwuwaChars = [
+      // Disagreement: ArabWuWa lists Glacio instead of Aero
+      { id: 'jiyan', name: 'Jiyan', element: 'Glacio', weaponType: 'Broadblade', rarity: 'S' },
+    ]
+
+    const result = mergeDatasets({
+      akademiyaCharacters: akademiyaChars,
+      arabwuwaCharacters: arabwuwaChars,
+    })
+
+    expect(result.characters.length).toBe(1)
+    expect(result.characters[0].element).toBe('Aero') // Primary wins
+    expect(result.conflicts.length).toBe(1)
+    expect(result.conflicts[0].field).toBe('element')
+    expect(result.conflicts[0].source1.value).toBe('Aero')
+    expect(result.conflicts[0].source2.value).toBe('Glacio')
+    expect(result.conflicts[0].rule).toBe('PRIORITY_PRIMARY_WINS')
+  })
+})
+
+describe('Data Pipeline — Atomic Storage & Rollback', () => {
+  let tempDir: string
+
+  beforeEach(() => {
+    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'resonance-pipeline-test-'))
+  })
+
+  afterEach(() => {
+    try {
+      fs.rmSync(tempDir, { recursive: true, force: true })
+    } catch {}
+  })
+
+  it('saves raw source cache and atomically saves unified dataset with backup', () => {
+    saveSourceCache(tempDir, 'test-source', { count: 12 })
+    const cached = loadSourceCache(tempDir, 'test-source')
+    expect(cached).toEqual({ count: 12 })
+
+    const dataset1 = { version: '1.0.0', characters: [{ id: 'jiyan' }] }
+    saveUnifiedDataset(tempDir, dataset1)
+
+    const loaded1 = loadUnifiedDataset(tempDir)
+    expect(loaded1.data.characters.length).toBe(1)
+
+    // Save update -> should create .bak
+    const dataset2 = { version: '1.1.0', characters: [{ id: 'jiyan' }, { id: 'yinlin' }] }
+    saveUnifiedDataset(tempDir, dataset2)
+
+    expect(fs.existsSync(path.join(tempDir, 'dataset.bak.json'))).toBe(true)
+
+    // Corrupt active dataset
+    fs.writeFileSync(path.join(tempDir, 'dataset.json'), '{corrupt...', 'utf8')
+
+    // Load should roll back to dataset.bak.json
+    const recovered = loadUnifiedDataset(tempDir)
+    expect(recovered.rolledBack).toBe(true)
+    expect(recovered.data.version).toBe('1.0.0')
+  })
+})
+
+describe('Data Pipeline — End-to-End runSyncPipeline with Fixtures', () => {
+  let tempDir: string
+  const fixturesDir = path.join(__dirname, 'fixtures')
+
+  beforeEach(() => {
+    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'resonance-pipeline-e2e-'))
+  })
+
+  afterEach(() => {
+    try {
+      fs.rmSync(tempDir, { recursive: true, force: true })
+    } catch {}
+  })
+
+  it('runs sync pipeline offline using fixtures and does not touch roster.json', async () => {
+    // Create an initial user roster to verify isolation
+    const initialRoster = { owned: { wuwa: { jiyan: { sequences: 2 } } }, activeGame: 'wuwa' }
+    fs.writeFileSync(path.join(tempDir, 'roster.json'), JSON.stringify(initialRoster), 'utf8')
+
+    const fixtures = {
+      akademiyaCharactersHtml: fs.readFileSync(path.join(fixturesDir, 'akademiya-characters-sample.html'), 'utf8'),
+      akademiyaWeaponsHtml: fs.readFileSync(path.join(fixturesDir, 'akademiya-weapons-sample.html'), 'utf8'),
+      akademiyaEquipmentsHtml: fs.readFileSync(path.join(fixturesDir, 'akademiya-equipments-sample.html'), 'utf8'),
+      arabwuwaCharactersJson: fs.readFileSync(path.join(fixturesDir, 'arabwuwa-characters-sample.json'), 'utf8'),
+      arabwuwaWeaponsJson: fs.readFileSync(path.join(fixturesDir, 'arabwuwa-weapons-sample.json'), 'utf8'),
+    }
+
+    const seedSnapshot = {
+      data: {
+        characters: [
+          { id: 'jiyan', name: 'Jiyan', roles: ['main-dps'], synergyTags: ['aero-dmg'], dataComplete: true },
+        ],
+      },
+    }
+
+    const report = await runSyncPipeline({
+      userDataPath: tempDir,
+      fixtures,
+      seedSnapshot,
+      offlineOnly: true,
+    })
+
+    expect(report.success).toBe(true)
+    expect(report.sources.length).toBeGreaterThanOrEqual(2)
+    expect(report.summary.totalCharacters).toBeGreaterThan(0)
+    expect(report.summary.totalWeapons).toBeGreaterThan(0)
+
+    // Verify dataset.json and conflicts.json were created
+    expect(fs.existsSync(path.join(tempDir, 'dataset.json'))).toBe(true)
+    expect(fs.existsSync(path.join(tempDir, 'conflicts.json'))).toBe(true)
+
+    // CRITICAL REQUIREMENT: roster.json must NOT be modified or corrupted
+    const rosterAfterSync = JSON.parse(fs.readFileSync(path.join(tempDir, 'roster.json'), 'utf8'))
+    expect(rosterAfterSync).toEqual(initialRoster)
+  })
+})

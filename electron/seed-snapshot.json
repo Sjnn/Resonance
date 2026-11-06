@@ -1,10 +1,10 @@
 {
   "version": "1.0.0-seed",
   "game": "wuwa",
-  "exportedAt": "2026-11-03T13:34:01.714Z",
+  "exportedAt": "2026-11-04T03:56:43.821Z",
   "entities": {
     "characters": 14,
-    "weapons": 99,
+    "weapons": 123,
     "echoes": 9,
     "bosses": 5,
     "builds": 14
@@ -357,697 +357,1072 @@
     ],
     "weapons": [
       {
-        "id": "21010011",
-        "name": "Training Broadblade",
+        "id": "abyss-surges",
+        "name": "Abyss Surges",
         "game": "wuwa",
-        "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+        "type": "Gauntlets",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen, Basic Attack DMG, Skill DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
       },
       {
-        "id": "21010012",
-        "name": "Tyro Broadblade",
+        "id": "aether-strike",
+        "name": "Aether Strike",
         "game": "wuwa",
-        "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+        "type": "Gauntlets",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Liberation DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
       },
       {
-        "id": "21010013",
+        "id": "ages-of-harvest",
+        "name": "Ages of Harvest",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: Attribute DMG, Skill DMG, Crit Rate, ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "amity-accord",
+        "name": "Amity Accord",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, DEF, Liberation DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "augment",
+        "name": "Augment",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "aureate-zenith",
+        "name": "Aureate Zenith",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Heavy Attack DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "autumntrace",
+        "name": "Autumntrace",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "azure-oath",
+        "name": "Azure Oath",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Attribute DMG, Heavy Attack Amplify, DEF Ignore",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "beguiling-melody",
+        "name": "Beguiling Melody",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "passiveDescription": "Primary buffs: ATK, Concerto Energy, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "blazing-brilliance",
+        "name": "Blazing Brilliance",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Skill DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "blazing-justice",
+        "name": "Blazing Justice",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, DMG Amplification, DEF Ignore",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "bloodpacts-pledge",
+        "name": "Bloodpact's Pledge",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: Skill DMG, DMG Amplification, Attribute DMG, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "blooming-jadehaven",
+        "name": "Blooming Jadehaven",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Attribute DMG, Resonance Skill Amplify, RES Ignore, Electro Flare Amplify",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "boson-astrolabe",
+        "name": "Boson Astrolabe",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen, Basic Attack DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "broadblade-of-night",
         "name": "Broadblade of Night",
         "game": "wuwa",
         "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+        "passiveDescription": "Primary buffs: ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
       },
       {
-        "id": "21010014",
-        "name": "Ultrasonic Judgement",
-        "game": "wuwa",
-        "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21010015",
-        "name": "Lustrous Razor",
-        "game": "wuwa",
-        "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21010023",
-        "name": "Originite: Type I",
-        "game": "wuwa",
-        "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21010024",
-        "name": "Discord",
-        "game": "wuwa",
-        "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21010034",
-        "name": "Broadblade#41",
-        "game": "wuwa",
-        "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21010043",
+        "id": "broadblade-of-voyager",
         "name": "Broadblade of Voyager",
         "game": "wuwa",
         "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+        "passiveDescription": "Primary buffs: ATK, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
       },
       {
-        "id": "21010053",
+        "id": "broadblade41",
+        "name": "Broadblade#41",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen, HP",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "cadenza",
+        "name": "Cadenza",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: Concerto Energy, Energy Regen, ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "call-of-the-abyss",
+        "name": "Call of the Abyss",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: Energy Regen, ATK, Healing Bonus",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "celestial-spiral",
+        "name": "Celestial Spiral",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "comet-flare",
+        "name": "Comet Flare",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: HP, Healing Bonus, ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "commando-of-conviction",
+        "name": "Commando of Conviction",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "cosmic-ripples",
+        "name": "Cosmic Ripples",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen, Basic Attack DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "dauntless-evernight",
+        "name": "Dauntless Evernight",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, DEF",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "daybreakers-spine",
+        "name": "Daybreaker's Spine",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Spectro DMG, Basic Attack DMG, DEF Ignore",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "defiers-thorn",
+        "name": "Defier's Thorn",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: HP, DEF Ignore, DMG Amplification, Attribute DMG, ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "discord",
+        "name": "Discord",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen, Concerto Energy",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "emerald-of-genesis",
+        "name": "Emerald of Genesis",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: Energy Regen, ATK, Crit Rate",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "emerald-sentence",
+        "name": "Emerald Sentence",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Heavy Attack DMG, Echo Skill DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "endless-collapse",
+        "name": "Endless Collapse",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "everbright-polestar",
+        "name": "Everbright Polestar",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Attribute DMG, Liberation DMG, DEF Ignore, Attribute Resistance",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "fables-of-wisdom",
+        "name": "Fables of Wisdom",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Negative Stacks DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "feather-edge",
+        "name": "Feather Edge",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Liberation DMG, Crit Rate",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "firstlights-herald",
+        "name": "Firstlight's Herald",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: HP, Concerto Energy, Team ATK, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "forged-dwarf-star",
+        "name": "Forged Dwarf Star",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Liberation DMG, Team ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "freeze-frame",
+        "name": "Freeze Frame",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Glacio DMG, Team ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "frostburn",
+        "name": "Frostburn",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Glacio DMG, Liberation DMG, Glacio Chafe DMG, DEF Ignore",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "fusion-accretion",
+        "name": "Fusion Accretion",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "gauntlets-of-night",
+        "name": "Gauntlets of Night",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "passiveDescription": "Primary buffs: ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "gauntlets-of-voyager",
+        "name": "Gauntlets of Voyager",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "passiveDescription": "Primary buffs: ATK, DEF, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "gauntlets-21d",
+        "name": "Gauntlets#21D",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen, HP",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "glint-of-clouds",
+        "name": "Glint of Clouds",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Aero DMG, DEF Ignore",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "guardian-broadblade",
         "name": "Guardian Broadblade",
         "game": "wuwa",
         "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+        "passiveDescription": "Primary buffs: ATK, Basic Attack DMG, Heavy Attack DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "guardian-gauntlets",
+        "name": "Guardian Gauntlets",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "passiveDescription": "Primary buffs: ATK, DEF, Liberation DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "guardian-pistols",
+        "name": "Guardian Pistols",
+        "game": "wuwa",
+        "type": "Pistols",
+        "passiveDescription": "Primary buffs: ATK, Skill DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "guardian-rectifier",
+        "name": "Guardian Rectifier",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "passiveDescription": "Primary buffs: ATK, Basic Attack DMG, Heavy Attack DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "guardian-sword",
+        "name": "Guardian Sword",
+        "game": "wuwa",
+        "type": "Sword",
+        "passiveDescription": "Primary buffs: HP, ATK, Skill DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "helios-cleaver",
+        "name": "Helios Cleaver",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "hollow-mirage",
+        "name": "Hollow Mirage",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, DEF",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "jinzhou-keeper",
+        "name": "Jinzhou Keeper",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, HP",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "kumokiri",
+        "name": "Kumokiri",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Liberation DMG, Attribute DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "laser-shearer",
+        "name": "Laser Shearer",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen, Skill DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "legend-of-drunken-hero",
+        "name": "Legend of Drunken Hero",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Negative Stacks DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "lethean-elegy",
+        "name": "Lethean Elegy",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Skill DMG, Echo Skill DMG, DMG Amplification, DEF Ignore",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "lumingloss",
+        "name": "Lumingloss",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: Basic Attack DMG, Heavy Attack DMG, ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "luminous-hymn",
+        "name": "Luminous Hymn",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Basic Attack DMG, Crit Rate, Heavy Attack DMG, Negative Stacks DMG, DMG Amplification",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "lunar-cutter",
+        "name": "Lunar Cutter",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "lustrous-razor",
+        "name": "Lustrous Razor",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen, Liberation DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "lux-&-umber",
+        "name": "Lux & Umber",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Heavy Attack DMG, DEF Ignore, Echo Skill DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "marcato",
+        "name": "Marcato",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen, Concerto Energy",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "meditations-on-mercy",
+        "name": "Meditations on Mercy",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Negative Stacks DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "moongazers-sigil",
+        "name": "Moongazer’s Sigil",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Liberation DMG, DEF Ignore",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "novaburst",
+        "name": "Novaburst",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "oceans-gift",
+        "name": "Ocean's Gift",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: Negative Stacks DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "originite-type-i",
+        "name": "Originite: Type I",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "passiveDescription": "Primary buffs: ATK, DEF, HP",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "originite-type-ii",
+        "name": "Originite: Type II",
+        "game": "wuwa",
+        "type": "Sword",
+        "passiveDescription": "Primary buffs: HP, ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "originite-type-iii",
+        "name": "Originite: Type III",
+        "game": "wuwa",
+        "type": "Pistols",
+        "passiveDescription": "Primary buffs: ATK, HP",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "originite-type-iv",
+        "name": "Originite: Type IV",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, HP",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "originite-type-v",
+        "name": "Originite: Type V",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "passiveDescription": "Primary buffs: ATK, HP",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "overture",
+        "name": "Overture",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen, Concerto Energy",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "phasic-homogenizer",
+        "name": "Phasic Homogenizer",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Attribute DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "pistols-of-night",
+        "name": "Pistols of Night",
+        "game": "wuwa",
+        "type": "Pistols",
+        "passiveDescription": "Primary buffs: ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "pistols-of-voyager",
+        "name": "Pistols of Voyager",
+        "game": "wuwa",
+        "type": "Pistols",
+        "passiveDescription": "Primary buffs: ATK, ATK%, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "pistols-26",
+        "name": "Pistols#26",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, HP",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "pulsation-bracer",
+        "name": "Pulsation Bracer",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Basic Attack DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "radiance-cleaver",
+        "name": "Radiance Cleaver",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Liberation DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "radiant-dawn",
+        "name": "Radiant Dawn",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Basic Attack DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "rectifier-of-night",
+        "name": "Rectifier of Night",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "passiveDescription": "Primary buffs: ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "rectifier-of-voyager",
+        "name": "Rectifier of Voyager",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "rectifier-25",
+        "name": "Rectifier#25",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, HP, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "red-spring",
+        "name": "Red Spring",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Basic Attack DMG, Crit Rate",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "relativistic-jet",
+        "name": "Relativistic Jet",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "rime-draped-sprouts",
+        "name": "Rime-Draped Sprouts",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Basic Attack DMG, Off-Field Damage",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "romance-in-farewell",
+        "name": "Romance in Farewell",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Negative Stacks DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "skull-thrasher",
+        "name": "Skull Thrasher",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Basic Attack DMG, Team ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "solar-flame",
+        "name": "Solar Flame",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Heavy Attack DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "solsworn-ciphers",
+        "name": "Solsworn Ciphers",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Echo Skill DMG, DEF Ignore",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "somnoire-anchor",
+        "name": "Somnoire Anchor",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "spectral-trigger",
+        "name": "Spectral Trigger",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Spectro DMG, Heavy Attack Amplify, DEF Ignore",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "spectrum-blaster",
+        "name": "Spectrum Blaster",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Basic Attack DMG, DMG Dealt",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "starfield-calibrator",
+        "name": "Starfield Calibrator",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: DEF, Concerto Energy, Crit DMG, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "static-mist",
+        "name": "Static Mist",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "stellar-symphony",
+        "name": "Stellar Symphony",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: HP, Concerto Energy, ATK, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "stonard",
+        "name": "Stonard",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Liberation DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "stringmaster",
+        "name": "Stringmaster",
+        "game": "wuwa",
+        "type": "Rectifier",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: Attribute DMG, ATK, Skill DMG, Off-Field Damage, Crit Rate",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "sword-of-night",
+        "name": "Sword of Night",
+        "game": "wuwa",
+        "type": "Sword",
+        "passiveDescription": "Primary buffs: ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "sword-of-voyager",
+        "name": "Sword of Voyager",
+        "game": "wuwa",
+        "type": "Sword",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "sword-18",
+        "name": "Sword#18",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Heavy Attack DMG, HP",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "21010054",
         "name": "T4-5Jinzhou+ Series Greatsword",
         "game": "wuwa",
         "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21010063",
-        "name": "Beguiling Melody",
-        "game": "wuwa",
-        "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21010064",
-        "name": "Helios Cleaver",
-        "game": "wuwa",
-        "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21010074",
-        "name": "Autumntrace",
-        "game": "wuwa",
-        "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21010084",
-        "name": "Waning Redshift",
-        "game": "wuwa",
-        "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21010094",
-        "name": "Meditations on Mercy",
-        "game": "wuwa",
-        "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21010104",
-        "name": "Aureate Zenith",
-        "game": "wuwa",
-        "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020011",
-        "name": "Training Sword",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020012",
-        "name": "Tyro Sword",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020013",
-        "name": "Sword of Night",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020014",
-        "name": "Ultrasonic Razor",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020015",
-        "name": "Emerald of Genesis",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020017",
-        "name": "Somnoire Anchor",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020023",
-        "name": "Originite: Type II",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020026",
-        "name": "Red Spring",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020034",
-        "name": "Sword#18",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020036",
-        "name": "Unflickering Valor",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020043",
-        "name": "Sword of Voyager",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020044",
-        "name": "Commando of Conviction",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020046",
-        "name": "Bloodpact's Pledge",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020053",
-        "name": "Guardian Sword",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020054",
-        "name": "T4-5Jinzhou+ series short sword",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020056",
-        "name": "Defier's Thorn",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020064",
-        "name": "Lunar Cutter",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020074",
-        "name": "Lumingloss",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020084",
-        "name": "Endless Collapse",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020094",
-        "name": "Fables of Wisdom",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21020104",
-        "name": "Feather Edge",
-        "game": "wuwa",
-        "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030011",
-        "name": "Training Pistols",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030012",
-        "name": "Tyro Pistols",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030013",
-        "name": "Pistols of Night",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030014",
-        "name": "Ultrasonic Roscoe",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030015",
-        "name": "Static Mist",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030016",
-        "name": "The Last Dance",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030023",
-        "name": "Originite: Type III",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030024",
-        "name": "Cadenza",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030034",
-        "name": "Pistols#26",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030043",
-        "name": "Pistols of Voyager",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030044",
-        "name": "Undying Flame",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030053",
-        "name": "Guardian Pistols",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030054",
-        "name": "T4-5Jinzhou+ series pistols",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030056",
-        "name": "Spectral Trigger",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030064",
-        "name": "Novaburst",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030066",
-        "name": "Skull Thrasher",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030074",
-        "name": "Thunderbolt",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030084",
-        "name": "Relativistic Jet",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030094",
-        "name": "Romance in Farewell",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21030104",
-        "name": "Solar Flame",
-        "game": "wuwa",
-        "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040011",
-        "name": "Training Gauntlets",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040012",
-        "name": "Tyro Gauntlets",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040013",
-        "name": "Gauntlets of Night",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040014",
-        "name": "Ultrasonic Rockbreaker",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040015",
-        "name": "Abyss Surges",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040023",
-        "name": "Originite: Type IV",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040024",
-        "name": "Marcato",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040026",
-        "name": "Tragicomedy",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040034",
-        "name": "Gauntlets#21D",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040036",
-        "name": "Blazing Justice",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040043",
-        "name": "Gauntlets of Voyager",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040044",
-        "name": "Amity Accord",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040053",
-        "name": "Guardian Gauntlets",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040064",
-        "name": "Hollow Mirage",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040074",
-        "name": "Stonard",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040084",
-        "name": "Celestial Spiral",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040094",
-        "name": "Legend of Drunken Hero",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21040104",
-        "name": "Aether Strike",
-        "game": "wuwa",
-        "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050011",
-        "name": "Training Rectifier",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050012",
-        "name": "Tyro Rectifier",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050013",
-        "name": "Rectifier of Night",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050014",
-        "name": "Ultrasonic Matrix",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050015",
-        "name": "Cosmic Ripples",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050016",
-        "name": "Stringmaster",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050023",
-        "name": "Originite: Type V",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050024",
-        "name": "Variation",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050027",
-        "name": "Ocean's Gift",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050034",
-        "name": "Rectifier#25",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050036",
-        "name": "Stellar Symphony",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050043",
-        "name": "Rectifier of Voyager",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050044",
-        "name": "Jinzhou Keeper",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050046",
-        "name": "Luminous Hymn",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050053",
-        "name": "Guardian Rectifier",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
       },
       {
         "id": "21050054",
         "name": "T4-5Jinzhou+ series of law instruments",
         "game": "wuwa",
         "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
       },
       {
-        "id": "21050056",
-        "name": "Whispers of Sirens",
+        "id": "21030054",
+        "name": "T4-5Jinzhou+ series pistols",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+      },
+      {
+        "id": "21020054",
+        "name": "T4-5Jinzhou+ series short sword",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+      },
+      {
+        "id": "the-last-dance",
+        "name": "The Last Dance",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Skill DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "thousandfold-deliverance",
+        "name": "Thousandfold Deliverance",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: HP, Attribute DMG, Crit DMG, Crit Rate, DEF Ignore",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "thunderbolt",
+        "name": "Thunderbolt",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Skill DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "thunderflare-dominion",
+        "name": "Thunderflare Dominion",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Heavy Attack DMG, DEF Ignore",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "tragicomedy",
+        "name": "Tragicomedy",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Heavy Attack DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "21010014",
+        "name": "Ultrasonic Judgement",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+      },
+      {
+        "id": "21050014",
+        "name": "Ultrasonic Matrix",
         "game": "wuwa",
         "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
       },
       {
-        "id": "21050064",
-        "name": "Comet Flare",
+        "id": "21020014",
+        "name": "Ultrasonic Razor",
+        "game": "wuwa",
+        "type": "Sword",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+      },
+      {
+        "id": "21040014",
+        "name": "Ultrasonic Rockbreaker",
+        "game": "wuwa",
+        "type": "Gauntlets",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+      },
+      {
+        "id": "21030014",
+        "name": "Ultrasonic Roscoe",
+        "game": "wuwa",
+        "type": "Pistols",
+        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+      },
+      {
+        "id": "undying-flame",
+        "name": "Undying Flame",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Skill DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "unflickering-valor",
+        "name": "Unflickering Valor",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: Crit Rate, Basic Attack DMG, Energy Regen, ATK",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "unspoken-rue",
+        "name": "Unspoken Rue",
+        "game": "wuwa",
+        "type": "Sword",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Electro DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "variation",
+        "name": "Variation",
         "game": "wuwa",
         "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: Concerto Energy, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
       },
       {
-        "id": "21050066",
-        "name": "Lethean Elegy",
+        "id": "verdant-summit",
+        "name": "Verdant Summit",
         "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+        "type": "Broadblade",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Attribute DMG, Heavy Attack DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
       },
       {
-        "id": "21050084",
-        "name": "Fusion Accretion",
+        "id": "veritys-handle",
+        "name": "Verity's Handle",
         "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+        "type": "Gauntlets",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: Crit Rate, Attribute DMG, Liberation DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
       },
       {
-        "id": "21050086",
-        "name": "Freeze Frame",
-        "game": "wuwa",
-        "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
-      },
-      {
-        "id": "21050094",
+        "id": "waltz-in-masquerade",
         "name": "Waltz in Masquerade",
         "game": "wuwa",
         "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Negative Stacks DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
       },
       {
-        "id": "21050104",
-        "name": "Radiant Dawn",
+        "id": "waning-redshift",
+        "name": "Waning Redshift",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "A",
+        "passiveDescription": "Primary buffs: ATK, Energy Regen",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "whispers-of-sirens",
+        "name": "Whispers of Sirens",
         "game": "wuwa",
         "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix, not independently verified"
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Basic Attack DMG, Attribute Resistance",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "wildfire-mark",
+        "name": "Wildfire Mark",
+        "game": "wuwa",
+        "type": "Broadblade",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit DMG, Liberation DMG, Attribute DMG",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+      },
+      {
+        "id": "woodland-aria",
+        "name": "Woodland Aria",
+        "game": "wuwa",
+        "type": "Pistols",
+        "rarity": "S",
+        "passiveDescription": "Primary buffs: ATK, Crit Rate, Negative Stacks DMG, Attribute Resistance",
+        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
       }
     ],
     "echoes": [
@@ -1338,6 +1713,12 @@
             "Cast remaining Resonance Skill charges before swapping with Outro Skill ready."
           ]
         },
+        "ascensionMaterials": {
+          "bossMaterial": "Roaring Grief",
+          "specialty": "Coriolus",
+          "forgeryMaterial": "Waveworn Residue",
+          "weeklyBossMaterial": "Monument Bell"
+        },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
         "lastUpdated": "2026-10-23"
@@ -1415,6 +1796,12 @@
             "Cast Resonance Liberation: Purge of Light if available.",
             "Execute Outro Skill to transition back to support rotation."
           ]
+        },
+        "ascensionMaterials": {
+          "bossMaterial": "Elegy Tacet Core",
+          "specialty": "Loong's Pearl",
+          "forgeryMaterial": "Waveworn Residue",
+          "weeklyBossMaterial": "Sentinel's Dagger"
         },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
@@ -1494,6 +1881,12 @@
             "Summon Inferno Rider Echo and swap with Outro Skill (grants +20% Fusion DMG and +25% Resonance Liberation DMG)."
           ]
         },
+        "ascensionMaterials": {
+          "bossMaterial": "Rage Tacet Core",
+          "specialty": "Pavo Plum",
+          "forgeryMaterial": "Metallic Drip",
+          "weeklyBossMaterial": "Sentinel's Dagger"
+        },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
         "lastUpdated": "2026-10-23"
@@ -1564,6 +1957,12 @@
             "Perform Normal Attack combo into Death Messenger heavy strike (repeat up to 3 times).",
             "Exit on Outro Skill to rotate back to supports."
           ]
+        },
+        "ascensionMaterials": {
+          "bossMaterial": "Thundering Mephis Core",
+          "specialty": "Iris",
+          "forgeryMaterial": "Waveworn Residue",
+          "weeklyBossMaterial": "Monument Bell"
         },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
@@ -1640,6 +2039,12 @@
             "At max Dissonance gauge, hold Heavy Attack for Cosmos Rupture (swap-cancelable during windup).",
             "Trigger Inferno Rider Echo and transition Outro."
           ]
+        },
+        "ascensionMaterials": {
+          "bossMaterial": "Rage Tacet Core",
+          "specialty": "Pecok Flower",
+          "forgeryMaterial": "Helix",
+          "weeklyBossMaterial": "Dreamless Feather"
         },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
@@ -1723,6 +2128,12 @@
             "Summon Impermanence Heron Echo and perform Outro Skill into Calcharo or Xiangli Yao."
           ]
         },
+        "ascensionMaterials": {
+          "bossMaterial": "Group Abomination Core",
+          "specialty": "Coriolus",
+          "forgeryMaterial": "Helix",
+          "weeklyBossMaterial": "Dreamless Feather"
+        },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
         "lastUpdated": "2026-10-23"
@@ -1804,6 +2215,12 @@
             "Activate Impermanence Heron Echo and Outro into Jinhsi (+25% Resonance Skill DMG Deepen, +20% Glacio DMG Deepen)."
           ]
         },
+        "ascensionMaterials": {
+          "bossMaterial": "Sound-Keeping Tacet Core",
+          "specialty": "Lanternberry",
+          "forgeryMaterial": "Helix",
+          "weeklyBossMaterial": "Monument Bell"
+        },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
         "lastUpdated": "2026-10-23"
@@ -1878,6 +2295,12 @@
             "Execute Outro Skill: Blossom (+15% All-Type DMG Deepen to all teammates for 30s)."
           ]
         },
+        "ascensionMaterials": {
+          "bossMaterial": "Howler Core",
+          "specialty": "Belle Poppy",
+          "forgeryMaterial": "Helix",
+          "weeklyBossMaterial": "Monument Bell"
+        },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
         "lastUpdated": "2026-10-23"
@@ -1949,6 +2372,12 @@
             "Swap out via Outro Skill: Binary Butterfly for instant team crit enhancements."
           ]
         },
+        "ascensionMaterials": {
+          "bossMaterial": "Topological Confinement",
+          "specialty": "Nova",
+          "forgeryMaterial": "Helix",
+          "weeklyBossMaterial": "Sentinel's Dagger"
+        },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
         "lastUpdated": "2026-10-23"
@@ -2018,6 +2447,12 @@
             "Summon Impermanence Heron Echo.",
             "Outro Skill triggers immediately into Jiyan (+38% Heavy Attack DMG Deepen for 14s)."
           ]
+        },
+        "ascensionMaterials": {
+          "bossMaterial": "Rage Tacet Core",
+          "specialty": "Coriolus",
+          "forgeryMaterial": "Phlogiston",
+          "weeklyBossMaterial": "Monument Bell"
         },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
@@ -2090,6 +2525,12 @@
             "Outro Skill into Encore (+38% Basic Attack DMG Deepen)."
           ]
         },
+        "ascensionMaterials": {
+          "bossMaterial": "Sound-Keeping Tacet Core",
+          "specialty": "Wintry Bell",
+          "forgeryMaterial": "Metallic Drip",
+          "weeklyBossMaterial": "Monument Bell"
+        },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
         "lastUpdated": "2026-10-23"
@@ -2159,6 +2600,12 @@
             "Activate Bell-Borne Geochelone Echo.",
             "Outro Skill leaves Euphonia feather granting +15% ATK to the next character."
           ]
+        },
+        "ascensionMaterials": {
+          "bossMaterial": "Sound-Keeping Tacet Core",
+          "specialty": "Lanternberry",
+          "forgeryMaterial": "Helix",
+          "weeklyBossMaterial": "Monument Bell"
         },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
@@ -2230,6 +2677,12 @@
             "Cast Resonance Liberation: A World Reborn.",
             "Cast Mourning Aix Echo and Outro to sub-DPS."
           ]
+        },
+        "ascensionMaterials": {
+          "bossMaterial": "Mysterious Code",
+          "specialty": "Pecok Flower",
+          "forgeryMaterial": "Metallic Drip",
+          "weeklyBossMaterial": "Dreamless Feather"
         },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
@@ -2303,6 +2756,12 @@
             "Immediately cast Dreamless Echo Skill to cancel Liberation animation and trigger +50% Dreamless bonus damage.",
             "Outro Skill transitions into supports."
           ]
+        },
+        "ascensionMaterials": {
+          "bossMaterial": "Mysterious Code",
+          "specialty": "Pecok Flower",
+          "forgeryMaterial": "Metallic Drip",
+          "weeklyBossMaterial": "Dreamless Feather"
         },
         "evidenceTier": "community-consensus",
         "dataSource": "Prydwen / WuWa Akademiya / 2026-10",

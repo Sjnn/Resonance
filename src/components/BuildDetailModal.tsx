@@ -270,7 +270,54 @@ export function BuildDetailModal({
                 </div>
               </div>
 
-              {/* Section 5: Combat Rotation Walkthrough */}
+              {/* Section 5: Ascension & Talent Progression Materials */}
+              {build.ascensionMaterials && (
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
+                    <Sparkles size={14} className="text-amber-400" />
+                    <span>Ascension & Progression Materials</span>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div className="p-3 rounded-xl bg-surface-950/60 border border-surface-800">
+                      <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1">
+                        World Boss
+                      </span>
+                      <span className="text-xs font-bold text-amber-300">
+                        {build.ascensionMaterials.bossMaterial}
+                      </span>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-surface-950/60 border border-surface-800">
+                      <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1">
+                        Regional Flora
+                      </span>
+                      <span className="text-xs font-bold text-emerald-300">
+                        {build.ascensionMaterials.specialty}
+                      </span>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-surface-950/60 border border-surface-800">
+                      <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1">
+                        Forgery Domain
+                      </span>
+                      <span className="text-xs font-bold text-cyan-300">
+                        {build.ascensionMaterials.forgeryMaterial}
+                      </span>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-surface-950/60 border border-surface-800">
+                      <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1">
+                        Weekly Challenge
+                      </span>
+                      <span className="text-xs font-bold text-purple-300">
+                        {build.ascensionMaterials.weeklyBossMaterial}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Section 6: Combat Rotation Walkthrough */}
               <div>
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
                   <Sparkles size={14} className="text-purple-400" />

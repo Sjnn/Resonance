@@ -1,0 +1,154 @@
+/**
+ * Merge Engine implementing explicit source priority and conflict logging.
+ * Priority:
+ * 1. Primary: WuWa Akademiya (richest schema, official game IDs)
+ * 2. Secondary: ArabWuWa (weapon stat curves, secondary confirmation)
+ * 3. Reference: wuwa-ids (canonical game ID directory)
+ */
+function mergeDatasets({
+  akademiyaCharacters = [],
+  arabwuwaCharacters = [],
+  akademiyaWeapons = [],
+  arabwuwaWeapons = [],
+  wuwaIdsCharacters = [],
+  wuwaIdsWeapons = [],
+  seedMap = {},
+}) {
+  const conflicts = []
+  const timestamp = new Date().toISOString()
+
+  // 1. Merge Characters
+  const charMap = new Map()
+
+  // Populate from primary: Akademiya
+  for (const char of akademiyaCharacters) {
+    charMap.set(char.id, { ...char })
+  }
+
+  // Corroborate and merge with ArabWuWa
+  for (const arabChar of arabwuwaCharacters) {
+    const existing = charMap.get(arabChar.id)
+    if (!existing) {
+      // New character only in ArabWuWa
+      charMap.set(arabChar.id, { ...arabChar })
+    } else {
+      // Check for factual conflicts
+      if (existing.element !== arabChar.element) {
+        conflicts.push({
+          entityType: 'character',
+          entityId: existing.id,
+          entityName: existing.name,
+          field: 'element',
+          source1: { name: 'Akademiya', value: existing.element },
+          source2: { name: 'ArabWuWa', value: arabChar.element },
+          resolvedTo: existing.element,
+          rule: 'PRIORITY_PRIMARY_WINS',
+          timestamp,
+        })
+      }
+
+      if (existing.weaponType !== arabChar.weaponType) {
+        conflicts.push({
+          entityType: 'character',
+          entityId: existing.id,
+          entityName: existing.name,
+          field: 'weaponType',
+          source1: { name: 'Akademiya', value: existing.weaponType },
+          source2: { name: 'ArabWuWa', value: arabChar.weaponType },
+          resolvedTo: existing.weaponType,
+          rule: 'PRIORITY_PRIMARY_WINS',
+          timestamp,
+        })
+      }
+
+      if (existing.rarity && arabChar.rarity && existing.rarity !== arabChar.rarity) {
+        conflicts.push({
+          entityType: 'character',
+          entityId: existing.id,
+          entityName: existing.name,
+          field: 'rarity',
+          source1: { name: 'Akademiya', value: existing.rarity },
+          source2: { name: 'ArabWuWa', value: arabChar.rarity },
+          resolvedTo: existing.rarity,
+          rule: 'PRIORITY_PRIMARY_WINS',
+          timestamp,
+        })
+      }
+    }
+  }
+
+  // Corroborate with wuwa-ids reference
+  const idMap = new Map(wuwaIdsCharacters.map((c) => [c.rawId, c.name]))
+  for (const [id, char] of charMap.entries()) {
+    const rawId = char._provenance?.rawId
+    if (rawId && idMap.has(rawId)) {
+      const canonicalName = idMap.get(rawId)
+      if (canonicalName && canonicalName !== char.name) {
+        conflicts.push({
+          entityType: 'character',
+          entityId: id,
+          entityName: char.name,
+          field: 'name',
+          source1: { name: 'Akademiya', value: char.name },
+          source2: { name: 'wuwa-ids', value: canonicalName },
+          resolvedTo: char.name,
+          rule: 'PRESERVE_ACTIVE_LOCALIZED_NAME',
+          timestamp,
+        })
+      }
+    }
+  }
+
+  // 2. Merge Weapons
+  const weaponMap = new Map()
+
+  // Populate from Primary: Akademiya
+  for (const weapon of akademiyaWeapons) {
+    weaponMap.set(weapon.id, { ...weapon })
+  }
+
+  // Corroborate and merge with ArabWuWa
+  for (const arabWeapon of arabwuwaWeapons) {
+    const existing = weaponMap.get(arabWeapon.id)
+    if (!existing) {
+      weaponMap.set(arabWeapon.id, { ...arabWeapon })
+    } else {
+      if (existing.type !== arabWeapon.type) {
+        conflicts.push({
+          entityType: 'weapon',
+          entityId: existing.id,
+          entityName: existing.name,
+          field: 'type',
+          source1: { name: 'Akademiya', value: existing.type },
+          source2: { name: 'ArabWuWa', value: arabWeapon.type },
+          resolvedTo: existing.type,
+          rule: 'PRIORITY_PRIMARY_WINS',
+          timestamp,
+        })
+      }
+      if (existing.rarity && arabWeapon.rarity && existing.rarity !== arabWeapon.rarity) {
+        conflicts.push({
+          entityType: 'weapon',
+          entityId: existing.id,
+          entityName: existing.name,
+          field: 'rarity',
+          source1: { name: 'Akademiya', value: existing.rarity },
+          source2: { name: 'ArabWuWa', value: arabWeapon.rarity },
+          resolvedTo: existing.rarity,
+          rule: 'PRIORITY_PRIMARY_WINS',
+          timestamp,
+        })
+      }
+    }
+  }
+
+  return {
+    characters: Array.from(charMap.values()),
+    weapons: Array.from(weaponMap.values()),
+    conflicts,
+  }
+}
+
+module.exports = {
+  mergeDatasets,
+}
