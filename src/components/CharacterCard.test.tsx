@@ -59,6 +59,22 @@ describe('CharacterCard Component', () => {
     expect(onChangeSeq).toHaveBeenCalledWith(3)
   })
 
+  it('renders equipped weapon slot and triggers onEquipWeapon when clicked', () => {
+    const onEquip = vi.fn()
+    render(
+      <CharacterCard
+        character={mockCharacter}
+        isOwned={true}
+        onEquipWeapon={onEquip}
+      />
+    )
+
+    const equipSlot = screen.getByText(/Equip Weapon\.\.\./i)
+    expect(equipSlot).toBeInTheDocument()
+    fireEvent.click(equipSlot)
+    expect(onEquip).toHaveBeenCalledTimes(1)
+  })
+
   it('gracefully renders CSS placeholder when image is absent or errors', () => {
     const noImageChar: Character = {
       ...mockCharacter,

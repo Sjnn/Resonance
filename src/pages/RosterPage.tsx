@@ -12,6 +12,7 @@ import type { Character, Element, Rarity, Role } from '@/engine/types'
 import { useRosterStore } from '@/store/rosterStore'
 import { CharacterCard } from '@/components/CharacterCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
+import { WeaponSelectModal } from '@/components/WeaponSelectModal'
 import { ELEMENT_STYLES } from '@/components/elementUtils'
 
 interface RosterPageProps {
@@ -30,6 +31,7 @@ export function RosterPage({
   const ownedRoster = useRosterStore((state) => state.owned[activeGame] ?? {})
   const toggleOwned = useRosterStore((state) => state.toggleOwned)
   const setSequences = useRosterStore((state) => state.setSequences)
+  const setEquippedWeapon = useRosterStore((state) => state.setEquippedWeapon)
   const clearRoster = useRosterStore((state) => state.clearRoster)
 
   const [search, setSearch] = useState('')
@@ -37,6 +39,7 @@ export function RosterPage({
   const [selectedRarity, setSelectedRarity] = useState<Rarity | 'ALL'>('ALL')
   const [selectedRole, setSelectedRole] = useState<Role | 'ALL'>('ALL')
   const [ownedOnly, setOwnedOnly] = useState(false)
+  const [selectedWeaponChar, setSelectedWeaponChar] = useState<Character | null>(null)
 
   const ownedCount = Object.keys(ownedRoster).length
   const totalCharacters = adapter.characters.length
@@ -299,6 +302,9 @@ export function RosterPage({
             const entry = ownedRoster[char.id]
             const isOwned = !!entry
             const sequences = entry?.sequences ?? 0
+            const equippedWeapon = entry?.weaponId
+              ? adapter.weapons.find((w) => w.id === entry.weaponId)
+              : undefined
 
             return (
               <CharacterCard
@@ -306,9 +312,11 @@ export function RosterPage({
                 character={char}
                 isOwned={isOwned}
                 sequences={sequences}
+                equippedWeapon={equippedWeapon}
                 onToggleOwned={() => toggleOwned(activeGame, char.id)}
                 onChangeSequences={(seq) => setSequences(activeGame, char.id, seq)}
                 onViewBuild={onViewBuild ? () => onViewBuild(char) : undefined}
+                onEquipWeapon={() => setSelectedWeaponChar(char)}
               />
             )
           })}
@@ -349,6 +357,20 @@ export function RosterPage({
           </button>
         )}
       </div>
+
+      {/* Weapon Selection Modal */}
+      {selectedWeaponChar && (
+        <WeaponSelectModal
+          character={selectedWeaponChar}
+          weapons={adapter.weapons}
+          currentWeaponId={ownedRoster[selectedWeaponChar.id]?.weaponId}
+          isOpen={true}
+          onClose={() => setSelectedWeaponChar(null)}
+          onSelectWeapon={(weaponId) => {
+            setEquippedWeapon(activeGame, selectedWeaponChar.id, weaponId)
+          }}
+        />
+      )}
     </div>
   )
 }

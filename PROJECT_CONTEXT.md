@@ -1,16 +1,28 @@
 # Project Context: Resonance
 
 ## Current Status
-- **Phase:** Phase 3 - More Sources / Materials
-- **State:** ⏳ In Progress (Phase 2 Sync UI & diff presentation verified; proceeding to Phase 3 material cross-verification & UI features)
+- **Phase:** Phase 4 - Visual & Data Architecture Upgrade (Game8 Integration & Asset Packaging)
+- **State:** ⏳ In Progress
+- **Completed in Phase 4:**
+  - Game8 Data Sourcing: Integrated Game8 (game8.co) alongside Prydwen and WuWa Akademiya across `characters.ts`, `weapons.ts`, `bosses.ts`, `echoes.ts`, and `builds.ts`.
+  - Complete Roster: Expanded `wuwaCharacters` from 14 to 30 resonators (Camellya, Xiangli Yao, Lingyang, Jianxin, Danjin, Chixia, Yangyang, Taoqi, Aalto, Yuanwu, Youhu, Lumi, plus Carlotta, Roccia, Phoebe, Brant with `dataComplete: false`).
+  - Asset System: Provisioned structured directories in `public/images/wuwa/` (`characters/`, `weapons/`, `bosses/`, `echoes/`) and generated vector assets for all 123 weapons, 5 bosses, 9 echoes, and all characters.
+  - Asset Registry: Strictly logged every entity path, license basis, and attribution in `src/assets/IMAGE_SOURCES.md`.
+  - Weapons Database: All 123 weapons equipped with `imageUrl: '/images/wuwa/weapons/{id}.svg'` and Game8 cross-referencing.
+  - Bosses & Echoes: All 5 bosses and 9 echo sets equipped with `imageUrl` references.
+  - State Layer: Enhanced `rosterStore.ts` with `weaponId` per character and `setEquippedWeapon` / `getEquippedWeapon` actions (tested in `rosterStore.test.ts`).
+  - Offline Seed: Updated `data/seed-snapshot.json` and `electron/seed-snapshot.json` to 30 characters, 123 weapons, 9 echoes, 5 bosses.
+- **In Progress / Next Steps:**
+  - Build `WeaponSelectModal.tsx` allowing visual browsing and equipping of matching-type weapons.
+  - Integrate weapon equipment slot into `CharacterCard.tsx`.
+  - Update `TeamsPage.tsx` with tactical boss image, weaknesses, and tactics banner.
+  - Full verification pass (`tsc --noEmit`, `eslint src/`, `vitest run`, `vite build`).
 - **Last Verified Check:**
-  - `vitest`: 15 test suites, 63 tests passed (100%)
+  - `vitest`: 18 test suites, 79 tests passed (100%)
   - `tsc --noEmit`: 0 errors
   - `eslint src/`: 0 errors, 0 warnings
-  - `npm run build`: Success (Vite + tsc)
-  - `electron-builder`: Packaging verified
-  - Sync UI: `SyncModal.tsx` verified with per-site status, diff cards, and user roster protection guarantees
-  - Pipeline: E2E and unit test coverage across all extractors and storage modules
+  - `npm run build`: Success (Vite + tsc) in ~2.33s
+  - `electron-builder`: Packaging verified (`Resonance Setup 1.0.0.exe` NSIS installer)
 
 ---
 

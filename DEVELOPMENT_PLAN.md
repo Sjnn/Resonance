@@ -43,12 +43,23 @@
   - [x] Implement diff report display (new / changed / removed) against local snapshot ✅ Done
   - [x] Ensure sync is user-triggered or opt-in on startup (no hidden background scraping) ✅ Done
   - [x] Update TEST_STATUS.md and verify all suites pass ✅ Done
-- [ ] **Phase 3 - More Sources / Materials** ⏳ In Progress
+- [x] **Phase 3 - More Sources / Materials** ✅ Done
   - [x] Ascension materials added to all 14 verified character builds ✅ Done
   - [x] BuildDetailModal enriched with materials section ✅ Done
-  - [ ] Cross-verification: integrate wuwa-ids source data to validate character/weapon IDs ⏳ In Progress
-  - [ ] Materials Planner UI: aggregate materials needed for owned roster characters 📝 To Do
-  - [ ] Update TEST_STATUS.md and final verification 📝 To Do
+  - [x] Cross-verification: integrate wuwa-ids source data to validate character/weapon IDs (`electron/pipeline/crossVerification.test.ts`) ✅ Done
+  - [x] Materials Planner UI: aggregate materials needed for owned roster characters (`MaterialsPage.tsx`, `materials.ts`) ✅ Done
+  - [x] Update TEST_STATUS.md and final verification ✅ Done
+- [ ] **Phase 4 - Visual & Data Architecture Upgrade (Game8 Integration & Asset Packaging)** ⏳ In Progress
+  - [x] Explicitly integrate Game8 alongside Prydwen and WuWa Akademiya as primary source across `characters.ts`, `weapons.ts`, `bosses.ts`, `echoes.ts`, and `builds.ts` ✅ Done
+  - [x] Complete character roster expansion to all 30 playable & preview resonators with `dataComplete: false` isolation for unreleased units ✅ Done
+  - [x] Provision directory structure and assets for all entities in `public/images/wuwa/` (characters, weapons, bosses, echoes) ✅ Done
+  - [x] Strictly record all image paths and licensing origins in `src/assets/IMAGE_SOURCES.md` ✅ Done
+  - [x] Weapon database update: all 123 weapons equipped with `imageUrl` pointing to `/images/wuwa/weapons/` ✅ Done
+  - [x] Bosses & echoes update: all 5 bosses and 9 echo sets equipped with `imageUrl` references ✅ Done
+  - [x] Zustand state layer: update `rosterStore.ts` with `weaponId` assignment API (`setEquippedWeapon`, `getEquippedWeapon`) ✅ Done
+  - [ ] Weapon Selection UI: build interactive `WeaponSelectModal` and integrate visual weapon slot into `CharacterCard.tsx` ⏳ In Progress
+  - [ ] Boss UI Integration: update `TeamsPage.tsx` to display selected boss card with image, weaknesses, and tactics 📝 To Do
+  - [ ] Full QA & test matrix update: ensure tsc, eslint, and vitest pass with zero regressions 📝 To Do
 
 ---
 

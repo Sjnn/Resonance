@@ -45,4 +45,17 @@ describe('Roster Store & State Persistence', () => {
     useRosterStore.getState().setActiveGame('zzz')
     expect(useRosterStore.getState().activeGame).toBe('zzz')
   })
+
+  it('assigns and updates equipped weapon for a character', () => {
+    useRosterStore.getState().setOwned('wuwa', 'jiyan', 0)
+    expect(useRosterStore.getState().getEquippedWeapon('wuwa', 'jiyan')).toBeUndefined()
+
+    useRosterStore.getState().setEquippedWeapon('wuwa', 'jiyan', 'verdant-summit')
+    expect(useRosterStore.getState().getEquippedWeapon('wuwa', 'jiyan')).toBe('verdant-summit')
+    expect(useRosterStore.getState().owned.wuwa['jiyan'].weaponId).toBe('verdant-summit')
+
+    // Unequip
+    useRosterStore.getState().setEquippedWeapon('wuwa', 'jiyan', undefined)
+    expect(useRosterStore.getState().getEquippedWeapon('wuwa', 'jiyan')).toBeUndefined()
+  })
 })

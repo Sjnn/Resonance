@@ -1,26 +1,30 @@
 import { useState } from 'react'
-import { Check, Plus, Minus, BookOpen } from 'lucide-react'
-import type { Character } from '@/engine/types'
+import { Check, Plus, Minus, BookOpen, Sword } from 'lucide-react'
+import type { Character, Weapon } from '@/engine/types'
 import { getElementStyle } from './elementUtils'
 
 interface CharacterCardProps {
   character: Character
   isOwned?: boolean
   sequences?: number
+  equippedWeapon?: Weapon
   compact?: boolean
   onToggleOwned?: () => void
   onChangeSequences?: (next: number) => void
   onViewBuild?: () => void
+  onEquipWeapon?: () => void
 }
 
 export function CharacterCard({
   character,
   isOwned = false,
   sequences = 0,
+  equippedWeapon,
   compact = false,
   onToggleOwned,
   onChangeSequences,
   onViewBuild,
+  onEquipWeapon,
 }: CharacterCardProps) {
   const [imageError, setImageError] = useState(false)
   const elementStyle = getElementStyle(character.element)
@@ -119,6 +123,24 @@ export function CharacterCard({
           >
             <BookOpen size={13} />
           </button>
+        )}
+
+        {/* Equipped weapon thumbnail in compact view if present */}
+        {equippedWeapon && (
+          <div
+            className="w-7 h-7 rounded-lg overflow-hidden bg-surface-950 border border-surface-700 flex items-center justify-center flex-shrink-0"
+            title={`Equipped: ${equippedWeapon.name}`}
+          >
+            {equippedWeapon.imageUrl ? (
+              <img
+                src={equippedWeapon.imageUrl}
+                alt={equippedWeapon.name}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <Sword size={12} className="text-zinc-400" />
+            )}
+          </div>
         )}
       </div>
     )
@@ -248,6 +270,48 @@ export function CharacterCard({
               </span>
             ))}
           </div>
+
+          {/* Equipped Weapon Slot */}
+          {isOwned && onEquipWeapon && (
+            <button
+              type="button"
+              onClick={onEquipWeapon}
+              className="mt-2 w-full p-2 rounded-xl bg-surface-950/70 border border-surface-700/60 hover:border-game-wuwa/50 text-left transition-all flex items-center justify-between gap-2 cursor-pointer group/wep"
+              title="Equip or change weapon"
+            >
+              {equippedWeapon ? (
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="w-7 h-7 rounded-lg overflow-hidden bg-surface-900 border border-surface-700 flex-shrink-0 flex items-center justify-center">
+                    {equippedWeapon.imageUrl ? (
+                      <img
+                        src={equippedWeapon.imageUrl}
+                        alt={equippedWeapon.name}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <Sword size={12} className="text-zinc-400" />
+                    )}
+                  </div>
+                  <div className="min-w-0 truncate">
+                    <span className="text-[11px] font-bold text-zinc-200 group-hover/wep:text-game-wuwa transition-colors truncate block">
+                      {equippedWeapon.name}
+                    </span>
+                    <span className="text-[9px] text-zinc-500 block">
+                      {equippedWeapon.rarity === 'S' ? '5★' : '4★'} {equippedWeapon.type}
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-center gap-1.5 text-zinc-400 group-hover/wep:text-zinc-200 text-[11px] font-medium py-0.5">
+                  <Sword size={12} className="text-zinc-500 group-hover/wep:text-game-wuwa transition-colors" />
+                  <span>Equip Weapon...</span>
+                </div>
+              )}
+              <span className="text-[10px] text-zinc-500 group-hover/wep:text-game-wuwa font-semibold">
+                {equippedWeapon ? 'Swap' : '+'}
+              </span>
+            </button>
+          )}
         </div>
 
         {/* Card Footer: Ownership Action & Sequence Controls */}

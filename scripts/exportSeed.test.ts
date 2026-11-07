@@ -31,7 +31,7 @@ describe('Seed Snapshot Exporter', () => {
       },
     }
 
-    expect(snapshot.entities.characters).toBe(14)
+    expect(snapshot.entities.characters).toBe(30)
     expect(snapshot.entities.weapons).toBe(123)
     expect(snapshot.entities.echoes).toBe(9)
     expect(snapshot.entities.bosses).toBe(5)

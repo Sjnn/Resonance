@@ -38,7 +38,7 @@ export function SyncModal({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
             isReady: true,
             lastSync: null,
             version: '1.0.0-seed',
-            entities: { characters: 14, weapons: 123, echoes: 9, bosses: 5 },
+            entities: { characters: 30, weapons: 123, echoes: 9, bosses: 5 },
           })
         }
       } else {
@@ -46,7 +46,7 @@ export function SyncModal({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
           isReady: true,
           lastSync: null,
           version: '1.0.0-seed (Web)',
-          entities: { characters: 14, weapons: 123, echoes: 9, bosses: 5 },
+          entities: { characters: 30, weapons: 123, echoes: 9, bosses: 5 },
         })
       }
     }

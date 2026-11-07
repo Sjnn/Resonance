@@ -4,13 +4,13 @@ All tests below are verified with Vitest (`npx vitest run`), ESLint (`npm run li
 Under project policy, no test is reported as passing unless it executes and passes.
 
 ## Test Summary
-- **Total Test Suites:** 15
-- **Total Executed Tests:** 63
-- **Total Passed:** 63 (100%)
+- **Total Test Suites:** 18
+- **Total Executed Tests:** 79
+- **Total Passed:** 79 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
 - **ESLint Errors:** 0 (`eslint src/` clean, 0 errors, 0 warnings)
-- **Production Build:** Success (`vite build` -> dist/ in ~628ms)
+- **Production Build:** Success (`vite build` -> dist/ in ~2.33s)
 - **Packaged Electron Installer:** Success (`release/Resonance Setup 1.0.0.exe` generated)
 
 ---
@@ -84,3 +84,19 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] `RosterPage-owned-only`: "Owned only" toggle restricts view to owned resonators (`RosterPage.test.tsx`)
 - [x] `BossPage-tactics`: Renders boss counter-team recommendations and elemental vulnerabilities (`BossPage.test.tsx`)
 - [x] `BuildsPage-rotations`: Displays verified skill rotations and energy requirements (`BuildsPage.test.tsx`)
+
+## 8. Materials Planner & Aggregation Tests (`src/engine/adapters/wuwa/materials.test.ts`, `src/pages/MaterialsPage.test.tsx`)
+- [x] `materials-aggregate-owned`: Groups material requirements for owned characters (`materials.test.ts`)
+- [x] `materials-shared-grouping`: Identifies shared materials across resonators (e.g. Coriolus for Jiyan & Mortefi) (`materials.test.ts`)
+- [x] `materials-empty-handling`: Safely handles empty input or unverified IDs (`materials.test.ts`)
+- [x] `materials-summary-stats`: Computes tracked resonators and unique material counts (`materials.test.ts`)
+- [x] `materials-category-sorting`: Enforces deterministic category ordering: Boss -> Specialty -> Forgery -> Weekly (`materials.test.ts`)
+- [x] `MaterialsPage-empty-state`: Renders helpful empty state when no resonators are owned (`MaterialsPage.test.tsx`)
+- [x] `MaterialsPage-aggregated-display`: Renders categorized cards for World Boss, Regional Flora, Forgery, and Weekly challenge drops (`MaterialsPage.test.tsx`)
+- [x] `MaterialsPage-farming-efficiency`: Displays smart farming efficiency insight banner when shared materials exist (`MaterialsPage.test.tsx`)
+- [x] `MaterialsPage-coming-soon`: Renders `ComingSoonPage` when non-active game adapter is selected (`MaterialsPage.test.tsx`)
+
+## 9. Cross-Verification & Data Integrity Tests (`electron/pipeline/crossVerification.test.ts`)
+- [x] `cross-verify-kuro-ids`: Confirms every seed character matches Kuro's official raw ID and element encoding prefix (`crossVerification.test.ts`)
+- [x] `cross-verify-build-weapons`: Validates all weapon recommendations against verified catalogs and verifies no internal test/training artifacts are present (`crossVerification.test.ts`)
+- [x] `cross-verify-ascension-coverage`: Ensures all 14 verified builds contain non-empty, community-confirmed 4-tier material definitions (`crossVerification.test.ts`)

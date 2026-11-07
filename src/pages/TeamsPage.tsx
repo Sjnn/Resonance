@@ -8,12 +8,14 @@ import {
   AlertTriangle,
   Info,
   CheckCircle2,
+  X,
 } from 'lucide-react'
 import type { GameAdapter } from '@/engine/GameAdapter'
-import type { Character } from '@/engine/types'
+import type { Character, Element } from '@/engine/types'
 import { useRosterStore } from '@/store/rosterStore'
 import { TeamCard } from '@/components/TeamCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
+import { getElementStyle } from '@/components/elementUtils'
 
 interface TeamsPageProps {
   adapter: GameAdapter
@@ -65,6 +67,10 @@ export function TeamsPage({
     selectedModeId,
     ownedIds,
   ])
+
+  const selectedBoss = useMemo(() => {
+    return adapter.bosses.find((b) => b.id === selectedBossId)
+  }, [adapter.bosses, selectedBossId])
 
   // Handle coming soon state
   if (adapter.meta.status !== 'ACTIVE') {
@@ -278,6 +284,91 @@ export function TeamsPage({
         )}
       </section>
 
+      {/* Selected Boss Tactical Overview Card */}
+      {selectedBoss && (
+        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-surface-900 via-surface-850 to-surface-900 border border-surface-700/80 p-4 sm:p-5 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="flex items-center gap-4 min-w-0 flex-1">
+            {/* Boss Portrait */}
+            <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-surface-950 border-2 border-red-500/40 shadow-lg flex-shrink-0 flex items-center justify-center">
+              {selectedBoss.imageUrl ? (
+                <img
+                  src={selectedBoss.imageUrl}
+                  alt={selectedBoss.name}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <Crosshair size={32} className="text-red-400" />
+              )}
+            </div>
+
+            {/* Boss Info */}
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-red-500/20 text-red-300 border border-red-500/40">
+                  Target Boss Encounter
+                </span>
+              </div>
+              <h3 className="text-lg sm:text-xl font-black text-white mt-1 truncate">
+                {selectedBoss.name}
+              </h3>
+              {selectedBoss.description && (
+                <p className="text-xs text-zinc-400 mt-1 line-clamp-2 max-w-xl">
+                  {selectedBoss.description}
+                </p>
+              )}
+
+              {/* Weaknesses & Resistances */}
+              <div className="flex flex-wrap items-center gap-2 mt-2.5">
+                <span className="text-[11px] font-semibold text-zinc-400">Weaknesses:</span>
+                {selectedBoss.weaknesses.map((w) => {
+                  const elName = (w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()) as Element
+                  const style = getElementStyle(elName)
+                  return (
+                    <span
+                      key={w}
+                      className="px-2 py-0.5 rounded-md text-[10px] font-bold border flex items-center gap-1"
+                      style={{
+                        backgroundColor: style.bg,
+                        borderColor: style.border,
+                        color: style.color,
+                      }}
+                    >
+                      <span>{style.iconSymbol}</span>
+                      <span>{elName}</span>
+                    </span>
+                  )
+                })}
+
+                {selectedBoss.resistances.length > 0 && (
+                  <>
+                    <span className="text-[11px] font-semibold text-zinc-500 ml-2">Resists:</span>
+                    {selectedBoss.resistances.map((r) => (
+                      <span
+                        key={r}
+                        className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-zinc-800 text-zinc-400 border border-zinc-700 capitalize"
+                      >
+                        {r}
+                      </span>
+                    ))}
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Action button to clear boss target */}
+          <button
+            type="button"
+            onClick={() => setSelectedBossId('')}
+            className="self-end md:self-center px-3 py-1.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white bg-surface-950 hover:bg-surface-800 border border-surface-700 transition-all flex items-center gap-1.5 cursor-pointer flex-shrink-0"
+            title="Clear boss selection"
+          >
+            <X size={13} />
+            <span>Clear Boss</span>
+          </button>
+        </section>
+      )}
+
       {/* Warnings & Notices */}
       {optimizerResult.warnings.length > 0 && (
         <div className="flex flex-col gap-2 p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200">
@@ -362,6 +453,91 @@ export function TeamsPage({
           </div>
         )}
       </section>
+
+      {/* Selected Boss Tactical Overview Card */}
+      {selectedBoss && (
+        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-surface-900 via-surface-850 to-surface-900 border border-surface-700/80 p-4 sm:p-5 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="flex items-center gap-4 min-w-0 flex-1">
+            {/* Boss Portrait */}
+            <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-surface-950 border-2 border-red-500/40 shadow-lg flex-shrink-0 flex items-center justify-center">
+              {selectedBoss.imageUrl ? (
+                <img
+                  src={selectedBoss.imageUrl}
+                  alt={selectedBoss.name}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <Crosshair size={32} className="text-red-400" />
+              )}
+            </div>
+
+            {/* Boss Info */}
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-red-500/20 text-red-300 border border-red-500/40">
+                  Target Boss Encounter
+                </span>
+              </div>
+              <h3 className="text-lg sm:text-xl font-black text-white mt-1 truncate">
+                {selectedBoss.name}
+              </h3>
+              {selectedBoss.description && (
+                <p className="text-xs text-zinc-400 mt-1 line-clamp-2 max-w-xl">
+                  {selectedBoss.description}
+                </p>
+              )}
+
+              {/* Weaknesses & Resistances */}
+              <div className="flex flex-wrap items-center gap-2 mt-2.5">
+                <span className="text-[11px] font-semibold text-zinc-400">Weaknesses:</span>
+                {selectedBoss.weaknesses.map((w) => {
+                  const elName = (w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()) as Element
+                  const style = getElementStyle(elName)
+                  return (
+                    <span
+                      key={w}
+                      className="px-2 py-0.5 rounded-md text-[10px] font-bold border flex items-center gap-1"
+                      style={{
+                        backgroundColor: style.bg,
+                        borderColor: style.border,
+                        color: style.color,
+                      }}
+                    >
+                      <span>{style.iconSymbol}</span>
+                      <span>{elName}</span>
+                    </span>
+                  )
+                })}
+
+                {selectedBoss.resistances.length > 0 && (
+                  <>
+                    <span className="text-[11px] font-semibold text-zinc-500 ml-2">Resists:</span>
+                    {selectedBoss.resistances.map((r) => (
+                      <span
+                        key={r}
+                        className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-zinc-800 text-zinc-400 border border-zinc-700 capitalize"
+                      >
+                        {r}
+                      </span>
+                    ))}
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Action button to clear boss target */}
+          <button
+            type="button"
+            onClick={() => setSelectedBossId('')}
+            className="self-end md:self-center px-3 py-1.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white bg-surface-950 hover:bg-surface-800 border border-surface-700 transition-all flex items-center gap-1.5 cursor-pointer flex-shrink-0"
+            title="Clear boss selection"
+          >
+            <X size={13} />
+            <span>Clear Boss</span>
+          </button>
+        </section>
+      )}
 
       {/* Methodology & Evidence Tier Transparency Banner */}
       <section className="mt-4 p-4 rounded-2xl bg-surface-900/70 border border-surface-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-400">

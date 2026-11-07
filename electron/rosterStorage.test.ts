@@ -114,7 +114,7 @@ describe('Electron Roster Storage & Corrupt-File Recovery', () => {
     const status = getDataStatus(tempDir)
     expect(status.isReady).toBe(true)
     expect(status.version).toBe('1.0.0-seed')
-    expect(status.entities.characters).toBe(14)
+    expect(status.entities.characters).toBe(30)
     expect(status.entities.weapons).toBe(123)
     expect(status.entities.echoes).toBe(9)
     expect(status.entities.bosses).toBe(5)

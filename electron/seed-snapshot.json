@@ -1,9 +1,9 @@
 {
   "version": "1.0.0-seed",
   "game": "wuwa",
-  "exportedAt": "2026-11-06T15:41:08.491Z",
+  "exportedAt": "2026-11-07T02:33:15.291Z",
   "entities": {
-    "characters": 14,
+    "characters": 30,
     "weapons": 123,
     "echoes": 9,
     "bosses": 5,
@@ -14,7 +14,7 @@
       {
         "id": "jiyan",
         "name": "Jiyan",
-        "imageUrl": "/images/wuwa/Jiyan.png",
+        "imageUrl": "/images/wuwa/characters/Jiyan.png",
         "game": "wuwa",
         "element": "Aero",
         "weaponType": "Broadblade",
@@ -32,13 +32,13 @@
         ],
         "rotationType": "sustained",
         "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
-        "notes": "Prefers Mortefi or Aalto as sub-DPS for aero resonance."
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Prefers Mortefi or Aalto as sub-DPS for aero resonance and heavy attack buffs."
       },
       {
         "id": "jinhsi",
         "name": "Jinhsi",
-        "imageUrl": "/images/wuwa/Jinhsi.png",
+        "imageUrl": "/images/wuwa/characters/Jinhsi.png",
         "game": "wuwa",
         "element": "Spectro",
         "weaponType": "Broadblade",
@@ -56,13 +56,13 @@
         ],
         "rotationType": "sustained",
         "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
-        "notes": "Wants a Spectro Rover or another Spectro unit for resonance."
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Requires coordinated attack allies (Yinlin, Zhezhi, Yuanwu) to build Incandescence stacks."
       },
       {
         "id": "changli",
         "name": "Changli",
-        "imageUrl": "/images/wuwa/Changli.png",
+        "imageUrl": "/images/wuwa/characters/Changli.png",
         "game": "wuwa",
         "element": "Fusion",
         "weaponType": "Sword",
@@ -74,19 +74,21 @@
         "synergyTags": [
           "fusion-dmg",
           "quickswap",
-          "forte-gauge-gen"
+          "forte-gauge-gen",
+          "fusion-buff"
         ],
         "elementTags": [
           "fusion"
         ],
         "rotationType": "quickswap",
         "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10"
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Exceptional dual-DPS enabler. Outro boosts Fusion DMG and Resonance Liberation DMG."
       },
       {
         "id": "calcharo",
         "name": "Calcharo",
-        "imageUrl": "/images/wuwa/Calcharo.png",
+        "imageUrl": "/images/wuwa/characters/Calcharo.png",
         "game": "wuwa",
         "element": "Electro",
         "weaponType": "Broadblade",
@@ -104,13 +106,13 @@
         ],
         "rotationType": "sustained",
         "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
-        "notes": "Benefits greatly from Yinlin for electro resonance."
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Benefits greatly from Yinlin for Electro DMG and Liberation DMG amplification."
       },
       {
         "id": "encore",
         "name": "Encore",
-        "imageUrl": "/images/wuwa/Encore.png",
+        "imageUrl": "/images/wuwa/characters/Encore.png",
         "game": "wuwa",
         "element": "Fusion",
         "weaponType": "Rectifier",
@@ -121,19 +123,21 @@
         "synergyTags": [
           "fusion-dmg",
           "resonance-skill-dmg",
-          "forte-gauge-gen"
+          "forte-gauge-gen",
+          "basic-atk-chain"
         ],
         "elementTags": [
           "fusion"
         ],
         "rotationType": "sustained",
         "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10"
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Pairs seamlessly with Sanhua for Basic Attack deepen and swap-cancel Cosmos Rupture."
       },
       {
         "id": "yinlin",
         "name": "Yinlin",
-        "imageUrl": "/images/wuwa/Yinlin.png",
+        "imageUrl": "/images/wuwa/characters/Yinlin.png",
         "game": "wuwa",
         "element": "Electro",
         "weaponType": "Rectifier",
@@ -153,13 +157,13 @@
         ],
         "rotationType": "quickswap",
         "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
-        "notes": "Best paired with Calcharo for electro resonance."
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Best-in-class Electro sub-DPS providing off-field coordinated attacks and +25% Liberation amplify."
       },
       {
         "id": "zhezhi",
         "name": "Zhezhi",
-        "imageUrl": "/images/wuwa/Zhezhi.png",
+        "imageUrl": "/images/wuwa/characters/Zhezhi.png",
         "game": "wuwa",
         "element": "Glacio",
         "weaponType": "Rectifier",
@@ -171,19 +175,21 @@
         "synergyTags": [
           "glacio-dmg",
           "coordinated-attack",
-          "glacio-buff"
+          "glacio-buff",
+          "quickswap"
         ],
         "elementTags": [
           "glacio"
         ],
         "rotationType": "quickswap",
         "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10"
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Top-tier sub-DPS providing Glacio DMG and Resonance Skill DMG deepen buffs."
       },
       {
         "id": "verina",
         "name": "Verina",
-        "imageUrl": "/images/wuwa/Verina.png",
+        "imageUrl": "/images/wuwa/characters/Verina.png",
         "game": "wuwa",
         "element": "Spectro",
         "weaponType": "Rectifier",
@@ -203,13 +209,13 @@
         ],
         "rotationType": "quickswap",
         "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
-        "notes": "Best-in-slot sustain for most teams due to universal ATK buff."
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Universal support offering +15% All-DMG deepen, +15% ATK, and fast Concerto rotation."
       },
       {
         "id": "shorekeeper",
         "name": "Shorekeeper",
-        "imageUrl": "/images/wuwa/Shorekeeper.png",
+        "imageUrl": "/images/wuwa/characters/Shorekeeper.png",
         "game": "wuwa",
         "element": "Spectro",
         "weaponType": "Rectifier",
@@ -229,13 +235,161 @@
         ],
         "rotationType": "quickswap",
         "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
-        "notes": "Provides Crit Rate buff. Stronger than Verina for crit-scaling DPS."
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Premier 5-star support providing team-wide Crit Rate and Crit DMG domain enhancements."
+      },
+      {
+        "id": "camellya",
+        "name": "Camellya",
+        "imageUrl": "/images/wuwa/characters/camellya.svg",
+        "game": "wuwa",
+        "element": "Havoc",
+        "weaponType": "Sword",
+        "rarity": "S",
+        "roles": [
+          "main-dps"
+        ],
+        "synergyTags": [
+          "havoc-dmg",
+          "basic-atk-chain",
+          "forte-gauge-gen"
+        ],
+        "elementTags": [
+          "havoc"
+        ],
+        "rotationType": "sustained",
+        "dataComplete": true,
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Agile Havoc carry using floral vines for rapid aerial and ground string executions."
+      },
+      {
+        "id": "xiangli-yao",
+        "name": "Xiangli Yao",
+        "imageUrl": "/images/wuwa/characters/xiangli-yao.svg",
+        "game": "wuwa",
+        "element": "Electro",
+        "weaponType": "Gauntlets",
+        "rarity": "S",
+        "roles": [
+          "main-dps"
+        ],
+        "synergyTags": [
+          "electro-dmg",
+          "resonance-liberation-dmg",
+          "forte-gauge-gen"
+        ],
+        "elementTags": [
+          "electro"
+        ],
+        "rotationType": "sustained",
+        "dataComplete": true,
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Electro Liberation carry excelling in calculation Matrix sequences. Synergizes with Yinlin."
+      },
+      {
+        "id": "lingyang",
+        "name": "Lingyang",
+        "imageUrl": "/images/wuwa/characters/lingyang.svg",
+        "game": "wuwa",
+        "element": "Glacio",
+        "weaponType": "Gauntlets",
+        "rarity": "S",
+        "roles": [
+          "main-dps"
+        ],
+        "synergyTags": [
+          "glacio-dmg",
+          "basic-atk-chain",
+          "forte-gauge-gen"
+        ],
+        "elementTags": [
+          "glacio"
+        ],
+        "rotationType": "sustained",
+        "dataComplete": true,
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Glacio martial artist specializing in Lion Dance aerial combat sequences."
+      },
+      {
+        "id": "jianxin",
+        "name": "Jianxin",
+        "imageUrl": "/images/wuwa/characters/jianxin.svg",
+        "game": "wuwa",
+        "element": "Aero",
+        "weaponType": "Gauntlets",
+        "rarity": "S",
+        "roles": [
+          "sustain",
+          "buffer",
+          "sub-dps"
+        ],
+        "synergyTags": [
+          "shield",
+          "crowd-control",
+          "liberation-buff",
+          "healing"
+        ],
+        "elementTags": [
+          "aero"
+        ],
+        "rotationType": "sustained",
+        "dataComplete": true,
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Versatile defensive anchor providing team shields, vortex grouping, and +38% Liberation buff."
+      },
+      {
+        "id": "rover-spectro",
+        "name": "Rover (Spectro)",
+        "imageUrl": "/images/wuwa/characters/Rover-Spectro.png",
+        "game": "wuwa",
+        "element": "Spectro",
+        "weaponType": "Sword",
+        "rarity": "S",
+        "roles": [
+          "main-dps",
+          "sub-dps"
+        ],
+        "synergyTags": [
+          "spectro-dmg",
+          "forte-gauge-gen"
+        ],
+        "elementTags": [
+          "spectro"
+        ],
+        "rotationType": "sustained",
+        "dataComplete": true,
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Spectro carry featuring time-slow field utility and strong early-game baseline scaling."
+      },
+      {
+        "id": "rover-havoc",
+        "name": "Rover (Havoc)",
+        "imageUrl": "/images/wuwa/characters/Rover-Havoc.png",
+        "game": "wuwa",
+        "element": "Havoc",
+        "weaponType": "Sword",
+        "rarity": "S",
+        "roles": [
+          "main-dps",
+          "sub-dps"
+        ],
+        "synergyTags": [
+          "havoc-dmg",
+          "forte-gauge-gen",
+          "quickswap"
+        ],
+        "elementTags": [
+          "havoc"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "High burst Havoc carry with Dark Surge scythe state and Dreamless cancel synergies."
       },
       {
         "id": "mortefi",
         "name": "Mortefi",
-        "imageUrl": "/images/wuwa/Mortefi.png",
+        "imageUrl": "/images/wuwa/characters/Mortefi.png",
         "game": "wuwa",
         "element": "Fusion",
         "weaponType": "Pistols",
@@ -255,13 +409,13 @@
         ],
         "rotationType": "quickswap",
         "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
-        "notes": "Top A-rank sub-DPS. Best paired with Jiyan for aero resonance."
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Premier 4-star sub-DPS granting +38% Heavy Attack DMG Deepen. Best partner for Jiyan."
       },
       {
         "id": "sanhua",
         "name": "Sanhua",
-        "imageUrl": "/images/wuwa/Sanhua.png",
+        "imageUrl": "/images/wuwa/characters/Sanhua.png",
         "game": "wuwa",
         "element": "Glacio",
         "weaponType": "Sword",
@@ -279,12 +433,13 @@
         ],
         "rotationType": "quickswap",
         "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10"
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Ultra-fast 4-second Concerto cycle granting +38% Basic Attack DMG Deepen to the next character."
       },
       {
         "id": "baizhi",
         "name": "Baizhi",
-        "imageUrl": "/images/wuwa/Baizhi.png",
+        "imageUrl": "/images/wuwa/characters/Baizhi.png",
         "game": "wuwa",
         "element": "Glacio",
         "weaponType": "Rectifier",
@@ -302,48 +457,25 @@
         ],
         "rotationType": "quickswap",
         "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
-        "notes": "F2P sustain option. Less universal than Verina but viable."
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "F2P Glacio healer providing continuous HP restoration and Euphonia ATK buff."
       },
       {
-        "id": "rover-spectro",
-        "name": "Rover (Spectro)",
-        "imageUrl": "/images/wuwa/Rover-Spectro.png",
-        "game": "wuwa",
-        "element": "Spectro",
-        "weaponType": "Sword",
-        "rarity": "S",
-        "roles": [
-          "main-dps",
-          "sub-dps"
-        ],
-        "synergyTags": [
-          "spectro-dmg",
-          "forte-gauge-gen"
-        ],
-        "elementTags": [
-          "spectro"
-        ],
-        "rotationType": "sustained",
-        "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
-        "notes": "Free main character. Decent spectro resonance enabler."
-      },
-      {
-        "id": "rover-havoc",
-        "name": "Rover (Havoc)",
-        "imageUrl": "/images/wuwa/Rover-Havoc.png",
+        "id": "danjin",
+        "name": "Danjin",
+        "imageUrl": "/images/wuwa/characters/danjin.svg",
         "game": "wuwa",
         "element": "Havoc",
         "weaponType": "Sword",
-        "rarity": "S",
+        "rarity": "A",
         "roles": [
           "main-dps",
-          "sub-dps"
+          "sub-dps",
+          "buffer"
         ],
         "synergyTags": [
           "havoc-dmg",
-          "forte-gauge-gen",
+          "havoc-buff",
           "quickswap"
         ],
         "elementTags": [
@@ -351,1158 +483,1538 @@
         ],
         "rotationType": "quickswap",
         "dataComplete": true,
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
-        "notes": "Havoc form. Strong quickswap DPS. Pairs well with Danjin."
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "High-risk high-reward Havoc specialist whose Outro grants +23% Havoc DMG Deepen."
+      },
+      {
+        "id": "chixia",
+        "name": "Chixia",
+        "imageUrl": "/images/wuwa/characters/chixia.svg",
+        "game": "wuwa",
+        "element": "Fusion",
+        "weaponType": "Pistols",
+        "rarity": "A",
+        "roles": [
+          "main-dps",
+          "sub-dps"
+        ],
+        "synergyTags": [
+          "fusion-dmg",
+          "resonance-skill-dmg",
+          "quickswap"
+        ],
+        "elementTags": [
+          "fusion"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Mobile ranged Fusion gunslinger with rapid DAKA DAKA burst damage output."
+      },
+      {
+        "id": "yangyang",
+        "name": "Yangyang",
+        "imageUrl": "/images/wuwa/characters/yangyang.svg",
+        "game": "wuwa",
+        "element": "Aero",
+        "weaponType": "Sword",
+        "rarity": "A",
+        "roles": [
+          "sub-dps",
+          "buffer"
+        ],
+        "synergyTags": [
+          "aero-dmg",
+          "energy-regen",
+          "crowd-control",
+          "quickswap"
+        ],
+        "elementTags": [
+          "aero"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Energy battery support whose Outro provides 4 Resonance Energy per second for 5s (total 20)."
+      },
+      {
+        "id": "taoqi",
+        "name": "Taoqi",
+        "imageUrl": "/images/wuwa/characters/taoqi.svg",
+        "game": "wuwa",
+        "element": "Havoc",
+        "weaponType": "Broadblade",
+        "rarity": "A",
+        "roles": [
+          "sustain",
+          "buffer"
+        ],
+        "synergyTags": [
+          "shield",
+          "def-scaling",
+          "skill-dmg-buff"
+        ],
+        "elementTags": [
+          "havoc"
+        ],
+        "rotationType": "sustained",
+        "dataComplete": true,
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "DEF-scaling defensive anchor providing parry shields and +38% Resonance Skill DMG Deepen."
+      },
+      {
+        "id": "aalto",
+        "name": "Aalto",
+        "imageUrl": "/images/wuwa/characters/aalto.svg",
+        "game": "wuwa",
+        "element": "Aero",
+        "weaponType": "Pistols",
+        "rarity": "A",
+        "roles": [
+          "sub-dps",
+          "buffer"
+        ],
+        "synergyTags": [
+          "aero-dmg",
+          "aero-buff",
+          "taunt",
+          "quickswap"
+        ],
+        "elementTags": [
+          "aero"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Aero sub-DPS providing Mist Avatar distraction gates and +23% Aero DMG Deepen on Outro."
+      },
+      {
+        "id": "yuanwu",
+        "name": "Yuanwu",
+        "imageUrl": "/images/wuwa/characters/yuanwu.svg",
+        "game": "wuwa",
+        "element": "Electro",
+        "weaponType": "Gauntlets",
+        "rarity": "A",
+        "roles": [
+          "sub-dps",
+          "buffer"
+        ],
+        "synergyTags": [
+          "electro-dmg",
+          "coordinated-attack",
+          "vibration-depletion",
+          "def-scaling"
+        ],
+        "elementTags": [
+          "electro"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Low-field-time off-field coordinated lightning pillar provider and rapid vibration breaker."
+      },
+      {
+        "id": "youhu",
+        "name": "Youhu",
+        "imageUrl": "/images/wuwa/characters/youhu.svg",
+        "game": "wuwa",
+        "element": "Glacio",
+        "weaponType": "Gauntlets",
+        "rarity": "A",
+        "roles": [
+          "sustain",
+          "buffer",
+          "sub-dps"
+        ],
+        "synergyTags": [
+          "healing",
+          "coordinated-attack",
+          "cooperative-buff"
+        ],
+        "elementTags": [
+          "glacio"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Antique appraiser providing Fortune antique heals and dynamic party damage deepen buffs."
+      },
+      {
+        "id": "lumi",
+        "name": "Lumi",
+        "imageUrl": "/images/wuwa/characters/lumi.svg",
+        "game": "wuwa",
+        "element": "Electro",
+        "weaponType": "Broadblade",
+        "rarity": "A",
+        "roles": [
+          "sub-dps",
+          "buffer"
+        ],
+        "synergyTags": [
+          "electro-dmg",
+          "energy-regen",
+          "quickswap"
+        ],
+        "elementTags": [
+          "electro"
+        ],
+        "rotationType": "quickswap",
+        "dataComplete": true,
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
+        "notes": "Electro Broadblade courier providing energy acceleration and mobile combat utility."
+      },
+      {
+        "id": "carlotta",
+        "name": "Carlotta",
+        "imageUrl": "/images/wuwa/characters/carlotta.svg",
+        "game": "wuwa",
+        "element": "Glacio",
+        "weaponType": "Pistols",
+        "rarity": "S",
+        "roles": [],
+        "synergyTags": [],
+        "elementTags": [
+          "glacio"
+        ],
+        "dataComplete": false,
+        "dataSource": "Game8 / Official Preview / 2026-11",
+        "notes": "Rinne/Black Shores operative. Combat mechanics and roles pending post-launch verification."
+      },
+      {
+        "id": "roccia",
+        "name": "Roccia",
+        "imageUrl": "/images/wuwa/characters/roccia.svg",
+        "game": "wuwa",
+        "element": "Havoc",
+        "weaponType": "Gauntlets",
+        "rarity": "S",
+        "roles": [],
+        "synergyTags": [],
+        "elementTags": [
+          "havoc"
+        ],
+        "dataComplete": false,
+        "dataSource": "Game8 / Official Preview / 2026-11",
+        "notes": "Official preview resonator. Full combat rotations pending official patch release."
+      },
+      {
+        "id": "phoebe",
+        "name": "Phoebe",
+        "imageUrl": "/images/wuwa/characters/phoebe.svg",
+        "game": "wuwa",
+        "element": "Spectro",
+        "weaponType": "Rectifier",
+        "rarity": "S",
+        "roles": [],
+        "synergyTags": [],
+        "elementTags": [
+          "spectro"
+        ],
+        "dataComplete": false,
+        "dataSource": "Game8 / Official Preview / 2026-11",
+        "notes": "Preview resonator. Stat curves and synergy sets pending community release."
+      },
+      {
+        "id": "brant",
+        "name": "Brant",
+        "imageUrl": "/images/wuwa/characters/brant.svg",
+        "game": "wuwa",
+        "element": "Fusion",
+        "weaponType": "Sword",
+        "rarity": "S",
+        "roles": [],
+        "synergyTags": [],
+        "elementTags": [
+          "fusion"
+        ],
+        "dataComplete": false,
+        "dataSource": "Game8 / Official Preview / 2026-11",
+        "notes": "Preview resonator. Combat roles and rotations pending official release."
       }
     ],
     "weapons": [
       {
         "id": "abyss-surges",
         "name": "Abyss Surges",
+        "imageUrl": "/images/wuwa/weapons/abyss-surges.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Energy Regen, Basic Attack DMG, Skill DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "aether-strike",
         "name": "Aether Strike",
+        "imageUrl": "/images/wuwa/weapons/aether-strike.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Liberation DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "ages-of-harvest",
         "name": "Ages of Harvest",
+        "imageUrl": "/images/wuwa/weapons/ages-of-harvest.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "S",
         "passiveDescription": "Primary buffs: Attribute DMG, Skill DMG, Crit Rate, ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "amity-accord",
         "name": "Amity Accord",
+        "imageUrl": "/images/wuwa/weapons/amity-accord.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, DEF, Liberation DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "augment",
         "name": "Augment",
+        "imageUrl": "/images/wuwa/weapons/augment.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Crit Rate",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "aureate-zenith",
         "name": "Aureate Zenith",
+        "imageUrl": "/images/wuwa/weapons/aureate-zenith.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Heavy Attack DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "autumntrace",
         "name": "Autumntrace",
+        "imageUrl": "/images/wuwa/weapons/autumntrace.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Crit Rate",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "azure-oath",
         "name": "Azure Oath",
+        "imageUrl": "/images/wuwa/weapons/azure-oath.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Attribute DMG, Heavy Attack Amplify, DEF Ignore",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "beguiling-melody",
         "name": "Beguiling Melody",
+        "imageUrl": "/images/wuwa/weapons/beguiling-melody.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "passiveDescription": "Primary buffs: ATK, Concerto Energy, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "blazing-brilliance",
         "name": "Blazing Brilliance",
+        "imageUrl": "/images/wuwa/weapons/blazing-brilliance.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Skill DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "blazing-justice",
         "name": "Blazing Justice",
+        "imageUrl": "/images/wuwa/weapons/blazing-justice.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, DMG Amplification, DEF Ignore",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "bloodpacts-pledge",
         "name": "Bloodpact's Pledge",
+        "imageUrl": "/images/wuwa/weapons/bloodpacts-pledge.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "S",
         "passiveDescription": "Primary buffs: Skill DMG, DMG Amplification, Attribute DMG, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "blooming-jadehaven",
         "name": "Blooming Jadehaven",
+        "imageUrl": "/images/wuwa/weapons/blooming-jadehaven.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Attribute DMG, Resonance Skill Amplify, RES Ignore, Electro Flare Amplify",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "boson-astrolabe",
         "name": "Boson Astrolabe",
+        "imageUrl": "/images/wuwa/weapons/boson-astrolabe.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Energy Regen, Basic Attack DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "broadblade-of-night",
         "name": "Broadblade of Night",
+        "imageUrl": "/images/wuwa/weapons/broadblade-of-night.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "passiveDescription": "Primary buffs: ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "broadblade-of-voyager",
         "name": "Broadblade of Voyager",
+        "imageUrl": "/images/wuwa/weapons/broadblade-of-voyager.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "passiveDescription": "Primary buffs: ATK, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "broadblade41",
         "name": "Broadblade#41",
+        "imageUrl": "/images/wuwa/weapons/broadblade41.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Energy Regen, HP",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "cadenza",
         "name": "Cadenza",
+        "imageUrl": "/images/wuwa/weapons/cadenza.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "A",
         "passiveDescription": "Primary buffs: Concerto Energy, Energy Regen, ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "call-of-the-abyss",
         "name": "Call of the Abyss",
+        "imageUrl": "/images/wuwa/weapons/call-of-the-abyss.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "A",
         "passiveDescription": "Primary buffs: Energy Regen, ATK, Healing Bonus",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "celestial-spiral",
         "name": "Celestial Spiral",
+        "imageUrl": "/images/wuwa/weapons/celestial-spiral.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "comet-flare",
         "name": "Comet Flare",
+        "imageUrl": "/images/wuwa/weapons/comet-flare.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "A",
         "passiveDescription": "Primary buffs: HP, Healing Bonus, ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "commando-of-conviction",
         "name": "Commando of Conviction",
+        "imageUrl": "/images/wuwa/weapons/commando-of-conviction.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "cosmic-ripples",
         "name": "Cosmic Ripples",
+        "imageUrl": "/images/wuwa/weapons/cosmic-ripples.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Energy Regen, Basic Attack DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "dauntless-evernight",
         "name": "Dauntless Evernight",
+        "imageUrl": "/images/wuwa/weapons/dauntless-evernight.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, DEF",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "daybreakers-spine",
         "name": "Daybreaker's Spine",
+        "imageUrl": "/images/wuwa/weapons/daybreakers-spine.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Spectro DMG, Basic Attack DMG, DEF Ignore",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "defiers-thorn",
         "name": "Defier's Thorn",
+        "imageUrl": "/images/wuwa/weapons/defiers-thorn.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "S",
         "passiveDescription": "Primary buffs: HP, DEF Ignore, DMG Amplification, Attribute DMG, ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "discord",
         "name": "Discord",
+        "imageUrl": "/images/wuwa/weapons/discord.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Energy Regen, Concerto Energy",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "emerald-of-genesis",
         "name": "Emerald of Genesis",
+        "imageUrl": "/images/wuwa/weapons/emerald-of-genesis.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "S",
         "passiveDescription": "Primary buffs: Energy Regen, ATK, Crit Rate",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "emerald-sentence",
         "name": "Emerald Sentence",
+        "imageUrl": "/images/wuwa/weapons/emerald-sentence.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Heavy Attack DMG, Echo Skill DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "endless-collapse",
         "name": "Endless Collapse",
+        "imageUrl": "/images/wuwa/weapons/endless-collapse.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "everbright-polestar",
         "name": "Everbright Polestar",
+        "imageUrl": "/images/wuwa/weapons/everbright-polestar.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Attribute DMG, Liberation DMG, DEF Ignore, Attribute Resistance",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "fables-of-wisdom",
         "name": "Fables of Wisdom",
+        "imageUrl": "/images/wuwa/weapons/fables-of-wisdom.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Negative Stacks DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "feather-edge",
         "name": "Feather Edge",
+        "imageUrl": "/images/wuwa/weapons/feather-edge.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Liberation DMG, Crit Rate",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "firstlights-herald",
         "name": "Firstlight's Herald",
+        "imageUrl": "/images/wuwa/weapons/firstlights-herald.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "S",
         "passiveDescription": "Primary buffs: HP, Concerto Energy, Team ATK, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "forged-dwarf-star",
         "name": "Forged Dwarf Star",
+        "imageUrl": "/images/wuwa/weapons/forged-dwarf-star.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Liberation DMG, Team ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "freeze-frame",
         "name": "Freeze Frame",
+        "imageUrl": "/images/wuwa/weapons/freeze-frame.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Glacio DMG, Team ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "frostburn",
         "name": "Frostburn",
+        "imageUrl": "/images/wuwa/weapons/frostburn.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Glacio DMG, Liberation DMG, Glacio Chafe DMG, DEF Ignore",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "fusion-accretion",
         "name": "Fusion Accretion",
+        "imageUrl": "/images/wuwa/weapons/fusion-accretion.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "gauntlets-of-night",
         "name": "Gauntlets of Night",
+        "imageUrl": "/images/wuwa/weapons/gauntlets-of-night.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "passiveDescription": "Primary buffs: ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "gauntlets-of-voyager",
         "name": "Gauntlets of Voyager",
+        "imageUrl": "/images/wuwa/weapons/gauntlets-of-voyager.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "passiveDescription": "Primary buffs: ATK, DEF, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "gauntlets-21d",
         "name": "Gauntlets#21D",
+        "imageUrl": "/images/wuwa/weapons/gauntlets-21d.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Energy Regen, HP",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "glint-of-clouds",
         "name": "Glint of Clouds",
+        "imageUrl": "/images/wuwa/weapons/glint-of-clouds.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Aero DMG, DEF Ignore",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "guardian-broadblade",
         "name": "Guardian Broadblade",
+        "imageUrl": "/images/wuwa/weapons/guardian-broadblade.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "passiveDescription": "Primary buffs: ATK, Basic Attack DMG, Heavy Attack DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "guardian-gauntlets",
         "name": "Guardian Gauntlets",
+        "imageUrl": "/images/wuwa/weapons/guardian-gauntlets.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "passiveDescription": "Primary buffs: ATK, DEF, Liberation DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "guardian-pistols",
         "name": "Guardian Pistols",
+        "imageUrl": "/images/wuwa/weapons/guardian-pistols.svg",
         "game": "wuwa",
         "type": "Pistols",
         "passiveDescription": "Primary buffs: ATK, Skill DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "guardian-rectifier",
         "name": "Guardian Rectifier",
+        "imageUrl": "/images/wuwa/weapons/guardian-rectifier.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "passiveDescription": "Primary buffs: ATK, Basic Attack DMG, Heavy Attack DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "guardian-sword",
         "name": "Guardian Sword",
+        "imageUrl": "/images/wuwa/weapons/guardian-sword.svg",
         "game": "wuwa",
         "type": "Sword",
         "passiveDescription": "Primary buffs: HP, ATK, Skill DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "helios-cleaver",
         "name": "Helios Cleaver",
+        "imageUrl": "/images/wuwa/weapons/helios-cleaver.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "hollow-mirage",
         "name": "Hollow Mirage",
+        "imageUrl": "/images/wuwa/weapons/hollow-mirage.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, DEF",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "jinzhou-keeper",
         "name": "Jinzhou Keeper",
+        "imageUrl": "/images/wuwa/weapons/jinzhou-keeper.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, HP",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "kumokiri",
         "name": "Kumokiri",
+        "imageUrl": "/images/wuwa/weapons/kumokiri.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Liberation DMG, Attribute DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "laser-shearer",
         "name": "Laser Shearer",
+        "imageUrl": "/images/wuwa/weapons/laser-shearer.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Energy Regen, Skill DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "legend-of-drunken-hero",
         "name": "Legend of Drunken Hero",
+        "imageUrl": "/images/wuwa/weapons/legend-of-drunken-hero.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Negative Stacks DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "lethean-elegy",
         "name": "Lethean Elegy",
+        "imageUrl": "/images/wuwa/weapons/lethean-elegy.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Skill DMG, Echo Skill DMG, DMG Amplification, DEF Ignore",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "lumingloss",
         "name": "Lumingloss",
+        "imageUrl": "/images/wuwa/weapons/lumingloss.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "A",
         "passiveDescription": "Primary buffs: Basic Attack DMG, Heavy Attack DMG, ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "luminous-hymn",
         "name": "Luminous Hymn",
+        "imageUrl": "/images/wuwa/weapons/luminous-hymn.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Basic Attack DMG, Crit Rate, Heavy Attack DMG, Negative Stacks DMG, DMG Amplification",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "lunar-cutter",
         "name": "Lunar Cutter",
+        "imageUrl": "/images/wuwa/weapons/lunar-cutter.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "lustrous-razor",
         "name": "Lustrous Razor",
+        "imageUrl": "/images/wuwa/weapons/lustrous-razor.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Energy Regen, Liberation DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "lux-&-umber",
         "name": "Lux & Umber",
+        "imageUrl": "/images/wuwa/weapons/lux-&-umber.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Heavy Attack DMG, DEF Ignore, Echo Skill DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "marcato",
         "name": "Marcato",
+        "imageUrl": "/images/wuwa/weapons/marcato.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Energy Regen, Concerto Energy",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "meditations-on-mercy",
         "name": "Meditations on Mercy",
+        "imageUrl": "/images/wuwa/weapons/meditations-on-mercy.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Negative Stacks DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "moongazers-sigil",
         "name": "Moongazer’s Sigil",
+        "imageUrl": "/images/wuwa/weapons/moongazers-sigil.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Liberation DMG, DEF Ignore",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "novaburst",
         "name": "Novaburst",
+        "imageUrl": "/images/wuwa/weapons/novaburst.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "oceans-gift",
         "name": "Ocean's Gift",
+        "imageUrl": "/images/wuwa/weapons/oceans-gift.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "A",
         "passiveDescription": "Primary buffs: Negative Stacks DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "originite-type-i",
         "name": "Originite: Type I",
+        "imageUrl": "/images/wuwa/weapons/originite-type-i.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "passiveDescription": "Primary buffs: ATK, DEF, HP",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "originite-type-ii",
         "name": "Originite: Type II",
+        "imageUrl": "/images/wuwa/weapons/originite-type-ii.svg",
         "game": "wuwa",
         "type": "Sword",
         "passiveDescription": "Primary buffs: HP, ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "originite-type-iii",
         "name": "Originite: Type III",
+        "imageUrl": "/images/wuwa/weapons/originite-type-iii.svg",
         "game": "wuwa",
         "type": "Pistols",
         "passiveDescription": "Primary buffs: ATK, HP",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "originite-type-iv",
         "name": "Originite: Type IV",
+        "imageUrl": "/images/wuwa/weapons/originite-type-iv.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, HP",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "originite-type-v",
         "name": "Originite: Type V",
+        "imageUrl": "/images/wuwa/weapons/originite-type-v.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "passiveDescription": "Primary buffs: ATK, HP",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "overture",
         "name": "Overture",
+        "imageUrl": "/images/wuwa/weapons/overture.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Energy Regen, Concerto Energy",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "phasic-homogenizer",
         "name": "Phasic Homogenizer",
+        "imageUrl": "/images/wuwa/weapons/phasic-homogenizer.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Attribute DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "pistols-of-night",
         "name": "Pistols of Night",
+        "imageUrl": "/images/wuwa/weapons/pistols-of-night.svg",
         "game": "wuwa",
         "type": "Pistols",
         "passiveDescription": "Primary buffs: ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "pistols-of-voyager",
         "name": "Pistols of Voyager",
+        "imageUrl": "/images/wuwa/weapons/pistols-of-voyager.svg",
         "game": "wuwa",
         "type": "Pistols",
         "passiveDescription": "Primary buffs: ATK, ATK%, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "pistols-26",
         "name": "Pistols#26",
+        "imageUrl": "/images/wuwa/weapons/pistols-26.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, HP",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "pulsation-bracer",
         "name": "Pulsation Bracer",
+        "imageUrl": "/images/wuwa/weapons/pulsation-bracer.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Basic Attack DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "radiance-cleaver",
         "name": "Radiance Cleaver",
+        "imageUrl": "/images/wuwa/weapons/radiance-cleaver.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Liberation DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "radiant-dawn",
         "name": "Radiant Dawn",
+        "imageUrl": "/images/wuwa/weapons/radiant-dawn.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Basic Attack DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "rectifier-of-night",
         "name": "Rectifier of Night",
+        "imageUrl": "/images/wuwa/weapons/rectifier-of-night.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "passiveDescription": "Primary buffs: ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "rectifier-of-voyager",
         "name": "Rectifier of Voyager",
+        "imageUrl": "/images/wuwa/weapons/rectifier-of-voyager.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "passiveDescription": "Primary buffs: ATK, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "rectifier-25",
         "name": "Rectifier#25",
+        "imageUrl": "/images/wuwa/weapons/rectifier-25.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, HP, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "red-spring",
         "name": "Red Spring",
+        "imageUrl": "/images/wuwa/weapons/red-spring.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Basic Attack DMG, Crit Rate",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "relativistic-jet",
         "name": "Relativistic Jet",
+        "imageUrl": "/images/wuwa/weapons/relativistic-jet.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "rime-draped-sprouts",
         "name": "Rime-Draped Sprouts",
+        "imageUrl": "/images/wuwa/weapons/rime-draped-sprouts.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Basic Attack DMG, Off-Field Damage",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "romance-in-farewell",
         "name": "Romance in Farewell",
+        "imageUrl": "/images/wuwa/weapons/romance-in-farewell.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Negative Stacks DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "skull-thrasher",
         "name": "Skull Thrasher",
+        "imageUrl": "/images/wuwa/weapons/skull-thrasher.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Basic Attack DMG, Team ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "solar-flame",
         "name": "Solar Flame",
+        "imageUrl": "/images/wuwa/weapons/solar-flame.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Heavy Attack DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "solsworn-ciphers",
         "name": "Solsworn Ciphers",
+        "imageUrl": "/images/wuwa/weapons/solsworn-ciphers.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Echo Skill DMG, DEF Ignore",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "somnoire-anchor",
         "name": "Somnoire Anchor",
+        "imageUrl": "/images/wuwa/weapons/somnoire-anchor.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Crit Rate",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "spectral-trigger",
         "name": "Spectral Trigger",
+        "imageUrl": "/images/wuwa/weapons/spectral-trigger.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Spectro DMG, Heavy Attack Amplify, DEF Ignore",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "spectrum-blaster",
         "name": "Spectrum Blaster",
+        "imageUrl": "/images/wuwa/weapons/spectrum-blaster.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Basic Attack DMG, DMG Dealt",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "starfield-calibrator",
         "name": "Starfield Calibrator",
+        "imageUrl": "/images/wuwa/weapons/starfield-calibrator.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "S",
         "passiveDescription": "Primary buffs: DEF, Concerto Energy, Crit DMG, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "static-mist",
         "name": "Static Mist",
+        "imageUrl": "/images/wuwa/weapons/static-mist.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "stellar-symphony",
         "name": "Stellar Symphony",
+        "imageUrl": "/images/wuwa/weapons/stellar-symphony.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "S",
         "passiveDescription": "Primary buffs: HP, Concerto Energy, ATK, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "stonard",
         "name": "Stonard",
+        "imageUrl": "/images/wuwa/weapons/stonard.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Liberation DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "stringmaster",
         "name": "Stringmaster",
+        "imageUrl": "/images/wuwa/weapons/stringmaster.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "S",
         "passiveDescription": "Primary buffs: Attribute DMG, ATK, Skill DMG, Off-Field Damage, Crit Rate",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "sword-of-night",
         "name": "Sword of Night",
+        "imageUrl": "/images/wuwa/weapons/sword-of-night.svg",
         "game": "wuwa",
         "type": "Sword",
         "passiveDescription": "Primary buffs: ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "sword-of-voyager",
         "name": "Sword of Voyager",
+        "imageUrl": "/images/wuwa/weapons/sword-of-voyager.svg",
         "game": "wuwa",
         "type": "Sword",
         "passiveDescription": "Primary buffs: ATK, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "sword-18",
         "name": "Sword#18",
+        "imageUrl": "/images/wuwa/weapons/sword-18.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Heavy Attack DMG, HP",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "21010054",
         "name": "T4-5Jinzhou+ Series Greatsword",
+        "imageUrl": "/images/wuwa/weapons/21010054.svg",
         "game": "wuwa",
         "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+        "dataSource": "Game8 + yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
       },
       {
         "id": "21050054",
         "name": "T4-5Jinzhou+ series of law instruments",
+        "imageUrl": "/images/wuwa/weapons/21050054.svg",
         "game": "wuwa",
         "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+        "dataSource": "Game8 + yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
       },
       {
         "id": "21030054",
         "name": "T4-5Jinzhou+ series pistols",
+        "imageUrl": "/images/wuwa/weapons/21030054.svg",
         "game": "wuwa",
         "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+        "dataSource": "Game8 + yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
       },
       {
         "id": "21020054",
         "name": "T4-5Jinzhou+ series short sword",
+        "imageUrl": "/images/wuwa/weapons/21020054.svg",
         "game": "wuwa",
         "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+        "dataSource": "Game8 + yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
       },
       {
         "id": "the-last-dance",
         "name": "The Last Dance",
+        "imageUrl": "/images/wuwa/weapons/the-last-dance.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Skill DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "thousandfold-deliverance",
         "name": "Thousandfold Deliverance",
+        "imageUrl": "/images/wuwa/weapons/thousandfold-deliverance.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "S",
         "passiveDescription": "Primary buffs: HP, Attribute DMG, Crit DMG, Crit Rate, DEF Ignore",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "thunderbolt",
         "name": "Thunderbolt",
+        "imageUrl": "/images/wuwa/weapons/thunderbolt.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Skill DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "thunderflare-dominion",
         "name": "Thunderflare Dominion",
+        "imageUrl": "/images/wuwa/weapons/thunderflare-dominion.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Heavy Attack DMG, DEF Ignore",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "tragicomedy",
         "name": "Tragicomedy",
+        "imageUrl": "/images/wuwa/weapons/tragicomedy.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Heavy Attack DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "21010014",
         "name": "Ultrasonic Judgement",
+        "imageUrl": "/images/wuwa/weapons/21010014.svg",
         "game": "wuwa",
         "type": "Broadblade",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+        "dataSource": "Game8 + yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
       },
       {
         "id": "21050014",
         "name": "Ultrasonic Matrix",
+        "imageUrl": "/images/wuwa/weapons/21050014.svg",
         "game": "wuwa",
         "type": "Rectifier",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+        "dataSource": "Game8 + yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
       },
       {
         "id": "21020014",
         "name": "Ultrasonic Razor",
+        "imageUrl": "/images/wuwa/weapons/21020014.svg",
         "game": "wuwa",
         "type": "Sword",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+        "dataSource": "Game8 + yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
       },
       {
         "id": "21040014",
         "name": "Ultrasonic Rockbreaker",
+        "imageUrl": "/images/wuwa/weapons/21040014.svg",
         "game": "wuwa",
         "type": "Gauntlets",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+        "dataSource": "Game8 + yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
       },
       {
         "id": "21030014",
         "name": "Ultrasonic Roscoe",
+        "imageUrl": "/images/wuwa/weapons/21030014.svg",
         "game": "wuwa",
         "type": "Pistols",
-        "dataSource": "yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
+        "dataSource": "Game8 + yuhkix/wuwa-ids (MIT); type inferred from ID prefix"
       },
       {
         "id": "undying-flame",
         "name": "Undying Flame",
+        "imageUrl": "/images/wuwa/weapons/undying-flame.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Skill DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "unflickering-valor",
         "name": "Unflickering Valor",
+        "imageUrl": "/images/wuwa/weapons/unflickering-valor.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "S",
         "passiveDescription": "Primary buffs: Crit Rate, Basic Attack DMG, Energy Regen, ATK",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "unspoken-rue",
         "name": "Unspoken Rue",
+        "imageUrl": "/images/wuwa/weapons/unspoken-rue.svg",
         "game": "wuwa",
         "type": "Sword",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Electro DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "variation",
         "name": "Variation",
+        "imageUrl": "/images/wuwa/weapons/variation.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "A",
         "passiveDescription": "Primary buffs: Concerto Energy, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "verdant-summit",
         "name": "Verdant Summit",
+        "imageUrl": "/images/wuwa/weapons/verdant-summit.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Attribute DMG, Heavy Attack DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "veritys-handle",
         "name": "Verity's Handle",
+        "imageUrl": "/images/wuwa/weapons/veritys-handle.svg",
         "game": "wuwa",
         "type": "Gauntlets",
         "rarity": "S",
         "passiveDescription": "Primary buffs: Crit Rate, Attribute DMG, Liberation DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "waltz-in-masquerade",
         "name": "Waltz in Masquerade",
+        "imageUrl": "/images/wuwa/weapons/waltz-in-masquerade.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Negative Stacks DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "waning-redshift",
         "name": "Waning Redshift",
+        "imageUrl": "/images/wuwa/weapons/waning-redshift.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "A",
         "passiveDescription": "Primary buffs: ATK, Energy Regen",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "whispers-of-sirens",
         "name": "Whispers of Sirens",
+        "imageUrl": "/images/wuwa/weapons/whispers-of-sirens.svg",
         "game": "wuwa",
         "type": "Rectifier",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Basic Attack DMG, Attribute Resistance",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "wildfire-mark",
         "name": "Wildfire Mark",
+        "imageUrl": "/images/wuwa/weapons/wildfire-mark.svg",
         "game": "wuwa",
         "type": "Broadblade",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit DMG, Liberation DMG, Attribute DMG",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       },
       {
         "id": "woodland-aria",
         "name": "Woodland Aria",
+        "imageUrl": "/images/wuwa/weapons/woodland-aria.svg",
         "game": "wuwa",
         "type": "Pistols",
         "rarity": "S",
         "passiveDescription": "Primary buffs: ATK, Crit Rate, Negative Stacks DMG, Attribute Resistance",
-        "dataSource": "ArabWuWa (Non-commercial) + yuhkix/wuwa-ids cross-referenced"
+        "dataSource": "ArabWuWa + Game8 + yuhkix/wuwa-ids cross-referenced"
       }
     ],
     "echoes": [
       {
         "id": "sierra-gale",
         "name": "Sierra Gale",
+        "imageUrl": "/images/wuwa/echoes/sierra-gale.svg",
         "game": "wuwa",
         "twoPieceBonus": "Aero DMG +10%",
         "fullSetBonus": "Resonance Skill DMG +30% for 15s after using Resonance Skill. Stacks up to 1 time.",
-        "dataSource": "In-game · Prydwen · 2026-10"
+        "dataSource": "In-game · Game8 · Prydwen · 2026-11"
       },
       {
         "id": "molten-rift",
         "name": "Molten Rift",
+        "imageUrl": "/images/wuwa/echoes/molten-rift.svg",
         "game": "wuwa",
         "twoPieceBonus": "Fusion DMG +10%",
         "fullSetBonus": "Resonance Liberation DMG +30% for 15s after using Resonance Liberation.",
-        "dataSource": "In-game · Prydwen · 2026-10"
+        "dataSource": "In-game · Game8 · Prydwen · 2026-11"
       },
       {
         "id": "void-thunder",
         "name": "Void Thunder",
+        "imageUrl": "/images/wuwa/echoes/void-thunder.svg",
         "game": "wuwa",
         "twoPieceBonus": "Electro DMG +10%",
         "fullSetBonus": "Heavy Attack and Resonance Skill DMG +30% for 15s after using Resonance Skill or Heavy Attack.",
-        "dataSource": "In-game · Prydwen · 2026-10"
+        "dataSource": "In-game · Game8 · Prydwen · 2026-11"
       },
       {
         "id": "freezing-frost",
         "name": "Freezing Frost",
+        "imageUrl": "/images/wuwa/echoes/freezing-frost.svg",
         "game": "wuwa",
         "twoPieceBonus": "Glacio DMG +10%",
         "fullSetBonus": "Basic Attack DMG +10% after using Resonance Skill. Stacks up to 3 times.",
-        "dataSource": "In-game · Prydwen · 2026-10"
+        "dataSource": "In-game · Game8 · Prydwen · 2026-11"
       },
       {
         "id": "celestial-light",
         "name": "Celestial Light",
+        "imageUrl": "/images/wuwa/echoes/celestial-light.svg",
         "game": "wuwa",
         "twoPieceBonus": "Spectro DMG +10%",
         "fullSetBonus": "Resonance Liberation DMG +40% for 15s after using Resonance Liberation. Stacks up to 1 time.",
-        "dataSource": "In-game · Prydwen · 2026-10"
+        "dataSource": "In-game · Game8 · Prydwen · 2026-11"
       },
       {
         "id": "sun-sinking-eclipse",
         "name": "Sun-sinking Eclipse",
+        "imageUrl": "/images/wuwa/echoes/sun-sinking-eclipse.svg",
         "game": "wuwa",
         "twoPieceBonus": "Havoc DMG +10%",
         "fullSetBonus": "Basic Attack and Heavy Attack DMG +10% after using Resonance Skill. Stacks up to 4 times.",
-        "dataSource": "In-game · Prydwen · 2026-10"
+        "dataSource": "In-game · Game8 · Prydwen · 2026-11"
       },
       {
         "id": "lingering-tunes",
         "name": "Lingering Tunes",
+        "imageUrl": "/images/wuwa/echoes/lingering-tunes.svg",
         "game": "wuwa",
         "twoPieceBonus": "ATK +10%",
         "fullSetBonus": "ATK increases by 5% every 1.5s while on the field, up to 4 stacks. Outro Skill DMG +60%.",
-        "dataSource": "In-game · Prydwen · 2026-10"
+        "dataSource": "In-game · Game8 · Prydwen · 2026-11"
       },
       {
         "id": "rejuvenating-glow",
         "name": "Rejuvenating Glow",
+        "imageUrl": "/images/wuwa/echoes/rejuvenating-glow.svg",
         "game": "wuwa",
         "twoPieceBonus": "Healing Bonus +10%",
         "fullSetBonus": "Increases all party members ATK by 15% for 30s after healing a party member.",
-        "dataSource": "In-game · Prydwen · 2026-10"
+        "dataSource": "In-game · Game8 · Prydwen · 2026-11"
       },
       {
         "id": "moonlit-clouds",
         "name": "Moonlit Clouds",
+        "imageUrl": "/images/wuwa/echoes/moonlit-clouds.svg",
         "game": "wuwa",
         "twoPieceBonus": "Energy Regen +10%",
         "fullSetBonus": "After using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s.",
-        "dataSource": "In-game · Prydwen · 2026-10"
+        "dataSource": "In-game · Game8 · Prydwen · 2026-11"
       }
     ],
     "bosses": [
       {
         "id": "crownless",
         "name": "Crownless",
+        "imageUrl": "/images/wuwa/bosses/crownless.svg",
         "game": "wuwa",
         "endgameModes": [
           "tower-of-adversity",
@@ -1522,11 +2034,12 @@
           "Vulnerable to Spectro and Glacio; Jinhsi, Sanhua, and Verina break his vibration shield rapidly.",
           "When he sprouts wings in Phase 2, dodge sideways to avoid the high-velocity overhead dive."
         ],
-        "dataSource": "In-game / Prydwen / 2026-10"
+        "dataSource": "In-game / Game8 / Prydwen / 2026-11"
       },
       {
         "id": "dreamless",
         "name": "Dreamless",
+        "imageUrl": "/images/wuwa/bosses/dreamless.svg",
         "game": "wuwa",
         "endgameModes": [
           "tower-of-adversity",
@@ -1546,11 +2059,12 @@
           "Watch for the red telegraph circle indicating her full-arena shockwave burst.",
           "Her Havoc laser barrage can be avoided by staying close underneath her model."
         ],
-        "dataSource": "In-game / Prydwen / 2026-10"
+        "dataSource": "In-game / Game8 / Prydwen / 2026-11"
       },
       {
         "id": "thundering-mephis",
         "name": "Thundering Mephis",
+        "imageUrl": "/images/wuwa/bosses/thundering-mephis.svg",
         "game": "wuwa",
         "endgameModes": [
           "tower-of-adversity"
@@ -1569,11 +2083,12 @@
           "Parry the second strike of his spinning dual-slash combo to stagger him instantly.",
           "When he summons shadow clones, maintain distance until he finishes the coordinated slam."
         ],
-        "dataSource": "In-game / Prydwen / 2026-10"
+        "dataSource": "In-game / Game8 / Prydwen / 2026-11"
       },
       {
         "id": "inferno-rider",
         "name": "Inferno Rider",
+        "imageUrl": "/images/wuwa/bosses/inferno-rider.svg",
         "game": "wuwa",
         "endgameModes": [
           "tower-of-adversity"
@@ -1592,11 +2107,12 @@
           "Dodge diagonally through his straight motorcycle charge to punish his recovery frames.",
           "In Phase 3, he dismounts and gains wider sword swing arcs that require precise parrying."
         ],
-        "dataSource": "In-game / Prydwen / 2026-10"
+        "dataSource": "In-game / Game8 / Prydwen / 2026-11"
       },
       {
         "id": "fallacy-of-no-return",
         "name": "Fallacy of No Return",
+        "imageUrl": "/images/wuwa/bosses/fallacy-of-no-return.svg",
         "game": "wuwa",
         "endgameModes": [
           "tower-of-adversity"
@@ -1613,7 +2129,7 @@
           "When the gravity field slows movement, use aerial dodge or grapple hook to reposition.",
           "Breaking the hovering boundary anchors cancels his ultimate dimensional explosion."
         ],
-        "dataSource": "In-game / Prydwen / 2026-10"
+        "dataSource": "In-game / Game8 / Prydwen / 2026-11"
       }
     ],
     "endgameModes": [
@@ -1720,7 +2236,7 @@
           "weeklyBossMaterial": "Monument Bell"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       },
       "jinhsi": {
@@ -1804,7 +2320,7 @@
           "weeklyBossMaterial": "Sentinel's Dagger"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       },
       "changli": {
@@ -1888,7 +2404,7 @@
           "weeklyBossMaterial": "Sentinel's Dagger"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       },
       "calcharo": {
@@ -1965,7 +2481,7 @@
           "weeklyBossMaterial": "Monument Bell"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       },
       "encore": {
@@ -2047,7 +2563,7 @@
           "weeklyBossMaterial": "Dreamless Feather"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       },
       "yinlin": {
@@ -2135,7 +2651,7 @@
           "weeklyBossMaterial": "Dreamless Feather"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       },
       "zhezhi": {
@@ -2222,7 +2738,7 @@
           "weeklyBossMaterial": "Monument Bell"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       },
       "verina": {
@@ -2302,7 +2818,7 @@
           "weeklyBossMaterial": "Monument Bell"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       },
       "shorekeeper": {
@@ -2379,7 +2895,7 @@
           "weeklyBossMaterial": "Sentinel's Dagger"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       },
       "mortefi": {
@@ -2455,7 +2971,7 @@
           "weeklyBossMaterial": "Monument Bell"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       },
       "sanhua": {
@@ -2532,7 +3048,7 @@
           "weeklyBossMaterial": "Monument Bell"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       },
       "baizhi": {
@@ -2608,7 +3124,7 @@
           "weeklyBossMaterial": "Monument Bell"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       },
       "rover-spectro": {
@@ -2685,7 +3201,7 @@
           "weeklyBossMaterial": "Dreamless Feather"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       },
       "rover-havoc": {
@@ -2764,7 +3280,7 @@
           "weeklyBossMaterial": "Dreamless Feather"
         },
         "evidenceTier": "community-consensus",
-        "dataSource": "Prydwen / WuWa Akademiya / 2026-10",
+        "dataSource": "Game8 / Prydwen / WuWa Akademiya / 2026-11",
         "lastUpdated": "2026-10-23"
       }
     }

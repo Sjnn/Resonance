@@ -4,11 +4,12 @@ import type { CharacterBuild } from '../../types'
  * Wuthering Waves - Validated Community Builds & Combat Rotations
  *
  * All recommendations are documented community consensus from leading analysis teams:
+ *  - Game8 (https://game8.co/games/Wuthering-Waves)
  *  - Prydwen.gg (https://www.prydwen.gg/wuthering-waves)
  *  - WuWa Akademiya (https://wuwa.akademiya.app)
  *
  * Evidence tier: 'community-consensus'
- * Last verified: 2026-10
+ * Last verified: 2026-11
  */
 
 export const wuwaBuilds: Record<string, CharacterBuild> = {
@@ -65,7 +66,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: 'Monument Bell',
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 
@@ -118,7 +119,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: "Sentinel's Dagger",
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 
@@ -171,7 +172,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: "Sentinel's Dagger",
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 
@@ -222,7 +223,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: 'Monument Bell',
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 
@@ -274,7 +275,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: 'Dreamless Feather',
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 
@@ -331,7 +332,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: 'Dreamless Feather',
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 
@@ -387,7 +388,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: 'Monument Bell',
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 
@@ -439,7 +440,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: 'Monument Bell',
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 
@@ -490,7 +491,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: "Sentinel's Dagger",
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 
@@ -540,7 +541,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: 'Monument Bell',
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 
@@ -591,7 +592,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: 'Monument Bell',
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 
@@ -643,7 +644,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: 'Monument Bell',
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 
@@ -694,7 +695,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: 'Dreamless Feather',
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 
@@ -747,7 +748,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       weeklyBossMaterial: 'Dreamless Feather',
     },
     evidenceTier: 'community-consensus',
-    dataSource: 'Prydwen / WuWa Akademiya / 2026-10',
+    dataSource: 'Game8 / Prydwen / WuWa Akademiya / 2026-11',
     lastUpdated: '2026-10-23',
   },
 }
