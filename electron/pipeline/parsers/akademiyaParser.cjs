@@ -112,8 +112,8 @@ function parseCharacters(html) {
         rarity: !isNaN(parsedRarity) && parsedRarity > 0 ? parsedRarity : undefined,
         element: elementText,
         weaponType: weaponText,
-        iconUrl: extractImageUrl({ icon: item.assets?.icon, iconUrl: item.iconUrl }, AKADEMIYA_ORIGIN),
-        imageUrl: extractImageUrl({ image: item.assets?.image, imageUrl: item.imageUrl }, AKADEMIYA_ORIGIN),
+        iconUrl: extractImageUrl({ ...item, icon: item.assets?.icon || item.icon }, AKADEMIYA_ORIGIN),
+        imageUrl: extractImageUrl({ ...item, image: item.assets?.image || item.image }, AKADEMIYA_ORIGIN),
       }
     })
 }
@@ -177,8 +177,8 @@ function parseBosses(html) {
       drops: Array.isArray(item.drops)
         ? item.drops.map((drop) => (typeof drop === 'string' ? drop : drop?.name)).filter(Boolean)
         : [],
-      imageUrl: extractImageUrl({ image: item.assets?.image, imageUrl: item.image }, AKADEMIYA_ORIGIN),
-      iconUrl: extractImageUrl({ icon: item.assets?.icon, iconUrl: item.icon }, AKADEMIYA_ORIGIN),
+      imageUrl: extractImageUrl({ ...item, image: item.assets?.image || item.image }, AKADEMIYA_ORIGIN),
+      iconUrl: extractImageUrl({ ...item, icon: item.assets?.icon || item.icon }, AKADEMIYA_ORIGIN),
     }))
 }
 

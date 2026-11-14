@@ -210,7 +210,7 @@ async function runSyncPipeline({
         Promise.all([
           fetcher.fetch('https://wuwa.akademiya.app/en/characters'),
           fetcher.fetch('https://wuwa.akademiya.app/en/weapons'),
-          fetcher.fetch('https://wuwa.akademiya.app/en/bosses'),
+          fetcher.fetch('https://wuwa.akademiya.app/enemies'),
         ]),
         Promise.all([
           fetcher.fetch('https://arabwuwa.com/data/characters.json'),
@@ -556,7 +556,7 @@ async function runSyncPipeline({
   const normAkademiyaBosses = normalizeBosses(
     akademiyaRawBosses,
     'WuWa Akademiya',
-    'https://wuwa.akademiya.app/en/bosses'
+    'https://wuwa.akademiya.app/enemies'
   )
   const normGame8Chars = normalizeCharacters(
     game8RawChars,

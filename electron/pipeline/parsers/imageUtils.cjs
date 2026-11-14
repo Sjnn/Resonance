@@ -17,26 +17,29 @@ function resolveImageUrl(value, baseUrl) {
 function extractImageUrl(record, baseUrl) {
   if (!record || typeof record !== 'object') return undefined
 
-  const candidates = [
-    record.imageUrl,
-    record.iconUrl,
-    record.image,
-    record.icon,
-    record.src,
-    record['data-src'],
-    record['data-original'],
-    record['data-lazy-src'],
-    record.srcset,
-    record.assets?.image,
-    record.assets?.icon,
-    record.images?.large,
-    record.images?.mid,
-    record.images?.small,
-  ]
+  const preferredKeys = /^(image|imageUrl|icon|iconUrl|avatar|portrait|img|src|data-src|data-original|data-lazy-src|srcset|small|mid|medium|large|thumbnail|thumb)$/i
+  const visited = new Set()
+  const values = []
 
-  for (const candidate of candidates) {
+  function collect(value, key = '') {
+    if (!value || visited.has(value)) return
+    if (typeof value === 'string') {
+      if (!key || preferredKeys.test(key)) values.push(value)
+      return
+    }
+    if (typeof value !== 'object') return
+    visited.add(value)
+    for (const [childKey, childValue] of Object.entries(value)) {
+      collect(childValue, childKey)
+    }
+  }
+
+  collect(record)
+  for (const candidate of values) {
     const resolved = resolveImageUrl(candidate, baseUrl)
-    if (resolved) return resolved
+    if (resolved && /\.(?:png|jpe?g|webp|gif|svg)(?:[?#].*)?$/i.test(new URL(resolved).pathname)) {
+      return resolved
+    }
   }
 
   return undefined
@@ -45,7 +48,7 @@ function extractImageUrl(record, baseUrl) {
 function extractHtmlImageUrls(html, baseUrl) {
   if (!html || typeof html !== 'string') return []
   const urls = []
-  const attributePattern = /(?:src|data-src|data-lazy-src|srcset)\s*=\s*["']([^"']+)["']/gi
+  const attributePattern = /(?:src|data-src|data-original|data-lazy-src|srcset)\s*=\s*["']([^"']+)["']/gi
   let match
   while ((match = attributePattern.exec(html))) {
     const resolved = resolveImageUrl(match[1], baseUrl)

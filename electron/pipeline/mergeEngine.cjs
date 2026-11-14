@@ -1,3 +1,25 @@
+const fs = require('fs')
+const path = require('path')
+
+function isUsableImageUrl(imageUrl) {
+  if (typeof imageUrl !== 'string' || !imageUrl.trim()) return false
+  if (/^(?:resonance-asset|https):\/\//i.test(imageUrl)) return true
+  if (!imageUrl.startsWith('/images/')) return false
+
+  const relativePath = imageUrl.slice(1)
+  const roots = [
+    path.join(process.cwd(), 'public'),
+    path.resolve(__dirname, '../../public'),
+    path.join(process.cwd(), 'dist'),
+  ]
+  return roots.some((root) => fs.existsSync(path.join(root, relativePath)))
+}
+
+function preserveImageUrl(existingUrl, incomingUrl) {
+  if (isUsableImageUrl(existingUrl)) return existingUrl
+  return isUsableImageUrl(incomingUrl) ? incomingUrl : existingUrl
+}
+
 /**
  * Merge Engine implementing explicit source priority and conflict logging.
  * Priority:
@@ -70,6 +92,7 @@ function mergeDatasets({
           timestamp,
         })
       }
+      existing.imageUrl = preserveImageUrl(existing.imageUrl, arabChar.imageUrl)
 
       if (existing.rarity && arabChar.rarity && existing.rarity !== arabChar.rarity) {
         conflicts.push({
@@ -105,7 +128,7 @@ function mergeDatasets({
           timestamp,
         })
       }
-      if (!existing.imageUrl && game8Char.imageUrl) existing.imageUrl = game8Char.imageUrl
+      existing.imageUrl = preserveImageUrl(existing.imageUrl, game8Char.imageUrl)
     }
   }
 
@@ -207,6 +230,7 @@ function mergeDatasets({
           timestamp,
         })
       }
+      existing.imageUrl = preserveImageUrl(existing.imageUrl, arabWeapon.imageUrl)
     }
   }
 
@@ -228,14 +252,19 @@ function mergeDatasets({
           timestamp,
         })
       }
-      if (!existing.imageUrl && game8Weapon.imageUrl) existing.imageUrl = game8Weapon.imageUrl
+      existing.imageUrl = preserveImageUrl(existing.imageUrl, game8Weapon.imageUrl)
     }
   }
 
   const bossMap = new Map()
   for (const boss of [...akademiyaBosses, ...game8Bosses]) {
     const existing = bossMap.get(boss.id)
-    bossMap.set(boss.id, existing ? { ...boss, ...existing, imageUrl: existing.imageUrl || boss.imageUrl } : { ...boss })
+    bossMap.set(
+      boss.id,
+      existing
+        ? { ...boss, ...existing, imageUrl: preserveImageUrl(existing.imageUrl, boss.imageUrl) }
+        : { ...boss }
+    )
   }
 
   const carryForward = (current, previous, seed) => {

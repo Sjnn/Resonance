@@ -1,5 +1,6 @@
 const { normalizeElement } = require('../normalizer.cjs')
 const { extractImageUrl } = require('./imageUtils.cjs')
+const cheerio = require('cheerio')
 
 const BOSS_ORIGIN = 'https://wuwa.akademiya.app'
 
@@ -41,6 +42,43 @@ function parseBosses(input) {
     }))
 }
 
+function parseBossesHtml(html, origin = BOSS_ORIGIN) {
+  if (typeof html !== 'string' || !html.trim()) return []
+  const $ = cheerio.load(html)
+  const records = []
+  $('tr, article, li').each((_index, element) => {
+    const image = $(element).find('img').first()
+    const name = String(
+      image.attr('alt') ||
+      image.attr('title') ||
+      $(element).find('a').first().text() ||
+      $(element).find('td, th').first().text() ||
+      ''
+    ).replace(/\s+/g, ' ').trim()
+    if (!name || /^(boss|name|image)$/i.test(name)) return
+
+    const text = $(element).text().replace(/\s+/g, ' ')
+    const imageUrl = extractImageUrl({
+      src: image.attr('src'),
+      'data-src': image.attr('data-src'),
+      'data-original': image.attr('data-original'),
+      srcset: image.attr('srcset'),
+    }, origin)
+    records.push({
+      rawId: $(element).attr('data-boss-id') || name,
+      name,
+      category: text.match(/\b(Weekly|Overlord|Nightmare)\b/i)?.[1],
+      type: text.match(/\b(Weekly|Overlord|Nightmare)\b/i)?.[1],
+      imageUrl,
+      drops: [],
+    })
+  })
+  return records.filter((record, index, list) =>
+    list.findIndex((candidate) => candidate.name.toLowerCase() === record.name.toLowerCase()) === index
+  )
+}
+
 module.exports = {
   parseBosses,
+  parseBossesHtml,
 }

@@ -1,5 +1,6 @@
 const { extractImageUrl, extractHtmlImageUrls } = require('./imageUtils.cjs')
 const { normalizeElement, normalizeWeaponType } = require('../normalizer.cjs')
+const cheerio = require('cheerio')
 
 const GAME8_ORIGIN = 'https://game8.co'
 const ELEMENTS = ['Aero', 'Glacio', 'Electro', 'Fusion', 'Havoc', 'Spectro']
@@ -58,6 +59,21 @@ function parseCards(html, kind) {
   while ((match = cardPattern.exec(html))) {
     const record = parseRecord(match[0], kind)
     if (record) records.push(record)
+  }
+
+  if (records.length === 0) {
+    const $ = cheerio.load(html)
+    $('tr, article, li').each((_index, element) => {
+      const fragment = $.html(element)
+      const image = $(element).find('img').first()
+      const fallbackName =
+        image.attr('alt') ||
+        image.attr('title') ||
+        $(element).find('a').first().text() ||
+        $(element).find('td, th').first().text()
+      const record = parseRecord(fragment, kind, textContent(fallbackName))
+      if (record && record.imageUrl) records.push(record)
+    })
   }
 
   const seen = new Set()

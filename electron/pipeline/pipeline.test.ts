@@ -34,6 +34,7 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
     const characters = akademiyaParser.parseCharacters(html)
 
     expect(characters.length).toBe(3)
+    expect(characters.every((character: any) => character.imageUrl?.startsWith('https://'))).toBe(true)
     const jiyan = characters.find((c: any) => c.name === 'Jiyan')
     expect(jiyan).toBeDefined()
     expect(jiyan.rawId).toBe(1404)
@@ -66,6 +67,7 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
     const charJson = fs.readFileSync(path.join(fixturesDir, 'arabwuwa-characters-sample.json'), 'utf8')
     const chars = arabwuwaParser.parseCharacters(charJson)
     expect(chars.length).toBe(2)
+    expect(chars.every((character: any) => character.imageUrl?.startsWith('https://'))).toBe(true)
     expect(chars[0].name).toBe('Jiyan')
     expect(chars[0].element).toBe('Aero')
     expect(chars[0].weaponType).toBe('Broadblade')
@@ -75,6 +77,24 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
     expect(weapons.length).toBe(2)
     expect(weapons[0].name).toBe('Verdant Summit')
     expect(weapons[0].weaponType).toBe('Broadblade')
+  })
+
+  it('parses Game8 table rows and boss HTML fixtures without data attributes', () => {
+    const html = `
+      <table>
+        <tr><th>Name</th><th>Image</th></tr>
+        <tr><td><a href="/games/Wuthering-Waves/characters/jiyan">Jiyan</a></td><td><img data-src="/images/jiyan.webp" alt="Jiyan"></td></tr>
+        <tr><td><a href="/games/Wuthering-Waves/bosses/dreamless">Dreamless</a> Overlord</td><td><img src="/images/dreamless.webp" alt="Dreamless"></td></tr>
+      </table>
+    `
+    expect(game8Parser.parseCharacters(html)).toMatchObject([
+      { name: 'Jiyan', imageUrl: 'https://game8.co/images/jiyan.webp' },
+      { name: 'Dreamless', imageUrl: 'https://game8.co/images/dreamless.webp' },
+    ])
+    expect(bossParser.parseBossesHtml(html)).toMatchObject([
+      { name: 'Jiyan', imageUrl: 'https://wuwa.akademiya.app/images/jiyan.webp' },
+      { name: 'Dreamless', imageUrl: 'https://wuwa.akademiya.app/images/dreamless.webp' },
+    ])
   })
 
   it('parses boss categories, elements, drops, and images from JSON fixtures', () => {
@@ -324,6 +344,20 @@ describe('Data Pipeline — Merge Engine & Conflicts', () => {
     })
 
     expect(result.bosses).toEqual([{ id: 'dreamless', name: 'Dreamless' }])
+  })
+
+  it('preserves a valid bundled portrait when incoming sources have no usable image', () => {
+    const result = mergeDatasets({
+      akademiyaCharacters: [{
+        id: 'yinlin',
+        name: 'Yinlin',
+        imageUrl: '/images/wuwa/characters/yinlin.svg',
+      }],
+      arabwuwaCharacters: [{ id: 'yinlin', name: 'Yinlin', imageUrl: '' }],
+      game8Characters: [{ id: 'yinlin', name: 'Yinlin', imageUrl: 'not-an-image' }],
+    })
+
+    expect(result.characters[0].imageUrl).toBe('/images/wuwa/characters/yinlin.svg')
   })
 
   it('uses Game8 portraits when a primary record has no usable image', () => {

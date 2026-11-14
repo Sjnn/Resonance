@@ -98,7 +98,7 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
         return {
           id: existing.id || slug,
           name: existing.name || c.name,
-          imageUrl: c.imageUrl || c.iconUrl || existing.imageUrl || `/images/wuwa/characters/${existing.id || slug}.svg`,
+          imageUrl: existing.imageUrl || c.imageUrl || c.iconUrl || `/images/wuwa/characters/${existing.id || slug}.svg`,
           game: 'wuwa',
           element,
           weaponType,

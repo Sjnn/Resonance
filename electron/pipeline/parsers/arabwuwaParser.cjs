@@ -3,14 +3,27 @@ const { extractImageUrl } = require('./imageUtils.cjs')
 
 const ARABWUWA_ORIGIN = 'https://arabwuwa.com'
 
+function asList(input, key) {
+  const parsed = typeof input === 'string' ? JSON.parse(input) : input
+  if (Array.isArray(parsed)) return parsed
+  if (Array.isArray(parsed?.[key])) return parsed[key]
+  if (Array.isArray(parsed?.data?.[key])) return parsed.data[key]
+  if (Array.isArray(parsed?.results)) return parsed.results
+  return []
+}
+
 /**
  * Parses characters from ArabWuWa JSON array.
  * @param {any[]|string} input
  * @returns {Array<{ slug: string, name: string, rarity?: number, element?: string, weaponType?: string, imageUrl?: string, beneficialSubstats: string[] }>}
  */
 function parseCharacters(input) {
-  const list = typeof input === 'string' ? JSON.parse(input) : input
-  if (!Array.isArray(list)) return []
+  let list
+  try {
+    list = asList(input, 'characters')
+  } catch {
+    return []
+  }
 
   return list
     .filter((item) => item && !item.__meta && item.id && item.name)
@@ -34,8 +47,12 @@ function parseCharacters(input) {
  * @returns {Array<{ slug: string, name: string, rarity?: number, weaponType?: string, buffs: string[], stats: Record<string, any> }>}
  */
 function parseWeapons(input) {
-  const list = typeof input === 'string' ? JSON.parse(input) : input
-  if (!Array.isArray(list)) return []
+  let list
+  try {
+    list = asList(input, 'weapons')
+  } catch {
+    return []
+  }
 
   return list
     .filter((item) => item && item.id && item.name)
