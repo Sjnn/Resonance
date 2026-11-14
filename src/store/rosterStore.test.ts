@@ -58,4 +58,73 @@ describe('Roster Store & State Persistence', () => {
     useRosterStore.getState().setEquippedWeapon('wuwa', 'jiyan', undefined)
     expect(useRosterStore.getState().getEquippedWeapon('wuwa', 'jiyan')).toBeUndefined()
   })
+
+  it('safely handles setSequences on unowned characters without creating malformed entries (B-18)', () => {
+    const stateBefore = useRosterStore.getState()
+    expect(stateBefore.isOwned('wuwa', 'unowned_hero')).toBe(false)
+
+    // Should return unchanged state and NOT create an entry with undefined fields
+    useRosterStore.getState().setSequences('wuwa', 'unowned_hero', 3)
+    expect(useRosterStore.getState().isOwned('wuwa', 'unowned_hero')).toBe(false)
+    expect(useRosterStore.getState().owned.wuwa['unowned_hero']).toBeUndefined()
+  })
+
+  it('clamps sequence values strictly between 0 and 6 (B-18)', () => {
+    useRosterStore.getState().setOwned('wuwa', 'jiyan', 0)
+
+    useRosterStore.getState().setSequences('wuwa', 'jiyan', 10)
+    expect(useRosterStore.getState().owned.wuwa['jiyan'].sequences).toBe(6)
+
+    useRosterStore.getState().setSequences('wuwa', 'jiyan', -5)
+    expect(useRosterStore.getState().owned.wuwa['jiyan'].sequences).toBe(0)
+  })
+
+  it('preserves equipped weapon and sequence level on repeated setOwned calls (B-19)', () => {
+    // Initial ownership with sequences and weapon
+    useRosterStore.getState().setOwned('wuwa', 'jiyan', 2, 'verdant-summit')
+    expect(useRosterStore.getState().owned.wuwa['jiyan'].sequences).toBe(2)
+    expect(useRosterStore.getState().owned.wuwa['jiyan'].weaponId).toBe('verdant-summit')
+
+    // Calling setOwned without sequences/weaponId must NOT reset them
+    useRosterStore.getState().setOwned('wuwa', 'jiyan')
+    expect(useRosterStore.getState().owned.wuwa['jiyan'].sequences).toBe(2)
+    expect(useRosterStore.getState().owned.wuwa['jiyan'].weaponId).toBe('verdant-summit')
+
+    // Calling setOwned with new sequence updates sequence but preserves weapon
+    useRosterStore.getState().setOwned('wuwa', 'jiyan', 3)
+    expect(useRosterStore.getState().owned.wuwa['jiyan'].sequences).toBe(3)
+    expect(useRosterStore.getState().owned.wuwa['jiyan'].weaponId).toBe('verdant-summit')
+  })
+
+  it('migrates v0 unversioned state to v1 preserving all existing IDs and structures (B-21)', () => {
+    const v0LegacyState = {
+      activeGame: 'wuwa',
+      owned: {
+        wuwa: {
+          jiyan: { characterId: 'jiyan', sequences: 2, planningOnly: false, weaponId: 'verdant-summit' },
+          'xiangli-yao': { characterId: 'xiangli-yao', sequences: 0, planningOnly: true },
+        },
+      },
+    }
+
+    const persistOptions = (useRosterStore as any).persist?.getOptions?.()
+    expect(persistOptions).toBeDefined()
+    expect(persistOptions.version).toBe(1)
+
+    // Execute migrate function
+    const migrated = persistOptions.migrate(v0LegacyState, 0)
+    expect(migrated).toBeDefined()
+    expect(migrated.owned.wuwa['jiyan'].characterId).toBe('jiyan')
+    expect(migrated.owned.wuwa['jiyan'].sequences).toBe(2)
+    expect(migrated.owned.wuwa['jiyan'].weaponId).toBe('verdant-summit')
+    expect(migrated.owned.wuwa['xiangli-yao'].characterId).toBe('xiangli-yao')
+    expect(migrated.owned.zzz).toEqual({})
+    expect(migrated.owned.endfield).toEqual({})
+    expect(migrated.owned.nte).toEqual({})
+
+    // Execute merge function
+    const merged = persistOptions.merge(migrated, useRosterStore.getState())
+    expect(merged.owned.wuwa['jiyan'].characterId).toBe('jiyan')
+    expect(merged.activeGame).toBe('wuwa')
+  })
 })

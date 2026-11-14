@@ -5,12 +5,12 @@ Under project policy, no test is reported as passing unless it executes and pass
 
 ## Test Summary
 - **Total Test Suites:** 19
-- **Total Executed Tests:** 86
-- **Total Passed:** 86 (100%)
+- **Total Executed Tests:** 93
+- **Total Passed:** 93 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
 - **ESLint Errors:** 0 (`eslint src/ electron/` clean, 0 errors, 0 warnings)
-- **Production Build:** Success (`npm run build` -> dist/ in ~650ms)
+- **Production Build:** Success (`npm run build` -> dist/ in ~800ms)
 - **Packaged Electron Installer:** Verified configured (`release/Resonance Setup 1.0.0.exe`)
 
 ---
@@ -40,9 +40,12 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] `storage-corruption-recovery`: Detects malformed/corrupt JSON, quarantines file to `roster.corrupt.<timestamp>.json`, restores cleanly from `.bak` copy (`rosterStorage.test.ts`)
 - [x] `storage-unrecoverable-corruption`: Gracefully reports corrupt file when no backup exists without crashing (`rosterStorage.test.ts`)
 - [x] `storage-data-status`: Reports verified offline dataset entity metrics computed dynamically (30 characters, 123 weapons, 9 echo sets, 5 bosses) (`rosterStorage.test.ts`)
+- [x] `storage-backup-protection`: Protects existing backup file from being overwritten when active file is corrupt (B-08) (`rosterStorage.test.ts`)
 - [x] `adapter-browser-mode`: Transparently uses `localStorage` when `window.api` is undefined (`rosterStorageAdapter.test.ts`)
 - [x] `adapter-electron-ipc`: Bridges store mutations to `window.api.loadRoster` and `saveRoster` when in Electron shell (`rosterStorageAdapter.test.ts`)
 - [x] `adapter-error-resilience`: Gracefully handles IPC disconnection without breaking state (`rosterStorageAdapter.test.ts`)
+- [x] `adapter-corruption-rejection`: Rejects with error on `{ success: false }` load without silently wiping user roster (B-20) (`rosterStorageAdapter.test.ts`)
+- [x] `adapter-save-failure-throw`: Throws on `{ success: false }` save error preventing silent save failures (B-20) (`rosterStorageAdapter.test.ts`)
 
 ## 4. Seed Snapshot Offline Tests (`scripts/exportSeed.test.ts`)
 - [x] `seed-export`: Exports and verifies offline seed snapshot with exact counts (30 characters, 123 weapons, 9 echo sets, 5 bosses) (`exportSeed.test.ts`)
@@ -52,6 +55,11 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] `per-game-isolation`: WuWa roster state does not bleed into other game profiles (`rosterStore.test.ts`)
 - [x] `sequence-tracking`: Supports sequence / constellation level tracking (S0-S6) (`rosterStore.test.ts`)
 - [x] `active-game-switch`: Switching active game updates state and view (`rosterStore.test.ts`)
+- [x] `weapon-equipment`: Assigns, updates, and removes equipped weapon on owned character (`rosterStore.test.ts`)
+- [x] `sequence-unowned-safety`: Calling `setSequences` on unowned characters returns unchanged state without creating malformed entries (B-18) (`rosterStore.test.ts`)
+- [x] `sequence-clamping`: Strictly clamps sequences between 0 and 6 (B-18) (`rosterStore.test.ts`)
+- [x] `weapon-sequence-preservation`: Repeated `setOwned` calls preserve equipped weapon and sequences (B-19) (`rosterStore.test.ts`)
+- [x] `schema-migration-v0-to-v1`: Migrates legacy unversioned state to version 1 while preserving all existing character IDs and deep-merging empty game defaults (B-21) (`rosterStore.test.ts`)
 
 ## 6. Engine & Optimizer Tests (`src/engine/optimizer.test.ts`, `src/engine/adapters/wuwa/synergy.test.ts`, `src/engine/adapters/wuwa/builds.test.ts`)
 - [x] `team-generation`: Given owned WuWa characters, generates team of 3 (`synergy.test.ts`)

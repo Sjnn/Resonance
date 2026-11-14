@@ -1,5 +1,6 @@
 const fs = require('fs')
 const path = require('path')
+const { writeJsonAtomic, rotateValidBackup } = require('../atomicFs.cjs')
 
 /**
  * Saves raw payload to isolated cache file for a specific source.
@@ -9,11 +10,8 @@ const path = require('path')
  */
 function saveSourceCache(userDataPath, sourceKey, data) {
   const sourcesDir = path.join(userDataPath, 'sources')
-  if (!fs.existsSync(sourcesDir)) {
-    fs.mkdirSync(sourcesDir, { recursive: true })
-  }
   const filePath = path.join(sourcesDir, `${sourceKey}-raw.json`)
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8')
+  writeJsonAtomic(filePath, data)
 }
 
 /**
@@ -44,33 +42,14 @@ function saveUnifiedDataset(userDataPath, dataset) {
       return { success: false, error: 'Dataset payload must be a non-null object' }
     }
 
-    if (!fs.existsSync(userDataPath)) {
-      fs.mkdirSync(userDataPath, { recursive: true })
-    }
-
     const activePath = path.join(userDataPath, 'dataset.json')
     const backupPath = path.join(userDataPath, 'dataset.bak.json')
-    const tempPath = path.join(userDataPath, 'dataset.tmp.json')
 
-    // 1. If active dataset exists, rotate to backup first
-    if (fs.existsSync(activePath)) {
-      try {
-        fs.copyFileSync(activePath, backupPath)
-      } catch (backupErr) {
-        console.warn('[Resonance Storage] Warning: Could not create dataset backup:', backupErr.message)
-      }
-    }
+    // 1. If active dataset exists and is valid JSON, rotate to backup
+    rotateValidBackup(activePath, backupPath)
 
-    // 2. Write new dataset to temp file
-    fs.writeFileSync(tempPath, JSON.stringify(dataset, null, 2), 'utf8')
-
-    // 3. Atomic swap
-    fs.copyFileSync(tempPath, activePath)
-    try {
-      fs.unlinkSync(tempPath)
-    } catch {
-      // Ignore temp file cleanup error
-    }
+    // 2. Atomic write
+    writeJsonAtomic(activePath, dataset)
 
     return { success: true }
   } catch (err) {
@@ -127,7 +106,7 @@ function loadUnifiedDataset(userDataPath, seedFallback = null) {
 function saveConflicts(userDataPath, conflicts) {
   if (!Array.isArray(conflicts)) return
   const conflictsPath = path.join(userDataPath, 'conflicts.json')
-  fs.writeFileSync(conflictsPath, JSON.stringify(conflicts, null, 2), 'utf8')
+  writeJsonAtomic(conflictsPath, conflicts)
 }
 
 module.exports = {

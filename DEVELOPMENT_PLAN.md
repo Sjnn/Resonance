@@ -69,11 +69,11 @@
 - [x] **Phase 1: Make the suite green & honest (P0/P1)** ✅ Done
   - [x] Fix B-01: Compute character counts dynamically from seed/dataset in `electron/dataService.cjs`, `electron/rosterStorage.cjs` and `main.cjs` ✅ Done
   - [x] Fix B-02 & B-03: Add `CHARACTERS_WITHOUT_BUILD` allowlist for missing characters in `builds.test.ts` and create `hasBuild()` helper in `builds.ts` and `index.ts` ✅ Done
-- [ ] **Phase 2: Data Safety & Security (P0)** 📝 To Do
-  - [ ] Fix B-18 & B-19: Fix `setSequences` in `rosterStore.ts` (clamp 0-6, prevent unowned malformations). Prevent `setOwned` from resetting weapons 📝 To Do
-  - [ ] Fix B-20 & B-21: Handle `{success: false}` in `rosterStorageAdapter.ts`. Add `version: 1` to persistence and migration test 📝 To Do
-  - [ ] Fix B-08: Implement atomic writes (`writeJsonAtomic`) in `rosterStorage.cjs` and `atomicStorage.cjs` with verified backup rotation 📝 To Do
-  - [ ] Fix B-16 & B-17: Harden IPC in `main.cjs` (schema validation, size limits, restrict URLs, add `isSyncing` mutex) 📝 To Do
+- [x] **Phase 2: Data Safety & Security (P0)** ✅ Done
+  - [x] Fix B-18 & B-19: Fix `setSequences` in `rosterStore.ts` (clamp 0-6, prevent unowned malformations). Prevent `setOwned` from resetting weapons ✅ Done
+  - [x] Fix B-20 & B-21: Handle `{success: false}` in `rosterStorageAdapter.ts`. Add `version: 1` to persistence and migration test ✅ Done
+  - [x] Fix B-08: Implement atomic writes (`writeJsonAtomic`) in `rosterStorage.cjs` and `atomicStorage.cjs` with verified backup rotation ✅ Done
+  - [x] Fix B-16 & B-17: Harden IPC in `main.cjs` (schema validation, size limits, restrict URLs, add `isSyncing` mutex, single instance lock) ✅ Done
 - [ ] **Phase 3: Pipeline Correctness (P0/P1)** 📝 To Do
   - [ ] Fix B-04: Fix `toSlug()` hyphens; build alias map from matching `wuwa-ids` names 📝 To Do
   - [ ] Fix B-05 to B-07, B-09 to B-14: Normalize `loadUnifiedDataset()`, carry forward old data, fix path resolution, report weapon status, eliminate invented data defaults 📝 To Do

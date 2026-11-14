@@ -119,4 +119,25 @@ describe('Electron Roster Storage & Corrupt-File Recovery', () => {
     expect(status.entities.echoes).toBe(9)
     expect(status.entities.bosses).toBe(5)
   })
+
+  it('protects valid backup from being overwritten when active file is corrupt (B-08)', () => {
+    const validData = { activeGame: 'wuwa', owned: { wuwa: { jiyan: { characterId: 'jiyan', sequences: 0 } } } }
+
+    // 1. Establish valid backup
+    saveRosterFile(tempDir, validData)
+    saveRosterFile(tempDir, validData)
+    expect(fs.existsSync(getBackupPath(tempDir))).toBe(true)
+
+    // 2. Corrupt active file
+    fs.writeFileSync(getRosterPath(tempDir), '{invalid_corrupt_json', 'utf8')
+
+    // 3. Save new data -> should write new active data but NOT rotate corrupt active file to backup
+    const newData = { activeGame: 'wuwa', owned: { wuwa: { jinhsi: { characterId: 'jinhsi', sequences: 1 } } } }
+    const res = saveRosterFile(tempDir, newData)
+    expect(res.success).toBe(true)
+
+    // 4. Verify backup still contains valid JSON from step 1
+    const backupContent = JSON.parse(fs.readFileSync(getBackupPath(tempDir), 'utf8'))
+    expect(backupContent).toEqual(validData)
+  })
 })

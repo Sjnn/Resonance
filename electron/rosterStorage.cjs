@@ -1,5 +1,6 @@
 const fs = require('fs')
 const path = require('path')
+const { writeJsonAtomic, rotateValidBackup } = require('./atomicFs.cjs')
 
 /**
  * Returns the path to the main roster JSON file.
@@ -36,38 +37,18 @@ function getTempPath(userDataPath) {
  */
 function saveRosterFile(userDataPath, data) {
   try {
-    if (!data || typeof data !== 'object') {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
       return { success: false, error: 'Invalid roster data: payload must be an object' }
-    }
-
-    if (!fs.existsSync(userDataPath)) {
-      fs.mkdirSync(userDataPath, { recursive: true })
     }
 
     const rosterPath = getRosterPath(userDataPath)
     const backupPath = getBackupPath(userDataPath)
-    const tempPath = getTempPath(userDataPath)
 
-    // Preserve existing valid file as backup before overwriting
-    if (fs.existsSync(rosterPath)) {
-      try {
-        fs.copyFileSync(rosterPath, backupPath)
-      } catch (backupErr) {
-        console.warn('[Resonance Storage] Warning: Could not create roster backup:', backupErr.message)
-      }
-    }
+    // Preserve existing valid file as backup only if it parses as valid JSON
+    rotateValidBackup(rosterPath, backupPath)
 
-    // Write to temporary file first
-    const serialized = JSON.stringify(data, null, 2)
-    fs.writeFileSync(tempPath, serialized, 'utf8')
-
-    // Atomic replace
-    fs.copyFileSync(tempPath, rosterPath)
-    try {
-      fs.unlinkSync(tempPath)
-    } catch {
-      // Ignore cleanup error of temp file
-    }
+    // Atomic write
+    writeJsonAtomic(rosterPath, data)
 
     return { success: true }
   } catch (err) {

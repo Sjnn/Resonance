@@ -44,16 +44,31 @@ export const useRosterStore = create<RosterState>()(
 
       setActiveGame: (game) => set({ activeGame: game }),
 
-      setOwned: (game, characterId, sequences = 0, weaponId) =>
-        set((state) => ({
-          owned: {
-            ...state.owned,
-            [game]: {
-              ...state.owned[game],
-              [characterId]: { characterId, sequences, planningOnly: false, weaponId },
+      setOwned: (game, characterId, sequences, weaponId) =>
+        set((state) => {
+          const existing = state.owned[game]?.[characterId]
+          const finalSequences =
+            typeof sequences === 'number'
+              ? Math.max(0, Math.min(6, Math.floor(sequences)))
+              : (existing?.sequences ?? 0)
+          const finalWeaponId =
+            weaponId !== undefined ? (weaponId || undefined) : existing?.weaponId
+
+          return {
+            owned: {
+              ...state.owned,
+              [game]: {
+                ...state.owned[game],
+                [characterId]: {
+                  characterId,
+                  sequences: finalSequences,
+                  planningOnly: false,
+                  weaponId: finalWeaponId,
+                },
+              },
             },
-          },
-        })),
+          }
+        }),
 
       setUnowned: (game, characterId) =>
         set((state) => {
@@ -69,18 +84,23 @@ export const useRosterStore = create<RosterState>()(
       },
 
       setSequences: (game, characterId, sequences) =>
-        set((state) => ({
-          owned: {
-            ...state.owned,
-            [game]: {
-              ...state.owned[game],
-              [characterId]: {
-                ...state.owned[game][characterId],
-                sequences,
+        set((state) => {
+          const entry = state.owned[game]?.[characterId]
+          if (!entry) return state
+          const clamped = Math.max(0, Math.min(6, Math.floor(sequences)))
+          return {
+            owned: {
+              ...state.owned,
+              [game]: {
+                ...state.owned[game],
+                [characterId]: {
+                  ...entry,
+                  sequences: clamped,
+                },
               },
             },
-          },
-        })),
+          }
+        }),
 
       setEquippedWeapon: (game, characterId, weaponId) =>
         set((state) => {
@@ -113,9 +133,87 @@ export const useRosterStore = create<RosterState>()(
     }),
     {
       name: 'resonance-roster',
+      version: 1,
       storage: createJSONStorage(() => rosterStorageAdapter),
       // Only persist owned data and activeGame
       partialize: (state) => ({ owned: state.owned, activeGame: state.activeGame }),
+      migrate: (persistedState: unknown, version: number) => {
+        if (version === 0 || !version) {
+          const state = (persistedState as Partial<RosterState>) || {}
+          const migratedOwned = emptyGameRoster()
+          const rawOwned = state.owned as Record<string, Record<string, Record<string, unknown>>> | undefined
+
+          if (rawOwned && typeof rawOwned === 'object' && !Array.isArray(rawOwned)) {
+            for (const gameKey of ['wuwa', 'zzz', 'endfield', 'nte'] as const) {
+              const gameData = rawOwned[gameKey]
+              if (gameData && typeof gameData === 'object' && !Array.isArray(gameData)) {
+                for (const [charId, rawEntry] of Object.entries(gameData)) {
+                  if (rawEntry && typeof rawEntry === 'object' && !Array.isArray(rawEntry)) {
+                    const entry = rawEntry as Record<string, unknown>
+                    migratedOwned[gameKey][charId] = {
+                      characterId: typeof entry.characterId === 'string' ? entry.characterId : charId,
+                      sequences:
+                        typeof entry.sequences === 'number'
+                          ? Math.max(0, Math.min(6, Math.floor(entry.sequences)))
+                          : 0,
+                      planningOnly: Boolean(entry.planningOnly),
+                      weaponId: typeof entry.weaponId === 'string' ? entry.weaponId : undefined,
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          return {
+            ...state,
+            owned: migratedOwned,
+            activeGame:
+              state.activeGame && ['wuwa', 'zzz', 'endfield', 'nte'].includes(state.activeGame)
+                ? state.activeGame
+                : 'wuwa',
+          }
+        }
+        return persistedState as RosterState
+      },
+      merge: (persistedState: unknown, currentState: RosterState) => {
+        const persisted = (persistedState as Partial<RosterState>) || {}
+        const mergedOwned = emptyGameRoster()
+
+        const rawOwned = persisted.owned as Record<string, Record<string, Record<string, unknown>>> | undefined
+        if (rawOwned && typeof rawOwned === 'object' && !Array.isArray(rawOwned)) {
+          for (const gameKey of ['wuwa', 'zzz', 'endfield', 'nte'] as const) {
+            const gameData = rawOwned[gameKey]
+            if (gameData && typeof gameData === 'object' && !Array.isArray(gameData)) {
+              for (const [charId, rawEntry] of Object.entries(gameData)) {
+                if (rawEntry && typeof rawEntry === 'object' && !Array.isArray(rawEntry)) {
+                  const entry = rawEntry as Record<string, unknown>
+                  mergedOwned[gameKey][charId] = {
+                    characterId: typeof entry.characterId === 'string' ? entry.characterId : charId,
+                    sequences:
+                      typeof entry.sequences === 'number'
+                        ? Math.max(0, Math.min(6, Math.floor(entry.sequences)))
+                        : 0,
+                    planningOnly: Boolean(entry.planningOnly),
+                    weaponId: typeof entry.weaponId === 'string' ? entry.weaponId : undefined,
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        const validActiveGame =
+          persisted.activeGame && ['wuwa', 'zzz', 'endfield', 'nte'].includes(persisted.activeGame)
+            ? persisted.activeGame
+            : currentState.activeGame
+
+        return {
+          ...currentState,
+          owned: mergedOwned,
+          activeGame: validActiveGame,
+        }
+      },
     }
   )
 )

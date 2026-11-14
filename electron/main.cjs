@@ -8,7 +8,15 @@ const { getDataStatus } = require('./dataService.cjs')
 const { runSyncPipeline } = require('./pipeline/pipeline.cjs')
 const seedSnapshot = require('./seed-snapshot.json')
 
+// Enforce single application instance lock
+const gotTheLock = app.requestSingleInstanceLock()
+if (!gotTheLock) {
+  app.quit()
+  process.exit(0)
+}
+
 let mainWindow = null
+let isSyncing = false
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -26,19 +34,35 @@ function createWindow() {
     },
   })
 
-  // Prevent navigation outside application scope; open external links in system browser
+  const distDir = path.resolve(__dirname, '../dist')
+
+  // Prevent navigation outside application scope; open verified external links in system browser
   mainWindow.webContents.on('will-navigate', (event, url) => {
-    const isDevUrl = url.startsWith('http://localhost:5173') || url.startsWith('http://127.0.0.1:5173')
-    const isFileUrl = url.startsWith('file://')
-    if (!isDevUrl && !isFileUrl) {
-      event.preventDefault()
-      shell.openExternal(url).catch((err) => console.error('Failed to open external url:', err))
+    try {
+      const parsedUrl = new URL(url)
+      const isDevOrigin =
+        parsedUrl.origin === 'http://localhost:5173' || parsedUrl.origin === 'http://127.0.0.1:5173'
+      if (isDevOrigin) return
+
+      if (parsedUrl.protocol === 'file:') {
+        const filePath = path.resolve(decodeURIComponent(parsedUrl.pathname).replace(/^\/([a-zA-Z]:)/, '$1'))
+        if (filePath.startsWith(distDir)) return
+      }
+    } catch {
+      // Invalid URL - deny navigation
     }
+
+    event.preventDefault()
   })
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith('http:') || url.startsWith('https:')) {
-      shell.openExternal(url).catch((err) => console.error('Failed to open external link:', err))
+    try {
+      const parsedUrl = new URL(url)
+      if (parsedUrl.protocol === 'https:') {
+        shell.openExternal(url).catch((err) => console.error('Failed to open external link:', err))
+      }
+    } catch (err) {
+      console.error('Invalid URL passed to setWindowOpenHandler:', err)
     }
     return { action: 'deny' }
   })
@@ -60,6 +84,14 @@ function createWindow() {
   })
 }
 
+// Second instance focus
+app.on('second-instance', () => {
+  if (mainWindow) {
+    if (mainWindow.isMinimized()) mainWindow.restore()
+    mainWindow.focus()
+  }
+})
+
 // IPC Handlers
 ipcMain.handle('roster:load', async () => {
   const userData = app.getPath('userData')
@@ -67,6 +99,27 @@ ipcMain.handle('roster:load', async () => {
 })
 
 ipcMain.handle('roster:save', async (_event, data) => {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    return { success: false, error: 'Invalid payload: roster data must be a plain object' }
+  }
+
+  let serialized
+  try {
+    serialized = JSON.stringify(data)
+  } catch {
+    return { success: false, error: 'Invalid payload: data could not be serialized to JSON' }
+  }
+
+  // Cap payload size at 1 MB
+  if (serialized.length > 1_000_000) {
+    return { success: false, error: 'Payload too large: exceeds maximum permitted size of 1MB' }
+  }
+
+  // Basic schema validation
+  if (data.owned !== undefined && (typeof data.owned !== 'object' || Array.isArray(data.owned))) {
+    return { success: false, error: 'Invalid payload: owned property must be an object' }
+  }
+
   const userData = app.getPath('userData')
   return saveRosterFile(userData, data)
 })
@@ -77,12 +130,21 @@ ipcMain.handle('data:status', async () => {
 })
 
 ipcMain.handle('data:sync', async () => {
-  const userData = app.getPath('userData')
-  return runSyncPipeline({
-    userDataPath: userData,
-    seedSnapshot,
-    offlineOnly: false,
-  })
+  if (isSyncing) {
+    return { success: false, error: 'Sync pipeline is already in progress' }
+  }
+
+  isSyncing = true
+  try {
+    const userData = app.getPath('userData')
+    return await runSyncPipeline({
+      userDataPath: userData,
+      seedSnapshot,
+      offlineOnly: false,
+    })
+  } finally {
+    isSyncing = false
+  }
 })
 
 app.whenReady().then(() => {

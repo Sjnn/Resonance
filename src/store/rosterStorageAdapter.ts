@@ -11,20 +11,29 @@ export const rosterStorageAdapter: StateStorage = {
   getItem: async (name: string): Promise<string | null> => {
     // 1. Electron IPC Environment
     if (typeof window !== 'undefined' && window.api?.loadRoster) {
+      let result
       try {
-        const result = await window.api.loadRoster()
-        if (result.success && result.data) {
-          if (result.recoveredFromBackup) {
-            console.warn('[Resonance] Roster recovered from backup copy:', result.error)
-          }
-          // Zustand expects a wrapped structure: { state, version }
-          return JSON.stringify({ state: result.data, version: 0 })
-        }
-        return null
+        result = await window.api.loadRoster()
       } catch (err) {
         console.error('[Resonance] Failed to load roster via Electron IPC:', err)
         return null
       }
+
+      if (result.success) {
+        if (result.data) {
+          if (result.recoveredFromBackup) {
+            console.warn('[Resonance] Roster recovered from backup copy:', result.error)
+          }
+          const version = typeof result.data.version === 'number' ? result.data.version : 0
+          const state = result.data.state ?? result.data
+          return JSON.stringify({ state, version })
+        }
+        return null
+      }
+
+      // Roster file was corrupted and could not be recovered
+      console.error('[Resonance] Failed to load roster via Electron IPC:', result.error)
+      throw new Error(result.error || 'Failed to load roster from disk')
     }
 
     // 2. Browser LocalStorage Environment
@@ -46,11 +55,15 @@ export const rosterStorageAdapter: StateStorage = {
       try {
         const parsed = JSON.parse(value)
         const stateToPersist = parsed?.state ?? parsed
-        await window.api.saveRoster(stateToPersist)
+        const result = await window.api.saveRoster(stateToPersist)
+        if (result && !result.success) {
+          console.error('[Resonance] Failed to save roster via Electron IPC:', result.error)
+          throw new Error(result.error || 'Failed to save roster')
+        }
         return
       } catch (err) {
         console.error('[Resonance] Failed to save roster via Electron IPC:', err)
-        return
+        throw err
       }
     }
 

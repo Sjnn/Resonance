@@ -76,4 +76,38 @@ describe('RosterStorageAdapter', () => {
     const result = await rosterStorageAdapter.getItem('resonance-roster')
     expect(result).toBeNull()
   })
+
+  it('rejects with error when window.api.loadRoster reports failure/corruption (B-20)', async () => {
+    const mockApi: ElectronAPI = {
+      saveRoster: vi.fn(),
+      loadRoster: vi.fn().mockResolvedValue({
+        success: false,
+        error: 'Roster file was corrupted and no valid backup was available',
+      }),
+      getDataStatus: vi.fn(),
+      syncData: vi.fn(),
+    }
+    window.api = mockApi
+
+    await expect(rosterStorageAdapter.getItem('resonance-roster')).rejects.toThrow(
+      /corrupted and no valid backup/i
+    )
+  })
+
+  it('throws when window.api.saveRoster reports failure (B-20)', async () => {
+    const mockApi: ElectronAPI = {
+      saveRoster: vi.fn().mockResolvedValue({
+        success: false,
+        error: 'Disk quota exceeded',
+      }),
+      loadRoster: vi.fn(),
+      getDataStatus: vi.fn(),
+      syncData: vi.fn(),
+    }
+    window.api = mockApi
+
+    await expect(
+      rosterStorageAdapter.setItem('resonance-roster', JSON.stringify({ state: { hello: 'world' } }))
+    ).rejects.toThrow(/Disk quota exceeded/i)
+  })
 })
