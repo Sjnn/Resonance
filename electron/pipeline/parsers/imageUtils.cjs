@@ -37,7 +37,7 @@ function extractImageUrl(record, baseUrl) {
   collect(record)
   for (const candidate of values) {
     const resolved = resolveImageUrl(candidate, baseUrl)
-    if (resolved && /\.(?:png|jpe?g|webp|gif|svg)(?:[?#].*)?$/i.test(new URL(resolved).pathname)) {
+    if (resolved && /^(?:https|resonance-asset):\/\//i.test(resolved)) {
       return resolved
     }
   }

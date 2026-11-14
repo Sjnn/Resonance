@@ -26,6 +26,8 @@ function parseRarity(value) {
 function parseRecord(fragment, kind, fallbackName) {
   const nameMatch = fragment.match(new RegExp(`data-${kind}-name=["']([^"']+)["']`, 'i'))
   const name = textContent(nameMatch?.[1] || fallbackName)
+    .replace(/\s+(?:Icon|Portrait)$/i, '')
+    .replace(/^Wuthering Waves\s*-\s*/i, '')
   if (!name) return undefined
 
   const visibleText = textContent(fragment)
@@ -51,6 +53,10 @@ function parseRecord(fragment, kind, fallbackName) {
   }
 }
 
+function isNavigationRecord(name) {
+  return /(?:Characters|Searching for Best Games|News and Updates|Tips and Tricks|Echoes|Convenes|Events|Bosses|Maps and Locations|Skins|Cosmetics|Tower of Adversity|Endstate Matrix)$/i.test(name)
+}
+
 function parseCards(html, kind) {
   if (!html || typeof html !== 'string') return []
   const records = []
@@ -63,16 +69,22 @@ function parseCards(html, kind) {
 
   if (records.length === 0) {
     const $ = cheerio.load(html)
-    $('tr, article, li').each((_index, element) => {
+    $('tr').each((_index, element) => {
       const fragment = $.html(element)
       const image = $(element).find('img').first()
       const fallbackName =
         image.attr('alt') ||
         image.attr('title') ||
-        $(element).find('a').first().text() ||
-        $(element).find('td, th').first().text()
+        $(element).find('td').first().text()
       const record = parseRecord(fragment, kind, textContent(fallbackName))
-      if (record && record.imageUrl) records.push(record)
+      if (
+        record &&
+        record.imageUrl &&
+        !/^(?:Final Fantasy|Phantom Blade Zero|Monster Hunter|Wuthering Waves|Spectro|Glacio|Aero|Electro|Fusion|Havoc|Pistol|Sword|Broadblade|Gauntlets|Rectifier)$/i.test(record.name) &&
+        !isNavigationRecord(record.name)
+      ) {
+        records.push(record)
+      }
     })
   }
 

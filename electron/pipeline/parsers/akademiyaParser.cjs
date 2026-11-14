@@ -167,17 +167,17 @@ function parseEquipments(html) {
 function parseBosses(html) {
   const rawList = extractRscInitialData(html)
   return rawList
-    .filter((item) => item && (item.bossId || item.enemyId || item.id) && item.name)
+    .filter((item) => item && (item.bossId || item.enemyId || item.monsterId || item.id) && item.name)
     .map((item) => ({
-      rawId: item.bossId || item.enemyId || item.id,
+      rawId: item.bossId || item.enemyId || item.monsterId || item.id,
       name: String(item.name).trim(),
       element: item.element?.text || item.element,
-      category: item.category?.text || item.category || item.type?.text || item.type,
-      type: item.type?.text || item.type,
+      category: item.category?.text || item.category || item.echoClass?.text || item.type?.text || item.type,
+      type: item.type?.text || item.type || item.echoClass?.text,
       drops: Array.isArray(item.drops)
         ? item.drops.map((drop) => (typeof drop === 'string' ? drop : drop?.name)).filter(Boolean)
         : [],
-      imageUrl: extractImageUrl({ ...item, image: item.assets?.image || item.image }, AKADEMIYA_ORIGIN),
+      imageUrl: extractImageUrl({ ...item, image: item.assets?.image || item.image, icon: item.assets?.icon || item.icon }, AKADEMIYA_ORIGIN),
       iconUrl: extractImageUrl({ ...item, icon: item.assets?.icon || item.icon }, AKADEMIYA_ORIGIN),
     }))
 }

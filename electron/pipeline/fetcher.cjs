@@ -17,7 +17,7 @@ const WUWA_IDS_RAW_URLS = {
 const GAME8_URLS = {
   characters: 'https://game8.co/games/Wuthering-Waves/archives/452489',
   weapons: 'https://game8.co/games/Wuthering-Waves/archives/452490',
-  bosses: 'https://game8.co/games/Wuthering-Waves/archives/452857',
+  bosses: 'https://game8.co/games/Wuthering-Waves/archives/572519',
 }
 
 class PoliteFetcher {

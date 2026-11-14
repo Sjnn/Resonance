@@ -63,6 +63,19 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
     expect(echoes.some((e: any) => e.name === 'Crownless')).toBe(true)
   })
 
+  it('parses Akademiya enemy records using monsterId, icon, and echoClass fields', () => {
+    const html = '<script>self.__next_f.push([1,"initialData:[{\\"monsterId\\":340000261,\\"name\\":\\"Desolate Apparition\\",\\"icon\\":\\"UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34026_UI.webp\\",\\"echoClass\\":{\\"classId\\":3,\\"text\\":\\"Overlord Class\\"}}]"])</script>'
+    const bosses = akademiyaParser.parseBosses(html)
+    expect(bosses).toEqual([
+      expect.objectContaining({
+        rawId: 340000261,
+        name: 'Desolate Apparition',
+        category: 'Overlord Class',
+        imageUrl: 'https://wuwa.akademiya.app/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34026_UI.webp',
+      }),
+    ])
+  })
+
   it('parses ArabWuWa characters and weapons from JSON fixtures', () => {
     const charJson = fs.readFileSync(path.join(fixturesDir, 'arabwuwa-characters-sample.json'), 'utf8')
     const chars = arabwuwaParser.parseCharacters(charJson)
@@ -77,6 +90,31 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
     expect(weapons.length).toBe(2)
     expect(weapons[0].name).toBe('Verdant Summit')
     expect(weapons[0].weaponType).toBe('Broadblade')
+  })
+
+  it('parses ArabWuWa nested image fields from the live schema shape', () => {
+    const characters = arabwuwaParser.parseCharacters([{
+      id: 'suoming',
+      name: 'Souming',
+      element: 'electro',
+      weapon: 'sword',
+      stars: 5,
+      images: {
+        small: '/images/characters-profile/suoming.webp',
+        mid: '/images/characters-profile/suoming.webp',
+        filter_image: '/images/characters-profile/suoming-filter.webp',
+      },
+    }])
+    const weapons = arabwuwaParser.parseWeapons([{
+      id: 'unspoken-rue',
+      name: 'Unspoken Rue',
+      rarity: 5,
+      type: 'sword',
+      image: '/images/weapons/unspoken-rue.webp',
+      imagebig: '/images/weapons/unspoken-rue-big.webp',
+    }])
+    expect(characters[0].imageUrl).toBe('https://arabwuwa.com/images/characters-profile/suoming.webp')
+    expect(weapons[0].imageUrl).toBe('https://arabwuwa.com/images/weapons/unspoken-rue.webp')
   })
 
   it('parses Game8 table rows and boss HTML fixtures without data attributes', () => {
