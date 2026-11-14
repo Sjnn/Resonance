@@ -309,7 +309,6 @@ function isTrueBossRecord(record) {
     return false
   }
 
-  // 4. توافق مع اختبارات Vitest
   if (/\bboss\b/i.test(name)) {
     return true
   }
