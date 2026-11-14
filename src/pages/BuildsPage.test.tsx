@@ -48,7 +48,7 @@ describe('BuildsPage Component', () => {
     expect(onSelect).toHaveBeenCalledTimes(1)
   })
 
-  it('marks characters without a verified guide', () => {
+  it('renders a verification-pending template for characters without a verified guide', () => {
     render(
       <BuildsPage
         adapter={wuwaAdapter}
@@ -56,6 +56,7 @@ describe('BuildsPage Component', () => {
       />
     )
 
-    expect(screen.getAllByText('Guide not available yet').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Pending verification').length).toBeGreaterThan(0)
+    expect(screen.queryByText('Guide not available yet')).toBeNull()
   })
 })

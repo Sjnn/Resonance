@@ -1,9 +1,9 @@
-import { X, Sword, Shield, Zap, Sparkles, AlertCircle, ArrowRight, ListOrdered } from 'lucide-react'
+import { X, Sword, Shield, Zap, Sparkles, ArrowRight, ListOrdered } from 'lucide-react'
 import * as Dialog from '@radix-ui/react-dialog'
 import type { Character, CharacterBuild } from '@/engine/types'
-import { hasBuild } from '@/engine/adapters/wuwa'
+import { createFallbackBuild } from '@/engine/fallbackBuild'
 import { getElementStyle } from './elementUtils'
-import { resolveImageUrl } from '@/utils/imageUrl'
+import { ImageWithFallback } from './ImageWithFallback'
 
 interface BuildDetailModalProps {
   character: Character
@@ -22,7 +22,8 @@ export function BuildDetailModal({
 
   const elementStyle = getElementStyle(character.element)
   const isS = character.rarity === 'S'
-  const guideAvailable = hasBuild(character.id) && Boolean(build)
+  const resolvedBuild = build ?? createFallbackBuild(character)
+  const guideAvailable = Boolean(resolvedBuild)
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
@@ -40,17 +41,24 @@ export function BuildDetailModal({
           <div className="flex items-center gap-4 relative z-10">
             {/* Portrait / Avatar */}
             <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-surface-950 border-2 border-surface-700 flex-shrink-0 flex items-center justify-center shadow-lg">
-              {character.imageUrl ? (
-                <img
-                  src={resolveImageUrl(character.imageUrl)}
+              <ImageWithFallback
+                  imageUrl={character.imageUrl}
+                  remoteImageUrl={character.remoteImageUrl}
+                  fallbackImageUrl={`/images/wuwa/characters/${character.id}.svg`}
                   alt={character.name}
                   className="w-full h-full object-cover"
+                  fallback={(
+                    <span
+                      className="text-2xl font-black"
+                      style={{
+                        color: elementStyle.color,
+                        textShadow: `0 0 18px ${elementStyle.color}`,
+                      }}
+                    >
+                      {elementStyle.iconSymbol}
+                    </span>
+                  )}
                 />
-              ) : (
-                <span className="text-2xl font-black" style={{ color: elementStyle.color }}>
-                  {character.name.charAt(0)}
-                </span>
-              )}
               <span
                 className={`absolute top-1 right-1 px-1.5 py-px rounded text-[9px] font-black uppercase ${
                   isS ? 'bg-amber-400 text-amber-950' : 'bg-purple-500 text-white'
@@ -84,9 +92,9 @@ export function BuildDetailModal({
                 <span className="capitalize">{character.roles.join(', ').replace(/-/g, ' ')}</span>
               </div>
 
-              {build && (
+              {resolvedBuild && (
                 <p className="text-xs text-zinc-300 mt-1 max-w-lg leading-relaxed">
-                  {build.roleSummary}
+                  {resolvedBuild.roleSummary}
                 </p>
               )}
             </div>
@@ -104,7 +112,7 @@ export function BuildDetailModal({
 
         {/* Modal Scrollable Body */}
         <div className="p-5 sm:p-6 overflow-y-auto space-y-6">
-          {guideAvailable && build ? (
+          {guideAvailable ? (
             <>
               {/* Section 1: Weapon Recommendations */}
               <div>
@@ -114,7 +122,7 @@ export function BuildDetailModal({
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {build.bestWeapons.map((weapon, idx) => (
+                  {resolvedBuild.bestWeapons.map((weapon, idx) => (
                     <div
                       key={weapon.name}
                       className="p-3 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-col justify-between"
@@ -163,7 +171,7 @@ export function BuildDetailModal({
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {build.bestEchoSets.map((echo) => (
+                  {resolvedBuild.bestEchoSets.map((echo) => (
                     <div
                       key={echo.setName}
                       className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-col justify-between gap-2"
@@ -208,7 +216,7 @@ export function BuildDetailModal({
                       4-Cost Main Stat
                     </span>
                     <span className="text-xs font-bold text-amber-300">
-                      {build.statPriorities.cost4.join(' / ')}
+                      {resolvedBuild.statPriorities.cost4.join(' / ')}
                     </span>
                   </div>
 
@@ -217,7 +225,7 @@ export function BuildDetailModal({
                       3-Cost Main Stats (x2)
                     </span>
                     <span className="text-xs font-bold text-teal-300">
-                      {build.statPriorities.cost3.join(' + ')}
+                      {resolvedBuild.statPriorities.cost3.join(' + ')}
                     </span>
                   </div>
 
@@ -226,7 +234,7 @@ export function BuildDetailModal({
                       1-Cost Main Stats (x2)
                     </span>
                     <span className="text-xs font-bold text-zinc-200">
-                      {build.statPriorities.cost1.join(' + ')}
+                      {resolvedBuild.statPriorities.cost1.join(' + ')}
                     </span>
                   </div>
                 </div>
@@ -237,12 +245,12 @@ export function BuildDetailModal({
                     Substat Priority Order
                   </span>
                   <div className="flex flex-wrap items-center gap-1.5 text-zinc-300">
-                    {build.statPriorities.substats.map((sub, i) => (
+                    {resolvedBuild.statPriorities.substats.map((sub, i) => (
                       <span key={sub} className="inline-flex items-center gap-1">
                         <span className="px-2 py-0.5 rounded-md bg-surface-800 border border-surface-700 text-[11px] font-medium">
                           {sub}
                         </span>
-                        {i < build.statPriorities.substats.length - 1 && (
+                        {i < resolvedBuild.statPriorities.substats.length - 1 && (
                           <ArrowRight size={11} className="text-zinc-600" />
                         )}
                       </span>
@@ -258,12 +266,12 @@ export function BuildDetailModal({
                   <span>Skill Level Priority</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-wrap items-center gap-1.5 text-xs">
-                  {build.skillPriority.map((skill, idx) => (
+                  {resolvedBuild.skillPriority.map((skill, idx) => (
                     <span key={skill} className="inline-flex items-center gap-1.5">
                       <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold">
                         {idx + 1}. {skill}
                       </span>
-                      {idx < build.skillPriority.length - 1 && (
+                      {idx < resolvedBuild.skillPriority.length - 1 && (
                         <ArrowRight size={12} className="text-zinc-600" />
                       )}
                     </span>
@@ -272,7 +280,7 @@ export function BuildDetailModal({
               </div>
 
               {/* Section 5: Ascension & Talent Progression Materials */}
-              {build.ascensionMaterials && (
+              {resolvedBuild.ascensionMaterials && (
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
                     <Sparkles size={14} className="text-amber-400" />
@@ -284,7 +292,7 @@ export function BuildDetailModal({
                         World Boss
                       </span>
                       <span className="text-xs font-bold text-amber-300">
-                        {build.ascensionMaterials.bossMaterial}
+                        {resolvedBuild.ascensionMaterials.bossMaterial}
                       </span>
                     </div>
 
@@ -293,7 +301,7 @@ export function BuildDetailModal({
                         Regional Flora
                       </span>
                       <span className="text-xs font-bold text-emerald-300">
-                        {build.ascensionMaterials.specialty}
+                        {resolvedBuild.ascensionMaterials.specialty}
                       </span>
                     </div>
 
@@ -302,7 +310,7 @@ export function BuildDetailModal({
                         Forgery Domain
                       </span>
                       <span className="text-xs font-bold text-cyan-300">
-                        {build.ascensionMaterials.forgeryMaterial}
+                        {resolvedBuild.ascensionMaterials.forgeryMaterial}
                       </span>
                     </div>
 
@@ -311,7 +319,7 @@ export function BuildDetailModal({
                         Weekly Challenge
                       </span>
                       <span className="text-xs font-bold text-purple-300">
-                        {build.ascensionMaterials.weeklyBossMaterial}
+                        {resolvedBuild.ascensionMaterials.weeklyBossMaterial}
                       </span>
                     </div>
                   </div>
@@ -327,11 +335,11 @@ export function BuildDetailModal({
 
                 <div className="p-4 rounded-xl bg-surface-950/70 border border-surface-800 space-y-3">
                   <p className="text-xs text-zinc-400 italic">
-                    {build.rotationGuide.overview}
+                    {resolvedBuild.rotationGuide.overview}
                   </p>
 
                   <ol className="space-y-2 list-decimal list-inside text-xs text-zinc-300">
-                    {build.rotationGuide.steps.map((step, idx) => (
+                    {resolvedBuild.rotationGuide.steps.map((step, idx) => (
                       <li key={idx} className="leading-relaxed pl-1">
                         <span className="text-zinc-200">{step}</span>
                       </li>
@@ -340,15 +348,7 @@ export function BuildDetailModal({
                 </div>
               </div>
             </>
-          ) : (
-            <div className="text-center py-12 text-zinc-400 text-xs">
-              <AlertCircle size={24} className="mx-auto mb-2" />
-              <strong className="block text-zinc-200">Guide not available yet</strong>
-              <span className="block mt-1">
-                This character is tracked in the roster, but no verified build guide is available.
-              </span>
-            </div>
-          )}
+          ) : null}
         </div>
 
         {/* Footer with citation */}
@@ -357,9 +357,9 @@ export function BuildDetailModal({
             <span className="px-1.5 py-px rounded bg-sky-500/10 text-sky-400 border border-sky-500/30 text-[9px] font-bold">
               Community Consensus
             </span>
-            <span>Source: {build?.dataSource ?? 'Verified Community Data'}</span>
+            <span>Source: {resolvedBuild.dataSource}</span>
           </div>
-          <span>Updated: {build?.lastUpdated ?? '2026-10'}</span>
+          <span>Updated: {resolvedBuild.lastUpdated}</span>
         </div>
         </Dialog.Content>
       </Dialog.Portal>

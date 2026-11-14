@@ -13,8 +13,9 @@ import type { Character, Element, Role } from '@/engine/types'
 import { useRosterStore } from '@/store/rosterStore'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ELEMENT_STYLES, getElementStyle } from '@/components/elementUtils'
-import { resolveImageUrl } from '@/utils/imageUrl'
+import { ImageWithFallback } from '@/components/ImageWithFallback'
 import { hasBuild } from '@/engine/adapters/wuwa'
+import { createFallbackBuild } from '@/engine/fallbackBuild'
 
 interface BuildsPageProps {
   adapter: GameAdapter
@@ -205,7 +206,7 @@ export function BuildsPage({
       {/* Builds Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredCharacters.map((char) => {
-          const build = hasBuild(char.id) ? builds[char.id] : undefined
+          const build = hasBuild(char.id) ? builds[char.id] : createFallbackBuild(char)
           const elementStyle = getElementStyle(char.element)
           const isS = char.rarity === 'S'
 
@@ -218,17 +219,24 @@ export function BuildsPage({
                 {/* Header */}
                 <div className="flex items-center gap-3 pb-3 border-b border-surface-700/60">
                   <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-950 border border-surface-700 flex-shrink-0 flex items-center justify-center">
-                    {char.imageUrl ? (
-                      <img
-                        src={resolveImageUrl(char.imageUrl)}
-                        alt={char.name}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <span className="font-bold text-sm" style={{ color: elementStyle.color }}>
-                        {char.name.charAt(0)}
-                      </span>
-                    )}
+                    <ImageWithFallback
+                      imageUrl={char.imageUrl}
+                      remoteImageUrl={char.remoteImageUrl}
+                      fallbackImageUrl={`/images/wuwa/characters/${char.id}.svg`}
+                      alt={char.name}
+                      className="w-full h-full object-cover"
+                      fallback={(
+                        <span
+                          className="font-bold text-sm"
+                          style={{
+                            color: elementStyle.color,
+                            textShadow: `0 0 12px ${elementStyle.color}`,
+                          }}
+                        >
+                          {elementStyle.iconSymbol}
+                        </span>
+                      )}
+                    />
                     <span
                       className={`absolute top-0.5 right-0.5 px-1 rounded text-[7px] font-black uppercase ${
                         isS ? 'bg-amber-400 text-amber-950' : 'bg-purple-500 text-white'
@@ -293,11 +301,7 @@ export function BuildsPage({
                       </div>
                     </div>
                   </div>
-                ) : (
-                  <div className="mt-3 py-3 text-center text-zinc-500 text-xs">
-                    Guide not available yet
-                  </div>
-                )}
+                ) : null}
               </div>
 
               {/* Action Button */}

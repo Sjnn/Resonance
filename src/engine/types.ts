@@ -80,6 +80,7 @@ export interface Character {
   name: string
   imageUrl?: string
   remoteImageUrl?: string
+  build?: CharacterBuild
   game: GameId
   element: Element
   weaponType: WeaponType

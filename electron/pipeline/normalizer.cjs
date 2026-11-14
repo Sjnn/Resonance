@@ -29,6 +29,37 @@ function getRemoteImageUrl(record, existing) {
   return typeof candidate === 'string' && /^https:\/\//i.test(candidate) ? candidate : undefined
 }
 
+function createFallbackBuild(characterName, characterId) {
+  return {
+    characterId,
+    characterName,
+    roleSummary: 'Template guide pending verified community data.',
+    bestWeapons: [{
+      name: 'Pending verification',
+      rarity: 'A',
+      notes: 'No verified weapon recommendation is available yet.',
+    }],
+    bestEchoSets: [{
+      setName: 'Pending verification',
+      description: 'No verified Echo Sonata recommendation is available yet.',
+    }],
+    statPriorities: {
+      cost4: ['Pending verification'],
+      cost3: ['Pending verification'],
+      cost1: ['Pending verification'],
+      substats: ['Pending verification'],
+    },
+    skillPriority: ['Pending verification'],
+    rotationGuide: {
+      overview: 'Rotation guidance will be added after the character data is verified.',
+      steps: ['Use this template as a placeholder until a sourced guide is available.'],
+    },
+    evidenceTier: 'placeholder',
+    dataSource: 'Awaiting verified community data',
+    lastUpdated: new Date().toISOString().slice(0, 10),
+  }
+}
+
 const VALID_ELEMENTS = new Set(['Aero', 'Glacio', 'Electro', 'Fusion', 'Havoc', 'Spectro'])
 const VALID_WEAPON_TYPES = new Set(['Sword', 'Broadblade', 'Pistols', 'Gauntlets', 'Rectifier'])
 
@@ -110,6 +141,7 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
           name: existing.name || canonicalName,
           imageUrl: existing.imageUrl || c.imageUrl || c.iconUrl || `/images/wuwa/characters/${existing.id || slug}.svg`,
           remoteImageUrl: getRemoteImageUrl(c, existing),
+          build: existing.build || createFallbackBuild(existing.name || canonicalName, existing.id || slug),
           game: 'wuwa',
           element,
           weaponType,
@@ -137,6 +169,7 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
         name: canonicalName,
         imageUrl: c.imageUrl || c.iconUrl || `/images/wuwa/characters/${slug}.svg`,
         remoteImageUrl: getRemoteImageUrl(c),
+        build: createFallbackBuild(canonicalName, slug),
         game: 'wuwa',
         element,
         weaponType,
@@ -265,6 +298,7 @@ module.exports = {
   normalizeElement,
   normalizeWeaponType,
   canonicalCharacterName,
+  createFallbackBuild,
   normalizeCharacters,
   normalizeWeapons,
   normalizeBosses,
