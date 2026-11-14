@@ -314,7 +314,6 @@ function isTrueBossRecord(record) {
     return true
   }
 
- يح
   const cat = String(record.category || record.type || '')
   if (/(?:Overlord|Calamity|Weekly|Nightmare|Hologram|Domain)/i.test(cat)) {
     return true
