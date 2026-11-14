@@ -304,7 +304,6 @@ function isTrueBossRecord(record) {
     return true
   }
 
-  // 3. استبعاد الصناديق والأدوات والتعزيزات
   if (NON_BOSS_ITEM_OR_BUFF_PATTERNS.some((pattern) => pattern.test(name))) {
     return false
   }
