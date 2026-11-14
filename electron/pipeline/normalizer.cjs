@@ -282,7 +282,6 @@ function isTrueBossRecord(record) {
   const baseKey = cleanKey.replace(/^(?:nightmare|reminiscence|phantom|threnodian|tactical hologram|hologram)\s+/g, '').trim()
   const slug = toSlug(name)
 
-  // 1. استبعاد أي شخصية قابلة للعب (حتى لو سبقها كلمة Reminiscence أو Phantom)
   if (
     PLAYABLE_RESONATOR_NAMES.has(cleanName) ||
     PLAYABLE_RESONATOR_NAMES.has(cleanKey) ||
