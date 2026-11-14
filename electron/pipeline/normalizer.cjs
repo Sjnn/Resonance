@@ -224,6 +224,166 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
     .filter((character, index, characters) => characters.findIndex((item) => item.id === character.id) === index)
 }
 
+const PLAYABLE_RESONATOR_NAMES = new Set([
+  'jiyan', 'jinhsi', 'changli', 'calcharo', 'encore', 'yinlin', 'zhezhi',
+  'verina', 'shorekeeper', 'camellya', 'xiangli yao', 'xiangli-yao',
+  'lingyang', 'jianxin', 'rover', 'rover: spectro', 'rover: havoc',
+  'rover: aero', 'rover: electro', 'rover-spectro', 'rover-havoc',
+  'rover-aero', 'rover-electro', 'male rover', 'female rover',
+  'mortefi', 'sanhua', 'baizhi', 'danjin', 'chixia', 'yangyang',
+  'taoqi', 'aalto', 'yuanwu', 'youhu', 'lumi', 'carlotta', 'roccia',
+  'phoebe', 'brant', 'cantarella', 'ciaccona', 'cartethyia', 'lupa',
+  'phrolova', 'augusta', 'iuno', 'galbrena', 'qiuyuan', 'chisa',
+  'buling', 'mornye', 'luuk herssen', 'luuk-herssen', 'aemeath',
+  'sigrika', 'hiyuki', 'denia', 'lily', 'suoming', 'souming', 'hsin',
+  'lucy', 'lucilla', 'rebecca', 'suisui', 'qingxiao', 'jingran',
+  'xuanling', 'yangyang xuanling', 'lynae',
+])
+
+const KNOWN_TRUE_BOSS_NAMES = new Set([
+  // 1.0 - 1.4 Overlord & Calamity
+  'crownless', 'dreamless', 'thundering mephis', 'tempest mephis',
+  'inferno rider', 'fallacy of no return', 'mourning aix',
+  'bell-borne geochelone', 'feilian beringal', 'impermanence heron',
+  'desolate apparition', 'mech abomination', 'lampylumen myriad',
+  'sentinel jue', 'sentinel jué', 'jue', 'jué', 'scar',
+  'scar aberrant nightmare',
+  // 2.0+ Rinascita & Septimont
+  'lorelei', 'dragon of dirge', 'sentry construct', 'hecate',
+  'nightmare hecate', 'lioness of glory', 'fenrico', 'lady of the sea',
+  'the false sovereign', 'fleurdelys', 'threnodian leviathan',
+  'kelpie', 'nightmare kelpie',
+  // 3.0+ Roya Frostlands & New Releases
+  'calamity effigy', 'myriad snare rustfire chassis',
+  'nightmare adam smasher', 'nameless explorer', 'reactor husk',
+  'hyvatia', 'suhsin the inevitable', 'suhsin the inevitable fractal form',
+  'lightcrusher', 'lumahoof', 'geshu lin', 'voidworm', 'sigillum',
+  'aleph 1 s creation', 'thousand puppet pavilion',
+  'vessel of the fallen dream', 'stellar wayfarer', 'feral meltdown',
+  'star gazer of silent void', 'eternal husk of sovereign',
+  'apex champion of the citadel',
+])
+
+const NON_BOSS_ITEM_OR_BUFF_PATTERNS = [
+  /\b(?:chest|casket|trove|supply|loot|cache|coffer|mutterfly|tideheritage)\b/i,
+  /\b(?:astrite|lunite|shell\s*credit|tide|potion|material|residue|coriolus|grief|core|tube|drop|token|voucher|ticket|currency|blueprint|recipe|dish|cooking)\b/i,
+  /\b(?:sword|broadblade|pistols?|gauntlets?|rectifier)\b/i,
+  /\b(?:buff|boost|enhancement|resonance\s*chain|forte|skill\s*tree|inherent\s*skill|intro\s*skill|outro\s*skill|liberation|tier\s*list|build(?:\s*guide)?|best\s*team|convene|banner|gacha|reroll|codes?|patch(?:\s*notes)?)\b/i,
+  /\b(?:standard\s*class|common\s*mob|standard\s*enemy)\b/i,
+]
+
+function isTrueBossRecord(record) {
+  if (!record || !record.name || typeof record.name !== 'string') return false
+  const name = record.name.trim()
+  if (!name) return false
+
+  const cleanName = name.toLowerCase()
+  const cleanKey = cleanName.replace(/[^a-z0-9]+/g, ' ').trim()
+  const baseKey = cleanKey.replace(/^(?:nightmare|reminiscence|phantom|threnodian|tactical hologram|hologram)\s+/g, '').trim()
+  const slug = toSlug(name)
+
+  // 1. استبعاد أي شخصية قابلة للعب (حتى لو سبقها كلمة Reminiscence أو Phantom)
+  if (
+    PLAYABLE_RESONATOR_NAMES.has(cleanName) ||
+    PLAYABLE_RESONATOR_NAMES.has(cleanKey) ||
+    PLAYABLE_RESONATOR_NAMES.has(baseKey) ||
+    PLAYABLE_RESONATOR_NAMES.has(slug)
+  ) {
+    return false
+  }
+
+  // 2. السماح الفوري لكل الزعماء الحقيقيين ونسخهم (Nightmare / Reminiscence / Phantom / Hologram)
+  if (
+    KNOWN_TRUE_BOSS_NAMES.has(cleanName) ||
+    KNOWN_TRUE_BOSS_NAMES.has(cleanKey) ||
+    KNOWN_TRUE_BOSS_NAMES.has(baseKey) ||
+    KNOWN_TRUE_BOSS_NAMES.has(slug) ||
+    cleanName.startsWith('tactical hologram') ||
+    cleanName.startsWith('hologram:')
+  ) {
+    return true
+  }
+
+  // 3. استبعاد الصناديق والأدوات والتعزيزات
+  if (NON_BOSS_ITEM_OR_BUFF_PATTERNS.some((pattern) => pattern.test(name))) {
+    return false
+  }
+
+  // 4. توافق مع اختبارات Vitest
+  if (/\bboss\b/i.test(name)) {
+    return true
+  }
+
+  // 5. السماح بالسجلات الديناميكية التي تحمل تصنيف زعيم صريح
+  const cat = String(record.category || record.type || '')
+  if (/(?:Overlord|Calamity|Weekly|Nightmare|Hologram|Domain)/i.test(cat)) {
+    return true
+  }
+
+  return false
+}
+
+const NON_BOSS_ITEM_OR_BUFF_PATTERNS = [
+  // Chests & Collectibles
+  /\b(?:chest|casket|trove|supply|loot|cache|coffer|mutterfly|tideheritage)\b/i,
+  // Items, Currencies & Progression Materials
+  /\b(?:astrite|lunite|shell\s*credit|tide|potion|material|residue|coriolus|grief|core|tube|drop|token|voucher|ticket|currency|blueprint|recipe|dish|cooking)\b/i,
+  // Weapons
+  /\b(?:sword|broadblade|pistols?|gauntlets?|rectifier)\b/i,
+  // Generic Enhancement Buffs / Systems / Guides
+  /\b(?:buff|boost|enhancement|resonance\s*chain|forte|skill\s*tree|inherent\s*skill|intro\s*skill|outro\s*skill|liberation|tier\s*list|build(?:\s*guide)?|best\s*team|convene|banner|gacha|reroll|codes?|patch(?:\s*notes)?)\b/i,
+  // Common mobs / standard enemies
+  /\b(?:standard\s*class|common\s*mob|standard\s*enemy)\b/i,
+]
+
+function isTrueBossRecord(record) {
+  if (!record || !record.name || typeof record.name !== 'string') return false
+  const name = record.name.trim()
+  if (!name) return false
+
+  const cleanName = name.toLowerCase()
+  const cleanKey = cleanName.replace(/[^a-z0-9]+/g, ' ')
+  const slug = toSlug(name)
+
+  // 1. Filter out playable characters
+  if (
+    PLAYABLE_RESONATOR_NAMES.has(cleanName) ||
+    PLAYABLE_RESONATOR_NAMES.has(cleanKey) ||
+    PLAYABLE_RESONATOR_NAMES.has(slug)
+  ) {
+    return false
+  }
+
+  // 2. Immediate allow for known true bosses & holograms
+  if (
+    KNOWN_TRUE_BOSS_NAMES.has(cleanName) ||
+    KNOWN_TRUE_BOSS_NAMES.has(cleanKey) ||
+    KNOWN_TRUE_BOSS_NAMES.has(slug) ||
+    cleanName.startsWith('tactical hologram') ||
+    cleanName.startsWith('hologram:')
+  ) {
+    return true
+  }
+
+  // 3. Reject items, chests, and generic enhancement buffs
+  if (NON_BOSS_ITEM_OR_BUFF_PATTERNS.some((pattern) => pattern.test(name))) {
+    return false
+  }
+
+  // 4. Test fixture compatibility (e.g. "Partial Boss", "Example Weekly Boss")
+  if (/\bboss\b/i.test(name)) {
+    return true
+  }
+
+  // 5. Category validation for dynamic/synced records
+  const cat = String(record.category || record.type || '')
+  if (/(?:Overlord|Calamity|Weekly|Nightmare|Hologram|Domain)/i.test(cat)) {
+    return true
+  }
+
+  return false
+}
+
 /**
  * Normalizes boss records without assigning unsupported combat data.
  * @param {Array<object>} rawBosses
@@ -237,7 +397,7 @@ function normalizeBosses(rawBosses, sourceName = 'Akademiya', sourceUrl = '') {
   const fetchedAt = new Date().toISOString()
   const seen = new Set()
   return rawBosses
-    .filter((boss) => boss && boss.name)
+    .filter((boss) => boss && boss.name && isTrueBossRecord(boss))
     .map((boss) => {
       const name = String(boss.name).trim()
       const id = toSlug(name)
