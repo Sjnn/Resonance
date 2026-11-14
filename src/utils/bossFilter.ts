@@ -155,7 +155,8 @@ const cat = String(rec.category || rec.type || '')
 export function getBossCategoryGroup(boss: Boss): 'CALAMITY' | 'OVERLORD' | 'HOLOGRAM' | 'DOMAIN' {
   const name = boss.name.toLowerCase()
   const slug = boss.id || name.replace(/[^a-z0-9]+/g, '-')
-  const cat = String(boss.category || boss.type || '').toLowerCase()
+  const b = boss as unknown as Record<string, unknown>
+const cat = String(b.category || b.type || '').toLowerCase()
 
   if (
     name.startsWith('tactical hologram') ||
