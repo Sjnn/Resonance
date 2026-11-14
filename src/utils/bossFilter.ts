@@ -143,7 +143,8 @@ export function isTrueBossRecord(record: Partial<Boss> | { name?: string; catego
   }
 
   // 5. Category validation for dynamic/synced records
-  const cat = String(record.category || record.type || '')
+ const rec = record as Record<string, unknown>
+const cat = String(rec.category || rec.type || '')
   if (/(?:Overlord|Calamity|Weekly|Nightmare|Hologram|Domain)/i.test(cat)) {
     return true
   }
