@@ -14,6 +14,7 @@ import { useRosterStore } from '@/store/rosterStore'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ELEMENT_STYLES, getElementStyle } from '@/components/elementUtils'
 import { ImageWithFallback } from '@/components/ImageWithFallback'
+import { ProceduralAvatar } from '@/components/ProceduralAvatar'
 import { hasBuild } from '@/engine/adapters/wuwa'
 import { createFallbackBuild } from '@/engine/fallbackBuild'
 
@@ -98,26 +99,29 @@ export function BuildsPage({
         <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-surface-900 border border-surface-700 text-xs font-semibold text-zinc-300">
           <span>Verified Guides:</span>
           <strong className="text-game-wuwa">{Object.keys(builds).length}</strong>
+          <span className="text-zinc-500">/ {adapter.characters.length}</span>
         </div>
       </div>
 
-      {/* Filter Bar */}
-      <section className="bg-surface-800/90 rounded-2xl border border-surface-700/80 p-4 shadow-lg flex flex-col gap-3.5">
-        <div className="flex flex-col sm:flex-row items-center gap-3">
-          <div className="relative flex-1 w-full">
+      {/* Filter and Search Bar */}
+      <section className="bg-surface-800/90 rounded-2xl border border-surface-700/80 p-4 shadow-lg backdrop-blur-xl flex flex-col gap-3">
+        <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
+          {/* Search */}
+          <div className="relative w-full sm:w-80">
             <Search
-              size={16}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500"
+              size={15}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
             />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by resonator name or weapon type..."
-              className="w-full bg-surface-950 border border-surface-700 rounded-xl pl-9 pr-4 py-2 text-xs text-zinc-200 placeholder:text-zinc-500 outline-none focus:border-game-wuwa"
+              placeholder="Search by resonator name or weapon..."
+              className="w-full bg-surface-950/80 border border-surface-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-game-wuwa transition-colors"
             />
           </div>
 
+          {/* Active filter count / reset */}
           {hasActiveFilters && (
             <button
               type="button"
@@ -126,16 +130,17 @@ export function BuildsPage({
                 setSelectedElement('ALL')
                 setSelectedRole('ALL')
               }}
-              className="px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white bg-surface-950 border border-surface-700 flex items-center gap-1.5 transition-all cursor-pointer"
+              className="text-xs text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer self-end sm:self-auto"
             >
-              <RotateCcw size={13} />
-              <span>Reset</span>
+              <RotateCcw size={12} />
+              <span>Reset filters</span>
             </button>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-surface-700/60">
-          <div className="flex items-center gap-1 text-[11px] font-semibold text-zinc-400 mr-1">
+        {/* Filter chips */}
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-surface-700/50">
+          <div className="flex items-center gap-1 text-[11px] font-bold text-zinc-400 uppercase tracking-wider mr-1">
             <Filter size={12} />
             <span>Filters:</span>
           </div>
@@ -147,7 +152,7 @@ export function BuildsPage({
               onClick={() => setSelectedElement('ALL')}
               className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
                 selectedElement === 'ALL'
-                  ? 'bg-surface-600 text-white border-surface-500'
+                  ? 'bg-surface-600 text-white border-surface-500 shadow-sm'
                   : 'bg-surface-950/80 text-zinc-400 border-surface-800 hover:text-zinc-200'
               }`}
             >
@@ -191,7 +196,7 @@ export function BuildsPage({
                   onClick={() => setSelectedRole(isSelected ? 'ALL' : role.id)}
                   className={`px-2 py-0.5 rounded-lg text-[10px] font-medium border transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-game-wuwa/20 text-game-wuwa border-game-wuwa/40'
+                      ? 'bg-game-wuwa/20 text-game-wuwa border-game-wuwa/40 shadow-sm'
                       : 'bg-surface-950/80 text-zinc-400 border-surface-800 hover:text-white'
                   }`}
                 >
@@ -213,32 +218,31 @@ export function BuildsPage({
           return (
             <div
               key={char.id}
-              className="p-4 rounded-2xl bg-surface-800/90 border border-surface-700/80 flex flex-col justify-between gap-3 hover:border-surface-600 transition-all shadow-md group"
+              className="p-4 rounded-2xl bg-surface-800/90 border border-surface-700/80 flex flex-col justify-between gap-3 hover:border-surface-600 hover:-translate-y-0.5 transition-all duration-300 shadow-md hover:shadow-xl group backdrop-blur-xl"
             >
               <div>
                 {/* Header */}
                 <div className="flex items-center gap-3 pb-3 border-b border-surface-700/60">
-                  <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-950 border border-surface-700 flex-shrink-0 flex items-center justify-center">
+                  <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-950 border border-surface-700 flex-shrink-0 flex items-center justify-center shadow-inner">
                     <ImageWithFallback
                       imageUrl={char.imageUrl}
                       remoteImageUrl={char.remoteImageUrl}
                       fallbackImageUrl={`/images/wuwa/characters/${char.id}.svg`}
+                      entityIdOrSlug={char.id}
                       alt={char.name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       fallback={(
-                        <span
-                          className="font-bold text-sm"
-                          style={{
-                            color: elementStyle.color,
-                            textShadow: `0 0 12px ${elementStyle.color}`,
-                          }}
-                        >
-                          {elementStyle.iconSymbol}
-                        </span>
+                        <ProceduralAvatar
+                          name={char.name}
+                          element={char.element}
+                          rarity={char.rarity}
+                          size="sm"
+                          showLabel={false}
+                        />
                       )}
                     />
                     <span
-                      className={`absolute top-0.5 right-0.5 px-1 rounded text-[7px] font-black uppercase ${
+                      className={`absolute top-0.5 right-0.5 px-1 rounded text-[7px] font-black uppercase shadow-sm ${
                         isS ? 'bg-amber-400 text-amber-950' : 'bg-purple-500 text-white'
                       }`}
                     >
@@ -248,7 +252,7 @@ export function BuildsPage({
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <h3 className="font-bold text-sm text-zinc-100 truncate">
+                      <h3 className="font-bold text-sm text-zinc-100 truncate group-hover:text-white transition-colors">
                         {char.name}
                       </h3>
                       <span

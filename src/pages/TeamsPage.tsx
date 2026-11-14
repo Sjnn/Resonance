@@ -17,6 +17,7 @@ import { TeamCard } from '@/components/TeamCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { getElementStyle } from '@/components/elementUtils'
 import { ImageWithFallback } from '@/components/ImageWithFallback'
+import { ProceduralBossAvatar } from '@/components/ProceduralBossAvatar'
 
 interface TeamsPageProps {
   adapter: GameAdapter
@@ -292,13 +293,20 @@ export function TeamsPage({
             {/* Boss Portrait */}
             <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-surface-950 border-2 border-red-500/40 shadow-lg flex-shrink-0 flex items-center justify-center">
               <ImageWithFallback
-                  imageUrl={selectedBoss.imageUrl}
-                  remoteImageUrl={selectedBoss.remoteImageUrl}
-                  fallbackImageUrl={`/images/wuwa/bosses/${selectedBoss.id}.svg`}
-                  className="w-full h-full object-cover"
-                  alt={selectedBoss.name}
-                  fallback={<Crosshair size={32} className="text-red-400" />}
-                />
+                imageUrl={selectedBoss.imageUrl}
+                remoteImageUrl={selectedBoss.remoteImageUrl}
+                fallbackImageUrl={`/images/wuwa/bosses/${selectedBoss.id}.svg`}
+                entityIdOrSlug={selectedBoss.id}
+                className="w-full h-full object-cover"
+                alt={selectedBoss.name}
+                fallback={(
+                  <ProceduralBossAvatar
+                    name={selectedBoss.name}
+                    element={selectedBoss.weaknesses[0] ? (selectedBoss.weaknesses[0].charAt(0).toUpperCase() + selectedBoss.weaknesses[0].slice(1).toLowerCase() as Element) : undefined}
+                    size="md"
+                  />
+                )}
+              />
             </div>
 
             {/* Boss Info */}

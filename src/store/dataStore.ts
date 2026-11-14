@@ -42,11 +42,32 @@ function isDataset(value: unknown): value is UnifiedDataset {
   )
 }
 
+const NON_CHARACTER_NAME_PATTERNS = [
+  /\bhachikun\b/i,
+  /\b(?:camera|banner|logo|promo(?:tional)?|advert(?:isement)?|screenshot)\b/i,
+  /\bapp(?:lication)?\s+(?:icon|banner|asset)\b/i,
+  /\bevent\s+(?:asset|banner|icon)\b/i,
+]
+
+function isPlayableCharacter(c: Character): boolean {
+  if (!c || !c.name || typeof c.name !== 'string') return false
+  if (NON_CHARACTER_NAME_PATTERNS.some((pattern) => pattern.test(c.name))) return false
+  return Boolean(c.dataComplete || (c.element && c.rarity && c.weaponType))
+}
+
+function isValidBoss(b: Boss): boolean {
+  if (!b || !b.name || typeof b.name !== 'string') return false
+  if (NON_CHARACTER_NAME_PATTERNS.some((pattern) => pattern.test(b.name))) return false
+  return true
+}
+
 function applyDataset(dataset: UnifiedDataset) {
-  wuwaAdapter.characters.splice(0, wuwaAdapter.characters.length, ...dataset.characters)
+  const cleanCharacters = dataset.characters.filter(isPlayableCharacter)
+  const cleanBosses = dataset.bosses.filter(isValidBoss)
+  wuwaAdapter.characters.splice(0, wuwaAdapter.characters.length, ...cleanCharacters)
   wuwaAdapter.weapons.splice(0, wuwaAdapter.weapons.length, ...dataset.weapons)
   wuwaAdapter.equipment.splice(0, wuwaAdapter.equipment.length, ...dataset.echoes)
-  wuwaAdapter.bosses.splice(0, wuwaAdapter.bosses.length, ...dataset.bosses)
+  wuwaAdapter.bosses.splice(0, wuwaAdapter.bosses.length, ...cleanBosses)
   wuwaAdapter.meta.dataVersion = dataset.version
   wuwaAdapter.meta.dataUpdated = dataset.updatedAt?.slice(0, 10) ?? 'Unknown'
 }

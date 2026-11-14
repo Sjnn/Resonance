@@ -4,6 +4,7 @@ import type { Character, CharacterBuild } from '@/engine/types'
 import { createFallbackBuild } from '@/engine/fallbackBuild'
 import { getElementStyle } from './elementUtils'
 import { ImageWithFallback } from './ImageWithFallback'
+import { ProceduralAvatar } from './ProceduralAvatar'
 
 interface BuildDetailModalProps {
   character: Character
@@ -42,23 +43,22 @@ export function BuildDetailModal({
             {/* Portrait / Avatar */}
             <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-surface-950 border-2 border-surface-700 flex-shrink-0 flex items-center justify-center shadow-lg">
               <ImageWithFallback
-                  imageUrl={character.imageUrl}
-                  remoteImageUrl={character.remoteImageUrl}
-                  fallbackImageUrl={`/images/wuwa/characters/${character.id}.svg`}
-                  alt={character.name}
-                  className="w-full h-full object-cover"
-                  fallback={(
-                    <span
-                      className="text-2xl font-black"
-                      style={{
-                        color: elementStyle.color,
-                        textShadow: `0 0 18px ${elementStyle.color}`,
-                      }}
-                    >
-                      {elementStyle.iconSymbol}
-                    </span>
-                  )}
-                />
+                imageUrl={character.imageUrl}
+                remoteImageUrl={character.remoteImageUrl}
+                fallbackImageUrl={`/images/wuwa/characters/${character.id}.svg`}
+                entityIdOrSlug={character.id}
+                alt={character.name}
+                className="w-full h-full object-cover"
+                fallback={(
+                  <ProceduralAvatar
+                    name={character.name}
+                    element={character.element}
+                    rarity={character.rarity}
+                    size="md"
+                    showLabel={false}
+                  />
+                )}
+              />
               <span
                 className={`absolute top-1 right-1 px-1.5 py-px rounded text-[9px] font-black uppercase ${
                   isS ? 'bg-amber-400 text-amber-950' : 'bg-purple-500 text-white'

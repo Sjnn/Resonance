@@ -16,10 +16,8 @@ import { TeamCard } from '@/components/TeamCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ImageWithFallback } from '@/components/ImageWithFallback'
 import { getElementStyle } from '@/components/elementUtils'
-
-const DIRECT_BOSS_IMAGE_URLS: Record<string, string> = {
-  'desolate-apparition': 'https://wuwa.akademiya.app/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34026_UI.webp',
-}
+import { ProceduralBossAvatar } from '@/components/ProceduralBossAvatar'
+import { DIRECT_BOSS_IMAGE_URLS } from '@/utils/imageUrl'
 
 interface BossPageProps {
   adapter: GameAdapter
@@ -51,9 +49,6 @@ export function BossPage({
     .find((weakness): weakness is Element =>
       ['Aero', 'Glacio', 'Electro', 'Fusion', 'Havoc', 'Spectro'].includes(weakness)
     )
-  const selectedBossElementStyle = bossElement
-    ? getElementStyle(bossElement)
-    : undefined
 
   // Generate counter-teams for selected boss
   const counterResult = useMemo(() => {
@@ -100,7 +95,7 @@ export function BossPage({
           <button
             type="button"
             onClick={() => setPlanningMode(!planningMode)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border flex items-center gap-2 transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border flex items-center gap-2 transition-all cursor-pointer shadow-sm ${
               planningMode
                 ? 'bg-game-wuwa/20 text-game-wuwa border-game-wuwa/40 shadow-sm'
                 : 'bg-surface-900 border-surface-700 text-zinc-300 hover:border-surface-600'
@@ -126,66 +121,91 @@ export function BossPage({
               const isSelected = boss.id === selectedBossId
               const weaknesses = Array.isArray(boss.weaknesses) ? boss.weaknesses : []
               const resistances = Array.isArray(boss.resistances) ? boss.resistances : []
+              const firstWeakness = weaknesses[0]
+                ? (weaknesses[0].charAt(0).toUpperCase() + weaknesses[0].slice(1) as Element)
+                : undefined
+
               return (
                 <button
                   key={boss.id}
                   onClick={() => setSelectedBossId(boss.id)}
-                  className={`p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col gap-2 ${
+                  className={`group p-3.5 sm:p-4 rounded-2xl border text-left transition-all duration-300 cursor-pointer flex items-center gap-3.5 ${
                     isSelected
-                      ? 'bg-surface-800 border-game-wuwa shadow-lg ring-1 ring-game-wuwa/30'
-                      : 'bg-surface-900/80 border-surface-700/70 hover:border-surface-600 hover:bg-surface-850'
+                      ? 'bg-gradient-to-r from-surface-800 via-surface-850 to-surface-800 border-game-wuwa shadow-lg ring-1 ring-game-wuwa/30 -translate-y-0.5'
+                      : 'bg-surface-900/80 border-surface-700/70 hover:border-surface-600 hover:bg-surface-850 hover:-translate-y-0.5'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-bold text-sm text-zinc-100 flex items-center gap-2">
-                      <span>{boss.name}</span>
-                      {isSelected && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-game-wuwa animate-ping" />
+                  {/* Boss Miniature Thumbnail */}
+                  <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-950 border border-surface-700 flex-shrink-0 flex items-center justify-center shadow-inner">
+                    <ImageWithFallback
+                      imageUrl={DIRECT_BOSS_IMAGE_URLS[boss.id] ?? boss.imageUrl}
+                      remoteImageUrl={boss.remoteImageUrl ?? DIRECT_BOSS_IMAGE_URLS[boss.id]}
+                      fallbackImageUrl={`/images/wuwa/bosses/${boss.id}.svg`}
+                      entityIdOrSlug={boss.id}
+                      alt={boss.name}
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      fallback={(
+                        <ProceduralBossAvatar
+                          name={boss.name}
+                          element={firstWeakness}
+                          size="sm"
+                        />
                       )}
-                    </h3>
-                    <ChevronRight
-                      size={15}
-                      className={isSelected ? 'text-game-wuwa' : 'text-zinc-600'}
                     />
                   </div>
 
-                  {/* Weaknesses and resistances badges */}
-                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                    <span className="text-[10px] font-bold text-zinc-500 uppercase mr-1">
-                      Weak:
-                    </span>
-                    {weaknesses.map((w) => {
-                      const elStyle = getElementStyle(w.charAt(0).toUpperCase() + w.slice(1) as Element)
-                      return (
-                        <span
-                          key={w}
-                          className="px-1.5 py-px rounded text-[9px] font-bold border"
-                          style={{
-                            backgroundColor: elStyle.bg,
-                            borderColor: elStyle.border,
-                            color: elStyle.color,
-                          }}
-                        >
-                          {elStyle.iconSymbol} {w}
-                        </span>
-                      )
-                    })}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-bold text-sm text-zinc-100 flex items-center gap-2 group-hover:text-white transition-colors">
+                        <span>{boss.name}</span>
+                        {isSelected && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-game-wuwa animate-ping" />
+                        )}
+                      </h3>
+                      <ChevronRight
+                        size={15}
+                        className={isSelected ? 'text-game-wuwa' : 'text-zinc-600 group-hover:text-zinc-400'}
+                      />
+                    </div>
 
-                    {resistances.length > 0 && (
-                      <>
-                        <span className="text-[10px] font-bold text-zinc-500 uppercase ml-2 mr-1">
-                          Resist:
-                        </span>
-                        {resistances.map((r) => (
+                    {/* Weaknesses and resistances badges */}
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
+                      <span className="text-[10px] font-bold text-zinc-500 uppercase mr-0.5">
+                        Weak:
+                      </span>
+                      {weaknesses.map((w) => {
+                        const elStyle = getElementStyle(w.charAt(0).toUpperCase() + w.slice(1) as Element)
+                        return (
                           <span
-                            key={r}
-                            className="px-1.5 py-px rounded text-[9px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 uppercase"
+                            key={w}
+                            className="px-1.5 py-px rounded text-[9px] font-bold border"
+                            style={{
+                              backgroundColor: elStyle.bg,
+                              borderColor: elStyle.border,
+                              color: elStyle.color,
+                            }}
                           >
-                            ✕ {r}
+                            {elStyle.iconSymbol} {w}
                           </span>
-                        ))}
-                      </>
-                    )}
+                        )
+                      })}
+
+                      {resistances.length > 0 && (
+                        <>
+                          <span className="text-[10px] font-bold text-zinc-500 uppercase ml-1.5 mr-0.5">
+                            Resist:
+                          </span>
+                          {resistances.map((r) => (
+                            <span
+                              key={r}
+                              className="px-1.5 py-px rounded text-[9px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 uppercase"
+                            >
+                              ✕ {r}
+                            </span>
+                          ))}
+                        </>
+                      )}
+                    </div>
                   </div>
                 </button>
               )
@@ -197,46 +217,46 @@ export function BossPage({
         {selectedBoss ? (
           <div className="lg:col-span-7 flex flex-col gap-5">
             {/* Boss Overview Card */}
-            <div className="p-5 rounded-2xl bg-surface-800/90 border border-surface-700/80 shadow-xl flex flex-col gap-4">
-              <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-surface-700/60">
-                <ImageWithFallback
-                    imageUrl={DIRECT_BOSS_IMAGE_URLS[selectedBoss.id] ?? selectedBoss.imageUrl}
-                    remoteImageUrl={selectedBoss.remoteImageUrl ?? DIRECT_BOSS_IMAGE_URLS[selectedBoss.id]}
-                    fallbackImageUrl={`/images/wuwa/bosses/${selectedBoss.id}.svg`}
-                    alt={selectedBoss.name}
-                    className="w-16 h-16 rounded-xl object-cover border border-surface-700"
-                    fallback={(
-                      <span
-                        className="w-16 h-16 rounded-xl flex items-center justify-center bg-red-500/10 border border-red-500/30"
-                        style={selectedBossElementStyle ? {
-                          color: selectedBossElementStyle.color,
-                          borderColor: selectedBossElementStyle.border,
-                          backgroundColor: selectedBossElementStyle.bg,
-                          textShadow: `0 0 16px ${selectedBossElementStyle.color}`,
-                        } : undefined}
-                      >
-                        {selectedBossElementStyle?.iconSymbol ?? <Crosshair size={24} className="text-red-400" />}
-                      </span>
-                    )}
-                  />
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h2 className="text-xl font-black text-white">
-                      {selectedBoss.name}
-                    </h2>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-700 border border-surface-600 text-zinc-300">
-                      Calamity Class
-                    </span>
+            <div className="p-5 rounded-2xl bg-surface-800/90 border border-surface-700/80 shadow-xl flex flex-col gap-4 backdrop-blur-xl">
+              <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-surface-700/60">
+                <div className="flex items-start gap-4 min-w-0 flex-1">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-surface-950 border-2 border-red-500/30 flex-shrink-0 flex items-center justify-center shadow-lg">
+                    <ImageWithFallback
+                      imageUrl={DIRECT_BOSS_IMAGE_URLS[selectedBoss.id] ?? selectedBoss.imageUrl}
+                      remoteImageUrl={selectedBoss.remoteImageUrl ?? DIRECT_BOSS_IMAGE_URLS[selectedBoss.id]}
+                      fallbackImageUrl={`/images/wuwa/bosses/${selectedBoss.id}.svg`}
+                      entityIdOrSlug={selectedBoss.id}
+                      alt={selectedBoss.name}
+                      className="w-full h-full object-cover"
+                      fallback={(
+                        <ProceduralBossAvatar
+                          name={selectedBoss.name}
+                          element={bossElement}
+                          size="md"
+                        />
+                      )}
+                    />
                   </div>
-                  <p className="text-xs text-zinc-400 mt-1 max-w-xl leading-relaxed">
-                    {selectedBoss.description || 'No encounter description is available for this synced record.'}
-                  </p>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <h2 className="text-xl sm:text-2xl font-black text-white">
+                        {selectedBoss.name}
+                      </h2>
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-700 border border-surface-600 text-zinc-300">
+                        Calamity Class
+                      </span>
+                    </div>
+                    <p className="text-xs text-zinc-400 mt-1 max-w-xl leading-relaxed">
+                      {selectedBoss.description || 'No encounter description is available for this synced record.'}
+                    </p>
+                  </div>
                 </div>
 
                 {onNavigateToBuilderWithBoss && (
                   <button
                     onClick={() => onNavigateToBuilderWithBoss(selectedBoss.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-game-wuwa/20 text-game-wuwa hover:bg-game-wuwa/30 border border-game-wuwa/40 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-game-wuwa/20 text-game-wuwa hover:bg-game-wuwa/30 border border-game-wuwa/40 transition-all cursor-pointer shadow-sm hover:shadow-[0_0_15px_rgba(78,205,196,0.3)]"
                   >
                     <span>Open in Optimizer</span>
                     <ExternalLink size={13} />
@@ -246,7 +266,7 @@ export function BossPage({
 
               {/* Tactical Advice & Combat Mechanics */}
               {Array.isArray(selectedBoss.tactics) && selectedBoss.tactics.length > 0 && (
-                <div className="p-4 rounded-xl bg-surface-950/70 border border-surface-800 space-y-2">
+                <div className="p-4 rounded-xl bg-surface-950/80 border border-surface-800 space-y-2.5">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
                     <Info size={13} className="text-sky-400" />
                     <span>Tactical Strategy & Encounter Mechanics</span>

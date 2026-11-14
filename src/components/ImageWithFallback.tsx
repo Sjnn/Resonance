@@ -5,6 +5,7 @@ interface ImageWithFallbackProps {
   imageUrl?: string
   remoteImageUrl?: string
   fallbackImageUrl?: string
+  entityIdOrSlug?: string
   alt: string
   className?: string
   loading?: 'eager' | 'lazy'
@@ -15,14 +16,15 @@ export function ImageWithFallback({
   imageUrl,
   remoteImageUrl,
   fallbackImageUrl,
+  entityIdOrSlug,
   alt,
   className,
   loading,
   fallback,
 }: ImageWithFallbackProps) {
   const candidates = useMemo(
-    () => getImageCandidates(imageUrl, remoteImageUrl, fallbackImageUrl),
-    [imageUrl, remoteImageUrl, fallbackImageUrl]
+    () => getImageCandidates(imageUrl, remoteImageUrl, fallbackImageUrl, entityIdOrSlug),
+    [imageUrl, remoteImageUrl, fallbackImageUrl, entityIdOrSlug]
   )
   const candidateKey = candidates.join('|')
   const [failedState, setFailedState] = useState({ key: '', index: 0 })
