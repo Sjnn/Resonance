@@ -42,6 +42,14 @@ export function BossPage({
 
   const selectedBoss: Boss | undefined =
     adapter.bosses.find((b) => b.id === selectedBossId) ?? adapter.bosses[0]
+  const bossElement = selectedBoss?.weaknesses
+    ?.map((weakness) => weakness.charAt(0).toUpperCase() + weakness.slice(1))
+    .find((weakness): weakness is Element =>
+      ['Aero', 'Glacio', 'Electro', 'Fusion', 'Havoc', 'Spectro'].includes(weakness)
+    )
+  const selectedBossElementStyle = bossElement
+    ? getElementStyle(bossElement)
+    : undefined
 
   // Generate counter-teams for selected boss
   const counterResult = useMemo(() => {
@@ -193,7 +201,19 @@ export function BossPage({
                     fallbackImageUrl={`/images/wuwa/bosses/${selectedBoss.id}.svg`}
                     alt={selectedBoss.name}
                     className="w-16 h-16 rounded-xl object-cover border border-surface-700"
-                    fallback={<Crosshair size={24} className="text-red-400" />}
+                    fallback={(
+                      <span
+                        className="w-16 h-16 rounded-xl flex items-center justify-center bg-red-500/10 border border-red-500/30"
+                        style={selectedBossElementStyle ? {
+                          color: selectedBossElementStyle.color,
+                          borderColor: selectedBossElementStyle.border,
+                          backgroundColor: selectedBossElementStyle.bg,
+                          textShadow: `0 0 16px ${selectedBossElementStyle.color}`,
+                        } : undefined}
+                      >
+                        {selectedBossElementStyle?.iconSymbol ?? <Crosshair size={24} className="text-red-400" />}
+                      </span>
+                    )}
                   />
                 <div>
                   <div className="flex items-center gap-2">

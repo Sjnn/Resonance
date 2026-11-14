@@ -365,6 +365,17 @@ describe('Data Pipeline — Normalization & Incomplete Character Handling', () =
     expect(normalized[0].id).toBe('luuk-herssen')
   })
 
+  it('filters non-character assets from the normalized roster', () => {
+    const normalized = normalizeCharacters([
+      { rawId: 1, name: 'Jiyan', element: 'Aero', weaponType: 'Broadblade', rarity: 5 },
+      { rawId: 2, name: 'Hachikun Banner', element: 'Aero', weaponType: 'Sword', rarity: 5 },
+      { rawId: 3, name: 'Camera App Icon', element: 'Spectro', weaponType: 'Rectifier', rarity: 4 },
+      { rawId: 4, name: 'Incomplete Asset', rarity: 5 },
+    ])
+
+    expect(normalized.map((character) => character.name)).toEqual(['Jiyan'])
+  })
+
   it('normalizes bosses to stable IDs and removes duplicate names', () => {
     const normalized = normalizeBosses([
       { rawId: 'a', name: 'Dreamless', category: 'Overlord' },

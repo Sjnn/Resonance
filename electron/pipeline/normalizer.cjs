@@ -62,6 +62,12 @@ function createFallbackBuild(characterName, characterId) {
 
 const VALID_ELEMENTS = new Set(['Aero', 'Glacio', 'Electro', 'Fusion', 'Havoc', 'Spectro'])
 const VALID_WEAPON_TYPES = new Set(['Sword', 'Broadblade', 'Pistols', 'Gauntlets', 'Rectifier'])
+const NON_CHARACTER_NAME_PATTERNS = [
+  /\bhachikun\b/i,
+  /\b(?:camera|banner|logo|promo(?:tional)?|advert(?:isement)?|screenshot)\b/i,
+  /\bapp(?:lication)?\s+(?:icon|banner|asset)\b/i,
+  /\bevent\s+(?:asset|banner|icon)\b/i,
+]
 
 /**
  * Normalizes rarity number (5, 4) into canonical Rarity ('S', 'A').
@@ -188,6 +194,10 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
         },
       }
     })
+    .filter((character) => (
+      !NON_CHARACTER_NAME_PATTERNS.some((pattern) => pattern.test(character.name)) &&
+      Boolean(character.dataComplete || (character.element && character.weaponType && character.rarity))
+    ))
     .filter((character, index, characters) => characters.findIndex((item) => item.id === character.id) === index)
 }
 
