@@ -2,7 +2,6 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import fs from 'fs'
 import path from 'path'
 import os from 'os'
-// @ts-expect-error CJS module
 import { saveRosterFile, loadRosterFile, getDataStatus, getRosterPath, getBackupPath } from './rosterStorage.cjs'
 
 describe('Electron Roster Storage & Corrupt-File Recovery', () => {
