@@ -188,7 +188,6 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
             fetchedAt,
           },
         }
-
       }
 
       // New or unverified character: dataComplete: false, empty roles & synergy tags
@@ -265,60 +264,6 @@ const KNOWN_TRUE_BOSS_NAMES = new Set([
 ])
 
 const NON_BOSS_ITEM_OR_BUFF_PATTERNS = [
-  /\b(?:chest|casket|trove|supply|loot|cache|coffer|mutterfly|tideheritage)\b/i,
-  /\b(?:astrite|lunite|shell\s*credit|tide|potion|material|residue|coriolus|grief|core|tube|drop|token|voucher|ticket|currency|blueprint|recipe|dish|cooking)\b/i,
-  /\b(?:sword|broadblade|pistols?|gauntlets?|rectifier)\b/i,
-  /\b(?:buff|boost|enhancement|resonance\s*chain|forte|skill\s*tree|inherent\s*skill|intro\s*skill|outro\s*skill|liberation|tier\s*list|build(?:\s*guide)?|best\s*team|convene|banner|gacha|reroll|codes?|patch(?:\s*notes)?)\b/i,
-  /\b(?:standard\s*class|common\s*mob|standard\s*enemy)\b/i,
-]
-
-function isTrueBossRecord(record) {
-  if (!record || !record.name || typeof record.name !== 'string') return false
-  const name = record.name.trim()
-  if (!name) return false
-
-  const cleanName = name.toLowerCase()
-  const cleanKey = cleanName.replace(/[^a-z0-9]+/g, ' ').trim()
-  const baseKey = cleanKey.replace(/^(?:nightmare|reminiscence|phantom|threnodian|tactical hologram|hologram)\s+/g, '').trim()
-  const slug = toSlug(name)
-
-  if (
-    PLAYABLE_RESONATOR_NAMES.has(cleanName) ||
-    PLAYABLE_RESONATOR_NAMES.has(cleanKey) ||
-    PLAYABLE_RESONATOR_NAMES.has(baseKey) ||
-    PLAYABLE_RESONATOR_NAMES.has(slug)
-  ) {
-    return false
-  }
-
-  if (
-    KNOWN_TRUE_BOSS_NAMES.has(cleanName) ||
-    KNOWN_TRUE_BOSS_NAMES.has(cleanKey) ||
-    KNOWN_TRUE_BOSS_NAMES.has(baseKey) ||
-    KNOWN_TRUE_BOSS_NAMES.has(slug) ||
-    cleanName.startsWith('tactical hologram') ||
-    cleanName.startsWith('hologram:')
-  ) {
-    return true
-  }
-
-  if (NON_BOSS_ITEM_OR_BUFF_PATTERNS.some((pattern) => pattern.test(name))) {
-    return false
-  }
-
-  if (/\bboss\b/i.test(name)) {
-    return true
-  }
-
-  const cat = String(record.category || record.type || '')
-  if (/(?:Overlord|Calamity|Weekly|Nightmare|Hologram|Domain)/i.test(cat)) {
-    return true
-  }
-
-  return false
-}
-
-const NON_BOSS_ITEM_OR_BUFF_PATTERNS = [
   // Chests & Collectibles
   /\b(?:chest|casket|trove|supply|loot|cache|coffer|mutterfly|tideheritage)\b/i,
   // Items, Currencies & Progression Materials
@@ -337,13 +282,15 @@ function isTrueBossRecord(record) {
   if (!name) return false
 
   const cleanName = name.toLowerCase()
-  const cleanKey = cleanName.replace(/[^a-z0-9]+/g, ' ')
+  const cleanKey = cleanName.replace(/[^a-z0-9]+/g, ' ').trim()
+  const baseKey = cleanKey.replace(/^(?:nightmare|reminiscence|phantom|threnodian|tactical hologram|hologram)\s+/g, '').trim()
   const slug = toSlug(name)
 
   // 1. Filter out playable characters
   if (
     PLAYABLE_RESONATOR_NAMES.has(cleanName) ||
     PLAYABLE_RESONATOR_NAMES.has(cleanKey) ||
+    PLAYABLE_RESONATOR_NAMES.has(baseKey) ||
     PLAYABLE_RESONATOR_NAMES.has(slug)
   ) {
     return false
@@ -353,6 +300,7 @@ function isTrueBossRecord(record) {
   if (
     KNOWN_TRUE_BOSS_NAMES.has(cleanName) ||
     KNOWN_TRUE_BOSS_NAMES.has(cleanKey) ||
+    KNOWN_TRUE_BOSS_NAMES.has(baseKey) ||
     KNOWN_TRUE_BOSS_NAMES.has(slug) ||
     cleanName.startsWith('tactical hologram') ||
     cleanName.startsWith('hologram:')
