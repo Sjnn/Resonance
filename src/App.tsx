@@ -1,4 +1,5 @@
-import { useState, useMemo, useEffect } from 'react'
+import { Component, useState, useMemo, useEffect } from 'react'
+import type { ErrorInfo, ReactNode } from 'react'
 import {
   Activity,
   Gamepad2,
@@ -29,6 +30,48 @@ const games = getAllGames()
 export const ROSTER_HYDRATION_TIMEOUT_MS = 3000
 
 type TabKey = 'teams' | 'roster' | 'bosses' | 'builds' | 'materials'
+
+interface PageErrorBoundaryProps {
+  children: ReactNode
+}
+
+interface PageErrorBoundaryState {
+  hasError: boolean
+}
+
+class PageErrorBoundary extends Component<PageErrorBoundaryProps, PageErrorBoundaryState> {
+  state: PageErrorBoundaryState = { hasError: false }
+
+  static getDerivedStateFromError(): PageErrorBoundaryState {
+    return { hasError: true }
+  }
+
+  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    console.error('Page view failed to render', error, errorInfo)
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="p-8 rounded-2xl bg-surface-900/80 border border-rose-500/30 text-center">
+          <h2 className="text-lg font-bold text-white">This view could not be rendered</h2>
+          <p className="text-sm text-zinc-400 mt-2">
+            The synced record may be incomplete. Reload the app to retry with the active dataset.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="mt-4 px-4 py-2 rounded-xl bg-game-wuwa text-surface-950 text-xs font-bold cursor-pointer"
+          >
+            Reload view
+          </button>
+        </div>
+      )
+    }
+
+    return this.props.children
+  }
+}
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('teams')
@@ -268,41 +311,43 @@ export default function App() {
           </div>
 
           {/* Active View */}
-          {activeTab === 'teams' && (
-            <TeamsPage
-              adapter={game}
-              initialBossId={initialBossId}
-              onNavigateToRoster={() => setActiveTab('roster')}
-              onViewBuild={handleOpenBuild}
-            />
-          )}
+          <PageErrorBoundary key={activeTab}>
+            {activeTab === 'teams' && (
+              <TeamsPage
+                adapter={game}
+                initialBossId={initialBossId}
+                onNavigateToRoster={() => setActiveTab('roster')}
+                onViewBuild={handleOpenBuild}
+              />
+            )}
 
-          {activeTab === 'roster' && (
-            <RosterPage
-              adapter={game}
-              onNavigateToBuilder={() => setActiveTab('teams')}
-              onViewBuild={handleOpenBuild}
-            />
-          )}
+            {activeTab === 'roster' && (
+              <RosterPage
+                adapter={game}
+                onNavigateToBuilder={() => setActiveTab('teams')}
+                onViewBuild={handleOpenBuild}
+              />
+            )}
 
-          {activeTab === 'bosses' && (
-            <BossPage
-              adapter={game}
-              onNavigateToBuilderWithBoss={handleNavigateToBuilderWithBoss}
-              onViewBuild={handleOpenBuild}
-            />
-          )}
+            {activeTab === 'bosses' && (
+              <BossPage
+                adapter={game}
+                onNavigateToBuilderWithBoss={handleNavigateToBuilderWithBoss}
+                onViewBuild={handleOpenBuild}
+              />
+            )}
 
-          {activeTab === 'builds' && (
-            <BuildsPage
-              adapter={game}
-              onSelectCharacterBuild={handleOpenBuild}
-            />
-          )}
+            {activeTab === 'builds' && (
+              <BuildsPage
+                adapter={game}
+                onSelectCharacterBuild={handleOpenBuild}
+              />
+            )}
 
-          {activeTab === 'materials' && (
-            <MaterialsPage adapter={game} />
-          )}
+            {activeTab === 'materials' && (
+              <MaterialsPage adapter={game} />
+            )}
+          </PageErrorBoundary>
 
           <footer className="page-footer mt-12 pt-6 border-t border-surface-800/80 flex items-center justify-between text-xs text-zinc-500">
             <span>RESONANCE <span className="footer-separator">/</span> SMART GACHA COMPANION</span>

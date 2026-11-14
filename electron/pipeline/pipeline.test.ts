@@ -117,6 +117,34 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
     expect(weapons[0].imageUrl).toBe('https://arabwuwa.com/images/weapons/unspoken-rue.webp')
   })
 
+  it('normalizes boss defaults and filters common Akademiya enemies', () => {
+    const raw = akademiyaParser.parseBosses('<script>self.__next_f.push([1,"initialData:[{\\"monsterId\\":1,\\"name\\":\\"Common Mob\\",\\"icon\\":\\"mob.webp\\",\\"echoClass\\":{\\"text\\":\\"Standard Class\\"}},{\\"monsterId\\":2,\\"name\\":\\"Overlord Boss\\",\\"icon\\":\\"boss.webp\\",\\"echoClass\\":{\\"text\\":\\"Overlord Class\\"}}]"])</script>')
+    expect(raw.map((boss: any) => boss.name)).toEqual(['Overlord Boss'])
+
+    const normalized = normalizeBosses([{ id: 'partial', name: 'Partial Boss' }])
+    expect(normalized[0]).toMatchObject({
+      category: 'Unknown',
+      type: 'Unknown',
+      endgameModes: [],
+      weaknesses: [],
+      resistances: [],
+      drops: [],
+      tactics: [],
+    })
+  })
+
+  it('deduplicates colon variant reference names against the canonical character', () => {
+    const merged = mergeDatasets({
+      akademiyaCharacters: [{
+        id: 'yangyang',
+        name: 'Yangyang',
+        imageUrl: 'https://example.test/yangyang.webp',
+      }],
+      wuwaIdsCharacters: [{ name: 'Yangyang: Xuanling' }],
+    })
+    expect(merged.characters.map((character: any) => character.name)).toEqual(['Yangyang'])
+  })
+
   it('parses Game8 table rows and boss HTML fixtures without data attributes', () => {
     const html = `
       <table>
@@ -415,7 +443,7 @@ describe('Data Pipeline — Merge Engine & Conflicts', () => {
       akademiyaCharacters: [{ id: 'jiyan', name: 'Jiyan' }],
       wuwaIdsCharacters: [
         { rawId: 1404, name: 'Jiyan' },
-        { rawId: 1901, name: '+Luuk Herssen' },
+        { rawId: 1901, name: '+Luuk Herssen', imageUrl: 'https://example.test/luuk-herssen.webp' },
       ],
     })
     expect(result.characters.map((character: any) => character.id)).toEqual(['jiyan', 'luuk-herssen'])

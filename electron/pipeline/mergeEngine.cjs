@@ -137,18 +137,30 @@ function mergeDatasets({
   for (const reference of wuwaIdsCharacters) {
     if (!reference?.name) continue
     const referenceName = String(reference.name).trim().replace(/^\+/, '')
-    const referenceKey = referenceName.toLowerCase().replace(/\s+/g, ' ')
+    const canonicalName = referenceName.split(':')[0].trim()
+    const canonicalKey = canonicalName.toLowerCase().replace(/\s+/g, ' ')
     const matchingSeed = Object.values(seedMap).find(
-      (seed) => String(seed?.name || '').trim().replace(/^\+/, '').toLowerCase().replace(/\s+/g, ' ') === referenceKey
+      (seed) => String(seed?.name || '').trim().replace(/^\+/, '').toLowerCase().replace(/\s+/g, ' ') === canonicalKey
     )
-    const id = (matchingSeed?.id || referenceName)
+    const existingCanonical = Array.from(charMap.values()).find(
+      (character) => String(character.name || '').trim().toLowerCase().replace(/\s+/g, ' ') === canonicalKey
+    )
+    if (existingCanonical || (canonicalName !== referenceName && charMap.has(canonicalName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')))) {
+      continue
+    }
+
+    const imageUrl = reference.imageUrl || matchingSeed?.imageUrl
+    if (!imageUrl) continue
+
+    const id = (matchingSeed?.id || canonicalName)
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '')
     if (!id || charMap.has(id)) continue
     charMap.set(id, {
       id,
-      name: matchingSeed?.name || referenceName,
+      name: matchingSeed?.name || canonicalName,
+      imageUrl,
       game: 'wuwa',
       dataComplete: false,
       roles: [],

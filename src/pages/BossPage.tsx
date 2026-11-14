@@ -112,6 +112,8 @@ export function BossPage({
           <div className="flex flex-col gap-2.5">
             {adapter.bosses.map((boss) => {
               const isSelected = boss.id === selectedBossId
+              const weaknesses = Array.isArray(boss.weaknesses) ? boss.weaknesses : []
+              const resistances = Array.isArray(boss.resistances) ? boss.resistances : []
               return (
                 <button
                   key={boss.id}
@@ -140,7 +142,7 @@ export function BossPage({
                     <span className="text-[10px] font-bold text-zinc-500 uppercase mr-1">
                       Weak:
                     </span>
-                    {boss.weaknesses.map((w) => {
+                    {weaknesses.map((w) => {
                       const elStyle = getElementStyle(w.charAt(0).toUpperCase() + w.slice(1) as Element)
                       return (
                         <span
@@ -157,12 +159,12 @@ export function BossPage({
                       )
                     })}
 
-                    {boss.resistances.length > 0 && (
+                    {resistances.length > 0 && (
                       <>
                         <span className="text-[10px] font-bold text-zinc-500 uppercase ml-2 mr-1">
                           Resist:
                         </span>
-                        {boss.resistances.map((r) => (
+                        {resistances.map((r) => (
                           <span
                             key={r}
                             className="px-1.5 py-px rounded text-[9px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 uppercase"
@@ -202,7 +204,7 @@ export function BossPage({
                     </span>
                   </div>
                   <p className="text-xs text-zinc-400 mt-1 max-w-xl leading-relaxed">
-                    {selectedBoss.description}
+                    {selectedBoss.description || 'No encounter description is available for this synced record.'}
                   </p>
                 </div>
 
@@ -218,7 +220,7 @@ export function BossPage({
               </div>
 
               {/* Tactical Advice & Combat Mechanics */}
-              {selectedBoss.tactics && selectedBoss.tactics.length > 0 && (
+              {Array.isArray(selectedBoss.tactics) && selectedBoss.tactics.length > 0 && (
                 <div className="p-4 rounded-xl bg-surface-950/70 border border-surface-800 space-y-2">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
                     <Info size={13} className="text-sky-400" />

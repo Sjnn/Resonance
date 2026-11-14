@@ -20,6 +20,10 @@ function toNameKey(name) {
     .toLowerCase()
 }
 
+function canonicalCharacterName(name) {
+  return String(name || '').split(':')[0].trim()
+}
+
 const VALID_ELEMENTS = new Set(['Aero', 'Glacio', 'Electro', 'Fusion', 'Havoc', 'Spectro'])
 const VALID_WEAPON_TYPES = new Set(['Sword', 'Broadblade', 'Pistols', 'Gauntlets', 'Rectifier'])
 
@@ -76,8 +80,9 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
   return rawCharacters
     .filter((c) => c && c.name)
     .map((c) => {
-      const nameKey = toNameKey(c.name)
-      const slug = toSlug(c.name)
+      const canonicalName = canonicalCharacterName(c.name)
+      const nameKey = toNameKey(canonicalName)
+      const slug = toSlug(canonicalName)
       const sourceSlug = c.slug ? toSlug(c.slug) : slug
       const aliasSeedId =
         (c.rawId && aliasMap[c.rawId]) ||
@@ -97,7 +102,7 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
         // Established character: maintain verified combat roles & synergy tags
         return {
           id: existing.id || slug,
-          name: existing.name || c.name,
+          name: existing.name || canonicalName,
           imageUrl: existing.imageUrl || c.imageUrl || c.iconUrl || `/images/wuwa/characters/${existing.id || slug}.svg`,
           game: 'wuwa',
           element,
@@ -123,7 +128,7 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
       // New or unverified character: dataComplete: false, empty roles & synergy tags
       return {
         id: slug,
-        name: c.name,
+        name: canonicalName,
         imageUrl: c.imageUrl || c.iconUrl || `/images/wuwa/characters/${slug}.svg`,
         game: 'wuwa',
         element,
@@ -167,9 +172,14 @@ function normalizeBosses(rawBosses, sourceName = 'Akademiya', sourceUrl = '') {
         id,
         name,
         element: normalizeElement(boss.element),
-        category: boss.category || boss.type,
-        type: boss.type || boss.category,
+        category: String(boss.category || boss.type || 'Unknown'),
+        type: String(boss.type || boss.category || 'Unknown'),
+        endgameModes: Array.isArray(boss.endgameModes) ? boss.endgameModes : [],
+        weaknesses: Array.isArray(boss.weaknesses) ? boss.weaknesses : [],
+        resistances: Array.isArray(boss.resistances) ? boss.resistances : [],
         drops: Array.isArray(boss.drops) ? boss.drops : [],
+        description: typeof boss.description === 'string' ? boss.description : undefined,
+        tactics: Array.isArray(boss.tactics) ? boss.tactics : [],
         imageUrl: boss.imageUrl || `/images/wuwa/bosses/${id}.svg`,
         game: 'wuwa',
         dataSource: `${sourceName} (${fetchedAt.slice(0, 10)})`,
@@ -245,6 +255,7 @@ module.exports = {
   normalizeRarity,
   normalizeElement,
   normalizeWeaponType,
+  canonicalCharacterName,
   normalizeCharacters,
   normalizeWeapons,
   normalizeBosses,

@@ -3,6 +3,8 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { BossPage } from './BossPage'
 import { wuwaAdapter } from '@/engine/adapters/wuwa'
 import { useRosterStore } from '@/store/rosterStore'
+import type { Boss } from '@/engine/types'
+import type { GameAdapter } from '@/engine/GameAdapter'
 
 describe('BossPage Component', () => {
   beforeEach(() => {
@@ -55,5 +57,22 @@ describe('BossPage Component', () => {
     const openBtn = screen.getByRole('button', { name: /Open in Optimizer/i })
     fireEvent.click(openBtn)
     expect(onNavigate).toHaveBeenCalledWith('crownless')
+  })
+
+  it('renders partial synced boss records without crashing', () => {
+    const partialBoss: Boss = {
+      id: 'partial-boss',
+      name: 'Partial Boss',
+      game: 'wuwa',
+      dataSource: 'fixture',
+    } as Boss
+    const partialAdapter = {
+      ...wuwaAdapter,
+      bosses: [partialBoss],
+    } as GameAdapter
+
+    expect(() => render(<BossPage adapter={partialAdapter} />)).not.toThrow()
+    expect(screen.getAllByText('Partial Boss').length).toBeGreaterThan(0)
+    expect(screen.getByText(/No encounter description is available/i)).toBeInTheDocument()
   })
 })

@@ -52,7 +52,7 @@ export const wuwaAdapter: GameAdapter = {
     const enrichedContext = { ...context } as OptimizeContext & { _bossWeaknesses?: string[] }
     if (context.bossId) {
       const boss = this.bosses.find((b) => b.id === context.bossId)
-      if (boss) enrichedContext._bossWeaknesses = boss.weaknesses
+      if (boss) enrichedContext._bossWeaknesses = Array.isArray(boss.weaknesses) ? boss.weaknesses : []
     }
 
     return computeWuwaScore(team, enrichedContext)
