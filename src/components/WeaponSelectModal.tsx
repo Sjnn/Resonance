@@ -9,7 +9,7 @@ import {
 } from 'lucide-react'
 import * as Dialog from '@radix-ui/react-dialog'
 import type { Character, Weapon, Rarity } from '@/engine/types'
-import { resolveImageUrl } from '@/utils/imageUrl'
+import { ImageWithFallback } from './ImageWithFallback'
 
 interface WeaponSelectModalProps {
   character: Character
@@ -96,15 +96,14 @@ export function WeaponSelectModal({
           <div className="px-5 py-3 bg-surface-950/90 border-b border-surface-800 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-xl overflow-hidden bg-surface-900 border border-surface-700 flex-shrink-0 flex items-center justify-center">
-                {currentWeapon.imageUrl ? (
-                  <img
-                    src={resolveImageUrl(currentWeapon.imageUrl)}
+                <ImageWithFallback
+                    imageUrl={currentWeapon.imageUrl}
+                    remoteImageUrl={currentWeapon.remoteImageUrl}
+                    fallbackImageUrl={`/images/wuwa/weapons/${currentWeapon.id}.svg`}
                     alt={currentWeapon.name}
                     className="w-full h-full object-cover"
+                    fallback={<Sword size={16} className="text-zinc-400" />}
                   />
-                ) : (
-                  <Sword size={16} className="text-zinc-400" />
-                )}
               </div>
               <div className="min-w-0">
                 <span className="text-[10px] text-zinc-400 block font-medium uppercase tracking-wider">
@@ -187,16 +186,15 @@ export function WeaponSelectModal({
                   <div className="flex items-center gap-3.5 min-w-0">
                     {/* Weapon Icon */}
                     <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-900 border border-surface-700 flex-shrink-0 flex items-center justify-center shadow-md">
-                      {weapon.imageUrl ? (
-                        <img
-                          src={resolveImageUrl(weapon.imageUrl)}
+                      <ImageWithFallback
+                          imageUrl={weapon.imageUrl}
+                          remoteImageUrl={weapon.remoteImageUrl}
+                          fallbackImageUrl={`/images/wuwa/weapons/${weapon.id}.svg`}
                           alt={weapon.name}
                           className="w-full h-full object-cover"
                           loading="lazy"
+                          fallback={<Sword size={20} className="text-zinc-400" />}
                         />
-                      ) : (
-                        <Sword size={20} className="text-zinc-400" />
-                      )}
                       <span
                         className={`absolute top-0.5 right-0.5 px-1 rounded text-[7px] font-black uppercase ${
                           isS ? 'bg-amber-400 text-amber-950' : 'bg-purple-500 text-white'

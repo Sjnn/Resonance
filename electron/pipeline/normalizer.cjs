@@ -24,6 +24,11 @@ function canonicalCharacterName(name) {
   return String(name || '').split(':')[0].trim()
 }
 
+function getRemoteImageUrl(record, existing) {
+  const candidate = record?.remoteImageUrl || record?.imageUrl || existing?.remoteImageUrl
+  return typeof candidate === 'string' && /^https:\/\//i.test(candidate) ? candidate : undefined
+}
+
 const VALID_ELEMENTS = new Set(['Aero', 'Glacio', 'Electro', 'Fusion', 'Havoc', 'Spectro'])
 const VALID_WEAPON_TYPES = new Set(['Sword', 'Broadblade', 'Pistols', 'Gauntlets', 'Rectifier'])
 
@@ -104,6 +109,7 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
           id: existing.id || slug,
           name: existing.name || canonicalName,
           imageUrl: existing.imageUrl || c.imageUrl || c.iconUrl || `/images/wuwa/characters/${existing.id || slug}.svg`,
+          remoteImageUrl: getRemoteImageUrl(c, existing),
           game: 'wuwa',
           element,
           weaponType,
@@ -130,6 +136,7 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
         id: slug,
         name: canonicalName,
         imageUrl: c.imageUrl || c.iconUrl || `/images/wuwa/characters/${slug}.svg`,
+        remoteImageUrl: getRemoteImageUrl(c),
         game: 'wuwa',
         element,
         weaponType,
@@ -181,6 +188,7 @@ function normalizeBosses(rawBosses, sourceName = 'Akademiya', sourceUrl = '') {
         description: typeof boss.description === 'string' ? boss.description : undefined,
         tactics: Array.isArray(boss.tactics) ? boss.tactics : [],
         imageUrl: boss.imageUrl || `/images/wuwa/bosses/${id}.svg`,
+        remoteImageUrl: getRemoteImageUrl(boss),
         game: 'wuwa',
         dataSource: `${sourceName} (${fetchedAt.slice(0, 10)})`,
         _provenance: { source: sourceName, url: sourceUrl, rawId: boss.rawId, fetchedAt },
@@ -234,6 +242,7 @@ function normalizeWeapons(rawWeapons, sourceName = 'Akademiya', sourceUrl = '') 
       id: slug,
       name,
       imageUrl: w.imageUrl || w.iconUrl || `/images/wuwa/weapons/${slug}.svg`,
+      remoteImageUrl: getRemoteImageUrl(w),
       game: 'wuwa',
       type: weaponType,
       rarity,

@@ -1,8 +1,7 @@
-import { useState } from 'react'
 import { Check, Plus, Minus, BookOpen, Sword, ShieldAlert } from 'lucide-react'
 import type { Character, Weapon } from '@/engine/types'
 import { getElementStyle } from './elementUtils'
-import { resolveImageUrl } from '@/utils/imageUrl'
+import { ImageWithFallback } from './ImageWithFallback'
 
 interface CharacterCardProps {
   character: Character
@@ -27,9 +26,6 @@ export function CharacterCard({
   onViewBuild,
   onEquipWeapon,
 }: CharacterCardProps) {
-  const imageKey = `${character.id}:${character.imageUrl ?? ''}`
-  const [failedImageKey, setFailedImageKey] = useState<string | null>(null)
-  const imageError = failedImageKey === imageKey
   const elementStyle = getElementStyle(character.element)
   const isS = character.rarity === 'S'
 
@@ -55,16 +51,15 @@ export function CharacterCard({
 
         {/* Thumbnail / Avatar */}
         <div className="relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-surface-950 border border-surface-700 flex items-center justify-center">
-          {character.imageUrl && !imageError ? (
-            <img
-              src={resolveImageUrl(character.imageUrl)}
-              alt={character.name}
-              className="w-full h-full object-cover"
-              onError={() => setFailedImageKey(imageKey)}
-              loading="lazy"
-            />
-          ) : (
-            <div
+          <ImageWithFallback
+            imageUrl={character.imageUrl}
+            remoteImageUrl={character.remoteImageUrl}
+            fallbackImageUrl={`/images/wuwa/characters/${character.id}.svg`}
+            alt={character.name}
+            className="w-full h-full object-cover"
+            loading="lazy"
+            fallback={(
+              <div
               className="w-full h-full flex flex-col items-center justify-center font-bold text-sm"
               style={{
                 background: `radial-gradient(circle at 50% 40%, ${elementStyle.bg}, rgba(10,10,15,0.95))`,
@@ -74,7 +69,8 @@ export function CharacterCard({
               <span>{character.name.charAt(0)}</span>
               <span className="text-[9px] opacity-70">{elementStyle.iconSymbol}</span>
             </div>
-          )}
+            )}
+          />
 
           {/* Rarity pip */}
           <span
@@ -139,15 +135,14 @@ export function CharacterCard({
             className="w-7 h-7 rounded-lg overflow-hidden bg-surface-950 border border-surface-700 flex items-center justify-center flex-shrink-0"
             title={`Equipped: ${equippedWeapon.name}`}
           >
-            {equippedWeapon.imageUrl ? (
-              <img
-                src={resolveImageUrl(equippedWeapon.imageUrl)}
+            <ImageWithFallback
+                imageUrl={equippedWeapon.imageUrl}
+                remoteImageUrl={equippedWeapon.remoteImageUrl}
+                fallbackImageUrl={`/images/wuwa/weapons/${equippedWeapon.id}.svg`}
                 alt={equippedWeapon.name}
                 className="w-full h-full object-cover"
+                fallback={<Sword size={12} className="text-zinc-400" />}
               />
-            ) : (
-              <Sword size={12} className="text-zinc-400" />
-            )}
           </div>
 
         )}
@@ -172,17 +167,16 @@ export function CharacterCard({
     >
       {/* Top Banner with Element & Rarity */}
       <div className="relative h-44 w-full bg-surface-950 overflow-hidden flex items-center justify-center">
-        {character.imageUrl && !imageError ? (
-          <img
-            src={resolveImageUrl(character.imageUrl)}
+        <ImageWithFallback
+            imageUrl={character.imageUrl}
+            remoteImageUrl={character.remoteImageUrl}
+            fallbackImageUrl={`/images/wuwa/characters/${character.id}.svg`}
             alt={character.name}
             className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
               isOwned ? '' : 'grayscale-[40%] contrast-90'
             }`}
-            onError={() => setFailedImageKey(imageKey)}
             loading="lazy"
-          />
-        ) : (
+            fallback={(
           <div
             className="w-full h-full flex flex-col items-center justify-center text-center p-4"
             style={{
@@ -206,7 +200,8 @@ export function CharacterCard({
               {elementStyle.iconSymbol} {character.element}
             </span>
           </div>
-        )}
+            )}
+          />
 
         {/* Gradient shadow overlay for legibility */}
         <div className="absolute inset-0 bg-gradient-to-t from-surface-900 via-transparent to-black/40 pointer-events-none" />
@@ -297,15 +292,14 @@ export function CharacterCard({
               {equippedWeapon ? (
                 <div className="flex items-center gap-2 min-w-0">
                   <div className="w-7 h-7 rounded-lg overflow-hidden bg-surface-900 border border-surface-700 flex-shrink-0 flex items-center justify-center">
-                    {equippedWeapon.imageUrl ? (
-                      <img
-                        src={resolveImageUrl(equippedWeapon.imageUrl)}
+                    <ImageWithFallback
+                        imageUrl={equippedWeapon.imageUrl}
+                        remoteImageUrl={equippedWeapon.remoteImageUrl}
+                        fallbackImageUrl={`/images/wuwa/weapons/${equippedWeapon.id}.svg`}
                         alt={equippedWeapon.name}
                         className="w-full h-full object-cover"
+                        fallback={<Sword size={12} className="text-zinc-400" />}
                       />
-                    ) : (
-                      <Sword size={12} className="text-zinc-400" />
-                    )}
                   </div>
                   <div className="min-w-0 truncate">
                     <span className="text-[11px] font-bold text-zinc-200 group-hover/wep:text-game-wuwa transition-colors truncate block">

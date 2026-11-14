@@ -14,8 +14,8 @@ import type { Boss, Character, Element } from '@/engine/types'
 import { useRosterStore } from '@/store/rosterStore'
 import { TeamCard } from '@/components/TeamCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
+import { ImageWithFallback } from '@/components/ImageWithFallback'
 import { getElementStyle } from '@/components/elementUtils'
-import { resolveImageUrl } from '@/utils/imageUrl'
 
 interface BossPageProps {
   adapter: GameAdapter
@@ -187,13 +187,14 @@ export function BossPage({
             {/* Boss Overview Card */}
             <div className="p-5 rounded-2xl bg-surface-800/90 border border-surface-700/80 shadow-xl flex flex-col gap-4">
               <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-surface-700/60">
-                {selectedBoss.imageUrl && (
-                  <img
-                    src={resolveImageUrl(selectedBoss.imageUrl)}
+                <ImageWithFallback
+                    imageUrl={selectedBoss.imageUrl}
+                    remoteImageUrl={selectedBoss.remoteImageUrl}
+                    fallbackImageUrl={`/images/wuwa/bosses/${selectedBoss.id}.svg`}
                     alt={selectedBoss.name}
                     className="w-16 h-16 rounded-xl object-cover border border-surface-700"
+                    fallback={<Crosshair size={24} className="text-red-400" />}
                   />
-                )}
                 <div>
                   <div className="flex items-center gap-2">
                     <h2 className="text-xl font-black text-white">

@@ -20,6 +20,11 @@ function preserveImageUrl(existingUrl, incomingUrl) {
   return isUsableImageUrl(incomingUrl) ? incomingUrl : existingUrl
 }
 
+function preserveRemoteImageUrl(existingUrl, incomingUrl) {
+  if (typeof existingUrl === 'string' && /^https:\/\//i.test(existingUrl)) return existingUrl
+  return typeof incomingUrl === 'string' && /^https:\/\//i.test(incomingUrl) ? incomingUrl : existingUrl
+}
+
 /**
  * Merge Engine implementing explicit source priority and conflict logging.
  * Priority:
@@ -93,6 +98,7 @@ function mergeDatasets({
         })
       }
       existing.imageUrl = preserveImageUrl(existing.imageUrl, arabChar.imageUrl)
+      existing.remoteImageUrl = preserveRemoteImageUrl(existing.remoteImageUrl, arabChar.remoteImageUrl || arabChar.imageUrl)
 
       if (existing.rarity && arabChar.rarity && existing.rarity !== arabChar.rarity) {
         conflicts.push({
@@ -129,6 +135,7 @@ function mergeDatasets({
         })
       }
       existing.imageUrl = preserveImageUrl(existing.imageUrl, game8Char.imageUrl)
+      existing.remoteImageUrl = preserveRemoteImageUrl(existing.remoteImageUrl, game8Char.remoteImageUrl || game8Char.imageUrl)
     }
   }
 
@@ -161,6 +168,7 @@ function mergeDatasets({
       id,
       name: matchingSeed?.name || canonicalName,
       imageUrl,
+      remoteImageUrl: /^https:\/\//i.test(imageUrl) ? imageUrl : undefined,
       game: 'wuwa',
       dataComplete: false,
       roles: [],
@@ -243,6 +251,7 @@ function mergeDatasets({
         })
       }
       existing.imageUrl = preserveImageUrl(existing.imageUrl, arabWeapon.imageUrl)
+      existing.remoteImageUrl = preserveRemoteImageUrl(existing.remoteImageUrl, arabWeapon.remoteImageUrl || arabWeapon.imageUrl)
     }
   }
 
@@ -265,6 +274,7 @@ function mergeDatasets({
         })
       }
       existing.imageUrl = preserveImageUrl(existing.imageUrl, game8Weapon.imageUrl)
+      existing.remoteImageUrl = preserveRemoteImageUrl(existing.remoteImageUrl, game8Weapon.remoteImageUrl || game8Weapon.imageUrl)
     }
   }
 
@@ -274,7 +284,12 @@ function mergeDatasets({
     bossMap.set(
       boss.id,
       existing
-        ? { ...boss, ...existing, imageUrl: preserveImageUrl(existing.imageUrl, boss.imageUrl) }
+        ? {
+          ...boss,
+          ...existing,
+          imageUrl: preserveImageUrl(existing.imageUrl, boss.imageUrl),
+          remoteImageUrl: preserveRemoteImageUrl(existing.remoteImageUrl, boss.remoteImageUrl || boss.imageUrl),
+        }
         : { ...boss }
     )
   }

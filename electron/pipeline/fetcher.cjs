@@ -196,11 +196,20 @@ class PoliteFetcher {
             signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout
               ? AbortSignal.timeout(IMAGE_REQUEST_TIMEOUT_MS)
               : undefined,
+            maxRedirects: 5,
+            maxContentLength: 10 * 1024 * 1024,
+            maxBodyLength: 10 * 1024 * 1024,
             validateStatus: (status) => status === 200,
           })
 
-          fs.writeFileSync(destinationFilePath, Buffer.from(res.data))
-          return { success: true, path: destinationFilePath }
+          const buffer = Buffer.from(res.data)
+          if (buffer.length === 0) throw new Error('Image response was empty')
+          fs.writeFileSync(destinationFilePath, buffer)
+          return {
+            success: true,
+            path: destinationFilePath,
+            contentType: res.headers['content-type'],
+          }
         } catch (error) {
           lastError = error
           if (attempt + 1 < MAX_RETRIES) {

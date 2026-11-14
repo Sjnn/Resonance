@@ -85,6 +85,7 @@ describe('CharacterCard Component', () => {
     }
 
     render(<CharacterCard character={noImageChar} isOwned={false} />)
+    fireEvent.error(screen.getByRole('img'))
 
     // Check that character initial 'N' is displayed inside procedural avatar
     expect(screen.getByText('N')).toBeInTheDocument()
@@ -123,6 +124,7 @@ describe('CharacterCard Component', () => {
 
   it('resets image fallback when the character image changes', () => {
     const { rerender } = render(<CharacterCard character={mockCharacter} />)
+    fireEvent.error(screen.getByRole('img'))
     fireEvent.error(screen.getByRole('img'))
     expect(screen.queryByRole('img')).toBeNull()
 

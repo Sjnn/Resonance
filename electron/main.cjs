@@ -30,11 +30,26 @@ function registerAssetProtocol() {
     '.svg': 'image/svg+xml',
   }
 
+  function detectMimeType(assetPath, buffer) {
+    const extensionType = mimeTypes[path.extname(assetPath).toLowerCase()]
+    if (extensionType) return extensionType
+    if (buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'image/png'
+    if (buffer.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]))) return 'image/jpeg'
+    if (buffer.subarray(0, 4).toString() === 'RIFF' && buffer.subarray(8, 12).toString() === 'WEBP') return 'image/webp'
+    if (buffer.subarray(0, 6).toString() === 'GIF89a' || buffer.subarray(0, 6).toString() === 'GIF87a') return 'image/gif'
+    if (buffer.subarray(0, 100).toString('utf8').trimStart().startsWith('<svg')) return 'image/svg+xml'
+    return 'application/octet-stream'
+  }
+
   protocol.handle('resonance-asset', async (request) => {
     try {
       const assetRoot = path.resolve(app.getPath('userData'), 'assets')
       const parsedUrl = new URL(request.url)
-      const relativePath = path.join(parsedUrl.hostname, decodeURIComponent(parsedUrl.pathname))
+      const pathSegments = parsedUrl.pathname
+        .split('/')
+        .filter(Boolean)
+        .map((segment) => decodeURIComponent(segment))
+      const relativePath = path.join(parsedUrl.hostname, ...pathSegments)
       const assetPath = path.resolve(assetRoot, relativePath)
       const relativeToRoot = path.relative(assetRoot, assetPath)
 
@@ -46,9 +61,13 @@ function registerAssetProtocol() {
         return new Response('Not found', { status: 404 })
       }
 
-      const contentType = mimeTypes[path.extname(assetPath).toLowerCase()] || 'application/octet-stream'
-      return new Response(fs.readFileSync(assetPath), {
-        headers: { 'Content-Type': contentType },
+      const buffer = fs.readFileSync(assetPath)
+      return new Response(new Uint8Array(buffer), {
+        status: 200,
+        headers: {
+          'Content-Type': detectMimeType(assetPath, buffer),
+          'Content-Length': String(buffer.length),
+        },
       })
     } catch (error) {
       console.warn('[DataService] Could not serve local asset:', error.message)

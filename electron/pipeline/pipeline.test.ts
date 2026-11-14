@@ -240,7 +240,11 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
     const records = [{ name: 'Jiyan', imageUrl: 'https://cdn.example.test/jiyan.webp' }]
     const normalized = [{ id: 'jiyan', name: 'Jiyan', imageUrl: '/images/wuwa/characters/jiyan.svg' }]
     const fetcher = {
-      downloadImage: async (_url: string, destination: string) => ({ success: true, path: destination }),
+      downloadImage: async (_url: string, destination: string) => {
+        fs.mkdirSync(path.dirname(destination), { recursive: true })
+        fs.writeFileSync(destination, 'cached')
+        return { success: true, path: destination }
+      },
     }
 
     await cacheRemoteAssets(fetcher, 'C:\\resonance-user-data', records, normalized, 'characters')
@@ -270,6 +274,8 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
         peak = Math.max(peak, active)
         await new Promise((resolve) => setTimeout(resolve, 1))
         active -= 1
+        fs.mkdirSync(path.dirname(destination), { recursive: true })
+        fs.writeFileSync(destination, 'cached')
         return { success: true, path: destination }
       },
     }
@@ -282,6 +288,7 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
   })
 
   it('returns promptly when an image downloader stalls', async () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'resonance-stall-test-'))
     const records = [{ name: 'Jiyan', imageUrl: 'https://cdn.example.test/jiyan.webp' }]
     const normalized = [{ id: 'jiyan', name: 'Jiyan' }]
     const fetcher = {
@@ -289,10 +296,11 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
     }
     const startedAt = Date.now()
 
-    await cacheRemoteAssets(fetcher, 'C:\\resonance-user-data', records, normalized, 'characters', 1, 10)
+    await cacheRemoteAssets(fetcher, tempDir, records, normalized, 'characters', 1, 10)
 
     expect(Date.now() - startedAt).toBeLessThan(500)
     expect(normalized[0].imageUrl).toBeUndefined()
+    fs.rmSync(tempDir, { recursive: true, force: true })
   })
 
   it('parses wuwa-ids markdown tables and identifies test weapons', () => {
@@ -562,6 +570,8 @@ describe('Data Pipeline — End-to-End runSyncPipeline with Fixtures', () => {
     const fetcher = {
       downloadImage: async (_url: string, destination: string) => {
         await new Promise((resolve) => setTimeout(resolve, 50))
+        fs.mkdirSync(path.dirname(destination), { recursive: true })
+        fs.writeFileSync(destination, 'cached')
         return { success: true, path: destination }
       },
     }

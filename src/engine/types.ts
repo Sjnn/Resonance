@@ -79,6 +79,7 @@ export interface Character {
   id: string
   name: string
   imageUrl?: string
+  remoteImageUrl?: string
   game: GameId
   element: Element
   weaponType: WeaponType
@@ -109,6 +110,7 @@ export interface Weapon {
   id: string
   name: string
   imageUrl?: string
+  remoteImageUrl?: string
   game: GameId
   type: WeaponType
   rarity?: Rarity
@@ -137,6 +139,7 @@ export interface Boss {
   id: string
   name: string
   imageUrl?: string
+  remoteImageUrl?: string
   game: GameId
   endgameModes: string[]
   /** Element tags this boss is weak to */

@@ -49,19 +49,21 @@ async function cacheRemoteAssets(
 
   const pending = []
   for (const rawRecord of rawRecords) {
-    const imageUrl = rawRecord?.imageUrl || rawRecord?.iconUrl
+    const normalized = normalizedByName.get(String(rawRecord?.name || '').toLowerCase())
+    const imageUrl = rawRecord?.imageUrl || rawRecord?.iconUrl || normalized?.remoteImageUrl || normalized?.imageUrl
     if (!imageUrl || !/^https:\/\//i.test(imageUrl)) continue
 
-    const normalized = normalizedByName.get(String(rawRecord.name).toLowerCase())
     if (!normalized) continue
 
+    normalized.remoteImageUrl = imageUrl
     const extension = getAssetExtension(imageUrl)
     const filename = `${normalized.id}${extension}`
     const destination = path.join(userDataPath, 'assets', kind, filename)
-    if (fs.existsSync(destination)) {
+    if (fs.existsSync(destination) && fs.statSync(destination).size > 0) {
       normalized.imageUrl = `resonance-asset://${kind}/${encodeURIComponent(filename)}`
       continue
     }
+    if (fs.existsSync(destination)) fs.rmSync(destination, { force: true })
     pending.push({ imageUrl, destination, filename, normalized })
   }
 
@@ -77,7 +79,7 @@ async function cacheRemoteAssets(
         })
         const result = await Promise.race([fetcher.downloadImage(current.imageUrl, current.destination), timeout])
         clearTimeout(timeoutId)
-        if (result.success) {
+        if (result.success && fs.existsSync(current.destination) && fs.statSync(current.destination).size > 0) {
           current.normalized.imageUrl = `resonance-asset://${kind}/${encodeURIComponent(current.filename)}`
         }
       } catch (error) {
@@ -100,7 +102,10 @@ async function cacheDatasetAssets(fetcher, userDataPath, payload, assetGroups, o
     for (const group of assetGroups) {
       for (const record of group.normalizedRecords) {
         if (record.imageUrl?.startsWith('resonance-asset://')) {
-          cachedImages.set(record.id, record.imageUrl)
+          cachedImages.set(record.id, {
+            imageUrl: record.imageUrl,
+            remoteImageUrl: record.remoteImageUrl,
+          })
         }
       }
     }
@@ -109,15 +114,15 @@ async function cacheDatasetAssets(fetcher, userDataPath, payload, assetGroups, o
       ...payload,
       characters: payload.characters.map((record) => ({
         ...record,
-        imageUrl: cachedImages.get(record.id) || record.imageUrl,
+        ...(cachedImages.get(record.id) || {}),
       })),
       weapons: payload.weapons.map((record) => ({
         ...record,
-        imageUrl: cachedImages.get(record.id) || record.imageUrl,
+        ...(cachedImages.get(record.id) || {}),
       })),
       bosses: payload.bosses.map((record) => ({
         ...record,
-        imageUrl: cachedImages.get(record.id) || record.imageUrl,
+        ...(cachedImages.get(record.id) || {}),
       })),
     }
     const saved = saveUnifiedDataset(userDataPath, updatedPayload)

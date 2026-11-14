@@ -17,3 +17,15 @@ export function resolveImageUrl(imageUrl?: string): string | undefined {
 
   return imageUrl
 }
+
+export function getImageCandidates(
+  imageUrl: string | undefined,
+  remoteImageUrl: string | undefined,
+  fallbackImageUrl: string | undefined
+): string[] {
+  return [imageUrl, remoteImageUrl, fallbackImageUrl]
+    .map((candidate) => resolveImageUrl(candidate))
+    .filter((candidate, index, candidates): candidate is string =>
+      Boolean(candidate) && candidates.indexOf(candidate) === index
+    )
+}
