@@ -58,11 +58,61 @@ function saveUnifiedDataset(userDataPath, dataset) {
 }
 
 /**
+ * Normalizes dataset payload shape so characters, weapons, echoes, and bosses
+ * are consistently top-level arrays.
+ * @param {object} raw
+ * @param {boolean} isSeed
+ * @returns {{ characters: any[], weapons: any[], echoes: any[], bosses: any[], version: string, updatedAt: string|null, isSeed: boolean }}
+ */
+function normalizeDatasetShape(raw, isSeed = false) {
+  if (!raw || typeof raw !== 'object') {
+    return {
+      characters: [],
+      weapons: [],
+      echoes: [],
+      bosses: [],
+      version: '1.0.0-seed',
+      updatedAt: null,
+      isSeed,
+    }
+  }
+
+  const inner = raw.data && typeof raw.data === 'object' ? raw.data : raw
+
+  return {
+    characters: Array.isArray(inner.characters)
+      ? inner.characters
+      : Array.isArray(raw.characters)
+        ? raw.characters
+        : [],
+    weapons: Array.isArray(inner.weapons)
+      ? inner.weapons
+      : Array.isArray(raw.weapons)
+        ? raw.weapons
+        : [],
+    echoes: Array.isArray(inner.echoes)
+      ? inner.echoes
+      : Array.isArray(raw.echoes)
+        ? raw.echoes
+        : [],
+    bosses: Array.isArray(inner.bosses)
+      ? inner.bosses
+      : Array.isArray(raw.bosses)
+        ? raw.bosses
+        : [],
+    version: raw.version || inner.version || '1.0.0-seed',
+    updatedAt: raw.updatedAt || inner.updatedAt || null,
+    isSeed,
+  }
+}
+
+/**
  * Loads the active unified dataset. If corrupt, rolls back to `dataset.bak.json`.
  * If neither exists, falls back to the bundled seed snapshot.
+ * Normalizes all outputs so characters, weapons, echoes, and bosses are always top-level arrays.
  * @param {string} userDataPath
  * @param {object} [seedFallback]
- * @returns {{ success: boolean, data: object, rolledBack?: boolean }}
+ * @returns {{ success: boolean, data: { characters: any[], weapons: any[], echoes: any[], bosses: any[], version: string, updatedAt: string|null, isSeed: boolean }, rolledBack?: boolean, isSeed?: boolean }}
  */
 function loadUnifiedDataset(userDataPath, seedFallback = null) {
   const activePath = path.join(userDataPath, 'dataset.json')
@@ -72,7 +122,8 @@ function loadUnifiedDataset(userDataPath, seedFallback = null) {
     try {
       const parsed = JSON.parse(fs.readFileSync(activePath, 'utf8'))
       if (parsed && typeof parsed === 'object') {
-        return { success: true, data: parsed }
+        const normalized = normalizeDatasetShape(parsed, false)
+        return { success: true, data: normalized, rolledBack: false, isSeed: false }
       }
     } catch (parseErr) {
       console.error('[Resonance Storage] Corrupt dataset.json! Attempting rollback to dataset.bak.json:', parseErr.message)
@@ -81,7 +132,8 @@ function loadUnifiedDataset(userDataPath, seedFallback = null) {
           const backupParsed = JSON.parse(fs.readFileSync(backupPath, 'utf8'))
           if (backupParsed && typeof backupParsed === 'object') {
             fs.copyFileSync(backupPath, activePath)
-            return { success: true, data: backupParsed, rolledBack: true }
+            const normalized = normalizeDatasetShape(backupParsed, false)
+            return { success: true, data: normalized, rolledBack: true, isSeed: false }
           }
         } catch {
           // Backup also corrupt
@@ -91,9 +143,10 @@ function loadUnifiedDataset(userDataPath, seedFallback = null) {
   }
 
   // Fallback to seed snapshot
+  const normalizedSeed = normalizeDatasetShape(seedFallback, true)
   return {
     success: true,
-    data: seedFallback || { characters: [], weapons: [], echoes: [], version: '1.0.0-seed' },
+    data: normalizedSeed,
     isSeed: true,
   }
 }

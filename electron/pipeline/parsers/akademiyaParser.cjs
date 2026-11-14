@@ -1,6 +1,6 @@
 /**
  * Extracts and unescapes the JSON array inside React Server Components self.__next_f pushes
- * using bracket matching for 100% parsing reliability.
+ * using a string-aware bracket scanner for 100% parsing reliability.
  * @param {string} html
  * @returns {any[]}
  */
@@ -15,14 +15,36 @@ function extractRscInitialData(html) {
 
   let depth = 0
   let bracketEnd = -1
+  let inString = false
+  let isEscaped = false
+
   for (let i = bracketStart; i < html.length; i++) {
-    if (html[i] === '[') {
-      depth++
-    } else if (html[i] === ']') {
-      depth--
-      if (depth === 0) {
-        bracketEnd = i
-        break
+    const char = html[i]
+
+    if (isEscaped) {
+      isEscaped = false
+      continue
+    }
+
+    if (char === '\\') {
+      isEscaped = true
+      continue
+    }
+
+    if (char === '"') {
+      inString = !inString
+      continue
+    }
+
+    if (!inString) {
+      if (char === '[') {
+        depth++
+      } else if (char === ']') {
+        depth--
+        if (depth === 0) {
+          bracketEnd = i
+          break
+        }
       }
     }
   }
@@ -31,21 +53,21 @@ function extractRscInitialData(html) {
 
   const slice = html.slice(bracketStart, bracketEnd + 1)
 
-  // 1. Try unescaped JSON
+  // 1. Try direct JSON
+  try {
+    const parsed = JSON.parse(slice)
+    if (Array.isArray(parsed)) return parsed
+  } catch {
+    // Continue
+  }
+
+  // 2. Try unescaping standard escaped JSON
   try {
     const unescaped = slice
       .replace(/\\"/g, '"')
       .replace(/\\\\/g, '\\')
       .replace(/\\n/g, '')
     const parsed = JSON.parse(unescaped)
-    if (Array.isArray(parsed)) return parsed
-  } catch {
-    // Continue to fallback
-  }
-
-  // 2. Try direct JSON
-  try {
-    const parsed = JSON.parse(slice)
     if (Array.isArray(parsed)) return parsed
   } catch {
     // Continue
@@ -55,22 +77,23 @@ function extractRscInitialData(html) {
 }
 
 /**
- * Parses WuWa Akademiya characters from HTML.
+ * Parses WuWa Akademiya characters from HTML without inventing data defaults.
  * @param {string} html
- * @returns {Array<{ rawId: number, name: string, rarity: number, element: string, weaponType: string, iconUrl?: string, imageUrl?: string }>}
+ * @returns {Array<{ rawId: number, name: string, rarity?: number, element?: string, weaponType?: string, iconUrl?: string, imageUrl?: string }>}
  */
 function parseCharacters(html) {
   const rawList = extractRscInitialData(html)
   return rawList
     .filter((item) => item && item.characterId && item.name)
     .map((item) => {
-      const elementText = item.element?.text || (typeof item.element === 'string' ? item.element : 'Unknown')
-      const weaponText = item.weapon?.text || (typeof item.weapon === 'string' ? item.weapon : 'Unknown')
+      const elementText = item.element?.text || (typeof item.element === 'string' ? item.element : undefined)
+      const weaponText = item.weapon?.text || (typeof item.weapon === 'string' ? item.weapon : undefined)
+      const parsedRarity = Number(item.rarity)
 
       return {
         rawId: Number(item.characterId),
         name: String(item.name).trim(),
-        rarity: Number(item.rarity) || 4,
+        rarity: !isNaN(parsedRarity) && parsedRarity > 0 ? parsedRarity : undefined,
         element: elementText,
         weaponType: weaponText,
         iconUrl: item.assets?.icon || undefined,
@@ -80,21 +103,22 @@ function parseCharacters(html) {
 }
 
 /**
- * Parses WuWa Akademiya weapons from HTML.
+ * Parses WuWa Akademiya weapons from HTML without inventing data defaults.
  * @param {string} html
- * @returns {Array<{ rawId: number, name: string, rarity: number, weaponType: string, iconUrl?: string }>}
+ * @returns {Array<{ rawId: number, name: string, rarity?: number, weaponType?: string, iconUrl?: string }>}
  */
 function parseWeapons(html) {
   const rawList = extractRscInitialData(html)
   return rawList
     .filter((item) => item && item.weaponId && item.name)
     .map((item) => {
-      const weaponText = item.weapon?.text || (typeof item.weapon === 'string' ? item.weapon : 'Unknown')
+      const weaponText = item.weapon?.text || (typeof item.weapon === 'string' ? item.weapon : undefined)
+      const parsedRarity = Number(item.rarity)
 
       return {
         rawId: Number(item.weaponId),
         name: String(item.name).trim(),
-        rarity: Number(item.rarity) || 4,
+        rarity: !isNaN(parsedRarity) && parsedRarity > 0 ? parsedRarity : undefined,
         weaponType: weaponText,
         iconUrl: item.icon || undefined,
       }

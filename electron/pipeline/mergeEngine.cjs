@@ -79,23 +79,24 @@ function mergeDatasets({
 
   // Corroborate with wuwa-ids reference
   const idMap = new Map(wuwaIdsCharacters.map((c) => [c.rawId, c.name]))
+  const nameMap = new Map(wuwaIdsCharacters.map((c) => [c.name.toLowerCase(), c.name]))
+
   for (const [id, char] of charMap.entries()) {
     const rawId = char._provenance?.rawId
-    if (rawId && idMap.has(rawId)) {
-      const canonicalName = idMap.get(rawId)
-      if (canonicalName && canonicalName !== char.name) {
-        conflicts.push({
-          entityType: 'character',
-          entityId: id,
-          entityName: char.name,
-          field: 'name',
-          source1: { name: 'Akademiya', value: char.name },
-          source2: { name: 'wuwa-ids', value: canonicalName },
-          resolvedTo: char.name,
-          rule: 'PRESERVE_ACTIVE_LOCALIZED_NAME',
-          timestamp,
-        })
-      }
+    const canonicalName = (rawId && idMap.get(rawId)) || nameMap.get(char.name.toLowerCase())
+
+    if (canonicalName && canonicalName !== char.name) {
+      conflicts.push({
+        entityType: 'character',
+        entityId: id,
+        entityName: char.name,
+        field: 'name',
+        source1: { name: char._provenance?.source || 'Source', value: char.name },
+        source2: { name: 'wuwa-ids', value: canonicalName },
+        resolvedTo: char.name,
+        rule: 'PRESERVE_ACTIVE_LOCALIZED_NAME',
+        timestamp,
+      })
     }
   }
 
@@ -113,6 +114,14 @@ function mergeDatasets({
     if (!existing) {
       weaponMap.set(arabWeapon.id, { ...arabWeapon })
     } else {
+      // Enrich existing weapon with ArabWuWa stat curves and buffs
+      if (arabWeapon.stats && Object.keys(arabWeapon.stats).length > 0) {
+        existing.stats = arabWeapon.stats
+      }
+      if (Array.isArray(arabWeapon.buffs) && arabWeapon.buffs.length > 0) {
+        existing.buffs = arabWeapon.buffs
+      }
+
       if (existing.type !== arabWeapon.type) {
         conflicts.push({
           entityType: 'weapon',

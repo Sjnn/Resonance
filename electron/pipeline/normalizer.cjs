@@ -1,5 +1,6 @@
 /**
  * Canonical helper for slugifying character and weapon names into stable IDs.
+ * Emits hyphens to match seed snapshot identifiers.
  * @param {string} name
  * @returns {string}
  */
@@ -7,9 +8,8 @@ function toSlug(name) {
   if (!name) return ''
   return name
     .toLowerCase()
-    .replace(/[#()]/g, '')
-    .replace(/[^a-z0-9]+/g, '_')
-    .replace(/^_+|_+$/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
 }
 
 const VALID_ELEMENTS = new Set(['Aero', 'Glacio', 'Electro', 'Fusion', 'Havoc', 'Spectro'])
@@ -29,25 +29,25 @@ function normalizeRarity(rarity) {
 }
 
 /**
- * Normalizes an element string to canonical WuWa Element.
+ * Normalizes an element string to canonical WuWa Element without inventing defaults.
  * @param {string} element
- * @returns {string}
+ * @returns {string|undefined}
  */
 function normalizeElement(element) {
-  if (!element) return 'Spectro'
+  if (!element) return undefined
   const clean = element.charAt(0).toUpperCase() + element.slice(1).toLowerCase()
-  return VALID_ELEMENTS.has(clean) ? clean : 'Spectro'
+  return VALID_ELEMENTS.has(clean) ? clean : undefined
 }
 
 /**
- * Normalizes a weapon type string to canonical WuWa WeaponType.
+ * Normalizes a weapon type string to canonical WuWa WeaponType without inventing defaults.
  * @param {string} weaponType
- * @returns {string}
+ * @returns {string|undefined}
  */
 function normalizeWeaponType(weaponType) {
-  if (!weaponType) return 'Sword'
+  if (!weaponType) return undefined
   const clean = weaponType.charAt(0).toUpperCase() + weaponType.slice(1).toLowerCase()
-  return VALID_WEAPON_TYPES.has(clean) ? clean : 'Sword'
+  return VALID_WEAPON_TYPES.has(clean) ? clean : undefined
 }
 
 /**
@@ -57,9 +57,10 @@ function normalizeWeaponType(weaponType) {
  * @param {Record<string, object>} [seedMap] Existing verified characters by ID
  * @param {string} [sourceName]
  * @param {string} [sourceUrl]
+ * @param {Record<number|string, string>} [aliasMap] Kuro rawId -> seed ID mapping
  * @returns {Array<import('../../src/engine/types').Character & { _provenance: object }>}
  */
-function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiya', sourceUrl = '') {
+function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiya', sourceUrl = '', aliasMap = {}) {
   if (!Array.isArray(rawCharacters)) return []
 
   const fetchedAt = new Date().toISOString()
@@ -67,21 +68,23 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
   return rawCharacters
     .filter((c) => c && c.name)
     .map((c) => {
-      const slug = c.slug || toSlug(c.name)
-      const existing = seedMap[slug] || seedMap[toSlug(c.name)]
+      const slug = c.slug ? toSlug(c.slug) : toSlug(c.name)
+      const aliasSeedId = (c.rawId && aliasMap[c.rawId]) || (aliasMap[slug])
+      const existing = (aliasSeedId && seedMap[aliasSeedId]) || seedMap[slug] || seedMap[toSlug(c.name)]
 
       const element = normalizeElement(c.element || existing?.element)
       const weaponType = normalizeWeaponType(c.weaponType || c.weapon || existing?.weaponType)
       const rarity = normalizeRarity(c.rarity || c.stars || existing?.rarity)
 
-      const elementTag = element.toLowerCase()
+      const elementTag = element ? element.toLowerCase() : 'unknown'
+      const isComplete = Boolean(existing?.dataComplete && element && weaponType && rarity)
 
       if (existing && existing.dataComplete) {
         // Established character: maintain verified combat roles & synergy tags
         return {
           id: existing.id || slug,
           name: existing.name || c.name,
-          imageUrl: existing.imageUrl || c.imageUrl || (c.iconUrl ? `/images/wuwa/${c.name}.png` : undefined),
+          imageUrl: existing.imageUrl || `/images/wuwa/characters/${existing.id || slug}.svg`,
           game: 'wuwa',
           element,
           weaponType,
@@ -90,7 +93,7 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
           synergyTags: existing.synergyTags || [],
           elementTags: existing.elementTags?.length ? existing.elementTags : [elementTag],
           rotationType: existing.rotationType,
-          dataComplete: true,
+          dataComplete: isComplete,
           dataSource: `${sourceName} + Seed Verified (${fetchedAt.slice(0, 10)})`,
           notes: existing.notes,
           _provenance: {
@@ -106,7 +109,7 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
       return {
         id: slug,
         name: c.name,
-        imageUrl: c.imageUrl || (c.iconUrl ? `/images/wuwa/${c.name}.png` : undefined),
+        imageUrl: `/images/wuwa/characters/${slug}.svg`,
         game: 'wuwa',
         element,
         weaponType,
@@ -157,7 +160,7 @@ function normalizeWeapons(rawWeapons, sourceName = 'Akademiya', sourceUrl = '') 
       continue
     }
 
-    const slug = w.slug || toSlug(name)
+    const slug = w.slug ? toSlug(w.slug) : toSlug(name)
     if (seenIds.has(slug)) continue
     seenIds.add(slug)
 
@@ -167,7 +170,7 @@ function normalizeWeapons(rawWeapons, sourceName = 'Akademiya', sourceUrl = '') 
     validWeapons.push({
       id: slug,
       name,
-      imageUrl: w.imageUrl || (w.iconUrl ? `/images/weapons/${slug}.png` : undefined),
+      imageUrl: `/images/wuwa/weapons/${slug}.svg`,
       game: 'wuwa',
       type: weaponType,
       rarity,

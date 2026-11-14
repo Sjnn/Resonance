@@ -10,7 +10,7 @@ import arabwuwaParser from './parsers/arabwuwaParser.cjs'
 // @ts-expect-error CJS modules
 import wuwaIdsParser from './parsers/wuwaIdsParser.cjs'
 // @ts-expect-error CJS modules
-import { normalizeCharacters, normalizeWeapons } from './normalizer.cjs'
+import { normalizeCharacters, normalizeWeapons, toSlug, normalizeElement, normalizeWeaponType } from './normalizer.cjs'
 // @ts-expect-error CJS modules
 import { mergeDatasets } from './mergeEngine.cjs'
 // @ts-expect-error CJS modules
@@ -249,5 +249,58 @@ describe('Data Pipeline — End-to-End runSyncPipeline with Fixtures', () => {
     // CRITICAL REQUIREMENT: roster.json must NOT be modified or corrupted
     const rosterAfterSync = JSON.parse(fs.readFileSync(path.join(tempDir, 'roster.json'), 'utf8'))
     expect(rosterAfterSync).toEqual(initialRoster)
+  })
+
+  it('correctly slugs multi-word names with hyphens matching seed IDs (B-04)', () => {
+    expect(toSlug('Xiangli Yao')).toBe('xiangli-yao')
+    expect(toSlug('Rover (Spectro)')).toBe('rover-spectro')
+    expect(toSlug('Abyss Surges')).toBe('abyss-surges')
+    expect(toSlug('Broadblade#41')).toBe('broadblade-41')
+  })
+
+  it('parses RSC initialData with brackets embedded inside JSON strings (B-11)', () => {
+    const htmlWithEmbeddedBrackets = `
+      self.__next_f.push([1, "1:{\\"initialData\\":[{\\"characterId\\":999,\\"name\\":\\"Special [Beta] Resonator\\",\\"element\\":{\\"text\\":\\"Havoc\\"},\\"weapon\\":{\\"text\\":\\"Sword\\"},\\"rarity\\":5}]}"]);
+    `
+    const parsed = akademiyaParser.parseCharacters(htmlWithEmbeddedBrackets)
+    expect(parsed.length).toBe(1)
+    expect(parsed[0].name).toBe('Special [Beta] Resonator')
+    expect(parsed[0].element).toBe('Havoc')
+  })
+
+  it('does not invent data defaults for unknown element or weapon types (B-07)', () => {
+    expect(normalizeElement('NonExistentElement')).toBeUndefined()
+    expect(normalizeElement('')).toBeUndefined()
+    expect(normalizeWeaponType('UnknownWeapon')).toBeUndefined()
+    expect(normalizeWeaponType('')).toBeUndefined()
+  })
+
+  it('carries forward previous echoes and bosses when sync does not scrape them (B-05)', async () => {
+    const initialDataset = {
+      version: '1.0.0',
+      characters: [{ id: 'jiyan', name: 'Jiyan' }],
+      weapons: [{ id: 'verdant-summit', name: 'Verdant Summit' }],
+      echoes: [{ id: 'sierra-gale', name: 'Sierra Gale' }],
+      bosses: [{ id: 'impermanence-heron', name: 'Impermanence Heron' }],
+    }
+    saveUnifiedDataset(tempDir, initialDataset)
+
+    const fixtures = {
+      akademiyaCharactersHtml: fs.readFileSync(path.join(fixturesDir, 'akademiya-characters-sample.html'), 'utf8'),
+      akademiyaWeaponsHtml: fs.readFileSync(path.join(fixturesDir, 'akademiya-weapons-sample.html'), 'utf8'),
+    }
+
+    const report = await runSyncPipeline({
+      userDataPath: tempDir,
+      fixtures,
+      offlineOnly: true,
+    })
+
+    expect(report.success).toBe(true)
+    const saved = loadUnifiedDataset(tempDir)
+    expect(saved.data.echoes.length).toBe(1)
+    expect(saved.data.echoes[0].name).toBe('Sierra Gale')
+    expect(saved.data.bosses.length).toBe(1)
+    expect(saved.data.bosses[0].name).toBe('Impermanence Heron')
   })
 })
