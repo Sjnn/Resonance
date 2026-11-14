@@ -17,6 +17,10 @@ import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ImageWithFallback } from '@/components/ImageWithFallback'
 import { getElementStyle } from '@/components/elementUtils'
 
+const DIRECT_BOSS_IMAGE_URLS: Record<string, string> = {
+  'desolate-apparition': 'https://wuwa.akademiya.app/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34026_UI.webp',
+}
+
 interface BossPageProps {
   adapter: GameAdapter
   onNavigateToBuilderWithBoss?: (bossId: string) => void
@@ -196,8 +200,8 @@ export function BossPage({
             <div className="p-5 rounded-2xl bg-surface-800/90 border border-surface-700/80 shadow-xl flex flex-col gap-4">
               <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-surface-700/60">
                 <ImageWithFallback
-                    imageUrl={selectedBoss.imageUrl}
-                    remoteImageUrl={selectedBoss.remoteImageUrl}
+                    imageUrl={DIRECT_BOSS_IMAGE_URLS[selectedBoss.id] ?? selectedBoss.imageUrl}
+                    remoteImageUrl={selectedBoss.remoteImageUrl ?? DIRECT_BOSS_IMAGE_URLS[selectedBoss.id]}
                     fallbackImageUrl={`/images/wuwa/bosses/${selectedBoss.id}.svg`}
                     alt={selectedBoss.name}
                     className="w-16 h-16 rounded-xl object-cover border border-surface-700"

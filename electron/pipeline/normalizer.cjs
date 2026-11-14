@@ -62,12 +62,33 @@ function createFallbackBuild(characterName, characterId) {
 
 const VALID_ELEMENTS = new Set(['Aero', 'Glacio', 'Electro', 'Fusion', 'Havoc', 'Spectro'])
 const VALID_WEAPON_TYPES = new Set(['Sword', 'Broadblade', 'Pistols', 'Gauntlets', 'Rectifier'])
+const DIRECT_CHARACTER_IMAGE_URLS = Object.freeze({
+  lily: 'https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_77_UI.webp',
+  suoming: 'https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_76_UI.webp',
+  souming: 'https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_76_UI.webp',
+  'rover-spectro': 'https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_5_UI.webp',
+  'rover-havoc': 'https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_5_UI.webp',
+})
+const DIRECT_BOSS_IMAGE_URLS = Object.freeze({
+  'desolate-apparition': 'https://wuwa.akademiya.app/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34026_UI.webp',
+})
 const NON_CHARACTER_NAME_PATTERNS = [
   /\bhachikun\b/i,
   /\b(?:camera|banner|logo|promo(?:tional)?|advert(?:isement)?|screenshot)\b/i,
   /\bapp(?:lication)?\s+(?:icon|banner|asset)\b/i,
   /\bevent\s+(?:asset|banner|icon)\b/i,
 ]
+
+function getDirectCharacterImageUrl(record, existing) {
+  const keys = [existing?.id, record?.slug, record?.name, canonicalCharacterName(record?.name)]
+    .filter(Boolean)
+    .map((value) => toSlug(value))
+  return keys.map((key) => DIRECT_CHARACTER_IMAGE_URLS[key]).find(Boolean)
+}
+
+function getDirectBossImageUrl(name) {
+  return DIRECT_BOSS_IMAGE_URLS[toSlug(name)]
+}
 
 /**
  * Normalizes rarity number (5, 4) into canonical Rarity ('S', 'A').
@@ -142,11 +163,12 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
 
       if (existing && existing.dataComplete) {
         // Established character: maintain verified combat roles & synergy tags
+        const directImageUrl = getDirectCharacterImageUrl(c, existing)
         return {
           id: existing.id || slug,
           name: existing.name || canonicalName,
-          imageUrl: existing.imageUrl || c.imageUrl || c.iconUrl || `/images/wuwa/characters/${existing.id || slug}.svg`,
-          remoteImageUrl: getRemoteImageUrl(c, existing),
+          imageUrl: directImageUrl || existing.imageUrl || c.imageUrl || c.iconUrl || `/images/wuwa/characters/${existing.id || slug}.svg`,
+          remoteImageUrl: directImageUrl || getRemoteImageUrl(c, existing),
           build: existing.build || createFallbackBuild(existing.name || canonicalName, existing.id || slug),
           game: 'wuwa',
           element,
@@ -170,11 +192,12 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
       }
 
       // New or unverified character: dataComplete: false, empty roles & synergy tags
+      const directImageUrl = getDirectCharacterImageUrl(c)
       return {
         id: slug,
         name: canonicalName,
-        imageUrl: c.imageUrl || c.iconUrl || `/images/wuwa/characters/${slug}.svg`,
-        remoteImageUrl: getRemoteImageUrl(c),
+        imageUrl: directImageUrl || c.imageUrl || c.iconUrl || `/images/wuwa/characters/${slug}.svg`,
+        remoteImageUrl: directImageUrl || getRemoteImageUrl(c),
         build: createFallbackBuild(canonicalName, slug),
         game: 'wuwa',
         element,
@@ -230,8 +253,8 @@ function normalizeBosses(rawBosses, sourceName = 'Akademiya', sourceUrl = '') {
         drops: Array.isArray(boss.drops) ? boss.drops : [],
         description: typeof boss.description === 'string' ? boss.description : undefined,
         tactics: Array.isArray(boss.tactics) ? boss.tactics : [],
-        imageUrl: boss.imageUrl || `/images/wuwa/bosses/${id}.svg`,
-        remoteImageUrl: getRemoteImageUrl(boss),
+        imageUrl: boss.imageUrl || getDirectBossImageUrl(name) || `/images/wuwa/bosses/${id}.svg`,
+        remoteImageUrl: getRemoteImageUrl(boss) || getDirectBossImageUrl(name),
         game: 'wuwa',
         dataSource: `${sourceName} (${fetchedAt.slice(0, 10)})`,
         _provenance: { source: sourceName, url: sourceUrl, rawId: boss.rawId, fetchedAt },

@@ -376,6 +376,17 @@ describe('Data Pipeline — Normalization & Incomplete Character Handling', () =
     expect(normalized.map((character) => character.name)).toEqual(['Jiyan'])
   })
 
+  it('uses verified direct CDN mappings for missing portraits', () => {
+    const characters = normalizeCharacters([
+      { rawId: 1, name: 'Lily', element: 'Spectro', weaponType: 'Pistols', rarity: 5 },
+      { rawId: 2, name: 'Rover: Spectro', element: 'Spectro', weaponType: 'Sword', rarity: 5 },
+    ])
+    const bosses = normalizeBosses([{ rawId: 340000261, name: 'Desolate Apparition', category: 'Overlord' }])
+
+    expect(characters.find((character) => character.name === 'Lily').imageUrl).toContain('T_IconRoleHead256_77_UI.webp')
+    expect(bosses[0].imageUrl).toContain('T_IconMonsterHead_34026_UI.webp')
+  })
+
   it('normalizes bosses to stable IDs and removes duplicate names', () => {
     const normalized = normalizeBosses([
       { rawId: 'a', name: 'Dreamless', category: 'Overlord' },
