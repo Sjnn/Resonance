@@ -8,6 +8,7 @@ import {
   Info,
   CheckCircle2,
   ExternalLink,
+  Search,
 } from 'lucide-react'
 import type { GameAdapter } from '@/engine/GameAdapter'
 import type { Boss, Character, Element } from '@/engine/types'
@@ -18,6 +19,41 @@ import { ImageWithFallback } from '@/components/ImageWithFallback'
 import { getElementStyle } from '@/components/elementUtils'
 import { ProceduralBossAvatar } from '@/components/ProceduralBossAvatar'
 import { DIRECT_BOSS_IMAGE_URLS } from '@/utils/imageUrl'
+
+const NON_BOSS_NAMES = new Set([
+  'jiyan', 'jinhsi', 'changli', 'calcharo', 'encore', 'yinlin', 'zhezhi',
+  'verina', 'shorekeeper', 'camellya', 'xiangli yao', 'xiangli-yao',
+  'lingyang', 'jianxin', 'rover', 'rover: spectro', 'rover: havoc',
+  'rover: aero', 'rover: electro', 'rover-spectro', 'rover-havoc',
+  'rover-aero', 'rover-electro', 'male rover', 'female rover',
+  'mortefi', 'sanhua', 'baizhi', 'danjin', 'chixia', 'yangyang',
+  'taoqi', 'aalto', 'yuanwu', 'youhu', 'lumi', 'carlotta', 'roccia',
+  'phoebe', 'brant', 'cantarella', 'ciaccona', 'cartethyia', 'lupa',
+  'phrolova', 'augusta', 'iuno', 'galbrena', 'qiuyuan', 'chisa',
+  'buling', 'mornye', 'luuk herssen', 'luuk-herssen', 'aemeath',
+  'sigrika', 'hiyuki', 'denia', 'lily', 'suoming', 'souming', 'hsin',
+  'lucy', 'lucilla', 'rebecca', 'suisui', 'qingxiao', 'jingran',
+  'xuanling', 'yangyang xuanling', 'lynae',
+])
+
+const JUNK_BOSS_PATTERN = /\b(?:chest|mimic|enhancement|bastion|buff|boost|material|potion|astrite|lunite|tier\s*list|guide)\b/i
+
+function isCleanBoss(boss: Boss): boolean {
+  if (!boss?.name) return false
+  const raw = boss.name.trim().toLowerCase()
+  const base = raw
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/^(?:nightmare|reminiscence|phantom|threnodian)\s+/g, '')
+    .trim()
+
+  if (NON_BOSS_NAMES.has(raw) || NON_BOSS_NAMES.has(base) || NON_BOSS_NAMES.has(boss.id)) {
+    return false
+  }
+  if (JUNK_BOSS_PATTERN.test(boss.name)) {
+    return false
+  }
+  return true
+}
 
 interface BossPageProps {
   adapter: GameAdapter
@@ -37,22 +73,36 @@ export function BossPage({
 
   const ownedIds = useMemo(() => new Set(Object.keys(ownedMap)), [ownedMap])
 
+  const cleanBosses = useMemo(
+    () => adapter.bosses.filter(isCleanBoss),
+    [adapter.bosses]
+  )
+
+  const [searchQuery, setSearchQuery] = useState<string>('')
   const [selectedBossId, setSelectedBossId] = useState<string>(
-    adapter.bosses[0]?.id ?? ''
+    cleanBosses[0]?.id ?? ''
   )
   const [planningMode, setPlanningMode] = useState<boolean>(false)
 
+  const filteredBosses = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    if (!q) return cleanBosses
+    return cleanBosses.filter((b) => b.name.toLowerCase().includes(q))
+  }, [cleanBosses, searchQuery])
+
   const selectedBoss: Boss | undefined =
-    adapter.bosses.find((b) => b.id === selectedBossId) ?? adapter.bosses[0]
+    cleanBosses.find((b) => b.id === selectedBossId) ?? filteredBosses[0] ?? cleanBosses[0]
+
   const bossElement = selectedBoss?.weaknesses
     ?.map((weakness) => weakness.charAt(0).toUpperCase() + weakness.slice(1))
     .find((weakness): weakness is Element =>
       ['Aero', 'Glacio', 'Electro', 'Fusion', 'Havoc', 'Spectro'].includes(weakness)
     )
 
-  // Generate counter-teams for selected boss
   const counterResult = useMemo(() => {
-    if (!selectedBoss || adapter.meta.status !== 'ACTIVE') return { teams: [], warnings: [], excludedModules: [] }
+    if (!selectedBoss || adapter.meta.status !== 'ACTIVE') {
+      return { teams: [], warnings: [], excludedModules: [] }
+    }
 
     return adapter.generateTeams({
       game: activeGame,
@@ -107,18 +157,32 @@ export function BossPage({
         </div>
       </div>
 
-      {/* Main Layout: Boss Grid on Left / Top, Detail & Counter-Teams on Right / Bottom */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      {/* Main Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Boss Selection List (Left Column) */}
         <div className="lg:col-span-5 flex flex-col gap-3">
-          <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <Swords size={14} />
-            <span>Endgame Boss Directory ({adapter.bosses.length})</span>
+          <div className="flex items-center justify-between gap-2">
+            <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+              <Swords size={14} />
+              <span>Endgame Boss Directory ({filteredBosses.length})</span>
+            </div>
           </div>
 
-          <div className="flex flex-col gap-2.5">
-            {adapter.bosses.map((boss) => {
-              const isSelected = boss.id === selectedBossId
+          {/* Search Input */}
+          <div className="relative">
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search bosses (e.g., Crownless, Jue, Hecate)..."
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-surface-900/90 border border-surface-700/80 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-game-wuwa/60"
+            />
+          </div>
+
+          <div className="flex flex-col gap-2.5 max-h-[68vh] overflow-y-auto pr-1">
+            {filteredBosses.map((boss) => {
+              const isSelected = boss.id === selectedBoss?.id
               const weaknesses = Array.isArray(boss.weaknesses) ? boss.weaknesses : []
               const resistances = Array.isArray(boss.resistances) ? boss.resistances : []
               const firstWeakness = weaknesses[0]
@@ -129,13 +193,12 @@ export function BossPage({
                 <button
                   key={boss.id}
                   onClick={() => setSelectedBossId(boss.id)}
-                  className={`group p-3.5 sm:p-4 rounded-2xl border text-left transition-all duration-300 cursor-pointer flex items-center gap-3.5 ${
+                  className={`group p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-center gap-3.5 ${
                     isSelected
-                      ? 'bg-gradient-to-r from-surface-800 via-surface-850 to-surface-800 border-game-wuwa shadow-lg ring-1 ring-game-wuwa/30 -translate-y-0.5'
-                      : 'bg-surface-900/80 border-surface-700/70 hover:border-surface-600 hover:bg-surface-850 hover:-translate-y-0.5'
+                      ? 'bg-gradient-to-r from-surface-800 via-surface-850 to-surface-800 border-game-wuwa shadow-lg ring-1 ring-game-wuwa/30'
+                      : 'bg-surface-900/80 border-surface-700/70 hover:border-surface-600 hover:bg-surface-850'
                   }`}
                 >
-                  {/* Boss Miniature Thumbnail */}
                   <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-950 border border-surface-700 flex-shrink-0 flex items-center justify-center shadow-inner">
                     <ImageWithFallback
                       imageUrl={DIRECT_BOSS_IMAGE_URLS[boss.id] ?? boss.imageUrl}
@@ -156,39 +219,42 @@ export function BossPage({
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-bold text-sm text-zinc-100 flex items-center gap-2 group-hover:text-white transition-colors">
-                        <span>{boss.name}</span>
+                      <h3 className="font-bold text-sm text-zinc-100 flex items-center gap-2 group-hover:text-white transition-colors truncate">
+                        <span className="truncate">{boss.name}</span>
                         {isSelected && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-game-wuwa animate-ping" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-game-wuwa animate-ping flex-shrink-0" />
                         )}
                       </h3>
                       <ChevronRight
                         size={15}
-                        className={isSelected ? 'text-game-wuwa' : 'text-zinc-600 group-hover:text-zinc-400'}
+                        className={isSelected ? 'text-game-wuwa flex-shrink-0' : 'text-zinc-600 group-hover:text-zinc-400 flex-shrink-0'}
                       />
                     </div>
 
-                    {/* Weaknesses and resistances badges */}
                     <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
                       <span className="text-[10px] font-bold text-zinc-500 uppercase mr-0.5">
                         Weak:
                       </span>
-                      {weaknesses.map((w) => {
-                        const elStyle = getElementStyle(w.charAt(0).toUpperCase() + w.slice(1) as Element)
-                        return (
-                          <span
-                            key={w}
-                            className="px-1.5 py-px rounded text-[9px] font-bold border"
-                            style={{
-                              backgroundColor: elStyle.bg,
-                              borderColor: elStyle.border,
-                              color: elStyle.color,
-                            }}
-                          >
-                            {elStyle.iconSymbol} {w}
-                          </span>
-                        )
-                      })}
+                      {weaknesses.length > 0 ? (
+                        weaknesses.map((w) => {
+                          const elStyle = getElementStyle(w.charAt(0).toUpperCase() + w.slice(1) as Element)
+                          return (
+                            <span
+                              key={w}
+                              className="px-1.5 py-px rounded text-[9px] font-bold border"
+                              style={{
+                                backgroundColor: elStyle.bg,
+                                borderColor: elStyle.border,
+                                color: elStyle.color,
+                              }}
+                            >
+                              {elStyle.iconSymbol} {w}
+                            </span>
+                          )
+                        })
+                      ) : (
+                        <span className="text-[10px] text-zinc-500">Neutral / Adaptive</span>
+                      )}
 
                       {resistances.length > 0 && (
                         <>
@@ -215,8 +281,7 @@ export function BossPage({
 
         {/* Selected Boss Encounter Brief & Counter-Team (Right Column) */}
         {selectedBoss ? (
-          <div className="lg:col-span-7 flex flex-col gap-5">
-            {/* Boss Overview Card */}
+          <div className="lg:col-span-7 flex flex-col gap-5 lg:sticky lg:top-6">
             <div className="p-5 rounded-2xl bg-surface-800/90 border border-surface-700/80 shadow-xl flex flex-col gap-4 backdrop-blur-xl">
               <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-surface-700/60">
                 <div className="flex items-start gap-4 min-w-0 flex-1">
@@ -248,7 +313,8 @@ export function BossPage({
                       </span>
                     </div>
                     <p className="text-xs text-zinc-400 mt-1 max-w-xl leading-relaxed">
-                      {selectedBoss.description || 'No encounter description is available for this synced record.'}
+                      {(selectedBoss.description || 'No encounter description is available for this synced record.')
+                        .replace(/<[^>]+>/g, '')}
                     </p>
                   </div>
                 </div>
@@ -264,7 +330,6 @@ export function BossPage({
                 )}
               </div>
 
-              {/* Tactical Advice & Combat Mechanics */}
               {Array.isArray(selectedBoss.tactics) && selectedBoss.tactics.length > 0 && (
                 <div className="p-4 rounded-xl bg-surface-950/80 border border-surface-800 space-y-2.5">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
@@ -282,7 +347,6 @@ export function BossPage({
               )}
             </div>
 
-            {/* Recommended Counter-Team Section */}
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
