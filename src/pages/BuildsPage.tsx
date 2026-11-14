@@ -242,7 +242,7 @@ export function BuildsPage({
                         {char.name}
                       </h3>
                       <span
-                        className="px-1.5 py-0.2 rounded text-[9px] font-bold border"
+                        className="px-1.5 py-px rounded text-[9px] font-bold border"
                         style={{
                           backgroundColor: elementStyle.bg,
                           borderColor: elementStyle.border,

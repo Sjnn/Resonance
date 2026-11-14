@@ -144,7 +144,7 @@ export function BossPage({
                       return (
                         <span
                           key={w}
-                          className="px-1.5 py-0.2 rounded text-[9px] font-bold border"
+                          className="px-1.5 py-px rounded text-[9px] font-bold border"
                           style={{
                             backgroundColor: elStyle.bg,
                             borderColor: elStyle.border,
@@ -164,7 +164,7 @@ export function BossPage({
                         {boss.resistances.map((r) => (
                           <span
                             key={r}
-                            className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 uppercase"
+                            className="px-1.5 py-px rounded text-[9px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 uppercase"
                           >
                             ✕ {r}
                           </span>

@@ -214,7 +214,7 @@ export function WeaponSelectModal({
                           {weapon.name}
                         </strong>
                         {isEquipped && (
-                          <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-game-wuwa/20 text-game-wuwa border border-game-wuwa/40">
+                          <span className="px-1.5 py-px rounded text-[9px] font-bold bg-game-wuwa/20 text-game-wuwa border border-game-wuwa/40">
                             Equipped
                           </span>
                         )}

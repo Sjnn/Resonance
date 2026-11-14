@@ -1,13 +1,10 @@
 import { useState, useMemo } from 'react'
 import {
   Activity,
-  ChevronDown,
-  CircleHelp,
   Gamepad2,
   Code2,
   Layers3,
   Search,
-  Settings2,
   Users,
   Crosshair,
   BookOpen,
@@ -153,19 +150,6 @@ export default function App() {
           })}
         </div>
 
-        <div className="sidebar-bottom">
-          <button className="nav-item">
-            <Settings2 size={18} /> Settings
-          </button>
-          <div className="profile-card">
-            <div className="avatar">R</div>
-            <div>
-              <strong>Resonance User</strong>
-              <small>Local profile</small>
-            </div>
-            <ChevronDown size={16} />
-          </div>
-        </div>
       </aside>
 
       {/* Main Workspace Area */}
@@ -189,9 +173,6 @@ export default function App() {
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>ENGINE READY</span>
             </div>
-            <button className="icon-button" aria-label="Help">
-              <CircleHelp size={18} />
-            </button>
           </div>
         </header>
 
@@ -214,7 +195,7 @@ export default function App() {
                   <Gamepad2 size={15} style={{ color: item.meta.accentColor }} />
                   <span>{item.meta.name}</span>
                   <span
-                    className={`text-[9px] font-bold px-1.5 py-0.2 rounded border ${
+                    className={`text-[9px] font-bold px-1.5 py-px rounded border ${
                       isActive
                         ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                         : 'bg-zinc-800 text-zinc-400 border-zinc-700'

@@ -52,7 +52,7 @@ export function BuildDetailModal({
                 </span>
               )}
               <span
-                className={`absolute top-1 right-1 px-1.5 py-0.2 rounded text-[9px] font-black uppercase ${
+                className={`absolute top-1 right-1 px-1.5 py-px rounded text-[9px] font-black uppercase ${
                   isS ? 'bg-amber-400 text-amber-950' : 'bg-purple-500 text-white'
                 }`}
               >
@@ -129,12 +129,12 @@ export function BuildDetailModal({
                         </div>
                         <div className="flex items-center gap-1.5">
                           {weapon.isSignature && (
-                            <span className="px-1.5 py-0.2 rounded text-[8px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">
+                            <span className="px-1.5 py-px rounded text-[8px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">
                               Signature
                             </span>
                           )}
                           <span
-                            className={`px-1.5 py-0.2 rounded text-[8px] font-bold ${
+                            className={`px-1.5 py-px rounded text-[8px] font-bold ${
                               weapon.rarity === 'S'
                                 ? 'bg-amber-400/10 text-amber-400'
                                 : 'bg-purple-400/10 text-purple-400'
@@ -350,7 +350,7 @@ export function BuildDetailModal({
         {/* Footer with citation */}
         <div className="px-6 py-3 bg-surface-950 border-t border-surface-800 flex items-center justify-between text-[11px] text-zinc-500">
           <div className="flex items-center gap-2">
-            <span className="px-1.5 py-0.2 rounded bg-sky-500/10 text-sky-400 border border-sky-500/30 text-[9px] font-bold">
+            <span className="px-1.5 py-px rounded bg-sky-500/10 text-sky-400 border border-sky-500/30 text-[9px] font-bold">
               Community Consensus
             </span>
             <span>Source: {build?.dataSource ?? 'Verified Community Data'}</span>

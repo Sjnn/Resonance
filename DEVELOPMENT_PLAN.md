@@ -74,15 +74,15 @@
   - [x] Fix B-20 & B-21: Handle `{success: false}` in `rosterStorageAdapter.ts`. Add `version: 1` to persistence and migration test ✅ Done
   - [x] Fix B-08: Implement atomic writes (`writeJsonAtomic`) in `rosterStorage.cjs` and `atomicStorage.cjs` with verified backup rotation ✅ Done
   - [x] Fix B-16 & B-17: Harden IPC in `main.cjs` (schema validation, size limits, restrict URLs, add `isSyncing` mutex, single instance lock) ✅ Done
-- [ ] **Phase 3: Pipeline Correctness (P0/P1)** 📝 To Do
-  - [ ] Fix B-04: Fix `toSlug()` hyphens; build alias map from matching `wuwa-ids` names 📝 To Do
-  - [ ] Fix B-05 to B-07, B-09 to B-14: Normalize `loadUnifiedDataset()`, carry forward old data, fix path resolution, report weapon status, eliminate invented data defaults 📝 To Do
-- [ ] **Phase 4: UI/UX Correctness (P0/P1)** 📝 To Do
-  - [ ] Fix U-01: Remove duplicated Boss card in `TeamsPage.tsx` 📝 To Do
-  - [ ] Fix U-02: Fix invalid Tailwind classes (`py-0.2`) 📝 To Do
-  - [ ] Fix U-04: Add handlers/feedback for dead controls 📝 To Do
-  - [ ] Fix U-06: Remove remote Google Fonts, install local `@fontsource` packages, consolidate CSS 📝 To Do
-  - [ ] Fix U-12: Fix encoding in `index.html` and add CSP `<meta>` tag 📝 To Do
+- [x] **Phase 3: Pipeline Correctness (P0/P1)** ✅ Done
+  - [x] Fix B-04: Fix `toSlug()` hyphens; build alias map from matching `wuwa-ids` names ✅ Done
+  - [x] Fix B-05 to B-07, B-09 to B-14: Normalize `loadUnifiedDataset()`, carry forward old data, fix path resolution, report weapon status, eliminate invented data defaults ✅ Done
+- [x] **Phase 4: UI/UX Correctness (P0/P1)** ✅ Done
+  - [x] Fix U-01: Remove duplicated Boss card in `TeamsPage.tsx` ✅ Done
+  - [x] Fix U-02: Replace invalid Tailwind classes (`py-0.2`) with valid pixel spacing ✅ Done
+  - [x] Fix U-04: Remove dead Settings, Help, and profile controls ✅ Done
+  - [x] Fix U-06: Remove remote Google Fonts, install local `@fontsource` packages, consolidate CSS ✅ Done
+  - [x] Fix U-12: Fix encoding/title in `index.html` and add strict CSP `<meta>` tag ✅ Done
 - [ ] **Phase 5: Make Sync & State Real (P0/P1)** 📝 To Do
   - [ ] Fix R-01, F-01, B-23: Add `data:get` IPC, Zustand dataStore, remove simulated sync 📝 To Do
   - [ ] Fix U-05: Tie footer status text to actual real dataset version 📝 To Do

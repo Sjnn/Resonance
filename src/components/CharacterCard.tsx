@@ -75,7 +75,7 @@ export function CharacterCard({
 
           {/* Rarity pip */}
           <span
-            className={`absolute top-0.5 right-0.5 px-1 py-0.2 text-[8px] font-black rounded ${
+            className={`absolute top-0.5 right-0.5 px-1 py-px text-[8px] font-black rounded ${
               isS ? 'bg-amber-400/90 text-amber-950' : 'bg-purple-500/90 text-white'
             }`}
           >
@@ -90,7 +90,7 @@ export function CharacterCard({
               {character.name}
             </span>
             {isOwned && sequences > 0 && (
-              <span className="px-1 py-0.2 rounded text-[9px] font-bold bg-game-wuwa/20 text-game-wuwa border border-game-wuwa/30">
+              <span className="px-1 py-px rounded text-[9px] font-bold bg-game-wuwa/20 text-game-wuwa border border-game-wuwa/30">
                 S{sequences}
               </span>
             )}
