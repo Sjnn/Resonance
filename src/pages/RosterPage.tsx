@@ -56,7 +56,6 @@ export function RosterPage({
     if (adapter.meta.status !== 'ACTIVE') return []
 
     return adapter.characters.filter((char) => {
-      // Search filter
       if (
         search.trim() &&
         !char.name.toLowerCase().includes(search.toLowerCase().trim()) &&
@@ -65,22 +64,18 @@ export function RosterPage({
         return false
       }
 
-      // Element filter
       if (selectedElement !== 'ALL' && char.element !== selectedElement) {
         return false
       }
 
-      // Rarity filter
       if (selectedRarity !== 'ALL' && char.rarity !== selectedRarity) {
         return false
       }
 
-      // Role filter
       if (selectedRole !== 'ALL' && !char.roles.includes(selectedRole)) {
         return false
       }
 
-      // Owned only filter
       if (ownedOnly && !ownedRoster[char.id]) {
         return false
       }
@@ -221,7 +216,6 @@ export function RosterPage({
       {/* Filter and Search Bar */}
       <section className="bg-surface-800/90 rounded-2xl border border-surface-700/80 p-4 shadow-lg flex flex-col gap-3.5">
         <div className="flex flex-col sm:flex-row items-center gap-3">
-          {/* Search input */}
           <div className="relative flex-1 w-full">
             <Search
               size={16}
@@ -236,7 +230,6 @@ export function RosterPage({
             />
           </div>
 
-          {/* Quick Owned toggle */}
           <button
             type="button"
             onClick={() => setOwnedOnly(!ownedOnly)}
@@ -250,7 +243,6 @@ export function RosterPage({
             <span>Owned Only</span>
           </button>
 
-          {/* Reset button */}
           {hasActiveFilters && (
             <button
               type="button"
@@ -264,14 +256,12 @@ export function RosterPage({
           )}
         </div>
 
-        {/* Filter Badges Row: Elements, Rarities, Roles */}
         <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-surface-700/60">
           <div className="flex items-center gap-1 text-[11px] font-semibold text-zinc-400 mr-1">
             <Filter size={12} />
             <span>Filters:</span>
           </div>
 
-          {/* Element chips */}
           <div className="flex flex-wrap items-center gap-1">
             <button
               type="button"
@@ -311,7 +301,6 @@ export function RosterPage({
 
           <div className="h-4 w-[1px] bg-surface-700 mx-1 hidden sm:block" />
 
-          {/* Rarity chips */}
           <div className="flex items-center gap-1">
             {(['S', 'A'] as const).map((rarity) => {
               const isSelected = selectedRarity === rarity
@@ -336,7 +325,6 @@ export function RosterPage({
 
           <div className="h-4 w-[1px] bg-surface-700 mx-1 hidden sm:block" />
 
-          {/* Role chips */}
           <div className="flex flex-wrap items-center gap-1">
             {rolesList.map((role) => {
               const isSelected = selectedRole === role.id
