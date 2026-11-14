@@ -314,7 +314,7 @@ function isTrueBossRecord(record) {
     return true
   }
 
-  // 5. السماح بالسجلات الديناميكية التي تحمل تصنيف زعيم صريح
+  / 5. السماح بالسجلات الديناميكية التي تحمل تصنيف زعيم صريح
   const cat = String(record.category || record.type || '')
   if (/(?:Overlord|Calamity|Weekly|Nightmare|Hologram|Domain)/i.test(cat)) {
     return true
