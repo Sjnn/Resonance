@@ -227,6 +227,11 @@ ipcMain.handle('data:sync', async () => {
       userDataPath: userData,
       seedSnapshot,
       offlineOnly: false,
+      onAssetsUpdated: () => {
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send('data:updated')
+        }
+      },
     })
   } finally {
     isSyncing = false

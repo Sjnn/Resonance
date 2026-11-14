@@ -187,7 +187,10 @@ class PoliteFetcher {
         try {
           await this._enforceOriginDelay(imageUrl)
           const res = await axios.get(imageUrl, {
-            headers: { 'User-Agent': this.userAgent },
+            headers: {
+              'User-Agent': this.userAgent,
+              'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
+            },
             responseType: 'arraybuffer',
             timeout: IMAGE_REQUEST_TIMEOUT_MS,
             signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout

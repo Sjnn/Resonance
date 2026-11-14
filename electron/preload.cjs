@@ -12,4 +12,9 @@ contextBridge.exposeInMainWorld('api', {
   getData: () => ipcRenderer.invoke('data:get'),
   restoreSeed: () => ipcRenderer.invoke('data:restoreSeed'),
   syncData: () => ipcRenderer.invoke('data:sync'),
+  onDataUpdated: (callback) => {
+    const listener = () => callback()
+    ipcRenderer.on('data:updated', listener)
+    return () => ipcRenderer.removeListener('data:updated', listener)
+  },
 })

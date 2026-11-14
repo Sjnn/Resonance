@@ -21,7 +21,7 @@ import { BuildsPage } from './pages/BuildsPage'
 import { MaterialsPage } from './pages/MaterialsPage'
 import { BuildDetailModal } from './components/BuildDetailModal'
 import { SyncModal } from './components/SyncModal'
-import { useDataStore } from './store/dataStore'
+import { subscribeToDataUpdates, useDataStore } from './store/dataStore'
 import { AboutModal } from './components/AboutModal'
 import type { Character, GameId } from './engine/types'
 
@@ -81,6 +81,8 @@ export default function App() {
   useEffect(() => {
     void loadData()
   }, [loadData])
+
+  useEffect(() => subscribeToDataUpdates(), [])
 
   if (!rosterHydrated) {
     return (

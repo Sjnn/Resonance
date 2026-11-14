@@ -75,6 +75,7 @@ export interface ElectronAPI {
   getData: () => Promise<LoadDataResult>
   restoreSeed: () => Promise<LoadDataResult>
   syncData: () => Promise<SyncResult>
+  onDataUpdated?: (callback: () => void) => () => void
 }
 
 declare global {

@@ -15,6 +15,15 @@ const {
   saveConflicts,
 } = require('./atomicStorage.cjs')
 const DEFAULT_ASSET_TIMEOUT_MS = 5000
+const SOURCE_DEADLINE_MS = 12000
+
+function withDeadline(promise, timeoutMs) {
+  let timeoutId
+  const timeout = new Promise((resolve) => {
+    timeoutId = setTimeout(() => resolve([]), timeoutMs)
+  })
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timeoutId))
+}
 
 function getAssetExtension(imageUrl) {
   try {
@@ -79,6 +88,43 @@ async function cacheRemoteAssets(
 
   const workerCount = Math.min(Math.max(1, concurrency), pending.length)
   await Promise.all(Array.from({ length: workerCount }, () => worker()))
+}
+
+async function cacheDatasetAssets(fetcher, userDataPath, payload, assetGroups, onAssetsUpdated) {
+  try {
+    await Promise.all(assetGroups.map((group) =>
+      cacheRemoteAssets(fetcher, userDataPath, group.rawRecords, group.normalizedRecords, group.kind)
+    ))
+
+    const cachedImages = new Map()
+    for (const group of assetGroups) {
+      for (const record of group.normalizedRecords) {
+        if (record.imageUrl?.startsWith('resonance-asset://')) {
+          cachedImages.set(record.id, record.imageUrl)
+        }
+      }
+    }
+
+    const updatedPayload = {
+      ...payload,
+      characters: payload.characters.map((record) => ({
+        ...record,
+        imageUrl: cachedImages.get(record.id) || record.imageUrl,
+      })),
+      weapons: payload.weapons.map((record) => ({
+        ...record,
+        imageUrl: cachedImages.get(record.id) || record.imageUrl,
+      })),
+      bosses: payload.bosses.map((record) => ({
+        ...record,
+        imageUrl: cachedImages.get(record.id) || record.imageUrl,
+      })),
+    }
+    const saved = saveUnifiedDataset(userDataPath, updatedPayload)
+    if (saved.success) onAssetsUpdated?.()
+  } catch (error) {
+    console.warn('[Data Pipeline] Background asset caching failed:', error.message)
+  }
 }
 function keepOnlyExistingBundledImages(records) {
   const bundledRoots = [
@@ -152,24 +198,29 @@ async function runSyncPipeline({
   fixtures = null,
   seedSnapshot = null,
   offlineOnly = false,
+  fetcher: providedFetcher = null,
+  onAssetsUpdated = null,
 }) {
-  const fetcher = new PoliteFetcher({ delayMs: 1000 })
+  const fetcher = providedFetcher || new PoliteFetcher({ delayMs: 1000 })
   const sourceReports = []
   const timestamp = new Date().toISOString()
   const networkSourcesPromise = !offlineOnly && !fixtures
-    ? Promise.allSettled([
-      Promise.all([
-        fetcher.fetch('https://wuwa.akademiya.app/en/characters'),
-        fetcher.fetch('https://wuwa.akademiya.app/en/weapons'),
-        fetcher.fetch('https://wuwa.akademiya.app/en/bosses'),
+    ? withDeadline(
+      Promise.allSettled([
+        Promise.all([
+          fetcher.fetch('https://wuwa.akademiya.app/en/characters'),
+          fetcher.fetch('https://wuwa.akademiya.app/en/weapons'),
+          fetcher.fetch('https://wuwa.akademiya.app/en/bosses'),
+        ]),
+        Promise.all([
+          fetcher.fetch('https://arabwuwa.com/data/characters.json'),
+          fetcher.fetch('https://arabwuwa.com/data/weapons.json'),
+        ]),
+        fetcher.fetchGame8(),
+        fetcher.fetchWuWaIds(),
       ]),
-      Promise.all([
-        fetcher.fetch('https://arabwuwa.com/data/characters.json'),
-        fetcher.fetch('https://arabwuwa.com/data/weapons.json'),
-      ]),
-      fetcher.fetchGame8(),
-      fetcher.fetchWuWaIds(),
-    ])
+      SOURCE_DEADLINE_MS
+    )
     : null
   const getNetworkResult = (results, index, label) => {
     const result = results?.[index]
@@ -520,40 +571,6 @@ async function runSyncPipeline({
   const normAkademiyaWeapons = normalizeWeapons(akademiyaRawWeapons, 'Akademiya', 'https://wuwa.akademiya.app/en/weapons')
   const normArabwuwaWeapons = normalizeWeapons(arabwuwaRawWeapons, 'ArabWuWa', 'https://arabwuwa.com/data/weapons.json')
 
-  if (!offlineOnly) {
-    await cacheRemoteAssets(
-      fetcher,
-      userDataPath,
-      akademiyaRawChars,
-      normAkademiyaChars,
-      'characters'
-    )
-    await cacheRemoteAssets(
-      fetcher,
-      userDataPath,
-      arabwuwaRawChars,
-      normArabwuwaChars,
-      'characters'
-    )
-    await cacheRemoteAssets(
-      fetcher,
-      userDataPath,
-      akademiyaRawWeapons,
-      normAkademiyaWeapons,
-      'weapons'
-    )
-    await cacheRemoteAssets(
-      fetcher,
-      userDataPath,
-      arabwuwaRawWeapons,
-      normArabwuwaWeapons,
-      'weapons'
-    )
-    await cacheRemoteAssets(fetcher, userDataPath, akademiyaRawBosses, normAkademiyaBosses, 'bosses')
-    await cacheRemoteAssets(fetcher, userDataPath, game8RawChars, normGame8Chars, 'characters')
-    await cacheRemoteAssets(fetcher, userDataPath, game8RawWeapons, normGame8Weapons, 'weapons')
-    await cacheRemoteAssets(fetcher, userDataPath, game8RawBosses, normGame8Bosses, 'bosses')
-  }
   keepOnlyExistingBundledImages(normAkademiyaChars)
   keepOnlyExistingBundledImages(normArabwuwaChars)
   keepOnlyExistingBundledImages(normAkademiyaWeapons)
@@ -654,6 +671,19 @@ async function runSyncPipeline({
 
   saveUnifiedDataset(userDataPath, unifiedPayload)
   saveConflicts(userDataPath, merged.conflicts)
+
+  if (!offlineOnly) {
+    void cacheDatasetAssets(fetcher, userDataPath, unifiedPayload, [
+      { rawRecords: akademiyaRawChars, normalizedRecords: normAkademiyaChars, kind: 'characters' },
+      { rawRecords: arabwuwaRawChars, normalizedRecords: normArabwuwaChars, kind: 'characters' },
+      { rawRecords: game8RawChars, normalizedRecords: normGame8Chars, kind: 'characters' },
+      { rawRecords: akademiyaRawWeapons, normalizedRecords: normAkademiyaWeapons, kind: 'weapons' },
+      { rawRecords: arabwuwaRawWeapons, normalizedRecords: normArabwuwaWeapons, kind: 'weapons' },
+      { rawRecords: game8RawWeapons, normalizedRecords: normGame8Weapons, kind: 'weapons' },
+      { rawRecords: akademiyaRawBosses, normalizedRecords: normAkademiyaBosses, kind: 'bosses' },
+      { rawRecords: game8RawBosses, normalizedRecords: normGame8Bosses, kind: 'bosses' },
+    ], onAssetsUpdated)
+  }
 
   return {
     success: true,

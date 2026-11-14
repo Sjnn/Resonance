@@ -115,3 +115,12 @@ export const useDataStore = create<DataState>((set) => ({
     }
   },
 }))
+
+export function subscribeToDataUpdates(): () => void {
+  if (typeof window !== 'undefined' && window.api?.onDataUpdated) {
+    return window.api.onDataUpdated(() => {
+      void useDataStore.getState().refreshData()
+    })
+  }
+  return () => undefined
+}

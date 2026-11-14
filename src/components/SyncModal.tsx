@@ -18,7 +18,7 @@ interface SyncModalProps {
   onSyncComplete?: () => void
 }
 
-export const SYNC_TIMEOUT_MS = 30000
+export const SYNC_TIMEOUT_MS = 45000
 
 async function withSyncTimeout<T>(promise: Promise<T>): Promise<T> {
   let timeoutId: ReturnType<typeof setTimeout> | undefined

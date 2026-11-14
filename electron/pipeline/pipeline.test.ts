@@ -450,6 +450,43 @@ describe('Data Pipeline — End-to-End runSyncPipeline with Fixtures', () => {
     expect(rosterAfterSync).toEqual(initialRoster)
   })
 
+  it('returns the dataset before slow background image caching completes', async () => {
+    const fixtures = {
+      akademiyaCharactersHtml: fs.readFileSync(path.join(fixturesDir, 'akademiya-characters-sample.html'), 'utf8'),
+      akademiyaWeaponsHtml: fs.readFileSync(path.join(fixturesDir, 'akademiya-weapons-sample.html'), 'utf8'),
+    }
+    let assetsUpdated
+    const assetsUpdatedPromise = new Promise((resolve) => {
+      assetsUpdated = resolve
+    })
+    const fetcher = {
+      downloadImage: async (_url: string, destination: string) => {
+        await new Promise((resolve) => setTimeout(resolve, 50))
+        return { success: true, path: destination }
+      },
+    }
+    const startedAt = Date.now()
+
+    const report = await runSyncPipeline({
+      userDataPath: tempDir,
+      fixtures,
+      offlineOnly: false,
+      fetcher,
+      onAssetsUpdated: assetsUpdated,
+    })
+
+    expect(Date.now() - startedAt).toBeLessThan(150)
+    expect(report.success).toBe(true)
+    expect(report.summary.totalCharacters).toBeGreaterThan(0)
+    expect(report.summary.totalWeapons).toBeGreaterThan(0)
+    await assetsUpdatedPromise
+
+    const saved = loadUnifiedDataset(tempDir)
+    const cachedImages = [...saved.data.characters, ...saved.data.weapons]
+      .filter((record) => record.imageUrl?.startsWith('resonance-asset://'))
+    expect(cachedImages.length).toBeGreaterThan(0)
+  })
+
   it('correctly slugs multi-word names with hyphens matching seed IDs (B-04)', () => {
     expect(toSlug('Xiangli Yao')).toBe('xiangli-yao')
     expect(toSlug('Rover (Spectro)')).toBe('rover-spectro')
