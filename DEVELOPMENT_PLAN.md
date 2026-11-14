@@ -10,7 +10,7 @@
   - [x] Verify `npx tsc --noEmit`, `npx eslint src/`, `npx vitest run`, and `npm run build` pass ✅ Done
   - [x] Download and verify Electron Windows binary ✅ Done
   - [x] Set up Electron main process, preload script, and types (`contextIsolation: true`, `nodeIntegration: false`) ✅ Done
-  - [x] Define typed IPC API bridge in preload (`syncData`, `getDataStatus`, `loadRoster`, `saveRoster`) ✅ Done
+  - [x] Define typed IPC API bridge in preload (`syncData`, `getDataStatus`, `getData`, `restoreSeed`, `loadRoster`, `saveRoster`) ✅ Done
   - [x] Implement atomic roster persistence in `app.getPath('userData')/roster.json` with corrupt-file detection & backup recovery ✅ Done
   - [x] Integrate HashRouter / fallback handling for Electron `file://` protocol without breaking `npm run dev` ✅ Done
   - [x] Create seed snapshot builder/bundler so the app operates fully offline on first launch ✅ Done
@@ -83,10 +83,11 @@
   - [x] Fix U-04: Remove dead Settings, Help, and profile controls ✅ Done
   - [x] Fix U-06: Remove remote Google Fonts, install local `@fontsource` packages, consolidate CSS ✅ Done
   - [x] Fix U-12: Fix encoding/title in `index.html` and add strict CSP `<meta>` tag ✅ Done
-- [ ] **Phase 5: Make Sync & State Real (P0/P1)** 📝 To Do
-  - [ ] Fix R-01, F-01, B-23: Add `data:get` IPC, Zustand dataStore, remove simulated sync 📝 To Do
-  - [ ] Fix U-05: Tie footer status text to actual real dataset version 📝 To Do
-  - [ ] Fix B-22: Fix hydration race using `hasHydrated()` 📝 To Do
+- [x] **Phase 5: Make Sync & State Real (P0/P1)** ✅ Done
+  - [x] Fix R-01, F-01, B-23: Add `data:get`/`data:restoreSeed` IPC, Zustand dataStore, and remove simulated sync ✅ Done
+  - [x] Fix U-05: Tie header/footer status text to the active dataset version and entity counts ✅ Done
+  - [x] Fix U-11: Add offline browser notice, conflict reporting, roster protection, cancel/close, and seed restore controls ✅ Done
+  - [x] Fix B-22: Gate the main UI on `hasHydrated()` and `onFinishHydration` ✅ Done
 - [ ] **Phase 6: Feature Polish (P1/P2)** 📝 To Do
   - [ ] Fix F-04: Add "Guide not available yet" UI state 📝 To Do
   - [ ] Fix F-05: Add "Unverified data" UI badge and optimizer guard 📝 To Do

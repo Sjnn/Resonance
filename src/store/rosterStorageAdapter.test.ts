@@ -32,6 +32,8 @@ describe('RosterStorageAdapter', () => {
       saveRoster: mockSave,
       loadRoster: mockLoad,
       getDataStatus: vi.fn(),
+      getData: vi.fn(),
+      restoreSeed: vi.fn(),
       syncData: vi.fn(),
     }
     window.api = mockApi
@@ -69,6 +71,8 @@ describe('RosterStorageAdapter', () => {
       saveRoster: vi.fn(),
       loadRoster: vi.fn().mockRejectedValue(new Error('IPC Disconnected')),
       getDataStatus: vi.fn(),
+      getData: vi.fn(),
+      restoreSeed: vi.fn(),
       syncData: vi.fn(),
     }
     window.api = mockApi
@@ -85,6 +89,8 @@ describe('RosterStorageAdapter', () => {
         error: 'Roster file was corrupted and no valid backup was available',
       }),
       getDataStatus: vi.fn(),
+      getData: vi.fn(),
+      restoreSeed: vi.fn(),
       syncData: vi.fn(),
     }
     window.api = mockApi
@@ -102,6 +108,8 @@ describe('RosterStorageAdapter', () => {
       }),
       loadRoster: vi.fn(),
       getDataStatus: vi.fn(),
+      getData: vi.fn(),
+      restoreSeed: vi.fn(),
       syncData: vi.fn(),
     }
     window.api = mockApi

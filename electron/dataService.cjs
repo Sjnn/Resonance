@@ -49,6 +49,8 @@ function getDataStatus(userDataPath, customSeed = null) {
       isReady: false,
       lastSync: null,
       version: 'unknown',
+      isSeed: false,
+      conflicts: 0,
       entities: { characters: 0, weapons: 0, echoes: 0, bosses: 0 },
     }
   }
@@ -59,10 +61,25 @@ function getDataStatus(userDataPath, customSeed = null) {
   const echos = source.data?.echoes?.length ?? source.echoes?.length ?? source.entities?.echoes ?? 0
   const boss = source.data?.bosses?.length ?? source.bosses?.length ?? source.entities?.bosses ?? 0
 
+  let conflicts = 0
+  if (userDataPath) {
+    try {
+      const conflictsPath = path.join(userDataPath, 'conflicts.json')
+      if (fs.existsSync(conflictsPath)) {
+        const parsedConflicts = JSON.parse(fs.readFileSync(conflictsPath, 'utf8'))
+        conflicts = Array.isArray(parsedConflicts) ? parsedConflicts.length : 0
+      }
+    } catch (err) {
+      console.warn('[DataService] Could not read conflicts.json:', err.message)
+    }
+  }
+
   return {
     isReady: true,
     lastSync: source.updatedAt || null,
     version: source.version || '1.0.0-seed',
+    isSeed: !dataset || Boolean(seed && source.version === seed.version && !source.updatedAt),
+    conflicts,
     entities: {
       characters: chars,
       weapons: weaps,

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import {
   Activity,
   Gamepad2,
@@ -20,6 +20,7 @@ import { BuildsPage } from './pages/BuildsPage'
 import { MaterialsPage } from './pages/MaterialsPage'
 import { BuildDetailModal } from './components/BuildDetailModal'
 import { SyncModal } from './components/SyncModal'
+import { useDataStore } from './store/dataStore'
 import type { Character, GameId } from './engine/types'
 
 const games = getAllGames()
@@ -32,12 +33,36 @@ export default function App() {
   const [selectedBuildCharacter, setSelectedBuildCharacter] = useState<Character | null>(null)
   const [initialBossId, setInitialBossId] = useState<string>('')
   const [isSyncModalOpen, setIsSyncModalOpen] = useState(false)
+  const [rosterHydrated, setRosterHydrated] = useState(() =>
+    useRosterStore.persist.hasHydrated()
+  )
 
   const activeGame = useRosterStore((state) => state.activeGame)
   const setActiveGame = useRosterStore((state) => state.setActiveGame)
   const ownedRoster = useRosterStore((state) => state.owned[activeGame] ?? {})
+  const dataset = useDataStore((state) => state.dataset)
+  const dataLoading = useDataStore((state) => state.isLoading)
+  const dataError = useDataStore((state) => state.error)
+  const loadData = useDataStore((state) => state.loadData)
+  const refreshData = useDataStore((state) => state.refreshData)
   const owned = useMemo(() => new Set(Object.keys(ownedRoster)), [ownedRoster])
   const game = games.find((item) => item.meta.id === activeGame) ?? games[0]
+
+  useEffect(() => {
+    return useRosterStore.persist.onFinishHydration(() => setRosterHydrated(true))
+  }, [])
+
+  useEffect(() => {
+    void loadData()
+  }, [loadData])
+
+  if (!rosterHydrated) {
+    return (
+      <main className="app-shell items-center justify-center">
+        <p className="text-sm text-zinc-400">Loading your roster...</p>
+      </main>
+    )
+  }
 
   if (!game) {
     return <main className="app-shell">Unable to load game data.</main>
@@ -171,7 +196,13 @@ export default function App() {
             </button>
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>ENGINE READY</span>
+              <span title={dataError ?? undefined}>
+                {dataLoading
+                  ? 'LOADING DATA'
+                  : dataError
+                    ? 'DATA ERROR'
+                    : `DATA ${dataset.version}`}
+              </span>
             </div>
           </div>
         </header>
@@ -248,7 +279,7 @@ export default function App() {
           <footer className="page-footer mt-12 pt-6 border-t border-surface-800/80 flex items-center justify-between text-xs text-zinc-500">
             <span>RESONANCE <span className="footer-separator">/</span> SMART GACHA COMPANION</span>
             <span className="flex items-center gap-1.5">
-              <Code2 size={14} /> PHASE 3 ACTIVE · VERIFIED DATA
+              <Code2 size={14} /> DATA {dataset.version} · {dataset.characters.length} CHARACTERS · {dataset.weapons.length} WEAPONS · {rosterHydrated ? 'ROSTER READY' : 'ROSTER HYDRATING'}
             </span>
           </footer>
         </div>
@@ -268,6 +299,7 @@ export default function App() {
       <SyncModal
         isOpen={isSyncModalOpen}
         onClose={() => setIsSyncModalOpen(false)}
+        onSyncComplete={() => void refreshData()}
       />
     </main>
   )

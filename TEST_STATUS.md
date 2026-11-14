@@ -5,8 +5,8 @@ Under project policy, no test is reported as passing unless it executes and pass
 
 ## Test Summary
 - **Total Test Suites:** 19
-- **Total Executed Tests:** 97
-- **Total Passed:** 97 (100%)
+- **Total Executed Tests:** 102
+- **Total Passed:** 102 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
 - **ESLint Errors:** 0 (`eslint src/ electron/` clean, 0 errors, 0 warnings)
@@ -16,6 +16,15 @@ Under project policy, no test is reported as passing unless it executes and pass
 ## Diagnostic Report Phases
 - **Phase 3 (B-04 through B-14):** Complete; pipeline correctness fixes verified.
 - **Phase 4 (U-01, U-02, U-04, U-06, U-12):** Complete; UI/UX correctness fixes verified.
+- **Phase 5 (R-01, F-01, B-23, U-05, U-11, B-22):** Complete; unified dataset IPC/store, real sync states, and hydration gating verified.
+
+### Phase 5 Focused Tests
+- [x] `dataStore-browser-fallback`: Uses bundled adapter data without network access (`dataStore.test.ts`)
+- [x] `dataStore-ipc-refresh`: Loads active unified dataset and updates the WuWa adapter (`dataStore.test.ts`)
+- [x] `dataStore-restore-seed`: Restores bundled data through the IPC bridge (`dataStore.test.ts`)
+- [x] `SyncModal-browser-offline`: Does not fabricate synchronization results in browser mode (`SyncModal.test.tsx`)
+- [x] `SyncModal-conflicts`: Displays the reported conflict count (`SyncModal.test.tsx`)
+- [x] `SyncModal-reset`: Clears synchronization results after close and reopen (`SyncModal.test.tsx`)
 
 ---
 

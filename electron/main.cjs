@@ -1,4 +1,5 @@
 const { app, BrowserWindow, ipcMain, shell } = require('electron')
+const fs = require('fs')
 const path = require('path')
 const {
   loadRosterFile,
@@ -6,6 +7,11 @@ const {
 } = require('./rosterStorage.cjs')
 const { getDataStatus } = require('./dataService.cjs')
 const { runSyncPipeline } = require('./pipeline/pipeline.cjs')
+const {
+  loadUnifiedDataset,
+  saveUnifiedDataset,
+  saveConflicts,
+} = require('./pipeline/atomicStorage.cjs')
 const seedSnapshot = require('./seed-snapshot.json')
 
 // Enforce single application instance lock
@@ -127,6 +133,43 @@ ipcMain.handle('roster:save', async (_event, data) => {
 ipcMain.handle('data:status', async () => {
   const userData = app.getPath('userData')
   return getDataStatus(userData, seedSnapshot)
+})
+
+ipcMain.handle('data:get', async () => {
+  const userData = app.getPath('userData')
+  const result = loadUnifiedDataset(userData, seedSnapshot)
+  if (!result.success) return result
+
+  const conflictsPath = path.join(userData, 'conflicts.json')
+  let conflicts = 0
+  try {
+    if (fs.existsSync(conflictsPath)) {
+      const parsed = JSON.parse(fs.readFileSync(conflictsPath, 'utf8'))
+      conflicts = Array.isArray(parsed) ? parsed.length : 0
+    }
+  } catch (error) {
+    console.warn('[DataService] Could not read conflicts.json:', error.message)
+  }
+
+  return {
+    ...result,
+    data: { ...result.data, conflicts },
+  }
+})
+
+ipcMain.handle('data:restoreSeed', async () => {
+  const userData = app.getPath('userData')
+  const saved = saveUnifiedDataset(userData, seedSnapshot)
+  if (!saved.success) return saved
+
+  saveConflicts(userData, [])
+  const restored = loadUnifiedDataset(userData, seedSnapshot)
+  if (!restored.success) return restored
+
+  return {
+    ...restored,
+    data: { ...restored.data, conflicts: 0, isSeed: true },
+  }
 })
 
 ipcMain.handle('data:sync', async () => {

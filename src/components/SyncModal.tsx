@@ -17,13 +17,13 @@ interface SyncModalProps {
   onSyncComplete?: () => void
 }
 
-export function SyncModal({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
+function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
   const [dataStatus, setDataStatus] = useState<DataStatus | null>(null)
   const [syncResult, setSyncResult] = useState<SyncResult | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const browserMode = typeof window === 'undefined' || !window.api?.syncData
 
-  // Fetch current status on open
   useEffect(() => {
     if (!isOpen) return
 
@@ -32,20 +32,16 @@ export function SyncModal({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
         try {
           const res = await window.api.getDataStatus()
           setDataStatus(res)
-        } catch {
-          // In browser dev mode, show default seed status
-          setDataStatus({
-            isReady: true,
-            lastSync: null,
-            version: '1.0.0-seed',
-            entities: { characters: 30, weapons: 123, echoes: 9, bosses: 5 },
-          })
+        } catch (fetchError) {
+          setError(fetchError instanceof Error ? fetchError.message : 'Dataset status could not be loaded.')
         }
       } else {
         setDataStatus({
           isReady: true,
           lastSync: null,
-          version: '1.0.0-seed (Web)',
+          version: '1.0.0-seed (Browser fallback)',
+          isSeed: true,
+          conflicts: 0,
           entities: { characters: 30, weapons: 123, echoes: 9, bosses: 5 },
         })
       }
@@ -55,6 +51,14 @@ export function SyncModal({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
   }, [isOpen])
 
   if (!isOpen) return null
+
+  const handleClose = () => {
+    setDataStatus(null)
+    setSyncResult(null)
+    setIsLoading(false)
+    setError(null)
+    onClose()
+  }
 
   const handleRunSync = async () => {
     setIsLoading(true)
@@ -70,33 +74,34 @@ export function SyncModal({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
           if (onSyncComplete) onSyncComplete()
         }
       } else {
-        // Mock fallback for browser dev mode without Electron shell
-        await new Promise((resolve) => setTimeout(resolve, 1200))
-        const mockResult: SyncResult = {
-          success: true,
-          timestamp: new Date().toISOString(),
-          sources: [
-            { name: 'WuWa Akademiya', status: 'Success (Simulated)', count: 60 },
-            { name: 'ArabWuWa', status: 'Success (Simulated)', count: 61 },
-            { name: 'yuhkix/wuwa-ids', status: 'Success (Local Reference)', count: 56 },
-            { name: 'Prydwen.gg', status: 'Blocked (403 Cloudflare - Skipped)' },
-          ],
-          summary: {
-            totalCharacters: 61,
-            totalWeapons: 123,
-            totalConflicts: 0,
-          },
-          diff: {
-            newCharacters: ['Carlotta', 'Zhezhi', 'Youhu'],
-            updatedCharacters: [],
-            newWeapons: ['Verdant Summit', 'Stringmaster'],
-            removedCharacters: [],
-          },
-        }
-        setSyncResult(mockResult)
+        setError('Live synchronization is unavailable in browser mode. Use the Electron app to sync data.')
       }
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Synchronization failed')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleRestoreSeed = async () => {
+    setIsLoading(true)
+    setError(null)
+
+    try {
+      if (typeof window !== 'undefined' && window.api?.restoreSeed) {
+        const result = await window.api.restoreSeed()
+        if (!result.success) {
+          throw new Error(result.error || 'Bundled data could not be restored.')
+        }
+        setSyncResult(null)
+        const updatedStatus = await window.api.getDataStatus()
+        setDataStatus(updatedStatus)
+        onSyncComplete?.()
+      } else {
+        setError('Bundled data is already active in browser mode.')
+      }
+    } catch (restoreError) {
+      setError(restoreError instanceof Error ? restoreError.message : 'Bundled data could not be restored.')
     } finally {
       setIsLoading(false)
     }
@@ -136,7 +141,7 @@ export function SyncModal({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
-      onClick={onClose}
+      onClick={handleClose}
     >
       <div
         className="relative w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl bg-surface-900 border border-surface-700 shadow-2xl overflow-hidden"
@@ -154,7 +159,7 @@ export function SyncModal({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
             </div>
           </div>
           <button
-            onClick={onClose}
+            onClick={handleClose}
             className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-surface-800 transition-colors"
             aria-label="Close"
           >
@@ -174,6 +179,15 @@ export function SyncModal({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
               </p>
             </div>
           </div>
+
+          {browserMode && (
+            <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-amber-950/20 border border-amber-500/30 text-amber-200 text-xs">
+              <AlertTriangle size={18} className="flex-shrink-0 mt-0.5 text-amber-400" />
+              <p>
+                Browser mode is offline and cannot contact external sources. The bundled seed dataset is shown; no simulated sync result is generated.
+              </p>
+            </div>
+          )}
 
           {/* Current Local Dataset Stats */}
           {dataStatus && (
@@ -202,12 +216,14 @@ export function SyncModal({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
             <div>
               <div className="text-xs font-bold text-white">Trigger Manual Sync</div>
               <div className="text-[11px] text-zinc-400">
-                Polite fetching across confirmed community sources (Akademiya, ArabWuWa, wuwa-ids).
+                {browserMode
+                  ? 'Available only in the Electron app with an explicit user action.'
+                  : 'Polite fetching across confirmed community sources (Akademiya, ArabWuWa, wuwa-ids).'}
               </div>
             </div>
             <button
               onClick={handleRunSync}
-              disabled={isLoading}
+              disabled={isLoading || browserMode}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 isLoading
                   ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
@@ -237,7 +253,7 @@ export function SyncModal({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
                 </h3>
                 {syncResult.summary && (
                   <span className="text-[11px] font-mono text-zinc-400">
-                    {syncResult.summary.totalConflicts} conflicts resolved
+                    Conflicts: {syncResult.summary.totalConflicts}
                   </span>
                 )}
               </div>
@@ -307,15 +323,37 @@ export function SyncModal({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
 
         {/* Footer */}
         <div className="p-4 bg-surface-950 border-t border-surface-800 flex items-center justify-between text-[11px] text-zinc-400">
-          <span>Version: {dataStatus?.version || '1.0.0-seed'}</span>
-          <button
-            onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-surface-800 text-zinc-200 hover:text-white hover:bg-surface-700 transition-colors font-semibold"
-          >
-            Done
-          </button>
+          <div className="flex items-center gap-3">
+            <span>Version: {dataStatus?.version || '1.0.0-seed'}</span>
+            <button
+              onClick={handleRestoreSeed}
+              disabled={isLoading || browserMode}
+              className="px-3 py-1.5 rounded-xl border border-surface-700 text-zinc-300 hover:text-white hover:bg-surface-800 disabled:cursor-not-allowed disabled:opacity-50 transition-colors font-semibold"
+            >
+              Restore bundled data
+            </button>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleClose}
+              className="px-3 py-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-surface-800 transition-colors font-semibold"
+            >
+              Cancel
+            </button>
+            <button
+              onClick={handleClose}
+              className="px-4 py-1.5 rounded-xl bg-surface-800 text-zinc-200 hover:text-white hover:bg-surface-700 transition-colors font-semibold"
+            >
+              Done
+            </button>
+          </div>
         </div>
       </div>
     </div>
   )
+}
+
+export function SyncModal(props: SyncModalProps) {
+  if (!props.isOpen) return null
+  return <SyncModalContent key="sync-modal" {...props} />
 }

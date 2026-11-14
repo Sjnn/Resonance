@@ -9,5 +9,7 @@ contextBridge.exposeInMainWorld('api', {
   loadRoster: () => ipcRenderer.invoke('roster:load'),
   saveRoster: (data) => ipcRenderer.invoke('roster:save', data),
   getDataStatus: () => ipcRenderer.invoke('data:status'),
+  getData: () => ipcRenderer.invoke('data:get'),
+  restoreSeed: () => ipcRenderer.invoke('data:restoreSeed'),
   syncData: () => ipcRenderer.invoke('data:sync'),
 })

@@ -18,8 +18,17 @@ describe('SyncModal Component', () => {
 
     expect(screen.getByText('Data Synchronization')).toBeDefined()
     expect(screen.getByText(/User Roster & Ownership Protected/i)).toBeDefined()
+    expect(screen.getByText(/Browser mode is offline/i)).toBeDefined()
     expect(screen.getByText('Characters')).toBeDefined()
     expect(screen.getByText('Weapons')).toBeDefined()
+  })
+
+  it('does not fabricate a sync result in browser mode', async () => {
+    render(<SyncModal isOpen={true} onClose={vi.fn()} />)
+
+    const syncButton = screen.getByRole('button', { name: /Sync Data Now/i })
+    expect(syncButton).toBeDisabled()
+    expect(screen.queryByText(/Sync Report/i)).toBeNull()
   })
 
   it('triggers sync, calls window.api.syncData, and renders per-source status badges', async () => {
@@ -50,6 +59,8 @@ describe('SyncModal Component', () => {
     const mockApi: ElectronAPI = {
       syncData: mockSyncData,
       getDataStatus: mockGetDataStatus,
+      getData: vi.fn(),
+      restoreSeed: vi.fn(),
       loadRoster: vi.fn(),
       saveRoster: vi.fn(),
     }
@@ -67,15 +78,48 @@ describe('SyncModal Component', () => {
       expect(screen.getByText('Prydwen.gg')).toBeDefined()
       expect(screen.getByText('+Carlotta')).toBeDefined()
       expect(screen.getByText('+Verdant Summit')).toBeDefined()
+      expect(screen.getByText('Conflicts: 1')).toBeDefined()
     })
   })
 
-  it('invokes onClose when Done or Close button is clicked', () => {
+  it('resets the sync report after closing and reopening', async () => {
+    const mockApi = {
+      syncData: vi.fn().mockResolvedValue({
+        success: true,
+        timestamp: new Date().toISOString(),
+        summary: { totalCharacters: 30, totalWeapons: 123, totalConflicts: 0 },
+      }),
+      getDataStatus: vi.fn().mockResolvedValue({
+        isReady: true,
+        lastSync: null,
+        version: '1.0.0-seed',
+        entities: { characters: 30, weapons: 123, echoes: 9, bosses: 5 },
+      }),
+      getData: vi.fn(),
+      restoreSeed: vi.fn(),
+      loadRoster: vi.fn(),
+      saveRoster: vi.fn(),
+    } satisfies ElectronAPI
+    window.api = mockApi
+    const { rerender } = render(<SyncModal isOpen={true} onClose={vi.fn()} />)
+
+    fireEvent.click(screen.getByRole('button', { name: /Sync Data Now/i }))
+    await waitFor(() => expect(screen.getByText(/Sync Report/i)).toBeDefined())
+
+    rerender(<SyncModal isOpen={false} onClose={vi.fn()} />)
+    rerender(<SyncModal isOpen={true} onClose={vi.fn()} />)
+    expect(screen.queryByText(/Sync Report/i)).toBeNull()
+  })
+
+  it('invokes onClose when Done, Cancel, or Close is clicked', () => {
     const handleClose = vi.fn()
     render(<SyncModal isOpen={true} onClose={handleClose} />)
 
     const doneButton = screen.getByRole('button', { name: /Done/i })
     fireEvent.click(doneButton)
     expect(handleClose).toHaveBeenCalledTimes(1)
+
+    fireEvent.click(screen.getByRole('button', { name: /Cancel/i }))
+    expect(handleClose).toHaveBeenCalledTimes(2)
   })
 })

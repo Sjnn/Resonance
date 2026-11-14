@@ -2,12 +2,33 @@ export interface DataStatus {
   isReady: boolean
   lastSync: string | null
   version: string
+  isSeed?: boolean
+  conflicts?: number
   entities: {
     characters: number
     weapons: number
     echoes: number
     bosses: number
   }
+}
+
+export interface UnifiedDataset {
+  characters: import('@/engine/types').Character[]
+  weapons: import('@/engine/types').Weapon[]
+  echoes: import('@/engine/types').EquipmentSet[]
+  bosses: import('@/engine/types').Boss[]
+  version: string
+  updatedAt: string | null
+  isSeed: boolean
+  conflicts?: number
+}
+
+export interface LoadDataResult {
+  success: boolean
+  data?: UnifiedDataset
+  rolledBack?: boolean
+  isSeed?: boolean
+  error?: string
 }
 
 export interface SourceSyncReport {
@@ -51,6 +72,8 @@ export interface ElectronAPI {
   loadRoster: () => Promise<LoadRosterResult>
   saveRoster: (data: Record<string, unknown>) => Promise<SaveRosterResult>
   getDataStatus: () => Promise<DataStatus>
+  getData: () => Promise<LoadDataResult>
+  restoreSeed: () => Promise<LoadDataResult>
   syncData: () => Promise<SyncResult>
 }
 

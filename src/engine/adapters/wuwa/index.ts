@@ -51,7 +51,7 @@ export const wuwaAdapter: GameAdapter = {
     // Inject boss weaknesses into context for the boss module
     const enrichedContext = { ...context } as OptimizeContext & { _bossWeaknesses?: string[] }
     if (context.bossId) {
-      const boss = wuwaBosses.find((b) => b.id === context.bossId)
+      const boss = this.bosses.find((b) => b.id === context.bossId)
       if (boss) enrichedContext._bossWeaknesses = boss.weaknesses
     }
 
@@ -63,7 +63,7 @@ export const wuwaAdapter: GameAdapter = {
     const excludedModules: string[] = []
 
     // 1. Filter roster by ownership
-    const candidates = filterByOwnership(wuwaCharacters, opts.ownedCharacterIds, opts.planningMode)
+    const candidates = filterByOwnership(this.characters, opts.ownedCharacterIds, opts.planningMode)
 
     if (candidates.length < TEAM_SIZE) {
       return {

@@ -1,0 +1,106 @@
+import { create } from 'zustand'
+import { wuwaAdapter } from '@/engine/adapters/wuwa'
+import type { Boss, Character, EquipmentSet, Weapon } from '@/engine/types'
+import type { UnifiedDataset } from '@/types/electron'
+
+interface DataState {
+  dataset: UnifiedDataset
+  isLoading: boolean
+  error: string | null
+  loadData: () => Promise<void>
+  refreshData: () => Promise<void>
+  restoreSeed: () => Promise<void>
+}
+
+const fallbackDataset: UnifiedDataset = {
+  characters: [...wuwaAdapter.characters],
+  weapons: [...wuwaAdapter.weapons],
+  echoes: [...wuwaAdapter.equipment],
+  bosses: [...wuwaAdapter.bosses],
+  version: wuwaAdapter.meta.dataVersion,
+  updatedAt: wuwaAdapter.meta.dataUpdated,
+  isSeed: true,
+  conflicts: 0,
+}
+
+function isArrayOf<T>(value: unknown): value is T[] {
+  return Array.isArray(value)
+}
+
+function isDataset(value: unknown): value is UnifiedDataset {
+  if (!value || typeof value !== 'object') return false
+  const candidate = value as Partial<UnifiedDataset>
+  return (
+    isArrayOf<Character>(candidate.characters) &&
+    isArrayOf<Weapon>(candidate.weapons) &&
+    isArrayOf<EquipmentSet>(candidate.echoes) &&
+    isArrayOf<Boss>(candidate.bosses) &&
+    typeof candidate.version === 'string' &&
+    (candidate.updatedAt === null || typeof candidate.updatedAt === 'string') &&
+    typeof candidate.isSeed === 'boolean'
+  )
+}
+
+function applyDataset(dataset: UnifiedDataset) {
+  wuwaAdapter.characters.splice(0, wuwaAdapter.characters.length, ...dataset.characters)
+  wuwaAdapter.weapons.splice(0, wuwaAdapter.weapons.length, ...dataset.weapons)
+  wuwaAdapter.equipment.splice(0, wuwaAdapter.equipment.length, ...dataset.echoes)
+  wuwaAdapter.bosses.splice(0, wuwaAdapter.bosses.length, ...dataset.bosses)
+  wuwaAdapter.meta.dataVersion = dataset.version
+  wuwaAdapter.meta.dataUpdated = dataset.updatedAt?.slice(0, 10) ?? 'Unknown'
+}
+
+async function loadFromSource(): Promise<UnifiedDataset> {
+  if (typeof window === 'undefined' || !window.api?.getData) {
+    return fallbackDataset
+  }
+
+  const result = await window.api.getData()
+  if (!result.success || !result.data || !isDataset(result.data)) {
+    throw new Error(result.error || 'The active dataset could not be loaded.')
+  }
+  return result.data
+}
+
+export const useDataStore = create<DataState>((set) => ({
+  dataset: fallbackDataset,
+  isLoading: false,
+  error: null,
+
+  loadData: async () => {
+    set({ isLoading: true, error: null })
+    try {
+      const dataset = await loadFromSource()
+      applyDataset(dataset)
+      set({ dataset, isLoading: false })
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'The dataset could not be loaded.'
+      set({ isLoading: false, error: message })
+    }
+  },
+
+  refreshData: async () => {
+    await useDataStore.getState().loadData()
+  },
+
+  restoreSeed: async () => {
+    set({ isLoading: true, error: null })
+    try {
+      if (typeof window !== 'undefined' && window.api?.restoreSeed) {
+        const result = await window.api.restoreSeed()
+        if (!result.success || !result.data || !isDataset(result.data)) {
+          throw new Error(result.error || 'Bundled data could not be restored.')
+        }
+        applyDataset(result.data)
+        set({ dataset: result.data, isLoading: false })
+        return
+      }
+
+      applyDataset(fallbackDataset)
+      set({ dataset: fallbackDataset, isLoading: false })
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Bundled data could not be restored.'
+      set({ isLoading: false, error: message })
+    }
+  },
+}))
