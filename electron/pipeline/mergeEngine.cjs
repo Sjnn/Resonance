@@ -11,8 +11,8 @@ function mergeDatasets({
   akademiyaWeapons = [],
   arabwuwaWeapons = [],
   wuwaIdsCharacters = [],
-  wuwaIdsWeapons = [],
-  seedMap = {},
+  _wuwaIdsWeapons = [],
+  _seedMap = {},
 }) {
   const conflicts = []
   const timestamp = new Date().toISOString()

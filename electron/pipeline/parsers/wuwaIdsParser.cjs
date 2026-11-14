@@ -1,5 +1,3 @@
-const fs = require('fs')
-
 /**
  * Parses markdown table mapping ID -> Name from wuwa-ids markdown files.
  * @param {string} markdownContent

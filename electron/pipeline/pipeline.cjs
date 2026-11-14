@@ -42,14 +42,14 @@ async function runSyncPipeline({
   // 1. Ingest WuWa Akademiya (Primary)
   let akademiyaRawChars = []
   let akademiyaRawWeapons = []
-  let akademiyaRawEquip = []
+  let _akademiyaRawEquip = []
 
   if (fixtures?.akademiyaCharactersHtml) {
     akademiyaRawChars = akademiyaParser.parseCharacters(fixtures.akademiyaCharactersHtml)
     akademiyaRawWeapons = fixtures.akademiyaWeaponsHtml
       ? akademiyaParser.parseWeapons(fixtures.akademiyaWeaponsHtml)
       : []
-    akademiyaRawEquip = fixtures.akademiyaEquipmentsHtml
+    _akademiyaRawEquip = fixtures.akademiyaEquipmentsHtml
       ? akademiyaParser.parseEquipments(fixtures.akademiyaEquipmentsHtml)
       : []
     sourceReports.push({ name: 'WuWa Akademiya', status: 'Success (Fixture)', count: akademiyaRawChars.length })

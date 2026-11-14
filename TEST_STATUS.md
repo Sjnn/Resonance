@@ -4,14 +4,14 @@ All tests below are verified with Vitest (`npx vitest run`), ESLint (`npm run li
 Under project policy, no test is reported as passing unless it executes and passes.
 
 ## Test Summary
-- **Total Test Suites:** 18
-- **Total Executed Tests:** 79
-- **Total Passed:** 79 (100%)
-- **Total Failed:** 0
+- **Total Test Suites:** 19
+- **Total Executed Tests:** 85
+- **Total Passed:** 82 (96.5%)
+- **Total Failed:** 3 (Known issues targeted in Phase 1: B-01 in `rosterStorage.test.ts`, B-02 & B-03 in `builds.test.ts`)
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
-- **ESLint Errors:** 0 (`eslint src/` clean, 0 errors, 0 warnings)
-- **Production Build:** Success (`vite build` -> dist/ in ~2.33s)
-- **Packaged Electron Installer:** Success (`release/Resonance Setup 1.0.0.exe` generated)
+- **ESLint Errors:** 0 (`eslint src/ electron/` clean, 0 errors, 0 warnings)
+- **Production Build:** Success (`npm run build` -> dist/ in ~651ms)
+- **Packaged Electron Installer:** Verified configured (`release/Resonance Setup 1.0.0.exe`)
 
 ---
 

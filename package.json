@@ -11,7 +11,7 @@
     "build": "tsc && vite build",
     "build:seed": "vitest run scripts/exportSeed.test.ts",
     "test": "vitest run",
-    "lint": "eslint src/",
+    "lint": "eslint src/ electron/",
     "preview": "vite preview",
     "package": "npm run build && electron-builder --win nsis --x64",
     "package:dir": "npm run build && electron-builder --dir"
@@ -32,6 +32,7 @@
     "electron-builder": "^26.18.0",
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
     "jsdom": "^30.1.3",
     "prettier": "^3.9.10",
     "tailwindcss": "^4.3.3",

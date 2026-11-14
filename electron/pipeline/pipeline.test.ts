@@ -10,14 +10,13 @@ import arabwuwaParser from './parsers/arabwuwaParser.cjs'
 // @ts-expect-error CJS modules
 import wuwaIdsParser from './parsers/wuwaIdsParser.cjs'
 // @ts-expect-error CJS modules
-import { normalizeCharacters, normalizeWeapons, toSlug } from './normalizer.cjs'
+import { normalizeCharacters, normalizeWeapons } from './normalizer.cjs'
 // @ts-expect-error CJS modules
 import { mergeDatasets } from './mergeEngine.cjs'
 // @ts-expect-error CJS modules
-import { saveSourceCache, loadSourceCache, saveUnifiedDataset, loadUnifiedDataset, saveConflicts } from './atomicStorage.cjs'
+import { saveSourceCache, loadSourceCache, saveUnifiedDataset, loadUnifiedDataset } from './atomicStorage.cjs'
 // @ts-expect-error CJS modules
 import { runSyncPipeline } from './pipeline.cjs'
-import { PoliteFetcher } from './fetcher.cjs'
 
 describe('Data Pipeline — Parsers on Saved Fixtures', () => {
   const fixturesDir = path.join(__dirname, 'fixtures')
@@ -162,7 +161,9 @@ describe('Data Pipeline — Atomic Storage & Rollback', () => {
   afterEach(() => {
     try {
       fs.rmSync(tempDir, { recursive: true, force: true })
-    } catch {}
+    } catch {
+      // Ignore cleanup error
+    }
   })
 
   it('saves raw source cache and atomically saves unified dataset with backup', () => {
@@ -203,7 +204,9 @@ describe('Data Pipeline — End-to-End runSyncPipeline with Fixtures', () => {
   afterEach(() => {
     try {
       fs.rmSync(tempDir, { recursive: true, force: true })
-    } catch {}
+    } catch {
+      // Ignore cleanup error
+    }
   })
 
   it('runs sync pipeline offline using fixtures and does not touch roster.json', async () => {

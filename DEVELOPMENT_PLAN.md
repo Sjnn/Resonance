@@ -49,7 +49,7 @@
   - [x] Cross-verification: integrate wuwa-ids source data to validate character/weapon IDs (`electron/pipeline/crossVerification.test.ts`) ✅ Done
   - [x] Materials Planner UI: aggregate materials needed for owned roster characters (`MaterialsPage.tsx`, `materials.ts`) ✅ Done
   - [x] Update TEST_STATUS.md and final verification ✅ Done
-- [ ] **Phase 4 - Visual & Data Architecture Upgrade (Game8 Integration & Asset Packaging)** ⏳ In Progress
+- [ ] **Phase 4 - Visual & Data Architecture Upgrade (Game8 Integration & Asset Packaging)** ✅ Done
   - [x] Explicitly integrate Game8 alongside Prydwen and WuWa Akademiya as primary source across `characters.ts`, `weapons.ts`, `bosses.ts`, `echoes.ts`, and `builds.ts` ✅ Done
   - [x] Complete character roster expansion to all 30 playable & preview resonators with `dataComplete: false` isolation for unreleased units ✅ Done
   - [x] Provision directory structure and assets for all entities in `public/images/wuwa/` (characters, weapons, bosses, echoes) ✅ Done
@@ -57,9 +57,45 @@
   - [x] Weapon database update: all 123 weapons equipped with `imageUrl` pointing to `/images/wuwa/weapons/` ✅ Done
   - [x] Bosses & echoes update: all 5 bosses and 9 echo sets equipped with `imageUrl` references ✅ Done
   - [x] Zustand state layer: update `rosterStore.ts` with `weaponId` assignment API (`setEquippedWeapon`, `getEquippedWeapon`) ✅ Done
-  - [ ] Weapon Selection UI: build interactive `WeaponSelectModal` and integrate visual weapon slot into `CharacterCard.tsx` ⏳ In Progress
-  - [ ] Boss UI Integration: update `TeamsPage.tsx` to display selected boss card with image, weaknesses, and tactics 📝 To Do
-  - [ ] Full QA & test matrix update: ensure tsc, eslint, and vitest pass with zero regressions 📝 To Do
+  - [x] Weapon Selection UI: build interactive `WeaponSelectModal` and integrate visual weapon slot into `CharacterCard.tsx` ✅ Done
+  - [x] Boss UI Integration: update `TeamsPage.tsx` to display selected boss card with image, weaknesses, and tactics ✅ Done
+
+## Diagnostic Report and Fix List Execution
+- [ ] **Phase 0: Environment & Tooling Prep** ✅ Done
+  - [x] Update `eslint.config.js` to include and lint `**/*.cjs` files within `electron/` directory with `globals.node` ✅ Done
+  - [x] Clean unused variables and lint errors across `electron/` files ✅ Done
+  - [x] Verify `npm run build` operates cleanly ✅ Done
+  - [x] Create git branch `fix/diagnostic-report` ✅ Done
+- [ ] **Phase 1: Make the suite green & honest (P0/P1)** 📝 To Do
+  - [ ] Fix B-01: Compute character counts dynamically from seed/dataset in `electron/rosterStorage.cjs` and `main.cjs` 📝 To Do
+  - [ ] Fix B-02 & B-03: Add `CHARACTERS_WITHOUT_BUILD` allowlist for missing characters in `builds.test.ts` and create `hasBuild()` helper 📝 To Do
+- [ ] **Phase 2: Data Safety & Security (P0)** 📝 To Do
+  - [ ] Fix B-18 & B-19: Fix `setSequences` in `rosterStore.ts` (clamp 0-6, prevent unowned malformations). Prevent `setOwned` from resetting weapons 📝 To Do
+  - [ ] Fix B-20 & B-21: Handle `{success: false}` in `rosterStorageAdapter.ts`. Add `version: 1` to persistence and migration test 📝 To Do
+  - [ ] Fix B-08: Implement atomic writes (`writeJsonAtomic`) in `rosterStorage.cjs` and `atomicStorage.cjs` with verified backup rotation 📝 To Do
+  - [ ] Fix B-16 & B-17: Harden IPC in `main.cjs` (schema validation, size limits, restrict URLs, add `isSyncing` mutex) 📝 To Do
+- [ ] **Phase 3: Pipeline Correctness (P0/P1)** 📝 To Do
+  - [ ] Fix B-04: Fix `toSlug()` hyphens; build alias map from matching `wuwa-ids` names 📝 To Do
+  - [ ] Fix B-05 to B-07, B-09 to B-14: Normalize `loadUnifiedDataset()`, carry forward old data, fix path resolution, report weapon status, eliminate invented data defaults 📝 To Do
+- [ ] **Phase 4: UI/UX Correctness (P0/P1)** 📝 To Do
+  - [ ] Fix U-01: Remove duplicated Boss card in `TeamsPage.tsx` 📝 To Do
+  - [ ] Fix U-02: Fix invalid Tailwind classes (`py-0.2`) 📝 To Do
+  - [ ] Fix U-04: Add handlers/feedback for dead controls 📝 To Do
+  - [ ] Fix U-06: Remove remote Google Fonts, install local `@fontsource` packages, consolidate CSS 📝 To Do
+  - [ ] Fix U-12: Fix encoding in `index.html` and add CSP `<meta>` tag 📝 To Do
+- [ ] **Phase 5: Make Sync & State Real (P0/P1)** 📝 To Do
+  - [ ] Fix R-01, F-01, B-23: Add `data:get` IPC, Zustand dataStore, remove simulated sync 📝 To Do
+  - [ ] Fix U-05: Tie footer status text to actual real dataset version 📝 To Do
+  - [ ] Fix B-22: Fix hydration race using `hasHydrated()` 📝 To Do
+- [ ] **Phase 6: Feature Polish (P1/P2)** 📝 To Do
+  - [ ] Fix F-04: Add "Guide not available yet" UI state 📝 To Do
+  - [ ] Fix F-05: Add "Unverified data" UI badge and optimizer guard 📝 To Do
+  - [ ] Fix F-09: Create About/Info screen with Kuro Games disclaimer 📝 To Do
+  - [ ] Fix U-07 to U-09: Radix Dialog for modals, fix image states/cleanup, roster clear dialog 📝 To Do
+  - [ ] Fix F-10: Add Roster Export/Import (JSON) 📝 To Do
+- [ ] **Phase 7: Architecture & Tech Debt (P1)** 📝 To Do
+  - [ ] Fix R-04, R-05, R-06, R-12: Dependency cleanup, lint coverage, electron-builder exclusion, missing tests 📝 To Do
+  - [ ] Game Mechanic (B-24): Open Question logged for manual user verification (WuWa team resonance) 📝 To Do
 
 ---
 
