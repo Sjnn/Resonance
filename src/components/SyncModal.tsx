@@ -18,6 +18,21 @@ interface SyncModalProps {
   onSyncComplete?: () => void
 }
 
+export const SYNC_TIMEOUT_MS = 30000
+
+async function withSyncTimeout<T>(promise: Promise<T>): Promise<T> {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<never>((_, reject) => {
+    timeoutId = setTimeout(() => reject(new Error('Synchronization timed out. The previous dataset remains active.')), SYNC_TIMEOUT_MS)
+  })
+
+  try {
+    return await Promise.race([promise, timeout])
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId)
+  }
+}
+
 export function formatSyncTimestamp(timestamp?: string): string {
   if (!timestamp) return 'Bundled Snapshot'
   const date = new Date(timestamp)
@@ -73,7 +88,7 @@ function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
 
     try {
       if (typeof window !== 'undefined' && window.api?.syncData) {
-        const result = await window.api.syncData()
+        const result = await withSyncTimeout(window.api.syncData())
         setSyncResult(result)
         if (result.success) {
           const updatedStatus = await window.api.getDataStatus()

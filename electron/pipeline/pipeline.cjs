@@ -14,6 +14,7 @@ const {
   loadUnifiedDataset,
   saveConflicts,
 } = require('./atomicStorage.cjs')
+const DEFAULT_ASSET_TIMEOUT_MS = 5000
 
 function getAssetExtension(imageUrl) {
   try {
@@ -24,11 +25,20 @@ function getAssetExtension(imageUrl) {
   }
 }
 
-async function cacheRemoteAssets(fetcher, userDataPath, rawRecords, normalizedRecords, kind) {
+async function cacheRemoteAssets(
+  fetcher,
+  userDataPath,
+  rawRecords,
+  normalizedRecords,
+  kind,
+  concurrency = 6,
+  timeoutMs = DEFAULT_ASSET_TIMEOUT_MS
+) {
   const normalizedByName = new Map(
     normalizedRecords.map((record) => [record.name.toLowerCase(), record])
   )
 
+  const pending = []
   for (const rawRecord of rawRecords) {
     const imageUrl = rawRecord?.imageUrl || rawRecord?.iconUrl
     if (!imageUrl || !/^https:\/\//i.test(imageUrl)) continue
@@ -39,14 +49,37 @@ async function cacheRemoteAssets(fetcher, userDataPath, rawRecords, normalizedRe
     const extension = getAssetExtension(imageUrl)
     const filename = `${normalized.id}${extension}`
     const destination = path.join(userDataPath, 'assets', kind, filename)
-    const result = await fetcher.downloadImage(imageUrl, destination)
-    if (result.success) {
+    if (fs.existsSync(destination)) {
       normalized.imageUrl = `resonance-asset://${kind}/${encodeURIComponent(filename)}`
+      continue
+    }
+    pending.push({ imageUrl, destination, filename, normalized })
+  }
+
+  let nextIndex = 0
+  const worker = async () => {
+    while (nextIndex < pending.length) {
+      const current = pending[nextIndex]
+      nextIndex += 1
+      try {
+        let timeoutId
+        const timeout = new Promise((resolve) => {
+          timeoutId = setTimeout(() => resolve({ success: false, error: 'Asset download timed out' }), timeoutMs)
+        })
+        const result = await Promise.race([fetcher.downloadImage(current.imageUrl, current.destination), timeout])
+        clearTimeout(timeoutId)
+        if (result.success) {
+          current.normalized.imageUrl = `resonance-asset://${kind}/${encodeURIComponent(current.filename)}`
+        }
+      } catch (error) {
+        console.warn(`[Data Pipeline] Could not cache ${kind} asset:`, error.message)
+      }
     }
   }
 
+  const workerCount = Math.min(Math.max(1, concurrency), pending.length)
+  await Promise.all(Array.from({ length: workerCount }, () => worker()))
 }
-
 function keepOnlyExistingBundledImages(records) {
   const bundledRoots = [
     path.join(process.cwd(), 'public'),
@@ -161,7 +194,11 @@ async function runSyncPipeline({
     }
   } else if (!offlineOnly) {
     try {
-      const charRes = await fetcher.fetch('https://wuwa.akademiya.app/en/characters')
+      const [charRes, weaponRes, bossRes] = await Promise.all([
+        fetcher.fetch('https://wuwa.akademiya.app/en/characters'),
+        fetcher.fetch('https://wuwa.akademiya.app/en/weapons'),
+        fetcher.fetch('https://wuwa.akademiya.app/en/bosses'),
+      ])
       if (charRes.success) {
         akademiyaRawChars = akademiyaParser.parseCharacters(charRes.data)
         saveSourceCache(userDataPath, 'akademiya-characters', akademiyaRawChars)
@@ -180,7 +217,6 @@ async function runSyncPipeline({
         }
       }
 
-      const weaponRes = await fetcher.fetch('https://wuwa.akademiya.app/en/weapons')
       if (weaponRes.success) {
         akademiyaRawWeapons = akademiyaParser.parseWeapons(weaponRes.data)
         saveSourceCache(userDataPath, 'akademiya-weapons', akademiyaRawWeapons)
@@ -200,7 +236,6 @@ async function runSyncPipeline({
 
       }
 
-      const bossRes = await fetcher.fetch('https://wuwa.akademiya.app/en/bosses')
       if (bossRes.success) {
         akademiyaRawBosses = akademiyaParser.parseBosses(bossRes.data)
         saveSourceCache(userDataPath, 'akademiya-bosses', akademiyaRawBosses)
@@ -247,7 +282,10 @@ async function runSyncPipeline({
     }
   } else if (!offlineOnly) {
     try {
-      const charRes = await fetcher.fetch('https://arabwuwa.com/data/characters.json')
+      const [charRes, weaponRes] = await Promise.all([
+        fetcher.fetch('https://arabwuwa.com/data/characters.json'),
+        fetcher.fetch('https://arabwuwa.com/data/weapons.json'),
+      ])
       if (charRes.success) {
         arabwuwaRawChars = arabwuwaParser.parseCharacters(charRes.data)
         saveSourceCache(userDataPath, 'arabwuwa-characters', arabwuwaRawChars)
@@ -266,7 +304,6 @@ async function runSyncPipeline({
         }
       }
 
-      const weaponRes = await fetcher.fetch('https://arabwuwa.com/data/weapons.json')
       if (weaponRes.success) {
         arabwuwaRawWeapons = arabwuwaParser.parseWeapons(weaponRes.data)
         saveSourceCache(userDataPath, 'arabwuwa-weapons', arabwuwaRawWeapons)

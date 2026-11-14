@@ -1,11 +1,15 @@
-const axios = require('axios')
+const axiosModule = require('axios')
+const axios = axiosModule.default || axiosModule
 const fs = require('fs')
 const path = require('path')
 
 const DEFAULT_USER_AGENT = 'ResonanceApp/1.0.0 (Desktop Gacha Optimizer; https://github.com/resonance-app/resonance)'
 const DEFAULT_ORIGIN_DELAY_MS = 2000
 const DEFAULT_CACHE_TTL_MS = 24 * 60 * 60 * 1000 // 24 hours
-const MAX_RETRIES = 3
+const MAX_RETRIES = 2
+const DEFAULT_REQUEST_TIMEOUT_MS = 8000
+const IMAGE_REQUEST_TIMEOUT_MS = 5000
+const RETRY_BACKOFF_MS = 300
 const WUWA_IDS_RAW_URLS = {
   characters: 'https://raw.githubusercontent.com/yuhkix/wuwa-ids/main/characters.md',
   weapons: 'https://raw.githubusercontent.com/yuhkix/wuwa-ids/main/weapons.md',
@@ -30,6 +34,7 @@ class PoliteFetcher {
     this.enableCache = options.enableCache !== false
     this.cacheTtlMs = options.cacheTtlMs || DEFAULT_CACHE_TTL_MS
     this.lastRequestTimes = new Map() // origin -> timestamp
+    this.originQueues = new Map() // origin -> promise chain
     this.cache = new Map() // url -> { data, timestamp }
   }
 
@@ -42,14 +47,18 @@ class PoliteFetcher {
     if (this.delayMs <= 0) return
     try {
       const origin = new URL(urlStr).origin
-      const now = Date.now()
-      const lastTime = this.lastRequestTimes.get(origin) || 0
-      const elapsed = now - lastTime
-      if (elapsed < this.delayMs) {
-        const waitTime = this.delayMs - elapsed
-        await new Promise((resolve) => setTimeout(resolve, waitTime))
-      }
-      this.lastRequestTimes.set(origin, Date.now())
+      const previous = this.originQueues.get(origin) || Promise.resolve()
+      const slot = previous.then(async () => {
+        const now = Date.now()
+        const lastTime = this.lastRequestTimes.get(origin) || 0
+        const elapsed = now - lastTime
+        if (elapsed < this.delayMs) {
+          await new Promise((resolve) => setTimeout(resolve, this.delayMs - elapsed))
+        }
+        this.lastRequestTimes.set(origin, Date.now())
+      })
+      this.originQueues.set(origin, slot.catch(() => undefined))
+      await slot
     } catch {
       // Invalid URL or origin, skip delay
     }
@@ -90,7 +99,10 @@ class PoliteFetcher {
             'Accept-Language': 'en-US,en;q=0.9',
             ...(config.headers || {}),
           },
-          timeout: config.timeout || 15000,
+          timeout: config.timeout || DEFAULT_REQUEST_TIMEOUT_MS,
+          signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout
+            ? AbortSignal.timeout(config.timeout || DEFAULT_REQUEST_TIMEOUT_MS)
+            : undefined,
           responseType: config.responseType || 'text',
           validateStatus: (status) => status < 500, // handle 4xx without throwing immediately
         })
@@ -110,9 +122,8 @@ class PoliteFetcher {
 
         // Handle 429 (rate limited) with backoff
         if (response.status === 429) {
-          const backoffWait = 2000 * Math.pow(2, attempt)
-          console.warn(`[PoliteFetcher] Rate limited (429) on ${url}. Backing off for ${backoffWait}ms...`)
-          await new Promise((resolve) => setTimeout(resolve, backoffWait))
+          console.warn(`[PoliteFetcher] Rate limited (429) on ${url}. Retrying once...`)
+          await new Promise((resolve) => setTimeout(resolve, RETRY_BACKOFF_MS))
           continue
         }
 
@@ -138,8 +149,7 @@ class PoliteFetcher {
         lastError = err
         const isNetworkOr5xx = !err.response || err.response.status >= 500
         if (isNetworkOr5xx && attempt < MAX_RETRIES) {
-          const backoffWait = 1500 * Math.pow(2, attempt)
-          await new Promise((resolve) => setTimeout(resolve, backoffWait))
+          await new Promise((resolve) => setTimeout(resolve, RETRY_BACKOFF_MS))
           continue
         }
         break
@@ -172,30 +182,49 @@ class PoliteFetcher {
         fs.mkdirSync(dir, { recursive: true })
       }
 
-      const res = await axios.get(imageUrl, {
-        headers: { 'User-Agent': this.userAgent },
-        responseType: 'arraybuffer',
-        timeout: 10000,
-        validateStatus: (status) => status === 200,
-      })
+      let lastError = null
+      for (let attempt = 0; attempt < MAX_RETRIES; attempt += 1) {
+        try {
+          await this._enforceOriginDelay(imageUrl)
+          const res = await axios.get(imageUrl, {
+            headers: { 'User-Agent': this.userAgent },
+            responseType: 'arraybuffer',
+            timeout: IMAGE_REQUEST_TIMEOUT_MS,
+            signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout
+              ? AbortSignal.timeout(IMAGE_REQUEST_TIMEOUT_MS)
+              : undefined,
+            validateStatus: (status) => status === 200,
+          })
 
-      fs.writeFileSync(destinationFilePath, Buffer.from(res.data))
-      return { success: true, path: destinationFilePath }
+          fs.writeFileSync(destinationFilePath, Buffer.from(res.data))
+          return { success: true, path: destinationFilePath }
+        } catch (error) {
+          lastError = error
+          if (attempt + 1 < MAX_RETRIES) {
+            await new Promise((resolve) => setTimeout(resolve, RETRY_BACKOFF_MS))
+          }
+        }
+      }
+      return { success: false, error: lastError?.message || 'Image download failed' }
     } catch (err) {
       return { success: false, error: err.message }
     }
   }
 
   async fetchWuWaIds() {
-    const characters = await this.fetch(WUWA_IDS_RAW_URLS.characters)
-    const weapons = await this.fetch(WUWA_IDS_RAW_URLS.weapons)
+    const [characters, weapons] = await Promise.all([
+      this.fetch(WUWA_IDS_RAW_URLS.characters),
+      this.fetch(WUWA_IDS_RAW_URLS.weapons),
+    ])
     return { characters, weapons }
   }
 
   async fetchGame8() {
-    const characters = await this.fetch(GAME8_URLS.characters)
-    const weapons = await this.fetch(GAME8_URLS.weapons)
-    const bosses = await this.fetch(GAME8_URLS.bosses)
+    const [characters, weapons, bosses] = await Promise.all([
+      this.fetch(GAME8_URLS.characters),
+      this.fetch(GAME8_URLS.weapons),
+      this.fetch(GAME8_URLS.bosses),
+    ])
     return { characters, weapons, bosses }
   }
 

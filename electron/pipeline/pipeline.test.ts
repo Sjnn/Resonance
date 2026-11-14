@@ -162,6 +162,53 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
     expect(normalized[0].imageUrl).toBe('resonance-asset://characters/jiyan.webp')
   })
 
+  it('caches assets with bounded concurrency and skips files already on disk', async () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'resonance-assets-test-'))
+    const records = Array.from({ length: 14 }, (_, index) => ({
+      name: `Character ${index}`,
+      imageUrl: `https://cdn.example.test/character-${index}.webp`,
+    }))
+    const normalized = records.map((record, index) => ({
+      id: `character-${index}`,
+      name: record.name,
+    }))
+    const existingPath = path.join(tempDir, 'assets', 'characters', 'character-0.webp')
+    fs.mkdirSync(path.dirname(existingPath), { recursive: true })
+    fs.writeFileSync(existingPath, 'cached')
+
+    let active = 0
+    let peak = 0
+    const fetcher = {
+      downloadImage: async (_url: string, destination: string) => {
+        active += 1
+        peak = Math.max(peak, active)
+        await new Promise((resolve) => setTimeout(resolve, 1))
+        active -= 1
+        return { success: true, path: destination }
+      },
+    }
+
+    await cacheRemoteAssets(fetcher, tempDir, records, normalized, 'characters', 6)
+
+    expect(peak).toBeLessThanOrEqual(6)
+    expect(normalized.every((record) => record.imageUrl?.startsWith('resonance-asset://'))).toBe(true)
+    fs.rmSync(tempDir, { recursive: true, force: true })
+  })
+
+  it('returns promptly when an image downloader stalls', async () => {
+    const records = [{ name: 'Jiyan', imageUrl: 'https://cdn.example.test/jiyan.webp' }]
+    const normalized = [{ id: 'jiyan', name: 'Jiyan' }]
+    const fetcher = {
+      downloadImage: () => new Promise(() => undefined),
+    }
+    const startedAt = Date.now()
+
+    await cacheRemoteAssets(fetcher, 'C:\\resonance-user-data', records, normalized, 'characters', 1, 10)
+
+    expect(Date.now() - startedAt).toBeLessThan(500)
+    expect(normalized[0].imageUrl).toBeUndefined()
+  })
+
   it('parses wuwa-ids markdown tables and identifies test weapons', () => {
     const markdown = '| ID | Name |\n|----|------|\n| `1102` | Sanhua |\n| `1103` | Baizhi |'
     const parsed = wuwaIdsParser.parseMarkdownTable(markdown)
