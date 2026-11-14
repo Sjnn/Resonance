@@ -752,3 +752,33 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     lastUpdated: '2026-10-23',
   },
 }
+
+/**
+ * Verified resonators that do not yet have complete, verified build and rotation guides.
+ * Builds for these characters must NOT be hallucinated or invented; they will be
+ * added only when verified community consensus data becomes available.
+ */
+export const CHARACTERS_WITHOUT_BUILD: readonly string[] = [
+  'camellya',
+  'xiangli-yao',
+  'lingyang',
+  'jianxin',
+  'danjin',
+  'chixia',
+  'yangyang',
+  'taoqi',
+  'aalto',
+  'yuanwu',
+  'youhu',
+  'lumi',
+] as const
+
+/**
+ * Checks whether a character currently has a validated build guide.
+ * @param characterId Character unique slug/ID
+ * @returns boolean
+ */
+export function hasBuild(characterId: string): boolean {
+  return characterId in wuwaBuilds
+}
+

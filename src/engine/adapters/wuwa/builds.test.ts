@@ -1,15 +1,31 @@
 import { describe, it, expect } from 'vitest'
 import { wuwaCharacters } from './characters'
-import { wuwaBuilds } from './builds'
+import { wuwaBuilds, hasBuild, CHARACTERS_WITHOUT_BUILD } from './builds'
 import { wuwaAdapter } from './index'
 
 describe('Wuthering Waves Character Builds & Rotation Guides', () => {
-  it('provides a validated build for every character in the seed dataset', () => {
+  it('provides a validated build for every character with verified build coverage', () => {
     for (const char of wuwaCharacters) {
-      const build = wuwaBuilds[char.id]
-      expect(build, `Missing build guide for character ${char.id}`).toBeDefined()
-      expect(build.characterId).toBe(char.id)
-      expect(build.characterName).toBe(char.name)
+      if (CHARACTERS_WITHOUT_BUILD.includes(char.id) || !char.dataComplete) {
+        expect(hasBuild(char.id)).toBe(false)
+        expect(wuwaBuilds[char.id]).toBeUndefined()
+      } else {
+        expect(hasBuild(char.id)).toBe(true)
+        const build = wuwaBuilds[char.id]
+        expect(build, `Missing build guide for character ${char.id}`).toBeDefined()
+        expect(build.characterId).toBe(char.id)
+        expect(build.characterName).toBe(char.name)
+      }
+    }
+  })
+
+  it('explicitly tracks released characters lacking verified build guides via CHARACTERS_WITHOUT_BUILD', () => {
+    expect(CHARACTERS_WITHOUT_BUILD.length).toBe(12)
+    for (const id of CHARACTERS_WITHOUT_BUILD) {
+      expect(hasBuild(id)).toBe(false)
+      const char = wuwaCharacters.find((c) => c.id === id)
+      expect(char, `Character ${id} in allowlist should exist in character catalog`).toBeDefined()
+      expect(char?.dataComplete).toBe(true)
     }
   })
 
@@ -39,9 +55,14 @@ describe('Wuthering Waves Character Builds & Rotation Guides', () => {
     expect(jiyanBuild.evidenceTier).toBe('community-consensus')
   })
 
-  it('exposes builds through wuwaAdapter', () => {
+  it('exposes builds through wuwaAdapter matching available verified builds', () => {
     expect(wuwaAdapter.builds).toBeDefined()
-    expect(Object.keys(wuwaAdapter.builds!).length).toBe(wuwaCharacters.length)
+    const buildKeys = Object.keys(wuwaAdapter.builds!)
+    const expectedCount = wuwaCharacters.filter(
+      (c) => c.dataComplete && !CHARACTERS_WITHOUT_BUILD.includes(c.id)
+    ).length
+    expect(buildKeys.length).toBe(expectedCount)
+    expect(buildKeys.length).toBe(14)
   })
 
   it('provides verified ascension materials for Jiyan and Jinhsi', () => {

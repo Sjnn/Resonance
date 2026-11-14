@@ -173,5 +173,8 @@ export const wuwaAdapter: GameAdapter = {
   },
 }
 
+export { hasBuild, CHARACTERS_WITHOUT_BUILD } from './builds'
+
+
 
 

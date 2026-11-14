@@ -157,24 +157,7 @@ function loadRosterFile(userDataPath) {
   }
 }
 
-/**
- * Returns metadata and entity counts for the local offline dataset.
- * @param {string} _userDataPath
- * @returns {{ isReady: boolean, lastSync: string | null, version: string, entities: { characters: number, weapons: number, echoes: number, bosses: number } }}
- */
-function getDataStatus(_userDataPath) {
-  return {
-    isReady: true,
-    lastSync: null,
-    version: '1.0.0-seed',
-    entities: {
-      characters: 14,
-      weapons: 123,
-      echoes: 9,
-      bosses: 5,
-    },
-  }
-}
+const { getDataStatus } = require('./dataService.cjs')
 
 module.exports = {
   getRosterPath,

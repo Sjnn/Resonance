@@ -61,14 +61,14 @@
   - [x] Boss UI Integration: update `TeamsPage.tsx` to display selected boss card with image, weaknesses, and tactics ✅ Done
 
 ## Diagnostic Report and Fix List Execution
-- [ ] **Phase 0: Environment & Tooling Prep** ✅ Done
+- [x] **Phase 0: Environment & Tooling Prep** ✅ Done
   - [x] Update `eslint.config.js` to include and lint `**/*.cjs` files within `electron/` directory with `globals.node` ✅ Done
   - [x] Clean unused variables and lint errors across `electron/` files ✅ Done
   - [x] Verify `npm run build` operates cleanly ✅ Done
   - [x] Create git branch `fix/diagnostic-report` ✅ Done
-- [ ] **Phase 1: Make the suite green & honest (P0/P1)** 📝 To Do
-  - [ ] Fix B-01: Compute character counts dynamically from seed/dataset in `electron/rosterStorage.cjs` and `main.cjs` 📝 To Do
-  - [ ] Fix B-02 & B-03: Add `CHARACTERS_WITHOUT_BUILD` allowlist for missing characters in `builds.test.ts` and create `hasBuild()` helper 📝 To Do
+- [x] **Phase 1: Make the suite green & honest (P0/P1)** ✅ Done
+  - [x] Fix B-01: Compute character counts dynamically from seed/dataset in `electron/dataService.cjs`, `electron/rosterStorage.cjs` and `main.cjs` ✅ Done
+  - [x] Fix B-02 & B-03: Add `CHARACTERS_WITHOUT_BUILD` allowlist for missing characters in `builds.test.ts` and create `hasBuild()` helper in `builds.ts` and `index.ts` ✅ Done
 - [ ] **Phase 2: Data Safety & Security (P0)** 📝 To Do
   - [ ] Fix B-18 & B-19: Fix `setSequences` in `rosterStore.ts` (clamp 0-6, prevent unowned malformations). Prevent `setOwned` from resetting weapons 📝 To Do
   - [ ] Fix B-20 & B-21: Handle `{success: false}` in `rosterStorageAdapter.ts`. Add `version: 1` to persistence and migration test 📝 To Do

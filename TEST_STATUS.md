@@ -5,12 +5,12 @@ Under project policy, no test is reported as passing unless it executes and pass
 
 ## Test Summary
 - **Total Test Suites:** 19
-- **Total Executed Tests:** 85
-- **Total Passed:** 82 (96.5%)
-- **Total Failed:** 3 (Known issues targeted in Phase 1: B-01 in `rosterStorage.test.ts`, B-02 & B-03 in `builds.test.ts`)
+- **Total Executed Tests:** 86
+- **Total Passed:** 86 (100%)
+- **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
 - **ESLint Errors:** 0 (`eslint src/ electron/` clean, 0 errors, 0 warnings)
-- **Production Build:** Success (`npm run build` -> dist/ in ~651ms)
+- **Production Build:** Success (`npm run build` -> dist/ in ~650ms)
 - **Packaged Electron Installer:** Verified configured (`release/Resonance Setup 1.0.0.exe`)
 
 ---
@@ -39,13 +39,13 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] `storage-atomic-backup`: Atomically saves roster JSON, maintains `.bak` copy on subsequent writes (`rosterStorage.test.ts`)
 - [x] `storage-corruption-recovery`: Detects malformed/corrupt JSON, quarantines file to `roster.corrupt.<timestamp>.json`, restores cleanly from `.bak` copy (`rosterStorage.test.ts`)
 - [x] `storage-unrecoverable-corruption`: Gracefully reports corrupt file when no backup exists without crashing (`rosterStorage.test.ts`)
-- [x] `storage-data-status`: Reports verified offline dataset entity metrics (14 characters, 123 weapons, 9 echo sets, 5 bosses) (`rosterStorage.test.ts`)
+- [x] `storage-data-status`: Reports verified offline dataset entity metrics computed dynamically (30 characters, 123 weapons, 9 echo sets, 5 bosses) (`rosterStorage.test.ts`)
 - [x] `adapter-browser-mode`: Transparently uses `localStorage` when `window.api` is undefined (`rosterStorageAdapter.test.ts`)
 - [x] `adapter-electron-ipc`: Bridges store mutations to `window.api.loadRoster` and `saveRoster` when in Electron shell (`rosterStorageAdapter.test.ts`)
 - [x] `adapter-error-resilience`: Gracefully handles IPC disconnection without breaking state (`rosterStorageAdapter.test.ts`)
 
 ## 4. Seed Snapshot Offline Tests (`scripts/exportSeed.test.ts`)
-- [x] `seed-export`: Exports and verifies offline seed snapshot with exact counts (14 characters, 123 weapons, 9 echo sets, 5 bosses) (`exportSeed.test.ts`)
+- [x] `seed-export`: Exports and verifies offline seed snapshot with exact counts (30 characters, 123 weapons, 9 echo sets, 5 bosses) (`exportSeed.test.ts`)
 
 ## 5. Store & Ownership State Tests (`src/store/rosterStore.test.ts`)
 - [x] `ownership-toggle`: Adding and removing characters from owned state (`rosterStore.test.ts`)
@@ -67,7 +67,7 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] `score-confidence`: Maintains evidence tier indicators and honest confidence scoring (`synergy.test.ts`)
 - [x] `weight-isolation`: Scoring weights remain isolated in configuration files (`synergy.test.ts`)
 - [x] `combinations`: Iterative k-combinations engine handles arbitrary pool sizes (`optimizer.test.ts`)
-- [x] `builds-lookup`: Validates character build recommendation lookups (`builds.test.ts`)
+- [x] `builds-lookup`: Validates verified character builds, enforces `CHARACTERS_WITHOUT_BUILD` allowlist, and tests `hasBuild()` helper (`builds.test.ts`)
 
 ## 7. UI Component & Page Tests
 - [x] `CharacterCard-unowned`: Unowned card renders element, rarity, and "Add to Roster" action (`CharacterCard.test.tsx`)

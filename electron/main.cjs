@@ -3,10 +3,9 @@ const path = require('path')
 const {
   loadRosterFile,
   saveRosterFile,
-  getDataStatus,
 } = require('./rosterStorage.cjs')
+const { getDataStatus } = require('./dataService.cjs')
 const { runSyncPipeline } = require('./pipeline/pipeline.cjs')
-const { loadUnifiedDataset } = require('./pipeline/atomicStorage.cjs')
 const seedSnapshot = require('./seed-snapshot.json')
 
 let mainWindow = null
@@ -74,21 +73,7 @@ ipcMain.handle('roster:save', async (_event, data) => {
 
 ipcMain.handle('data:status', async () => {
   const userData = app.getPath('userData')
-  const unified = loadUnifiedDataset(userData, seedSnapshot)
-  if (unified.data && unified.data.entities) {
-    return {
-      isReady: true,
-      lastSync: unified.data.updatedAt || null,
-      version: unified.data.version || '1.0.0-seed',
-      entities: {
-        characters: unified.data.entities.characters || (unified.data.characters?.length ?? 14),
-        weapons: unified.data.entities.weapons || (unified.data.weapons?.length ?? 123),
-        echoes: unified.data.entities.echoes ?? 9,
-        bosses: unified.data.entities.bosses ?? 5,
-      },
-    }
-  }
-  return getDataStatus(userData)
+  return getDataStatus(userData, seedSnapshot)
 })
 
 ipcMain.handle('data:sync', async () => {
