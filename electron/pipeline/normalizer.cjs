@@ -292,7 +292,6 @@ function isTrueBossRecord(record) {
     return false
   }
 
-  // 2. السماح الفوري لكل الزعماء الحقيقيين ونسخهم (Nightmare / Reminiscence / Phantom / Hologram)
   if (
     KNOWN_TRUE_BOSS_NAMES.has(cleanName) ||
     KNOWN_TRUE_BOSS_NAMES.has(cleanKey) ||
