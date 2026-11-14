@@ -18,6 +18,12 @@ interface SyncModalProps {
   onSyncComplete?: () => void
 }
 
+export function formatSyncTimestamp(timestamp?: string): string {
+  if (!timestamp) return 'Bundled Snapshot'
+  const date = new Date(timestamp)
+  return Number.isNaN(date.getTime()) ? 'Bundled Snapshot' : date.toLocaleTimeString()
+}
+
 function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
   const [dataStatus, setDataStatus] = useState<DataStatus | null>(null)
   const [syncResult, setSyncResult] = useState<SyncResult | null>(null)
@@ -216,7 +222,7 @@ function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
               <div className="text-[11px] text-zinc-400">
                 {browserMode
                   ? 'Available only in the Electron app with an explicit user action.'
-                  : 'Polite fetching across confirmed community sources (Akademiya, ArabWuWa, wuwa-ids).'}
+                  : 'Polite fetching across confirmed community sources (Akademiya, ArabWuWa, Game8, wuwa-ids).'}
               </div>
             </div>
             <button
@@ -247,7 +253,7 @@ function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
                   <CheckCircle2 size={15} className="text-emerald-400" />
-                  <span>Sync Report ({new Date(syncResult.timestamp).toLocaleTimeString()})</span>
+                  <span>Sync Report ({formatSyncTimestamp(syncResult.timestamp)})</span>
                 </h3>
                 {syncResult.summary && (
                   <span className="text-[11px] font-mono text-zinc-400">

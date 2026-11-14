@@ -10,6 +10,8 @@ import arabwuwaParser from './parsers/arabwuwaParser.cjs'
 // @ts-expect-error CJS modules
 import bossParser from './parsers/bossParser.cjs'
 // @ts-expect-error CJS modules
+import game8Parser from './parsers/game8Parser.cjs'
+// @ts-expect-error CJS modules
 import wuwaIdsParser from './parsers/wuwaIdsParser.cjs'
 // @ts-expect-error CJS modules
 import { normalizeCharacters, normalizeWeapons, normalizeBosses, toSlug, normalizeElement, normalizeWeaponType } from './normalizer.cjs'
@@ -88,6 +90,7 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
         },
       ],
     })
+
     expect(bosses).toEqual([
       expect.objectContaining({
         rawId: 'weekly-1',
@@ -98,6 +101,36 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
         imageUrl: 'https://example.test/weekly.png',
       }),
     ])
+  })
+
+  it('parses Game8 character, weapon, and boss cards with high-resolution images', () => {
+    const html = `
+      <article data-character-name="Aalto" data-character-id="aalto">
+        <img data-src="/_next/image?url=https%3A%2F%2Fcdn.game8.co%2Faalto.png&w=640&q=75">
+        <span>4 Star Aero Pistols</span>
+      </article>
+      <article data-weapon-name="Static Mist" data-weapon-id="static-mist">
+        <img srcset="https://cdn.game8.co/static-mist.webp 2x">
+        <span>5 Star Pistols</span>
+      </article>
+      <article data-boss-name="Dreamless" data-boss-id="dreamless">
+        <img data-original="https://cdn.game8.co/dreamless.jpg">
+        <span>Overlord</span>
+      </article>
+    `
+    expect(game8Parser.parseCharacters(html)[0]).toMatchObject({
+      name: 'Aalto',
+      rarity: 4,
+      element: 'Aero',
+      weaponType: 'Pistols',
+      imageUrl: 'https://cdn.game8.co/aalto.png',
+    })
+    expect(game8Parser.parseWeapons(html)[0].imageUrl).toBe('https://cdn.game8.co/static-mist.webp')
+    expect(game8Parser.parseBosses(html)[0]).toMatchObject({
+      name: 'Dreamless',
+      category: 'Overlord',
+      imageUrl: 'https://cdn.game8.co/dreamless.jpg',
+    })
   })
 
   it('resolves RSC, JSON, and HTML image fields against verified source origins', () => {
@@ -112,11 +145,14 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
       'https://wuwa.akademiya.app/icons/jiyan.webp',
       'https://wuwa.akademiya.app/en/icons/jiyan@2x.webp',
     ])
+    expect(extractImageUrl({
+      src: '/_next/image?url=https%3A%2F%2Fcdn.game8.co%2Fjiyan.png&w=640&q=75',
+    }, 'https://game8.co/games/Wuthering-Waves')).toBe('https://cdn.game8.co/jiyan.png')
   })
 
   it('maps successfully cached remote assets to resonance-asset URLs', async () => {
     const records = [{ name: 'Jiyan', imageUrl: 'https://cdn.example.test/jiyan.webp' }]
-    const normalized = [{ id: 'jiyan', name: 'Jiyan', imageUrl: records[0].imageUrl }]
+    const normalized = [{ id: 'jiyan', name: 'Jiyan', imageUrl: '/images/wuwa/characters/jiyan.svg' }]
     const fetcher = {
       downloadImage: async (_url: string, destination: string) => ({ success: true, path: destination }),
     }
@@ -239,7 +275,19 @@ describe('Data Pipeline — Merge Engine & Conflicts', () => {
       previousBosses: [{ id: 'heron', name: 'Impermanence Heron' }],
       seedBosses: [{ id: 'crownless', name: 'Crownless' }],
     })
+
     expect(result.bosses).toEqual([{ id: 'dreamless', name: 'Dreamless' }])
+  })
+
+  it('uses Game8 portraits when a primary record has no usable image', () => {
+    const result = mergeDatasets({
+      akademiyaCharacters: [{ id: 'aalto', name: 'Aalto' }],
+      game8Characters: [{ id: 'aalto', name: 'Aalto', imageUrl: 'resonance-asset://characters/aalto.png' }],
+      akademiyaWeapons: [{ id: 'static-mist', name: 'Static Mist' }],
+      game8Weapons: [{ id: 'static-mist', name: 'Static Mist', imageUrl: 'resonance-asset://weapons/static-mist.webp' }],
+    })
+    expect(result.characters[0].imageUrl).toBe('resonance-asset://characters/aalto.png')
+    expect(result.weapons[0].imageUrl).toBe('resonance-asset://weapons/static-mist.webp')
   })
 
   it('adds missing resonators from the live ID reference without duplicating seed aliases', () => {

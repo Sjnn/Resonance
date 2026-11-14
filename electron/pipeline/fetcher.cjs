@@ -10,6 +10,11 @@ const WUWA_IDS_RAW_URLS = {
   characters: 'https://raw.githubusercontent.com/yuhkix/wuwa-ids/main/characters.md',
   weapons: 'https://raw.githubusercontent.com/yuhkix/wuwa-ids/main/weapons.md',
 }
+const GAME8_URLS = {
+  characters: 'https://game8.co/games/Wuthering-Waves/archives/452503',
+  weapons: 'https://game8.co/games/Wuthering-Waves/archives/453478',
+  bosses: 'https://game8.co/games/Wuthering-Waves/archives/454203',
+}
 
 class PoliteFetcher {
   /**
@@ -187,9 +192,16 @@ class PoliteFetcher {
     return { characters, weapons }
   }
 
+  async fetchGame8() {
+    const characters = await this.fetch(GAME8_URLS.characters)
+    const weapons = await this.fetch(GAME8_URLS.weapons)
+    const bosses = await this.fetch(GAME8_URLS.bosses)
+    return { characters, weapons, bosses }
+  }
+
   clearCache() {
     this.cache.clear()
   }
 }
 
-module.exports = { PoliteFetcher, DEFAULT_USER_AGENT, WUWA_IDS_RAW_URLS }
+module.exports = { PoliteFetcher, DEFAULT_USER_AGENT, WUWA_IDS_RAW_URLS, GAME8_URLS }

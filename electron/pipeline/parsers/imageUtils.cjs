@@ -3,7 +3,12 @@ function resolveImageUrl(value, baseUrl) {
   const candidate = value.trim().split(/\s+/)[0]
   if (!candidate) return undefined
   try {
-    return new URL(candidate, baseUrl).toString()
+    const resolved = new URL(candidate, baseUrl)
+    if (resolved.pathname === '/_next/image') {
+      const proxiedUrl = resolved.searchParams.get('url')
+      if (proxiedUrl) return resolveImageUrl(decodeURIComponent(proxiedUrl), baseUrl)
+    }
+    return resolved.toString()
   } catch {
     return undefined
   }
@@ -19,6 +24,7 @@ function extractImageUrl(record, baseUrl) {
     record.icon,
     record.src,
     record['data-src'],
+    record['data-original'],
     record['data-lazy-src'],
     record.srcset,
     record.assets?.image,

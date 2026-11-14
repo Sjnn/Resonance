@@ -8,9 +8,12 @@
 function mergeDatasets({
   akademiyaCharacters = [],
   arabwuwaCharacters = [],
+  game8Characters = [],
   akademiyaWeapons = [],
   arabwuwaWeapons = [],
+  game8Weapons = [],
   akademiyaBosses = [],
+  game8Bosses = [],
   wuwaIdsCharacters = [],
   _wuwaIdsWeapons = [],
   seedMap = {},
@@ -84,6 +87,28 @@ function mergeDatasets({
     }
   }
 
+  for (const game8Char of game8Characters) {
+    const existing = charMap.get(game8Char.id)
+    if (!existing) {
+      charMap.set(game8Char.id, { ...game8Char })
+    } else {
+      if (existing.element && game8Char.element && existing.element !== game8Char.element) {
+        conflicts.push({
+          entityType: 'character',
+          entityId: existing.id,
+          entityName: existing.name,
+          field: 'element',
+          source1: { name: 'Primary', value: existing.element },
+          source2: { name: 'Game8', value: game8Char.element },
+          resolvedTo: existing.element,
+          rule: 'PRIORITY_PRIMARY_WINS',
+          timestamp,
+        })
+      }
+      if (!existing.imageUrl && game8Char.imageUrl) existing.imageUrl = game8Char.imageUrl
+    }
+  }
+
   // Use the live Kuro ID table as a completeness reference when a detail
   // source omits a recently released resonator.
   for (const reference of wuwaIdsCharacters) {
@@ -151,6 +176,7 @@ function mergeDatasets({
       if (arabWeapon.stats && Object.keys(arabWeapon.stats).length > 0) {
         existing.stats = arabWeapon.stats
       }
+
       if (Array.isArray(arabWeapon.buffs) && arabWeapon.buffs.length > 0) {
         existing.buffs = arabWeapon.buffs
       }
@@ -184,6 +210,34 @@ function mergeDatasets({
     }
   }
 
+  for (const game8Weapon of game8Weapons) {
+    const existing = weaponMap.get(game8Weapon.id)
+    if (!existing) {
+      weaponMap.set(game8Weapon.id, { ...game8Weapon })
+    } else {
+      if (existing.type && game8Weapon.type && existing.type !== game8Weapon.type) {
+        conflicts.push({
+          entityType: 'weapon',
+          entityId: existing.id,
+          entityName: existing.name,
+          field: 'type',
+          source1: { name: 'Primary', value: existing.type },
+          source2: { name: 'Game8', value: game8Weapon.type },
+          resolvedTo: existing.type,
+          rule: 'PRIORITY_PRIMARY_WINS',
+          timestamp,
+        })
+      }
+      if (!existing.imageUrl && game8Weapon.imageUrl) existing.imageUrl = game8Weapon.imageUrl
+    }
+  }
+
+  const bossMap = new Map()
+  for (const boss of [...akademiyaBosses, ...game8Bosses]) {
+    const existing = bossMap.get(boss.id)
+    bossMap.set(boss.id, existing ? { ...boss, ...existing, imageUrl: existing.imageUrl || boss.imageUrl } : { ...boss })
+  }
+
   const carryForward = (current, previous, seed) => {
     if (current.length > 0) return current
     if (previous.length > 0) return previous
@@ -194,7 +248,7 @@ function mergeDatasets({
     characters: Array.from(charMap.values()),
     weapons: carryForward(Array.from(weaponMap.values()), previousWeapons, seedWeapons),
     echoes: carryForward([], previousEchoes, seedEchoes),
-    bosses: carryForward(akademiyaBosses, previousBosses, seedBosses),
+    bosses: carryForward(Array.from(bossMap.values()), previousBosses, seedBosses),
     conflicts,
   }
 }

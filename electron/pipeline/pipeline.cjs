@@ -3,6 +3,7 @@ const path = require('path')
 const { PoliteFetcher } = require('./fetcher.cjs')
 const akademiyaParser = require('./parsers/akademiyaParser.cjs')
 const arabwuwaParser = require('./parsers/arabwuwaParser.cjs')
+const game8Parser = require('./parsers/game8Parser.cjs')
 const wuwaIdsParser = require('./parsers/wuwaIdsParser.cjs')
 const { normalizeCharacters, normalizeWeapons, normalizeBosses } = require('./normalizer.cjs')
 const { mergeDatasets } = require('./mergeEngine.cjs')
@@ -231,6 +232,9 @@ async function runSyncPipeline({
   // 2. Ingest ArabWuWa (Secondary)
   let arabwuwaRawChars = []
   let arabwuwaRawWeapons = []
+  let game8RawChars = []
+  let game8RawWeapons = []
+  let game8RawBosses = []
 
   if (fixtures?.arabwuwaCharactersJson) {
     arabwuwaRawChars = arabwuwaParser.parseCharacters(fixtures.arabwuwaCharactersJson)
@@ -289,7 +293,59 @@ async function runSyncPipeline({
     sourceReports.push({ name: 'ArabWuWa', status: 'Cached', count: arabwuwaRawChars.length })
   }
 
-  // 3. Ingest live reference: wuwa-ids, with cached and bundled fallbacks (B-09)
+  // 3. Ingest Game8 as an additional independent source
+  if (fixtures?.game8CharactersHtml || fixtures?.game8WeaponsHtml || fixtures?.game8BossesHtml) {
+    game8RawChars = fixtures.game8CharactersHtml ? game8Parser.parseCharacters(fixtures.game8CharactersHtml) : []
+    game8RawWeapons = fixtures.game8WeaponsHtml ? game8Parser.parseWeapons(fixtures.game8WeaponsHtml) : []
+    game8RawBosses = fixtures.game8BossesHtml ? game8Parser.parseBosses(fixtures.game8BossesHtml) : []
+    sourceReports.push({ name: 'Game8', status: 'Success (Fixture)', count: game8RawChars.length })
+  } else if (!offlineOnly) {
+    const game8 = await fetcher.fetchGame8()
+    const pages = [
+      ['characters', game8.characters, 'game8-characters'],
+      ['weapons', game8.weapons, 'game8-weapons'],
+      ['bosses', game8.bosses, 'game8-bosses'],
+    ]
+    for (const [kind, result, cacheKey] of pages) {
+      if (result.success) {
+        saveSourceCache(userDataPath, cacheKey, result.data)
+        let parsedCount = 0
+        if (kind === 'characters') {
+          game8RawChars = game8Parser.parseCharacters(result.data)
+          parsedCount = game8RawChars.length
+        }
+        if (kind === 'weapons') {
+          game8RawWeapons = game8Parser.parseWeapons(result.data)
+          parsedCount = game8RawWeapons.length
+        }
+        if (kind === 'bosses') {
+          game8RawBosses = game8Parser.parseBosses(result.data)
+          parsedCount = game8RawBosses.length
+        }
+        sourceReports.push({ name: `Game8 ${kind}`, status: 'Success', count: parsedCount })
+      } else {
+        const cached = loadSourceCache(userDataPath, cacheKey)
+        if (typeof cached === 'string') {
+          if (kind === 'characters') game8RawChars = game8Parser.parseCharacters(cached)
+          if (kind === 'weapons') game8RawWeapons = game8Parser.parseWeapons(cached)
+          if (kind === 'bosses') game8RawBosses = game8Parser.parseBosses(cached)
+          sourceReports.push({ name: `Game8 ${kind}`, status: 'Cached (Network Failed)' })
+        } else {
+          sourceReports.push({ name: `Game8 ${kind}`, status: result.blocked ? 'Blocked' : 'Failed', error: result.error })
+        }
+      }
+    }
+  } else {
+    const cachedChars = loadSourceCache(userDataPath, 'game8-characters')
+    const cachedWeapons = loadSourceCache(userDataPath, 'game8-weapons')
+    const cachedBosses = loadSourceCache(userDataPath, 'game8-bosses')
+    if (typeof cachedChars === 'string') game8RawChars = game8Parser.parseCharacters(cachedChars)
+    if (typeof cachedWeapons === 'string') game8RawWeapons = game8Parser.parseWeapons(cachedWeapons)
+    if (typeof cachedBosses === 'string') game8RawBosses = game8Parser.parseBosses(cachedBosses)
+    sourceReports.push({ name: 'Game8', status: 'Cached', count: game8RawChars.length })
+  }
+
+  // 4. Ingest live reference: wuwa-ids, with cached and bundled fallbacks (B-09)
   let wuwaIdsChars = []
   let wuwaIdsWeapons = []
   try {
@@ -340,7 +396,7 @@ async function runSyncPipeline({
     sourceReports.push({ name: 'yuhkix/wuwa-ids', status: 'Failed', error: err.message })
   }
 
-  // 4. Normalization with Alias Mapping (B-04)
+  // 5. Normalization with Alias Mapping (B-04)
   const seedCharactersMap = (seedSnapshot?.data?.characters || []).reduce((acc, c) => {
     acc[c.id] = c
     return acc
@@ -382,6 +438,15 @@ async function runSyncPipeline({
     'WuWa Akademiya',
     'https://wuwa.akademiya.app/en/bosses'
   )
+  const normGame8Chars = normalizeCharacters(
+    game8RawChars,
+    seedCharactersMap,
+    'Game8',
+    'https://game8.co/games/Wuthering-Waves',
+    aliasMap
+  )
+  const normGame8Weapons = normalizeWeapons(game8RawWeapons, 'Game8', 'https://game8.co/games/Wuthering-Waves')
+  const normGame8Bosses = normalizeBosses(game8RawBosses, 'Game8', 'https://game8.co/games/Wuthering-Waves')
 
   const normAkademiyaWeapons = normalizeWeapons(akademiyaRawWeapons, 'Akademiya', 'https://wuwa.akademiya.app/en/weapons')
   const normArabwuwaWeapons = normalizeWeapons(arabwuwaRawWeapons, 'ArabWuWa', 'https://arabwuwa.com/data/weapons.json')
@@ -416,20 +481,29 @@ async function runSyncPipeline({
       'weapons'
     )
     await cacheRemoteAssets(fetcher, userDataPath, akademiyaRawBosses, normAkademiyaBosses, 'bosses')
+    await cacheRemoteAssets(fetcher, userDataPath, game8RawChars, normGame8Chars, 'characters')
+    await cacheRemoteAssets(fetcher, userDataPath, game8RawWeapons, normGame8Weapons, 'weapons')
+    await cacheRemoteAssets(fetcher, userDataPath, game8RawBosses, normGame8Bosses, 'bosses')
   }
   keepOnlyExistingBundledImages(normAkademiyaChars)
   keepOnlyExistingBundledImages(normArabwuwaChars)
   keepOnlyExistingBundledImages(normAkademiyaWeapons)
   keepOnlyExistingBundledImages(normArabwuwaWeapons)
   keepOnlyExistingBundledImages(normAkademiyaBosses)
+  keepOnlyExistingBundledImages(normGame8Chars)
+  keepOnlyExistingBundledImages(normGame8Weapons)
+  keepOnlyExistingBundledImages(normGame8Bosses)
 
-  // 5. Merge Datasets
+  // 6. Merge Datasets
   const merged = mergeDatasets({
     akademiyaCharacters: normAkademiyaChars,
     arabwuwaCharacters: normArabwuwaChars,
     akademiyaWeapons: normAkademiyaWeapons,
     arabwuwaWeapons: normArabwuwaWeapons,
     akademiyaBosses: normAkademiyaBosses,
+    game8Characters: normGame8Chars,
+    game8Weapons: normGame8Weapons,
+    game8Bosses: normGame8Bosses,
     wuwaIdsCharacters: wuwaIdsChars,
     wuwaIdsWeapons: wuwaIdsWeapons,
     seedMap: seedCharactersMap,
@@ -448,7 +522,7 @@ async function runSyncPipeline({
     }
   }
 
-  // 6. Carry Forward & Candidate Validation (B-05, B-06)
+  // 7. Carry Forward & Candidate Validation (B-05, B-06)
   const candidateWeapons =
     merged.weapons.length > 0 ? merged.weapons : prevWeapons.length > 0 ? prevWeapons : seedData.weapons || []
   const candidateEchoes =
@@ -471,7 +545,7 @@ async function runSyncPipeline({
     }
   }
 
-  // 7. Compute Diff Report
+  // 8. Compute Diff Report
   const newCharacters = []
   const updatedCharacters = []
   for (const char of merged.characters) {
@@ -492,7 +566,7 @@ async function runSyncPipeline({
     }
   }
 
-  // 8. Atomic Writes
+  // 9. Atomic Writes
   const unifiedPayload = {
     version: '1.1.0-synced',
     updatedAt: timestamp,

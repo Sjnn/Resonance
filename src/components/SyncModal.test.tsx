@@ -1,11 +1,17 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
-import { SyncModal } from './SyncModal'
+import { SyncModal, formatSyncTimestamp } from './SyncModal'
 import type { ElectronAPI } from '@/types/electron'
 
 describe('SyncModal Component', () => {
   beforeEach(() => {
     window.api = undefined
+  })
+
+  it('formats valid sync timestamps and handles invalid dates safely', () => {
+    expect(formatSyncTimestamp('not-a-date')).toBe('Bundled Snapshot')
+    expect(formatSyncTimestamp()).toBe('Bundled Snapshot')
+    expect(formatSyncTimestamp('2026-11-14T00:00:00.000Z')).not.toBe('Bundled Snapshot')
   })
 
   it('does not render when isOpen is false', () => {
@@ -38,6 +44,7 @@ describe('SyncModal Component', () => {
       sources: [
         { name: 'WuWa Akademiya', status: 'Success', count: 60 },
         { name: 'ArabWuWa', status: 'Success', count: 61 },
+        { name: 'Game8', status: 'Success', count: 61 },
         { name: 'Prydwen.gg', status: 'Blocked (403 Cloudflare - Skipped)' },
       ],
       summary: { totalCharacters: 61, totalWeapons: 123, totalConflicts: 1 },
