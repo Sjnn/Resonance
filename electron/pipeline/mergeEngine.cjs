@@ -10,9 +10,10 @@ function mergeDatasets({
   arabwuwaCharacters = [],
   akademiyaWeapons = [],
   arabwuwaWeapons = [],
+  akademiyaBosses = [],
   wuwaIdsCharacters = [],
   _wuwaIdsWeapons = [],
-  _seedMap = {},
+  seedMap = {},
   seedWeapons = [],
   previousWeapons = [],
   seedBosses = [],
@@ -81,6 +82,32 @@ function mergeDatasets({
         })
       }
     }
+  }
+
+  // Use the live Kuro ID table as a completeness reference when a detail
+  // source omits a recently released resonator.
+  for (const reference of wuwaIdsCharacters) {
+    if (!reference?.name) continue
+    const referenceName = String(reference.name).trim().replace(/^\+/, '')
+    const referenceKey = referenceName.toLowerCase().replace(/\s+/g, ' ')
+    const matchingSeed = Object.values(seedMap).find(
+      (seed) => String(seed?.name || '').trim().replace(/^\+/, '').toLowerCase().replace(/\s+/g, ' ') === referenceKey
+    )
+    const id = (matchingSeed?.id || referenceName)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+    if (!id || charMap.has(id)) continue
+    charMap.set(id, {
+      id,
+      name: matchingSeed?.name || referenceName,
+      game: 'wuwa',
+      dataComplete: false,
+      roles: [],
+      synergyTags: [],
+      elementTags: ['unknown'],
+      _provenance: { source: 'yuhkix/wuwa-ids', rawId: reference.rawId },
+    })
   }
 
   // Corroborate with wuwa-ids reference
@@ -167,7 +194,7 @@ function mergeDatasets({
     characters: Array.from(charMap.values()),
     weapons: carryForward(Array.from(weaponMap.values()), previousWeapons, seedWeapons),
     echoes: carryForward([], previousEchoes, seedEchoes),
-    bosses: carryForward([], previousBosses, seedBosses),
+    bosses: carryForward(akademiyaBosses, previousBosses, seedBosses),
     conflicts,
   }
 }

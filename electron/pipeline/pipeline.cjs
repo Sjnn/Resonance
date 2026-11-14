@@ -4,7 +4,7 @@ const { PoliteFetcher } = require('./fetcher.cjs')
 const akademiyaParser = require('./parsers/akademiyaParser.cjs')
 const arabwuwaParser = require('./parsers/arabwuwaParser.cjs')
 const wuwaIdsParser = require('./parsers/wuwaIdsParser.cjs')
-const { normalizeCharacters, normalizeWeapons } = require('./normalizer.cjs')
+const { normalizeCharacters, normalizeWeapons, normalizeBosses } = require('./normalizer.cjs')
 const { mergeDatasets } = require('./mergeEngine.cjs')
 const {
   saveSourceCache,
@@ -120,6 +120,7 @@ async function runSyncPipeline({
   // 1. Ingest WuWa Akademiya (Primary)
   let akademiyaRawChars = []
   let akademiyaRawWeapons = []
+  let akademiyaRawBosses = []
   let _akademiyaRawEquip = []
 
   if (fixtures?.akademiyaCharactersHtml) {
@@ -127,12 +128,18 @@ async function runSyncPipeline({
     akademiyaRawWeapons = fixtures.akademiyaWeaponsHtml
       ? akademiyaParser.parseWeapons(fixtures.akademiyaWeaponsHtml)
       : []
+    akademiyaRawBosses = fixtures.akademiyaBossesHtml
+      ? akademiyaParser.parseBosses(fixtures.akademiyaBossesHtml)
+      : []
     _akademiyaRawEquip = fixtures.akademiyaEquipmentsHtml
       ? akademiyaParser.parseEquipments(fixtures.akademiyaEquipmentsHtml)
       : []
     sourceReports.push({ name: 'WuWa Akademiya', status: 'Success (Fixture)', count: akademiyaRawChars.length })
     if (fixtures.akademiyaWeaponsHtml) {
       sourceReports.push({ name: 'WuWa Akademiya Weapons', status: 'Success (Fixture)', count: akademiyaRawWeapons.length })
+    }
+    if (fixtures.akademiyaBossesHtml) {
+      sourceReports.push({ name: 'WuWa Akademiya Bosses', status: 'Success (Fixture)', count: akademiyaRawBosses.length })
     }
   } else if (!offlineOnly) {
     try {
@@ -172,6 +179,26 @@ async function runSyncPipeline({
             error: weaponRes.error,
           })
         }
+
+      }
+
+      const bossRes = await fetcher.fetch('https://wuwa.akademiya.app/en/bosses')
+      if (bossRes.success) {
+        akademiyaRawBosses = akademiyaParser.parseBosses(bossRes.data)
+        saveSourceCache(userDataPath, 'akademiya-bosses', akademiyaRawBosses)
+        sourceReports.push({ name: 'WuWa Akademiya Bosses', status: 'Success', count: akademiyaRawBosses.length })
+      } else {
+        const cachedBosses = loadSourceCache(userDataPath, 'akademiya-bosses')
+        if (cachedBosses && cachedBosses.length > 0) {
+          akademiyaRawBosses = cachedBosses
+          sourceReports.push({ name: 'WuWa Akademiya Bosses', status: 'Cached (Network Failed)', count: cachedBosses.length })
+        } else {
+          sourceReports.push({
+            name: 'WuWa Akademiya Bosses',
+            status: bossRes.blocked ? 'Blocked' : 'Failed',
+            error: bossRes.error,
+          })
+        }
       }
     } catch (err) {
       sourceReports.push({ name: 'WuWa Akademiya', status: 'Failed', error: err.message })
@@ -180,6 +207,7 @@ async function runSyncPipeline({
     // Reading from cached raw source in offline mode
     akademiyaRawChars = loadSourceCache(userDataPath, 'akademiya-characters') || []
     akademiyaRawWeapons = loadSourceCache(userDataPath, 'akademiya-weapons') || []
+    akademiyaRawBosses = loadSourceCache(userDataPath, 'akademiya-bosses') || []
     sourceReports.push({ name: 'WuWa Akademiya', status: 'Cached', count: akademiyaRawChars.length })
   }
 
@@ -244,10 +272,26 @@ async function runSyncPipeline({
     sourceReports.push({ name: 'ArabWuWa', status: 'Cached', count: arabwuwaRawChars.length })
   }
 
-  // 3. Ingest local reference: wuwa-ids (B-09)
+  // 3. Ingest live reference: wuwa-ids, with cached and bundled fallbacks (B-09)
   let wuwaIdsChars = []
   let wuwaIdsWeapons = []
   try {
+    let charMarkdown = null
+    let weaponMarkdown = null
+    if (!offlineOnly) {
+      const latest = await fetcher.fetchWuWaIds()
+      if (latest.characters.success) {
+        charMarkdown = latest.characters.data
+        saveSourceCache(userDataPath, 'wuwa-ids-characters', charMarkdown)
+      }
+      if (latest.weapons.success) {
+        weaponMarkdown = latest.weapons.data
+        saveSourceCache(userDataPath, 'wuwa-ids-weapons', weaponMarkdown)
+      }
+    }
+
+    charMarkdown = charMarkdown || loadSourceCache(userDataPath, 'wuwa-ids-characters')
+    weaponMarkdown = weaponMarkdown || loadSourceCache(userDataPath, 'wuwa-ids-weapons')
     const candidates = [
       path.join(__dirname, '../sources/wuwa-ids'),
       path.join(__dirname, '../../data/sources/wuwa-ids'),
@@ -260,16 +304,18 @@ async function runSyncPipeline({
     if (resolvedDir) {
       const charMdPath = path.join(resolvedDir, 'characters.md')
       const weaponMdPath = path.join(resolvedDir, 'weapons.md')
-      if (fs.existsSync(charMdPath)) {
-        wuwaIdsChars = wuwaIdsParser.parseMarkdownTable(fs.readFileSync(charMdPath, 'utf8'))
-      }
-      if (fs.existsSync(weaponMdPath)) {
-        wuwaIdsWeapons = wuwaIdsParser.parseMarkdownTable(fs.readFileSync(weaponMdPath, 'utf8'))
-      }
+      if (!charMarkdown && fs.existsSync(charMdPath)) charMarkdown = fs.readFileSync(charMdPath, 'utf8')
+      if (!weaponMarkdown && fs.existsSync(weaponMdPath)) weaponMarkdown = fs.readFileSync(weaponMdPath, 'utf8')
     }
 
+    wuwaIdsChars = wuwaIdsParser.parseMarkdownTable(charMarkdown)
+    wuwaIdsWeapons = wuwaIdsParser.parseMarkdownTable(weaponMarkdown)
     if (wuwaIdsChars.length > 0) {
-      sourceReports.push({ name: 'yuhkix/wuwa-ids', status: 'Success (Local Reference)', count: wuwaIdsChars.length })
+      sourceReports.push({
+        name: 'yuhkix/wuwa-ids',
+        status: charMarkdown && !offlineOnly ? 'Success (Live Reference)' : 'Success (Cached/Bundled Reference)',
+        count: wuwaIdsChars.length,
+      })
     } else {
       sourceReports.push({ name: 'yuhkix/wuwa-ids', status: 'Failed', error: '0 rows parsed from reference tables' })
     }
@@ -285,12 +331,19 @@ async function runSyncPipeline({
 
   // Build Kuro rawId alias map ONLY from matching wuwa-ids names against seed names
   const aliasMap = {}
-  const seedByName = new Map((seedSnapshot?.data?.characters || []).map((c) => [c.name.toLowerCase(), c.id]))
+  const normalizeReferenceName = (name) =>
+    String(name || '')
+      .trim()
+      .replace(/^\+/, '')
+      .replace(/\s+/g, ' ')
+      .toLowerCase()
+  const seedByName = new Map(
+    (seedSnapshot?.data?.characters || []).map((c) => [normalizeReferenceName(c.name), c.id])
+  )
   for (const raw of wuwaIdsChars) {
-    const matchedSeedId = seedByName.get(raw.name.toLowerCase())
-    if (matchedSeedId) {
-      aliasMap[raw.rawId] = matchedSeedId
-    }
+    const matchedSeedId = seedByName.get(normalizeReferenceName(raw.name))
+    if (matchedSeedId) aliasMap[raw.rawId] = matchedSeedId
+    aliasMap[normalizeReferenceName(raw.name)] = matchedSeedId || normalizeReferenceName(raw.name).replace(/[^a-z0-9]+/g, '-')
   }
 
   const normAkademiyaChars = normalizeCharacters(
@@ -306,6 +359,11 @@ async function runSyncPipeline({
     'ArabWuWa',
     'https://arabwuwa.com/data/characters.json',
     aliasMap
+  )
+  const normAkademiyaBosses = normalizeBosses(
+    akademiyaRawBosses,
+    'WuWa Akademiya',
+    'https://wuwa.akademiya.app/en/bosses'
   )
 
   const normAkademiyaWeapons = normalizeWeapons(akademiyaRawWeapons, 'Akademiya', 'https://wuwa.akademiya.app/en/weapons')
@@ -339,6 +397,7 @@ async function runSyncPipeline({
     normArabwuwaWeapons,
     'weapons'
   )
+  await cacheRemoteAssets(fetcher, userDataPath, akademiyaRawBosses, normAkademiyaBosses, 'bosses')
 
   // 5. Merge Datasets
   const merged = mergeDatasets({
@@ -346,6 +405,7 @@ async function runSyncPipeline({
     arabwuwaCharacters: normArabwuwaChars,
     akademiyaWeapons: normAkademiyaWeapons,
     arabwuwaWeapons: normArabwuwaWeapons,
+    akademiyaBosses: normAkademiyaBosses,
     wuwaIdsCharacters: wuwaIdsChars,
     wuwaIdsWeapons: wuwaIdsWeapons,
     seedMap: seedCharactersMap,

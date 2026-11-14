@@ -4,15 +4,7 @@
  * @param {string} html
  * @returns {any[]}
  */
-function extractRscInitialData(html) {
-  if (!html || typeof html !== 'string') return []
-
-  const keyIdx = html.indexOf('initialData')
-  if (keyIdx === -1) return []
-
-  const bracketStart = html.indexOf('[', keyIdx)
-  if (bracketStart === -1) return []
-
+function parseRscArray(html, bracketStart) {
   let depth = 0
   let bracketEnd = -1
   let inString = false
@@ -74,6 +66,30 @@ function extractRscInitialData(html) {
   }
 
   return []
+}
+
+function extractRscInitialData(html) {
+  if (!html || typeof html !== 'string') return []
+
+  const results = []
+  let searchFrom = 0
+  while (searchFrom < html.length) {
+    const keyIdx = html.indexOf('initialData', searchFrom)
+    if (keyIdx === -1) break
+    const bracketStart = html.indexOf('[', keyIdx)
+    if (bracketStart === -1) break
+    const parsed = parseRscArray(html, bracketStart)
+    results.push(...parsed)
+    searchFrom = bracketStart + 1
+  }
+
+  const seen = new Set()
+  return results.filter((item) => {
+    const key = item?.characterId || item?.weaponId || item?.echoId || item?.bossId || item?.enemyId || JSON.stringify(item)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
 }
 
 /**
@@ -143,9 +159,33 @@ function parseEquipments(html) {
     }))
 }
 
+/**
+ * Parses boss/enemy records from Akademiya RSC page data.
+ * @param {string} html
+ * @returns {Array<{ rawId: string|number, name: string, element?: string, category?: string, type?: string, drops?: string[], imageUrl?: string, iconUrl?: string }>}
+ */
+function parseBosses(html) {
+  const rawList = extractRscInitialData(html)
+  return rawList
+    .filter((item) => item && (item.bossId || item.enemyId || item.id) && item.name)
+    .map((item) => ({
+      rawId: item.bossId || item.enemyId || item.id,
+      name: String(item.name).trim(),
+      element: item.element?.text || item.element,
+      category: item.category?.text || item.category || item.type?.text || item.type,
+      type: item.type?.text || item.type,
+      drops: Array.isArray(item.drops)
+        ? item.drops.map((drop) => (typeof drop === 'string' ? drop : drop?.name)).filter(Boolean)
+        : [],
+      imageUrl: item.assets?.image || item.image || undefined,
+      iconUrl: item.assets?.icon || item.icon || undefined,
+    }))
+}
+
 module.exports = {
   extractRscInitialData,
   parseCharacters,
   parseWeapons,
   parseEquipments,
+  parseBosses,
 }

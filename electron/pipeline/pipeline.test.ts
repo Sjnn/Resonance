@@ -8,9 +8,11 @@ import akademiyaParser from './parsers/akademiyaParser.cjs'
 // @ts-expect-error CJS modules
 import arabwuwaParser from './parsers/arabwuwaParser.cjs'
 // @ts-expect-error CJS modules
+import bossParser from './parsers/bossParser.cjs'
+// @ts-expect-error CJS modules
 import wuwaIdsParser from './parsers/wuwaIdsParser.cjs'
 // @ts-expect-error CJS modules
-import { normalizeCharacters, normalizeWeapons, toSlug, normalizeElement, normalizeWeaponType } from './normalizer.cjs'
+import { normalizeCharacters, normalizeWeapons, normalizeBosses, toSlug, normalizeElement, normalizeWeaponType } from './normalizer.cjs'
 // @ts-expect-error CJS modules
 import { mergeDatasets } from './mergeEngine.cjs'
 // @ts-expect-error CJS modules
@@ -32,6 +34,14 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
     expect(jiyan.element).toBe('Aero')
     expect(jiyan.weaponType).toBe('Broadblade')
     expect(jiyan.rarity).toBe(5)
+  })
+
+  it('parses character records across multiple Akademiya RSC initialData blocks', () => {
+    const html = [
+      '<script>self.__next_f.push([1,"initialData:[{\\"characterId\\":1,\\"name\\":\\"First\\"}]"])</script>',
+      '<script>self.__next_f.push([1,"initialData:[{\\"characterId\\":2,\\"name\\":\\"Second\\"}]"])</script>',
+    ].join('')
+    expect(akademiyaParser.parseCharacters(html).map((character: any) => character.name)).toEqual(['First', 'Second'])
   })
 
   it('parses Akademiya weapons and echoes from HTML fixtures', () => {
@@ -59,6 +69,31 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
     expect(weapons.length).toBe(2)
     expect(weapons[0].name).toBe('Verdant Summit')
     expect(weapons[0].weaponType).toBe('Broadblade')
+  })
+
+  it('parses boss categories, elements, drops, and images from JSON fixtures', () => {
+    const bosses = bossParser.parseBosses({
+      bosses: [
+        {
+          id: 'weekly-1',
+          name: 'Example Weekly Boss',
+          element: 'Aero',
+          category: 'Weekly',
+          drops: [{ name: 'Weekly Material' }],
+          images: { large: 'https://example.test/weekly.png' },
+        },
+      ],
+    })
+    expect(bosses).toEqual([
+      expect.objectContaining({
+        rawId: 'weekly-1',
+        name: 'Example Weekly Boss',
+        element: 'Aero',
+        category: 'Weekly',
+        drops: ['Weekly Material'],
+        imageUrl: 'https://example.test/weekly.png',
+      }),
+    ])
   })
 
   it('parses wuwa-ids markdown tables and identifies test weapons', () => {
@@ -112,6 +147,24 @@ describe('Data Pipeline — Normalization & Incomplete Character Handling', () =
     expect(newChar.notes).toMatch(/combat roles and rotation pending community verification/i)
   })
 
+  it('deduplicates source-specific aliases by canonical character name', () => {
+    const normalized = normalizeCharacters([
+      { rawId: 1, slug: 'luuk-herssen-plus', name: '+Luuk Herssen', element: 'Aero', weaponType: 'Sword', rarity: 5 },
+      { rawId: 2, slug: 'luuk-herssen', name: 'Luuk Herssen', element: 'Aero', weaponType: 'Sword', rarity: 5 },
+    ])
+    expect(normalized).toHaveLength(1)
+    expect(normalized[0].id).toBe('luuk-herssen')
+  })
+
+  it('normalizes bosses to stable IDs and removes duplicate names', () => {
+    const normalized = normalizeBosses([
+      { rawId: 'a', name: 'Dreamless', category: 'Overlord' },
+      { rawId: 'b', name: 'Dreamless', category: 'Overlord' },
+    ])
+    expect(normalized).toHaveLength(1)
+    expect(normalized[0].id).toBe('dreamless')
+  })
+
   it('drops training, tyro, and test weapons during normalization', () => {
     const rawWeapons = [
       { name: 'Training Sword', weaponType: 'Sword', rarity: 1 },
@@ -148,6 +201,27 @@ describe('Data Pipeline — Merge Engine & Conflicts', () => {
     expect(result.conflicts[0].source1.value).toBe('Aero')
     expect(result.conflicts[0].source2.value).toBe('Glacio')
     expect(result.conflicts[0].rule).toBe('PRIORITY_PRIMARY_WINS')
+  })
+
+  it('merges fetched bosses before falling back to previous or seed bosses', () => {
+    const result = mergeDatasets({
+      akademiyaBosses: [{ id: 'dreamless', name: 'Dreamless' }],
+      previousBosses: [{ id: 'heron', name: 'Impermanence Heron' }],
+      seedBosses: [{ id: 'crownless', name: 'Crownless' }],
+    })
+    expect(result.bosses).toEqual([{ id: 'dreamless', name: 'Dreamless' }])
+  })
+
+  it('adds missing resonators from the live ID reference without duplicating seed aliases', () => {
+    const result = mergeDatasets({
+      seedMap: { jiyan: { id: 'jiyan', name: 'Jiyan' } },
+      akademiyaCharacters: [{ id: 'jiyan', name: 'Jiyan' }],
+      wuwaIdsCharacters: [
+        { rawId: 1404, name: 'Jiyan' },
+        { rawId: 1901, name: '+Luuk Herssen' },
+      ],
+    })
+    expect(result.characters.map((character: any) => character.id)).toEqual(['jiyan', 'luuk-herssen'])
   })
 })
 

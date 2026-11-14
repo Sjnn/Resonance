@@ -12,6 +12,14 @@ function toSlug(name) {
     .replace(/^-+|-+$/g, '')
 }
 
+function toNameKey(name) {
+  return String(name || '')
+    .trim()
+    .replace(/^\+/, '')
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+}
+
 const VALID_ELEMENTS = new Set(['Aero', 'Glacio', 'Electro', 'Fusion', 'Havoc', 'Spectro'])
 const VALID_WEAPON_TYPES = new Set(['Sword', 'Broadblade', 'Pistols', 'Gauntlets', 'Rectifier'])
 
@@ -68,9 +76,15 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
   return rawCharacters
     .filter((c) => c && c.name)
     .map((c) => {
-      const slug = c.slug ? toSlug(c.slug) : toSlug(c.name)
-      const aliasSeedId = (c.rawId && aliasMap[c.rawId]) || (aliasMap[slug])
-      const existing = (aliasSeedId && seedMap[aliasSeedId]) || seedMap[slug] || seedMap[toSlug(c.name)]
+      const nameKey = toNameKey(c.name)
+      const slug = toSlug(c.name)
+      const sourceSlug = c.slug ? toSlug(c.slug) : slug
+      const aliasSeedId =
+        (c.rawId && aliasMap[c.rawId]) ||
+        aliasMap[sourceSlug] ||
+        aliasMap[slug] ||
+        aliasMap[nameKey]
+      const existing = (aliasSeedId && seedMap[aliasSeedId]) || seedMap[slug] || seedMap[sourceSlug]
 
       const element = normalizeElement(c.element || existing?.element)
       const weaponType = normalizeWeaponType(c.weaponType || c.weapon || existing?.weaponType)
@@ -103,6 +117,7 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
             fetchedAt,
           },
         }
+
       }
 
       // New or unverified character: dataComplete: false, empty roles & synergy tags
@@ -127,6 +142,44 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
           fetchedAt,
         },
       }
+    })
+    .filter((character, index, characters) => characters.findIndex((item) => item.id === character.id) === index)
+}
+
+/**
+ * Normalizes boss records without assigning unsupported combat data.
+ * @param {Array<object>} rawBosses
+ * @param {string} [sourceName]
+ * @param {string} [sourceUrl]
+ * @returns {Array<object>}
+ */
+function normalizeBosses(rawBosses, sourceName = 'Akademiya', sourceUrl = '') {
+  if (!Array.isArray(rawBosses)) return []
+
+  const fetchedAt = new Date().toISOString()
+  const seen = new Set()
+  return rawBosses
+    .filter((boss) => boss && boss.name)
+    .map((boss) => {
+      const name = String(boss.name).trim()
+      const id = toSlug(name)
+      return {
+        id,
+        name,
+        element: normalizeElement(boss.element),
+        category: boss.category || boss.type,
+        type: boss.type || boss.category,
+        drops: Array.isArray(boss.drops) ? boss.drops : [],
+        imageUrl: boss.imageUrl || `/images/wuwa/bosses/${id}.svg`,
+        game: 'wuwa',
+        dataSource: `${sourceName} (${fetchedAt.slice(0, 10)})`,
+        _provenance: { source: sourceName, url: sourceUrl, rawId: boss.rawId, fetchedAt },
+      }
+    })
+    .filter((boss) => {
+      if (seen.has(boss.id)) return false
+      seen.add(boss.id)
+      return true
     })
 }
 
@@ -194,4 +247,5 @@ module.exports = {
   normalizeWeaponType,
   normalizeCharacters,
   normalizeWeapons,
+  normalizeBosses,
 }

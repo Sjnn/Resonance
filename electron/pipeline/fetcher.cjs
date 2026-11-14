@@ -6,6 +6,10 @@ const DEFAULT_USER_AGENT = 'ResonanceApp/1.0.0 (Desktop Gacha Optimizer; https:/
 const DEFAULT_ORIGIN_DELAY_MS = 2000
 const DEFAULT_CACHE_TTL_MS = 24 * 60 * 60 * 1000 // 24 hours
 const MAX_RETRIES = 3
+const WUWA_IDS_RAW_URLS = {
+  characters: 'https://raw.githubusercontent.com/yuhkix/wuwa-ids/main/characters.md',
+  weapons: 'https://raw.githubusercontent.com/yuhkix/wuwa-ids/main/weapons.md',
+}
 
 class PoliteFetcher {
   /**
@@ -177,9 +181,15 @@ class PoliteFetcher {
     }
   }
 
+  async fetchWuWaIds() {
+    const characters = await this.fetch(WUWA_IDS_RAW_URLS.characters)
+    const weapons = await this.fetch(WUWA_IDS_RAW_URLS.weapons)
+    return { characters, weapons }
+  }
+
   clearCache() {
     this.cache.clear()
   }
 }
 
-module.exports = { PoliteFetcher, DEFAULT_USER_AGENT }
+module.exports = { PoliteFetcher, DEFAULT_USER_AGENT, WUWA_IDS_RAW_URLS }
