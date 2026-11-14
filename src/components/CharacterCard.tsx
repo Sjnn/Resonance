@@ -4,6 +4,24 @@ import { getElementStyle } from './elementUtils'
 import { ImageWithFallback } from './ImageWithFallback'
 import { ProceduralAvatar } from './ProceduralAvatar'
 
+const PRYDWEN_ROVER_CARD = 'https://cdn.prydwen.gg/images/ww/characters/rover_card.webp'
+
+function isRoverCharacter(character: Character): boolean {
+  return (
+    character.id === 'rover' ||
+    character.id.startsWith('rover-') ||
+    character.name.toLowerCase().startsWith('rover')
+  )
+}
+
+function getDisplayCharacterName(character: Character): string {
+  if (!isRoverCharacter(character)) return character.name
+  if (character.element && !character.name.toLowerCase().includes(character.element.toLowerCase())) {
+    return `Rover (${character.element})`
+  }
+  return character.name
+}
+
 interface CharacterCardProps {
   character: Character
   isOwned?: boolean
@@ -29,6 +47,11 @@ export function CharacterCard({
 }: CharacterCardProps) {
   const elementStyle = getElementStyle(character.element)
   const isS = character.rarity === 'S'
+  const isRover = isRoverCharacter(character)
+
+  const resolvedImageUrl = isRover ? PRYDWEN_ROVER_CARD : character.imageUrl
+  const resolvedRemoteUrl = isRover ? PRYDWEN_ROVER_CARD : character.remoteImageUrl
+  const displayName = getDisplayCharacterName(character)
 
   if (compact) {
     return (
@@ -44,25 +67,23 @@ export function CharacterCard({
             : '0 0 16px rgba(168, 85, 247, 0.08)',
         }}
       >
-        {/* Element tint bar on left edge */}
         <div
           className="absolute left-0 top-0 bottom-0 w-1 transition-all group-hover:w-1.5"
           style={{ backgroundColor: elementStyle.color }}
         />
 
-        {/* Thumbnail / Avatar */}
         <div className="relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-surface-950 border border-surface-700/80 flex items-center justify-center shadow-inner">
           <ImageWithFallback
-            imageUrl={character.imageUrl}
-            remoteImageUrl={character.remoteImageUrl}
-            fallbackImageUrl={`/images/wuwa/characters/${character.id}.svg`}
-            entityIdOrSlug={character.id}
-            alt={character.name}
+            imageUrl={resolvedImageUrl}
+            remoteImageUrl={resolvedRemoteUrl}
+            fallbackImageUrl={`/images/wuwa/characters/${isRover ? 'rover' : character.id}.svg`}
+            entityIdOrSlug={isRover ? 'rover' : character.id}
+            alt={displayName}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             loading="lazy"
             fallback={(
               <ProceduralAvatar
-                name={character.name}
+                name={displayName}
                 element={character.element}
                 rarity={character.rarity}
                 size="sm"
@@ -71,7 +92,6 @@ export function CharacterCard({
             )}
           />
 
-          {/* Rarity pip */}
           <span
             className={`absolute top-0.5 right-0.5 px-1 py-px text-[8px] font-black rounded shadow-sm ${
               isS ? 'bg-amber-400 text-amber-950' : 'bg-purple-500 text-white'
@@ -81,11 +101,10 @@ export function CharacterCard({
           </span>
         </div>
 
-        {/* Info */}
         <div className="flex-1 min-w-0 pr-1">
           <div className="flex items-center gap-1.5">
             <span className="font-semibold text-xs text-zinc-100 truncate group-hover:text-white transition-colors">
-              {character.name}
+              {displayName}
             </span>
             {isOwned && sequences > 0 && (
               <span className="px-1 py-px rounded text-[9px] font-bold bg-game-wuwa/20 text-game-wuwa border border-game-wuwa/30">
@@ -114,7 +133,6 @@ export function CharacterCard({
           </div>
         </div>
 
-        {/* Right side actions */}
         <div className="flex items-center gap-1">
           {onViewBuild && (
             <button
@@ -122,7 +140,7 @@ export function CharacterCard({
               onClick={onViewBuild}
               className="p-1 rounded text-zinc-400 hover:text-white hover:bg-surface-700/80 transition-colors cursor-pointer"
               title="View Build Guide"
-              aria-label={`View ${character.name} build guide`}
+              aria-label={`View ${displayName} build guide`}
             >
               <BookOpen size={13} />
             </button>
@@ -138,7 +156,7 @@ export function CharacterCard({
                   : 'text-zinc-500 hover:text-zinc-200 hover:bg-surface-700/80'
               }`}
               title={isOwned ? 'Remove from roster' : 'Add to roster'}
-              aria-label={isOwned ? `Remove ${character.name} from roster` : `Add ${character.name} to roster`}
+              aria-label={isOwned ? `Remove ${displayName} from roster` : `Add ${displayName} to roster`}
             >
               <Check size={14} className={isOwned ? 'opacity-100' : 'opacity-40'} />
             </button>
@@ -166,18 +184,18 @@ export function CharacterCard({
       {/* Top Banner with Element & Rarity */}
       <div className="relative h-44 w-full bg-surface-950 overflow-hidden flex items-center justify-center">
         <ImageWithFallback
-          imageUrl={character.imageUrl}
-          remoteImageUrl={character.remoteImageUrl}
-          fallbackImageUrl={`/images/wuwa/characters/${character.id}.svg`}
-          entityIdOrSlug={character.id}
-          alt={character.name}
+          imageUrl={resolvedImageUrl}
+          remoteImageUrl={resolvedRemoteUrl}
+          fallbackImageUrl={`/images/wuwa/characters/${isRover ? 'rover' : character.id}.svg`}
+          entityIdOrSlug={isRover ? 'rover' : character.id}
+          alt={displayName}
           className={`w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${
             isOwned ? '' : 'grayscale-[35%] contrast-90'
           }`}
           loading="lazy"
           fallback={(
             <ProceduralAvatar
-              name={character.name}
+              name={displayName}
               element={character.element}
               rarity={character.rarity}
               size="full"
@@ -185,7 +203,6 @@ export function CharacterCard({
           )}
         />
 
-        {/* Gradient shadow overlay for legibility */}
         <div className="absolute inset-0 bg-gradient-to-t from-surface-900 via-transparent to-black/40 pointer-events-none" />
 
         {/* Element badge (top-left) */}
@@ -212,16 +229,15 @@ export function CharacterCard({
           {character.rarity}-RANK
         </div>
 
-        {/* Ownership tick badge when owned */}
         {isOwned && (
           <div className="absolute bottom-2.5 right-2.5 w-6 h-6 rounded-full bg-game-wuwa text-surface-950 flex items-center justify-center shadow-lg font-bold">
             <Check size={14} strokeWidth={3} />
           </div>
         )}
         {!character.dataComplete && (
-          <div className="absolute top-2.5 left-2.5 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-950/90 text-amber-200 border border-amber-500/50 text-[10px] font-bold backdrop-blur-md">
-            <ShieldAlert size={11} />
-            <span>Unverified data</span>
+          <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-950/90 text-amber-200 border border-amber-500/50 text-[9px] font-bold backdrop-blur-md">
+            <ShieldAlert size={10} />
+            <span>Unverified</span>
           </div>
         )}
       </div>
@@ -231,7 +247,7 @@ export function CharacterCard({
         <div>
           <div className="flex items-center justify-between">
             <h4 className="font-bold text-sm text-zinc-100 truncate group-hover:text-white transition-colors">
-              {character.name}
+              {displayName}
             </h4>
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] text-zinc-400 font-medium">
@@ -243,7 +259,7 @@ export function CharacterCard({
                   onClick={onViewBuild}
                   className="p-1 rounded text-zinc-400 hover:text-white hover:bg-surface-700/80 transition-colors cursor-pointer"
                   title="View Build & Rotation Guide"
-                  aria-label={`View ${character.name} build guide`}
+                  aria-label={`View ${displayName} build guide`}
                 >
                   <BookOpen size={13} />
                 </button>
@@ -305,7 +321,7 @@ export function CharacterCard({
           )}
         </div>
 
-        {/* Card Footer: Ownership Action & Sequence Controls */}
+        {/* Card Footer */}
         <div className="pt-2.5 border-t border-surface-700/60 flex items-center justify-between gap-2">
           {onToggleOwned ? (
             <button
@@ -332,7 +348,6 @@ export function CharacterCard({
             </div>
           )}
 
-          {/* Sequences Stepper if owned */}
           {isOwned && onChangeSequences && (
             <div className="flex items-center gap-1 bg-surface-950 px-2 py-0.5 rounded-xl border border-surface-700/80 shadow-inner">
               <button
