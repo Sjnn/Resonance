@@ -151,6 +151,11 @@ class PoliteFetcher {
    */
   async downloadImage(imageUrl, destinationFilePath) {
     try {
+      const parsedUrl = new URL(imageUrl)
+      if (parsedUrl.protocol !== 'https:') {
+        return { success: false, error: 'Only HTTPS image URLs are permitted' }
+      }
+
       await this._enforceOriginDelay(imageUrl)
 
       const dir = path.dirname(destinationFilePath)

@@ -303,4 +303,40 @@ describe('Data Pipeline — End-to-End runSyncPipeline with Fixtures', () => {
     expect(saved.data.bosses.length).toBe(1)
     expect(saved.data.bosses[0].name).toBe('Impermanence Heron')
   })
+
+  it('restores seed weapons, echoes, and bosses when an active dataset has empty collections', async () => {
+    const seedSnapshot = {
+      version: '1.0.0-seed',
+      data: {
+        characters: [{ id: 'jiyan', name: 'Jiyan' }],
+        weapons: [{ id: 'verdant-summit', name: 'Verdant Summit' }],
+        echoes: [{ id: 'sierra-gale', name: 'Sierra Gale' }],
+        bosses: [{ id: 'impermanence-heron', name: 'Impermanence Heron' }],
+      },
+    }
+    saveUnifiedDataset(tempDir, {
+      version: '1.1.0-synced',
+      characters: [{ id: 'jiyan', name: 'Jiyan' }],
+      weapons: [],
+      echoes: [],
+      bosses: [],
+    })
+
+    const loaded = loadUnifiedDataset(tempDir, seedSnapshot)
+    expect(loaded.data.weapons).toHaveLength(1)
+    expect(loaded.data.echoes).toHaveLength(1)
+    expect(loaded.data.bosses).toHaveLength(1)
+
+    const report = await runSyncPipeline({
+      userDataPath: tempDir,
+      fixtures: {},
+      seedSnapshot,
+      offlineOnly: true,
+    })
+
+    expect(report.success).toBe(true)
+    const saved = loadUnifiedDataset(tempDir, seedSnapshot)
+    expect(saved.data.weapons).toHaveLength(1)
+    expect(saved.data.bosses).toHaveLength(1)
+  })
 })

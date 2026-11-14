@@ -123,7 +123,16 @@ function loadUnifiedDataset(userDataPath, seedFallback = null) {
       const parsed = JSON.parse(fs.readFileSync(activePath, 'utf8'))
       if (parsed && typeof parsed === 'object') {
         const normalized = normalizeDatasetShape(parsed, false)
-        return { success: true, data: normalized, rolledBack: false, isSeed: false }
+        const seed = normalizeDatasetShape(seedFallback, true)
+        const preserved = {
+          ...normalized,
+          characters:
+            normalized.characters.length > 0 ? normalized.characters : seed.characters,
+          weapons: normalized.weapons.length > 0 ? normalized.weapons : seed.weapons,
+          echoes: normalized.echoes.length > 0 ? normalized.echoes : seed.echoes,
+          bosses: normalized.bosses.length > 0 ? normalized.bosses : seed.bosses,
+        }
+        return { success: true, data: preserved, rolledBack: false, isSeed: false }
       }
     } catch (parseErr) {
       console.error('[Resonance Storage] Corrupt dataset.json! Attempting rollback to dataset.bak.json:', parseErr.message)
@@ -133,7 +142,16 @@ function loadUnifiedDataset(userDataPath, seedFallback = null) {
           if (backupParsed && typeof backupParsed === 'object') {
             fs.copyFileSync(backupPath, activePath)
             const normalized = normalizeDatasetShape(backupParsed, false)
-            return { success: true, data: normalized, rolledBack: true, isSeed: false }
+            const seed = normalizeDatasetShape(seedFallback, true)
+            const preserved = {
+              ...normalized,
+              characters:
+                normalized.characters.length > 0 ? normalized.characters : seed.characters,
+              weapons: normalized.weapons.length > 0 ? normalized.weapons : seed.weapons,
+              echoes: normalized.echoes.length > 0 ? normalized.echoes : seed.echoes,
+              bosses: normalized.bosses.length > 0 ? normalized.bosses : seed.bosses,
+            }
+            return { success: true, data: preserved, rolledBack: true, isSeed: false }
           }
         } catch {
           // Backup also corrupt

@@ -13,6 +13,12 @@ function mergeDatasets({
   wuwaIdsCharacters = [],
   _wuwaIdsWeapons = [],
   _seedMap = {},
+  seedWeapons = [],
+  previousWeapons = [],
+  seedBosses = [],
+  previousBosses = [],
+  seedEchoes = [],
+  previousEchoes = [],
 }) {
   const conflicts = []
   const timestamp = new Date().toISOString()
@@ -151,9 +157,17 @@ function mergeDatasets({
     }
   }
 
+  const carryForward = (current, previous, seed) => {
+    if (current.length > 0) return current
+    if (previous.length > 0) return previous
+    return seed
+  }
+
   return {
     characters: Array.from(charMap.values()),
-    weapons: Array.from(weaponMap.values()),
+    weapons: carryForward(Array.from(weaponMap.values()), previousWeapons, seedWeapons),
+    echoes: carryForward([], previousEchoes, seedEchoes),
+    bosses: carryForward([], previousBosses, seedBosses),
     conflicts,
   }
 }

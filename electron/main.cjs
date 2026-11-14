@@ -1,6 +1,7 @@
-const { app, BrowserWindow, ipcMain, shell } = require('electron')
+const { app, BrowserWindow, ipcMain, shell, protocol, net } = require('electron')
 const fs = require('fs')
 const path = require('path')
+const { pathToFileURL } = require('url')
 const {
   loadRosterFile,
   saveRosterFile,
@@ -13,6 +14,31 @@ const {
   saveConflicts,
 } = require('./pipeline/atomicStorage.cjs')
 const seedSnapshot = require('./seed-snapshot.json')
+
+function registerAssetProtocol() {
+  protocol.handle('resonance-asset', async (request) => {
+    try {
+      const assetRoot = path.resolve(app.getPath('userData'), 'assets')
+      const parsedUrl = new URL(request.url)
+      const relativePath = path.join(parsedUrl.hostname, decodeURIComponent(parsedUrl.pathname))
+      const assetPath = path.resolve(assetRoot, relativePath)
+      const relativeToRoot = path.relative(assetRoot, assetPath)
+
+      if (relativeToRoot.startsWith('..') || path.isAbsolute(relativeToRoot)) {
+        return new Response('Forbidden', { status: 403 })
+      }
+
+      if (!fs.existsSync(assetPath)) {
+        return new Response('Not found', { status: 404 })
+      }
+
+      return net.fetch(pathToFileURL(assetPath).toString())
+    } catch (error) {
+      console.warn('[DataService] Could not serve local asset:', error.message)
+      return new Response('Bad request', { status: 400 })
+    }
+  })
+}
 
 // Enforce single application instance lock
 const gotTheLock = app.requestSingleInstanceLock()
@@ -191,6 +217,7 @@ ipcMain.handle('data:sync', async () => {
 })
 
 app.whenReady().then(() => {
+  registerAssetProtocol()
   createWindow()
 
   app.on('activate', () => {

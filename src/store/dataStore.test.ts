@@ -14,7 +14,11 @@ describe('dataStore', () => {
 
     expect(useDataStore.getState().dataset.isSeed).toBe(true)
     expect(useDataStore.getState().dataset.characters).toHaveLength(30)
+    expect(useDataStore.getState().dataset.weapons).toHaveLength(123)
+    expect(useDataStore.getState().dataset.bosses).toHaveLength(5)
     expect(wuwaAdapter.characters).toHaveLength(30)
+    expect(wuwaAdapter.weapons).toHaveLength(123)
+    expect(wuwaAdapter.bosses).toHaveLength(5)
   })
 
   it('loads the active dataset through IPC and updates the adapter', async () => {
@@ -43,6 +47,8 @@ describe('dataStore', () => {
     expect(mockApi.getData).toHaveBeenCalledTimes(1)
     expect(useDataStore.getState().dataset.version).toBe('1.1.0-synced')
     expect(wuwaAdapter.characters).toHaveLength(1)
+    expect(wuwaAdapter.weapons).toHaveLength(1)
+    expect(wuwaAdapter.bosses).toHaveLength(1)
     expect(wuwaAdapter.meta.dataVersion).toBe('1.1.0-synced')
   })
 
