@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import * as Dialog from '@radix-ui/react-dialog'
 import type { Character, Weapon, Rarity } from '@/engine/types'
+import { resolveImageUrl } from '@/utils/imageUrl'
 
 interface WeaponSelectModalProps {
   character: Character
@@ -97,7 +98,7 @@ export function WeaponSelectModal({
               <div className="w-10 h-10 rounded-xl overflow-hidden bg-surface-900 border border-surface-700 flex-shrink-0 flex items-center justify-center">
                 {currentWeapon.imageUrl ? (
                   <img
-                    src={currentWeapon.imageUrl}
+                    src={resolveImageUrl(currentWeapon.imageUrl)}
                     alt={currentWeapon.name}
                     className="w-full h-full object-cover"
                   />
@@ -188,7 +189,7 @@ export function WeaponSelectModal({
                     <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-900 border border-surface-700 flex-shrink-0 flex items-center justify-center shadow-md">
                       {weapon.imageUrl ? (
                         <img
-                          src={weapon.imageUrl}
+                          src={resolveImageUrl(weapon.imageUrl)}
                           alt={weapon.name}
                           className="w-full h-full object-cover"
                           loading="lazy"

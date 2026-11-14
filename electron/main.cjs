@@ -1,7 +1,6 @@
-const { app, BrowserWindow, ipcMain, shell, protocol, net } = require('electron')
+const { app, BrowserWindow, ipcMain, shell, protocol } = require('electron')
 const fs = require('fs')
 const path = require('path')
-const { pathToFileURL } = require('url')
 const {
   loadRosterFile,
   saveRosterFile,
@@ -16,6 +15,14 @@ const {
 const seedSnapshot = require('./seed-snapshot.json')
 
 function registerAssetProtocol() {
+  const mimeTypes = {
+    '.png': 'image/png',
+    '.webp': 'image/webp',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.svg': 'image/svg+xml',
+  }
+
   protocol.handle('resonance-asset', async (request) => {
     try {
       const assetRoot = path.resolve(app.getPath('userData'), 'assets')
@@ -32,7 +39,10 @@ function registerAssetProtocol() {
         return new Response('Not found', { status: 404 })
       }
 
-      return net.fetch(pathToFileURL(assetPath).toString())
+      const contentType = mimeTypes[path.extname(assetPath).toLowerCase()] || 'application/octet-stream'
+      return new Response(fs.readFileSync(assetPath), {
+        headers: { 'Content-Type': contentType },
+      })
     } catch (error) {
       console.warn('[DataService] Could not serve local asset:', error.message)
       return new Response('Bad request', { status: 400 })

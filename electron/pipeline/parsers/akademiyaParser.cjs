@@ -112,8 +112,8 @@ function parseCharacters(html) {
         rarity: !isNaN(parsedRarity) && parsedRarity > 0 ? parsedRarity : undefined,
         element: elementText,
         weaponType: weaponText,
-        iconUrl: item.assets?.icon || undefined,
-        imageUrl: item.assets?.image || undefined,
+        iconUrl: extractImageUrl({ icon: item.assets?.icon, iconUrl: item.iconUrl }, AKADEMIYA_ORIGIN),
+        imageUrl: extractImageUrl({ image: item.assets?.image, imageUrl: item.imageUrl }, AKADEMIYA_ORIGIN),
       }
     })
 }
@@ -136,7 +136,7 @@ function parseWeapons(html) {
         name: String(item.name).trim(),
         rarity: !isNaN(parsedRarity) && parsedRarity > 0 ? parsedRarity : undefined,
         weaponType: weaponText,
-        iconUrl: item.icon || undefined,
+        iconUrl: extractImageUrl(item, AKADEMIYA_ORIGIN),
       }
     })
 }
@@ -155,7 +155,7 @@ function parseEquipments(html) {
       name: String(item.name).trim(),
       cost: Number(item.cost) || 1,
       possibleSets: Array.isArray(item.possibleSets) ? item.possibleSets : [],
-      iconUrl: item.icon || undefined,
+      iconUrl: extractImageUrl(item, AKADEMIYA_ORIGIN),
     }))
 }
 
@@ -177,8 +177,8 @@ function parseBosses(html) {
       drops: Array.isArray(item.drops)
         ? item.drops.map((drop) => (typeof drop === 'string' ? drop : drop?.name)).filter(Boolean)
         : [],
-      imageUrl: item.assets?.image || item.image || undefined,
-      iconUrl: item.assets?.icon || item.icon || undefined,
+      imageUrl: extractImageUrl({ image: item.assets?.image, imageUrl: item.image }, AKADEMIYA_ORIGIN),
+      iconUrl: extractImageUrl({ icon: item.assets?.icon, iconUrl: item.icon }, AKADEMIYA_ORIGIN),
     }))
 }
 
@@ -189,3 +189,6 @@ module.exports = {
   parseEquipments,
   parseBosses,
 }
+const { extractImageUrl } = require('./imageUtils.cjs')
+
+const AKADEMIYA_ORIGIN = 'https://wuwa.akademiya.app'

@@ -131,6 +131,6 @@ describe('CharacterCard Component', () => {
         character={{ ...mockCharacter, imageUrl: '/images/wuwa/characters/Changli.png' }}
       />
     )
-    expect(screen.getByRole('img')).toHaveAttribute('src', '/images/wuwa/characters/Changli.png')
+    expect(screen.getByRole('img')).toHaveAttribute('src', './images/wuwa/characters/Changli.png')
   })
 })

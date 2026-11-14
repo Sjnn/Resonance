@@ -1,4 +1,7 @@
 const { normalizeElement, normalizeWeaponType } = require('../normalizer.cjs')
+const { extractImageUrl } = require('./imageUtils.cjs')
+
+const ARABWUWA_ORIGIN = 'https://arabwuwa.com'
 
 /**
  * Parses characters from ArabWuWa JSON array.
@@ -19,7 +22,7 @@ function parseCharacters(input) {
         rarity: !isNaN(parsedRarity) && parsedRarity > 0 ? parsedRarity : undefined,
         element: normalizeElement(item.element),
         weaponType: normalizeWeaponType(item.weapon),
-        imageUrl: item.images?.small || item.images?.mid || undefined,
+        imageUrl: extractImageUrl(item, ARABWUWA_ORIGIN),
         beneficialSubstats: Array.isArray(item.beneficialEchoSubstats) ? item.beneficialEchoSubstats : [],
       }
     })
@@ -45,7 +48,7 @@ function parseWeapons(input) {
         weaponType: normalizeWeaponType(item.type),
         buffs: Array.isArray(item.buffs) ? item.buffs : [],
         stats: item.stats || {},
-        imageUrl: item.image || undefined,
+        imageUrl: extractImageUrl(item, ARABWUWA_ORIGIN),
       }
     })
 }

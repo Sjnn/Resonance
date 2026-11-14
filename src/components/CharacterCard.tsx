@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Check, Plus, Minus, BookOpen, Sword, ShieldAlert } from 'lucide-react'
 import type { Character, Weapon } from '@/engine/types'
 import { getElementStyle } from './elementUtils'
+import { resolveImageUrl } from '@/utils/imageUrl'
 
 interface CharacterCardProps {
   character: Character
@@ -56,7 +57,7 @@ export function CharacterCard({
         <div className="relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-surface-950 border border-surface-700 flex items-center justify-center">
           {character.imageUrl && !imageError ? (
             <img
-              src={character.imageUrl}
+              src={resolveImageUrl(character.imageUrl)}
               alt={character.name}
               className="w-full h-full object-cover"
               onError={() => setFailedImageKey(imageKey)}
@@ -140,7 +141,7 @@ export function CharacterCard({
           >
             {equippedWeapon.imageUrl ? (
               <img
-                src={equippedWeapon.imageUrl}
+                src={resolveImageUrl(equippedWeapon.imageUrl)}
                 alt={equippedWeapon.name}
                 className="w-full h-full object-cover"
               />
@@ -173,7 +174,7 @@ export function CharacterCard({
       <div className="relative h-44 w-full bg-surface-950 overflow-hidden flex items-center justify-center">
         {character.imageUrl && !imageError ? (
           <img
-            src={character.imageUrl}
+            src={resolveImageUrl(character.imageUrl)}
             alt={character.name}
             className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
               isOwned ? '' : 'grayscale-[40%] contrast-90'
@@ -298,7 +299,7 @@ export function CharacterCard({
                   <div className="w-7 h-7 rounded-lg overflow-hidden bg-surface-900 border border-surface-700 flex-shrink-0 flex items-center justify-center">
                     {equippedWeapon.imageUrl ? (
                       <img
-                        src={equippedWeapon.imageUrl}
+                        src={resolveImageUrl(equippedWeapon.imageUrl)}
                         alt={equippedWeapon.name}
                         className="w-full h-full object-cover"
                       />

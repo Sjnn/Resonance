@@ -13,6 +13,7 @@ import type { Character, Element, Role } from '@/engine/types'
 import { useRosterStore } from '@/store/rosterStore'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ELEMENT_STYLES, getElementStyle } from '@/components/elementUtils'
+import { resolveImageUrl } from '@/utils/imageUrl'
 import { hasBuild } from '@/engine/adapters/wuwa'
 
 interface BuildsPageProps {
@@ -219,7 +220,7 @@ export function BuildsPage({
                   <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-950 border border-surface-700 flex-shrink-0 flex items-center justify-center">
                     {char.imageUrl ? (
                       <img
-                        src={char.imageUrl}
+                        src={resolveImageUrl(char.imageUrl)}
                         alt={char.name}
                         className="w-full h-full object-cover"
                       />

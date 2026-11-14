@@ -19,6 +19,10 @@ import { mergeDatasets } from './mergeEngine.cjs'
 import { saveSourceCache, loadSourceCache, saveUnifiedDataset, loadUnifiedDataset } from './atomicStorage.cjs'
 // @ts-expect-error CJS modules
 import { runSyncPipeline } from './pipeline.cjs'
+// @ts-expect-error CJS modules
+import { extractImageUrl, extractHtmlImageUrls } from './parsers/imageUtils.cjs'
+// @ts-expect-error CJS modules
+import { cacheRemoteAssets } from './pipeline.cjs'
 
 describe('Data Pipeline — Parsers on Saved Fixtures', () => {
   const fixturesDir = path.join(__dirname, 'fixtures')
@@ -94,6 +98,32 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
         imageUrl: 'https://example.test/weekly.png',
       }),
     ])
+  })
+
+  it('resolves RSC, JSON, and HTML image fields against verified source origins', () => {
+    expect(extractImageUrl({ assets: { image: '/icons/jiyan.webp' } }, 'https://wuwa.akademiya.app/en/characters'))
+      .toBe('https://wuwa.akademiya.app/icons/jiyan.webp')
+    expect(extractImageUrl({ images: { small: 'icons/jiyan.webp' } }, 'https://arabwuwa.com/data/characters.json'))
+      .toBe('https://arabwuwa.com/data/icons/jiyan.webp')
+    expect(extractHtmlImageUrls(
+      '<img data-src="/icons/jiyan.webp"><img srcset="icons/jiyan@2x.webp 2x">',
+      'https://wuwa.akademiya.app/en/characters'
+    )).toEqual([
+      'https://wuwa.akademiya.app/icons/jiyan.webp',
+      'https://wuwa.akademiya.app/en/icons/jiyan@2x.webp',
+    ])
+  })
+
+  it('maps successfully cached remote assets to resonance-asset URLs', async () => {
+    const records = [{ name: 'Jiyan', imageUrl: 'https://cdn.example.test/jiyan.webp' }]
+    const normalized = [{ id: 'jiyan', name: 'Jiyan', imageUrl: records[0].imageUrl }]
+    const fetcher = {
+      downloadImage: async (_url: string, destination: string) => ({ success: true, path: destination }),
+    }
+
+    await cacheRemoteAssets(fetcher, 'C:\\resonance-user-data', records, normalized, 'characters')
+
+    expect(normalized[0].imageUrl).toBe('resonance-asset://characters/jiyan.webp')
   })
 
   it('parses wuwa-ids markdown tables and identifies test weapons', () => {

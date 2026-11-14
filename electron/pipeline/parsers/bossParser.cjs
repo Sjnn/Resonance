@@ -1,4 +1,7 @@
 const { normalizeElement } = require('../normalizer.cjs')
+const { extractImageUrl } = require('./imageUtils.cjs')
+
+const BOSS_ORIGIN = 'https://wuwa.akademiya.app'
 
 function asList(input) {
   const parsed = typeof input === 'string' ? JSON.parse(input) : input
@@ -34,7 +37,7 @@ function parseBosses(input) {
       drops: Array.isArray(item.drops)
         ? item.drops.map((drop) => (typeof drop === 'string' ? drop : drop?.name)).filter(Boolean)
         : [],
-      imageUrl: item.imageUrl || item.image || item.images?.large || item.images?.small,
+      imageUrl: extractImageUrl(item, BOSS_ORIGIN),
     }))
 }
 

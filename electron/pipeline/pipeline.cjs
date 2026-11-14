@@ -43,6 +43,23 @@ async function cacheRemoteAssets(fetcher, userDataPath, rawRecords, normalizedRe
       normalized.imageUrl = `resonance-asset://${kind}/${encodeURIComponent(filename)}`
     }
   }
+
+}
+
+function keepOnlyExistingBundledImages(records) {
+  const bundledRoots = [
+    path.join(process.cwd(), 'public'),
+    path.resolve(__dirname, '../../public'),
+    path.join(process.cwd(), 'dist'),
+  ]
+
+  for (const record of records) {
+    if (!record.imageUrl || !record.imageUrl.startsWith('/images/')) continue
+    const relativePath = record.imageUrl.slice(1)
+    if (!bundledRoots.some((root) => fs.existsSync(path.join(root, relativePath)))) {
+      delete record.imageUrl
+    }
+  }
 }
 
 /**
@@ -369,35 +386,42 @@ async function runSyncPipeline({
   const normAkademiyaWeapons = normalizeWeapons(akademiyaRawWeapons, 'Akademiya', 'https://wuwa.akademiya.app/en/weapons')
   const normArabwuwaWeapons = normalizeWeapons(arabwuwaRawWeapons, 'ArabWuWa', 'https://arabwuwa.com/data/weapons.json')
 
-  await cacheRemoteAssets(
-    fetcher,
-    userDataPath,
-    akademiyaRawChars,
-    normAkademiyaChars,
-    'characters'
-  )
-  await cacheRemoteAssets(
-    fetcher,
-    userDataPath,
-    arabwuwaRawChars,
-    normArabwuwaChars,
-    'characters'
-  )
-  await cacheRemoteAssets(
-    fetcher,
-    userDataPath,
-    akademiyaRawWeapons,
-    normAkademiyaWeapons,
-    'weapons'
-  )
-  await cacheRemoteAssets(
-    fetcher,
-    userDataPath,
-    arabwuwaRawWeapons,
-    normArabwuwaWeapons,
-    'weapons'
-  )
-  await cacheRemoteAssets(fetcher, userDataPath, akademiyaRawBosses, normAkademiyaBosses, 'bosses')
+  if (!offlineOnly) {
+    await cacheRemoteAssets(
+      fetcher,
+      userDataPath,
+      akademiyaRawChars,
+      normAkademiyaChars,
+      'characters'
+    )
+    await cacheRemoteAssets(
+      fetcher,
+      userDataPath,
+      arabwuwaRawChars,
+      normArabwuwaChars,
+      'characters'
+    )
+    await cacheRemoteAssets(
+      fetcher,
+      userDataPath,
+      akademiyaRawWeapons,
+      normAkademiyaWeapons,
+      'weapons'
+    )
+    await cacheRemoteAssets(
+      fetcher,
+      userDataPath,
+      arabwuwaRawWeapons,
+      normArabwuwaWeapons,
+      'weapons'
+    )
+    await cacheRemoteAssets(fetcher, userDataPath, akademiyaRawBosses, normAkademiyaBosses, 'bosses')
+  }
+  keepOnlyExistingBundledImages(normAkademiyaChars)
+  keepOnlyExistingBundledImages(normArabwuwaChars)
+  keepOnlyExistingBundledImages(normAkademiyaWeapons)
+  keepOnlyExistingBundledImages(normArabwuwaWeapons)
+  keepOnlyExistingBundledImages(normAkademiyaBosses)
 
   // 5. Merge Datasets
   const merged = mergeDatasets({
@@ -508,4 +532,5 @@ async function runSyncPipeline({
 
 module.exports = {
   runSyncPipeline,
+  cacheRemoteAssets,
 }

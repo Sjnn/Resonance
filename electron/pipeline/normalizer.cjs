@@ -98,7 +98,7 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
         return {
           id: existing.id || slug,
           name: existing.name || c.name,
-          imageUrl: existing.imageUrl || `/images/wuwa/characters/${existing.id || slug}.svg`,
+          imageUrl: existing.imageUrl || c.imageUrl || c.iconUrl || `/images/wuwa/characters/${existing.id || slug}.svg`,
           game: 'wuwa',
           element,
           weaponType,
@@ -124,7 +124,7 @@ function normalizeCharacters(rawCharacters, seedMap = {}, sourceName = 'Akademiy
       return {
         id: slug,
         name: c.name,
-        imageUrl: `/images/wuwa/characters/${slug}.svg`,
+        imageUrl: c.imageUrl || c.iconUrl || `/images/wuwa/characters/${slug}.svg`,
         game: 'wuwa',
         element,
         weaponType,
@@ -223,7 +223,7 @@ function normalizeWeapons(rawWeapons, sourceName = 'Akademiya', sourceUrl = '') 
     validWeapons.push({
       id: slug,
       name,
-      imageUrl: `/images/wuwa/weapons/${slug}.svg`,
+      imageUrl: w.imageUrl || w.iconUrl || `/images/wuwa/weapons/${slug}.svg`,
       game: 'wuwa',
       type: weaponType,
       rarity,

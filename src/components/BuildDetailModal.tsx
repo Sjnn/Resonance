@@ -3,6 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import type { Character, CharacterBuild } from '@/engine/types'
 import { hasBuild } from '@/engine/adapters/wuwa'
 import { getElementStyle } from './elementUtils'
+import { resolveImageUrl } from '@/utils/imageUrl'
 
 interface BuildDetailModalProps {
   character: Character
@@ -41,7 +42,7 @@ export function BuildDetailModal({
             <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-surface-950 border-2 border-surface-700 flex-shrink-0 flex items-center justify-center shadow-lg">
               {character.imageUrl ? (
                 <img
-                  src={character.imageUrl}
+                  src={resolveImageUrl(character.imageUrl)}
                   alt={character.name}
                   className="w-full h-full object-cover"
                 />
