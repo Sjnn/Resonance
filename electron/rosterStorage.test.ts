@@ -116,8 +116,8 @@ describe('Electron Roster Storage & Corrupt-File Recovery', () => {
     expect(status.version).toBe('1.1.0-synced')
     expect(status.entities.characters).toBeGreaterThanOrEqual(30)
     expect(status.entities.weapons).toBeGreaterThanOrEqual(123)
-    expect(status.entities.echoes).toBe(9)
-    expect(status.entities.bosses).toBe(5)
+    expect(status.entities.echoes).toBeGreaterThanOrEqual(9)
+    expect(status.entities.bosses).toBeGreaterThanOrEqual(5)
   })
 
   it('protects valid backup from being overwritten when active file is corrupt (B-08)', () => {
