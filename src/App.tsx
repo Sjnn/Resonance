@@ -26,6 +26,7 @@ import { AboutModal } from './components/AboutModal'
 import type { Character, GameId } from './engine/types'
 
 const games = getAllGames()
+export const ROSTER_HYDRATION_TIMEOUT_MS = 3000
 
 type TabKey = 'teams' | 'roster' | 'bosses' | 'builds' | 'materials'
 
@@ -52,7 +53,29 @@ export default function App() {
   const game = games.find((item) => item.meta.id === activeGame) ?? games[0]
 
   useEffect(() => {
-    return useRosterStore.persist.onFinishHydration(() => setRosterHydrated(true))
+    let active = true
+    const finishHydration = () => {
+      if (active) setRosterHydrated(true)
+    }
+
+    // Persistence can finish before this effect subscribes, especially with
+    // localStorage or a fast Electron IPC response.
+    if (useRosterStore.persist.hasHydrated()) {
+      finishHydration()
+      return
+    }
+
+    const unsubscribe = useRosterStore.persist.onFinishHydration(finishHydration)
+    const timeoutId = window.setTimeout(finishHydration, ROSTER_HYDRATION_TIMEOUT_MS)
+
+    // Close the subscription race between the initial check and registration.
+    if (useRosterStore.persist.hasHydrated()) finishHydration()
+
+    return () => {
+      active = false
+      unsubscribe()
+      window.clearTimeout(timeoutId)
+    }
   }, [])
 
   useEffect(() => {

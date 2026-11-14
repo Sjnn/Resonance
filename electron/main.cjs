@@ -14,6 +14,13 @@ const {
 } = require('./pipeline/atomicStorage.cjs')
 const seedSnapshot = require('./seed-snapshot.json')
 
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: 'resonance-asset',
+    privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true },
+  },
+])
+
 function registerAssetProtocol() {
   const mimeTypes = {
     '.png': 'image/png',

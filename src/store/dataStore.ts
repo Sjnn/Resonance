@@ -22,6 +22,7 @@ const fallbackDataset: UnifiedDataset = {
   isSeed: true,
   conflicts: 0,
 }
+const DATA_LOAD_TIMEOUT_MS = 3000
 
 function isArrayOf<T>(value: unknown): value is T[] {
   return Array.isArray(value)
@@ -55,7 +56,17 @@ async function loadFromSource(): Promise<UnifiedDataset> {
     return fallbackDataset
   }
 
-  const result = await window.api.getData()
+  let timeoutId: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<never>((_, reject) => {
+    timeoutId = setTimeout(() => reject(new Error('Dataset IPC request timed out')), DATA_LOAD_TIMEOUT_MS)
+  })
+
+  let result
+  try {
+    result = await Promise.race([window.api.getData(), timeout])
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId)
+  }
   if (!result.success || !result.data || !isDataset(result.data)) {
     throw new Error(result.error || 'The active dataset could not be loaded.')
   }

@@ -1,6 +1,20 @@
 import type { StateStorage } from 'zustand/middleware'
 
 const memoryStore = new Map<string, string>()
+const IPC_TIMEOUT_MS = 3000
+
+async function withTimeout<T>(promise: Promise<T>, message: string): Promise<T> {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<never>((_, reject) => {
+    timeoutId = setTimeout(() => reject(new Error(message)), IPC_TIMEOUT_MS)
+  })
+
+  try {
+    return await Promise.race([promise, timeout])
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId)
+  }
+}
 
 /**
  * Storage adapter bridging Zustand persist to Electron's IPC API (`window.api`).
@@ -13,7 +27,7 @@ export const rosterStorageAdapter: StateStorage = {
     if (typeof window !== 'undefined' && window.api?.loadRoster) {
       let result
       try {
-        result = await window.api.loadRoster()
+        result = await withTimeout(window.api.loadRoster(), 'Roster IPC request timed out')
       } catch (err) {
         console.error('[Resonance] Failed to load roster via Electron IPC:', err)
         return null
