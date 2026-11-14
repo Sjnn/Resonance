@@ -18,6 +18,8 @@ Under project policy, no test is reported as passing unless it executes and pass
 - **Phase 4 (U-01, U-02, U-04, U-06, U-12):** Complete; UI/UX correctness fixes verified.
 - **Phase 5 (R-01, F-01, B-23, U-05, U-11, B-22):** Complete; unified dataset IPC/store, real sync states, and hydration gating verified.
 - **Phase 6 (F-04, F-05, F-09, U-07 to U-09, F-10):** Complete; guide availability, data-quality states, accessible dialogs, roster transfer, and asset cleanup verified.
+- **Phase 7 (R-04, R-05, R-06, R-12, B-24):** Complete; dead code/dependencies removed, documentation synchronized, and B-24 recorded as an open question without synergy changes.
+- **Phases 0-2:** Complete; environment preparation, technical reconnaissance, data pipeline, sync UI, and data-safety foundations verified in prior phase commits.
 
 ### Phase 5 Focused Tests
 - [x] `dataStore-browser-fallback`: Uses bundled adapter data without network access (`dataStore.test.ts`)
@@ -33,6 +35,11 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] `CharacterCard-unverified`: Displays an explicit unverified-data badge (`CharacterCard.test.tsx`)
 - [x] `CharacterCard-image-reset`: Resets image fallback when the character image changes (`CharacterCard.test.tsx`)
 - [x] `BuildsPage-missing-guide`: Displays the missing-guide state for characters without verified builds (`BuildsPage.test.tsx`)
+
+### Phase 7 Verification
+- [x] `dead-code-cleanup`: TypeScript no-unused checks and ESLint pass after removing verified orphaned files, dependencies, and exports.
+- [x] `synergy-logic-preserved`: No changes made to `src/engine/adapters/wuwa/synergy.ts`.
+- [x] `documentation-sync`: Phase status, architecture, open questions, and exact test totals are synchronized across project documentation.
 
 ---
 

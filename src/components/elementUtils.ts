@@ -1,4 +1,4 @@
-import type { Element, Rarity } from '@/engine/types'
+import type { Element } from '@/engine/types'
 
 export interface ElementStyle {
   name: Element
@@ -8,7 +8,6 @@ export interface ElementStyle {
   glow: string
   iconSymbol: string
 }
-
 export const ELEMENT_STYLES: Record<string, ElementStyle> = {
   Aero: {
     name: 'Aero',
@@ -71,10 +70,4 @@ export function getElementStyle(element: Element): ElementStyle {
       iconSymbol: '•',
     }
   )
-}
-
-export function getRarityBorder(rarity?: Rarity): string {
-  if (rarity === 'S') return 'border-amber-400/50 shadow-[0_0_12px_rgba(251,191,36,0.15)]'
-  if (rarity === 'A') return 'border-purple-400/50 shadow-[0_0_12px_rgba(168,85,247,0.15)]'
-  return 'border-zinc-700'
 }

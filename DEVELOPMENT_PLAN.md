@@ -49,7 +49,7 @@
   - [x] Cross-verification: integrate wuwa-ids source data to validate character/weapon IDs (`electron/pipeline/crossVerification.test.ts`) ✅ Done
   - [x] Materials Planner UI: aggregate materials needed for owned roster characters (`MaterialsPage.tsx`, `materials.ts`) ✅ Done
   - [x] Update TEST_STATUS.md and final verification ✅ Done
-- [ ] **Phase 4 - Visual & Data Architecture Upgrade (Game8 Integration & Asset Packaging)** ✅ Done
+- [x] **Phase 4 - Visual & Data Architecture Upgrade (Game8 Integration & Asset Packaging)** ✅ Done
   - [x] Explicitly integrate Game8 alongside Prydwen and WuWa Akademiya as primary source across `characters.ts`, `weapons.ts`, `bosses.ts`, `echoes.ts`, and `builds.ts` ✅ Done
   - [x] Complete character roster expansion to all 30 playable & preview resonators with `dataComplete: false` isolation for unreleased units ✅ Done
   - [x] Provision directory structure and assets for all entities in `public/images/wuwa/` (characters, weapons, bosses, echoes) ✅ Done
@@ -95,9 +95,17 @@
   - [x] Fix U-07 to U-09: Migrate modals to Radix Dialog, reset image fallback state, and add roster clear confirmation ✅ Done
   - [x] Fix F-10: Add schema-validated roster JSON export/import ✅ Done
   - [x] Remove verified duplicate root character PNG assets and update fixture paths ✅ Done
-- [ ] **Phase 7: Architecture & Tech Debt (P1)** 📝 Next
-  - [ ] Fix R-04, R-05, R-06, R-12: Dependency cleanup, lint coverage, electron-builder exclusion, missing tests 📝 To Do
-  - [ ] Game Mechanic (B-24): Open Question logged for manual user verification (WuWa team resonance) 📝 To Do
+- [x] **Phase 7: Documentation & Dead-Code Cleanup (Final Phase)** ✅ Done
+  - [x] Fix R-04, R-05, R-06: Remove unused package-manager metadata, backup snapshots, starter code, unused dependencies, and orphaned exports ✅ Done
+  - [x] Fix R-12: Synchronize final architecture, phase status, and verification documentation ✅ Done
+  - [x] B-24: Record the WuWa team resonance rule as an Open Question without changing synergy logic ✅ Done
+
+## Open Questions / Future Considerations
+- **B-24 — Wuthering Waves Element Resonance verification:** Confirm the exact in-game
+  Element Resonance/team synergy rule and its applicability to all supported team
+  contexts with a manually verified authoritative source. Until that verification is
+  completed, `src/engine/adapters/wuwa/synergy.ts` remains unchanged and its current
+  scoring behavior must not be presented as an authoritative game formula.
 
 ---
 

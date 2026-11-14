@@ -505,9 +505,3 @@ export const wuwaCharacters: Character[] = [
     notes: 'Preview resonator. Combat roles and rotations pending official release.',
   },
 ]
-
-/** Total characters in the dataset */
-export const characterCount = wuwaCharacters.length
-
-/** How many characters have dataComplete: true */
-export const verifiedCount = wuwaCharacters.filter((c) => c.dataComplete).length

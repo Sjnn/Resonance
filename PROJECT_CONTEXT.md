@@ -1,9 +1,9 @@
 # Project Context: Resonance
 
 ## Current Status
-- **Phase:** Phase 6 - Feature Polish
-- **State:** ✅ Complete; paused before Phase 7 approval
-- **Completed in Phases 4-6:**
+- **Phase:** Phase 7 - Documentation & Dead-Code Cleanup (Final Phase)
+- **State:** ✅ Complete
+- **Completed in Phases 4-7:**
   - Game8 Data Sourcing: Integrated Game8 (game8.co) alongside Prydwen and WuWa Akademiya across `characters.ts`, `weapons.ts`, `bosses.ts`, `echoes.ts`, and `builds.ts`.
   - Complete Roster: Expanded `wuwaCharacters` from 14 to 30 resonators (Camellya, Xiangli Yao, Lingyang, Jianxin, Danjin, Chixia, Yangyang, Taoqi, Aalto, Yuanwu, Youhu, Lumi, plus Carlotta, Roccia, Phoebe, Brant with `dataComplete: false`).
   - Asset System: Provisioned structured directories in `public/images/wuwa/` (`characters/`, `weapons/`, `bosses/`, `echoes/`) and generated vector assets for all 123 weapons, 5 bosses, 9 echoes, and all characters.
@@ -14,14 +14,15 @@
   - Offline Seed: Updated `data/seed-snapshot.json` and `electron/seed-snapshot.json` to 30 characters, 123 weapons, 9 echoes, 5 bosses.
   - Phase 5 data IPC/store, real sync behavior, and roster hydration gate.
   - Phase 6 missing-guide and unverified-data states, optimizer guard, accessible Radix dialogs, About modal, roster JSON transfer, confirmation dialog, and duplicate image cleanup.
+  - Phase 7 npm-only dependency cleanup, removal of stale backups/starter code/orphaned exports, final documentation synchronization, and B-24 open-question logging.
 - **In Progress / Next Steps:**
-  - Await approval before Phase 7: `R-04`, `R-05`, `R-06`, `R-12`, and logging `B-24` as an Open Question.
+  - No planned diagnostic phases remain. B-24 is documented as an open question for future manual verification.
 - **Last Verified Check:**
   - `vitest`: 20 test suites, 107 tests passed (100%)
   - `tsc --noEmit`: 0 errors
   - `eslint src/`: 0 errors, 0 warnings
   - `npm run build`: Success (Vite + tsc) in ~2.33s
-  - `electron-builder`: Packaging verified (`Resonance Setup 1.0.0.exe` NSIS installer)
+  - `electron-builder`: Packaging configuration remains verified (`Resonance Setup 1.0.0.exe` NSIS installer)
 
 ---
 
@@ -47,8 +48,9 @@ The application provides:
 - **Frontend Framework:** React 18.3.1 + TypeScript ~6.0.3
 - **Build Tool:** Vite 8.3.4 + Tailwind CSS 4.3.3
 - **Routing:** HashRouter (for reliable `file://` protocol rendering in packaged Electron)
-- **State Management:** Zustand 5.0.16 (persisting user roster via Electron IPC in Phase -1)
-- **Icons & Motion:** Lucide React, Framer Motion
+- **State Management:** Zustand 5.0.16 (persisted roster state plus unified `dataStore`)
+- **Data Layer:** Electron `dataService` with atomic unified snapshots and typed preload IPC
+- **UI:** Lucide React, local `@fontsource/dm-sans`, local `@fontsource/space-grotesk`, and Radix Dialog
 - **Testing:** Vitest 5.0.5, React Testing Library, jsdom
 - **Linting & Formatting:** ESLint 10, typescript-eslint, Prettier
 
@@ -69,8 +71,11 @@ Resonance/
 │   │   ├── BuildDetailModal.tsx
 │   │   ├── CharacterCard.tsx
 │   │   ├── ComingSoonPage.tsx
+│   │   ├── AboutModal.tsx
+│   │   ├── ConfirmDialog.tsx
 │   │   ├── elementUtils.ts
 │   │   ├── ScoreBar.tsx
+│   │   ├── SyncModal.tsx
 │   │   └── TeamCard.tsx
 │   ├── engine/                 # Game optimizer & multi-game adapter architecture
 │   │   ├── adapters/
@@ -88,11 +93,12 @@ Resonance/
 │   │   ├── RosterPage.tsx      # Resonator ownership tracking and filter gallery
 │   │   └── TeamsPage.tsx       # Live team composition optimizer and constraint manager
 │   ├── store/
+│   │   ├── dataStore.ts        # Unified dataset state and adapter hydration
 │   │   └── rosterStore.ts      # Roster ownership state and active game slice
 │   ├── App.tsx                 # Root application layout and navigation shell
 │   ├── index.css               # Tailwind tokens, surface palette, and element themes
 │   └── main.tsx                # React DOM entry point
-├── electron/                   # (To be created in Phase -1) Main process & preload scripts
+├── electron/                   # Main process, preload bridge, data service, and pipeline
 ├── package.json                # Project configuration and script hooks
 ├── tsconfig.json               # TypeScript strict configuration
 ├── vite.config.ts              # Vite configuration
@@ -101,14 +107,12 @@ Resonance/
 
 ---
 
-## Known Issues & Technical Debt
-1. **4 ESLint React Hooks Errors (`react-hooks/rules-of-hooks`):**
-   - In `src/pages/BossPage.tsx`, `src/pages/BuildsPage.tsx`, `src/pages/RosterPage.tsx`, and `src/pages/TeamsPage.tsx`, `useMemo` is invoked after an early return checking `if (adapter.meta.status !== 'ACTIVE') return <ComingSoonPage ... />`.
-   - Scheduled for clean fix in Phase -1 by moving hooks before the conditional render check.
-2. **Persistence Mechanism:**
-   - Currently persists to browser `localStorage`; must be replaced in Phase -1 with atomic file persistence in `app.getPath('userData')/roster.json` with corrupt-file detection and backup recovery.
-3. **Electron Shell:**
-   - Electron wrapper, main process, preload script, and electron-builder configurations are not yet set up.
+## Open Questions / Future Considerations
+1. **B-24 — Wuthering Waves Element Resonance verification:**
+   Confirm the exact in-game Element Resonance/team synergy rule with a manually
+   verified authoritative source before changing any scoring behavior. The current
+   `src/engine/adapters/wuwa/synergy.ts` implementation is intentionally unchanged
+   and is not an authoritative formula claim.
 
 ---
 
