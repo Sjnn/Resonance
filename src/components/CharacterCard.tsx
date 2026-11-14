@@ -237,7 +237,7 @@ export function CharacterCard({
         {!character.dataComplete && (
           <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-950/90 text-amber-200 border border-amber-500/50 text-[9px] font-bold backdrop-blur-md">
             <ShieldAlert size={10} />
-            <span>Unverified</span>
+            <span>Unverified data</span>
           </div>
         )}
       </div>
