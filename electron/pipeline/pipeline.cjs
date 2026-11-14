@@ -156,6 +156,27 @@ async function runSyncPipeline({
   const fetcher = new PoliteFetcher({ delayMs: 1000 })
   const sourceReports = []
   const timestamp = new Date().toISOString()
+  const networkSourcesPromise = !offlineOnly && !fixtures
+    ? Promise.allSettled([
+      Promise.all([
+        fetcher.fetch('https://wuwa.akademiya.app/en/characters'),
+        fetcher.fetch('https://wuwa.akademiya.app/en/weapons'),
+        fetcher.fetch('https://wuwa.akademiya.app/en/bosses'),
+      ]),
+      Promise.all([
+        fetcher.fetch('https://arabwuwa.com/data/characters.json'),
+        fetcher.fetch('https://arabwuwa.com/data/weapons.json'),
+      ]),
+      fetcher.fetchGame8(),
+      fetcher.fetchWuWaIds(),
+    ])
+    : null
+  const getNetworkResult = (results, index, label) => {
+    const result = results?.[index]
+    return result?.status === 'fulfilled'
+      ? result.value
+      : { success: false, error: result?.reason?.message || `${label} request failed` }
+  }
 
   // Load existing normalized dataset to compute diffs and carry forward unchanged collections
   const previousState = loadUnifiedDataset(userDataPath, seedSnapshot)
@@ -194,11 +215,11 @@ async function runSyncPipeline({
     }
   } else if (!offlineOnly) {
     try {
-      const [charRes, weaponRes, bossRes] = await Promise.all([
-        fetcher.fetch('https://wuwa.akademiya.app/en/characters'),
-        fetcher.fetch('https://wuwa.akademiya.app/en/weapons'),
-        fetcher.fetch('https://wuwa.akademiya.app/en/bosses'),
-      ])
+      const networkResults = networkSourcesPromise ? await networkSourcesPromise : []
+      const akademiyaResults = getNetworkResult(networkResults, 0, 'WuWa Akademiya')
+      const charRes = akademiyaResults?.[0] || { success: false, error: 'WuWa Akademiya request failed' }
+      const weaponRes = akademiyaResults?.[1] || { success: false, error: 'WuWa Akademiya request failed' }
+      const bossRes = akademiyaResults?.[2] || { success: false, error: 'WuWa Akademiya request failed' }
       if (charRes.success) {
         akademiyaRawChars = akademiyaParser.parseCharacters(charRes.data)
         saveSourceCache(userDataPath, 'akademiya-characters', akademiyaRawChars)
@@ -282,10 +303,10 @@ async function runSyncPipeline({
     }
   } else if (!offlineOnly) {
     try {
-      const [charRes, weaponRes] = await Promise.all([
-        fetcher.fetch('https://arabwuwa.com/data/characters.json'),
-        fetcher.fetch('https://arabwuwa.com/data/weapons.json'),
-      ])
+      const networkResults = networkSourcesPromise ? await networkSourcesPromise : []
+      const arabwuwaResults = getNetworkResult(networkResults, 1, 'ArabWuWa')
+      const charRes = arabwuwaResults?.[0] || { success: false, error: 'ArabWuWa request failed' }
+      const weaponRes = arabwuwaResults?.[1] || { success: false, error: 'ArabWuWa request failed' }
       if (charRes.success) {
         arabwuwaRawChars = arabwuwaParser.parseCharacters(charRes.data)
         saveSourceCache(userDataPath, 'arabwuwa-characters', arabwuwaRawChars)
@@ -337,7 +358,13 @@ async function runSyncPipeline({
     game8RawBosses = fixtures.game8BossesHtml ? game8Parser.parseBosses(fixtures.game8BossesHtml) : []
     sourceReports.push({ name: 'Game8', status: 'Success (Fixture)', count: game8RawChars.length })
   } else if (!offlineOnly) {
-    const game8 = await fetcher.fetchGame8()
+    const networkResults = networkSourcesPromise ? await networkSourcesPromise : []
+    const game8 = getNetworkResult(networkResults, 2, 'Game8')
+    if (!game8.characters) {
+      game8.characters = { success: false, error: 'Game8 request failed' }
+      game8.weapons = { success: false, error: 'Game8 request failed' }
+      game8.bosses = { success: false, error: 'Game8 request failed' }
+    }
     const pages = [
       ['characters', game8.characters, 'game8-characters'],
       ['weapons', game8.weapons, 'game8-weapons'],
@@ -389,7 +416,12 @@ async function runSyncPipeline({
     let charMarkdown = null
     let weaponMarkdown = null
     if (!offlineOnly) {
-      const latest = await fetcher.fetchWuWaIds()
+      const networkResults = networkSourcesPromise ? await networkSourcesPromise : []
+      const latest = getNetworkResult(networkResults, 3, 'yuhkix/wuwa-ids')
+      if (!latest.characters) {
+        latest.characters = { success: false, error: 'yuhkix/wuwa-ids request failed' }
+        latest.weapons = { success: false, error: 'yuhkix/wuwa-ids request failed' }
+      }
       if (latest.characters.success) {
         charMarkdown = latest.characters.data
         saveSourceCache(userDataPath, 'wuwa-ids-characters', charMarkdown)
