@@ -1,5 +1,7 @@
 import { X, Sword, Shield, Zap, Sparkles, AlertCircle, ArrowRight, ListOrdered } from 'lucide-react'
+import * as Dialog from '@radix-ui/react-dialog'
 import type { Character, CharacterBuild } from '@/engine/types'
+import { hasBuild } from '@/engine/adapters/wuwa'
 import { getElementStyle } from './elementUtils'
 
 interface BuildDetailModalProps {
@@ -19,16 +21,13 @@ export function BuildDetailModal({
 
   const elementStyle = getElementStyle(character.element)
   const isS = character.rarity === 'S'
+  const guideAvailable = hasBuild(character.id) && Boolean(build)
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
-      onClick={onClose}
-    >
-      <div
-        className="relative w-full max-w-3xl max-h-[92vh] flex flex-col rounded-3xl bg-surface-900 border border-surface-700 shadow-2xl overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200" />
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-[51] flex max-h-[92vh] w-[calc(100%-1.5rem)] max-w-3xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-3xl border border-surface-700 bg-surface-900 shadow-2xl">
         {/* Top Header */}
         <div className="relative p-5 sm:p-6 bg-gradient-to-r from-surface-950 via-surface-900 to-surface-950 border-b border-surface-800 flex items-start justify-between gap-4">
           {/* Accent glow */}
@@ -63,9 +62,9 @@ export function BuildDetailModal({
             {/* Title & tags */}
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-xl sm:text-2xl font-black text-white">
+                <Dialog.Title className="text-xl sm:text-2xl font-black text-white">
                   {character.name}
-                </h2>
+                </Dialog.Title>
                 <span
                   className="px-2 py-0.5 rounded text-[10px] font-bold border"
                   style={{
@@ -92,18 +91,19 @@ export function BuildDetailModal({
             </div>
           </div>
 
-          <button
-            onClick={onClose}
-            className="w-9 h-9 rounded-xl bg-surface-800 hover:bg-surface-700 text-zinc-400 hover:text-white border border-surface-700 flex items-center justify-center transition-colors cursor-pointer"
-            aria-label="Close modal"
-          >
-            <X size={18} />
-          </button>
+          <Dialog.Close asChild>
+            <button
+              className="w-9 h-9 rounded-xl bg-surface-800 hover:bg-surface-700 text-zinc-400 hover:text-white border border-surface-700 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Close modal"
+            >
+              <X size={18} />
+            </button>
+          </Dialog.Close>
         </div>
 
         {/* Modal Scrollable Body */}
         <div className="p-5 sm:p-6 overflow-y-auto space-y-6">
-          {build ? (
+          {guideAvailable && build ? (
             <>
               {/* Section 1: Weapon Recommendations */}
               <div>
@@ -340,9 +340,12 @@ export function BuildDetailModal({
               </div>
             </>
           ) : (
-            <div className="text-center py-12 text-zinc-500 text-xs">
+            <div className="text-center py-12 text-zinc-400 text-xs">
               <AlertCircle size={24} className="mx-auto mb-2" />
-              <span>Build and rotation details are in validation for this character.</span>
+              <strong className="block text-zinc-200">Guide not available yet</strong>
+              <span className="block mt-1">
+                This character is tracked in the roster, but no verified build guide is available.
+              </span>
             </div>
           )}
         </div>
@@ -357,7 +360,8 @@ export function BuildDetailModal({
           </div>
           <span>Updated: {build?.lastUpdated ?? '2026-10'}</span>
         </div>
-      </div>
-    </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }

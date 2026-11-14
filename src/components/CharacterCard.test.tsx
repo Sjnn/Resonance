@@ -6,7 +6,7 @@ import type { Character } from '@/engine/types'
 const mockCharacter: Character = {
   id: 'jiyan',
   name: 'Jiyan',
-  imageUrl: '/images/wuwa/Jiyan.png',
+  imageUrl: '/images/wuwa/characters/Jiyan.png',
   game: 'wuwa',
   element: 'Aero',
   weaponType: 'Broadblade',
@@ -108,5 +108,29 @@ describe('CharacterCard Component', () => {
     expect(screen.getByText('S1')).toBeInTheDocument()
     expect(screen.getByText('Aero')).toBeInTheDocument()
     expect(screen.getByText('main dps')).toBeInTheDocument()
+  })
+
+  it('labels characters whose dataset fields are not fully verified', () => {
+    render(
+      <CharacterCard
+        character={{ ...mockCharacter, dataComplete: false }}
+        isOwned={false}
+      />
+    )
+
+    expect(screen.getAllByText('Unverified data').length).toBeGreaterThan(0)
+  })
+
+  it('resets image fallback when the character image changes', () => {
+    const { rerender } = render(<CharacterCard character={mockCharacter} />)
+    fireEvent.error(screen.getByRole('img'))
+    expect(screen.queryByRole('img')).toBeNull()
+
+    rerender(
+      <CharacterCard
+        character={{ ...mockCharacter, imageUrl: '/images/wuwa/characters/Changli.png' }}
+      />
+    )
+    expect(screen.getByRole('img')).toHaveAttribute('src', '/images/wuwa/characters/Changli.png')
   })
 })

@@ -12,6 +12,45 @@ export interface OwnedEntry {
   weaponId?: string
 }
 
+export interface RosterSnapshot {
+  version: 1
+  activeGame: GameId
+  owned: Record<GameId, Record<string, OwnedEntry>>
+}
+
+const gameIds: GameId[] = ['wuwa', 'zzz', 'endfield', 'nte']
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value && typeof value === 'object' && !Array.isArray(value))
+}
+
+export function isRosterSnapshot(value: unknown): value is RosterSnapshot {
+  if (!isRecord(value) || value.version !== 1 || !gameIds.includes(value.activeGame as GameId)) {
+    return false
+  }
+
+  if (!isRecord(value.owned)) return false
+  const owned = value.owned
+
+  return gameIds.every((game) => {
+    const gameRoster = owned[game]
+    if (!isRecord(gameRoster)) return false
+
+    return Object.values(gameRoster).every((rawEntry) => {
+      if (!isRecord(rawEntry)) return false
+      const sequences = rawEntry.sequences
+      if (typeof sequences !== 'number' || !Number.isInteger(sequences) || sequences < 0 || sequences > 6) {
+        return false
+      }
+      return (
+        typeof rawEntry.characterId === 'string' &&
+        typeof rawEntry.planningOnly === 'boolean' &&
+        (rawEntry.weaponId === undefined || typeof rawEntry.weaponId === 'string')
+      )
+    })
+  })
+}
+
 interface RosterState {
   /** Per-game ownership map: gameId → characterId → OwnedEntry */
   owned: Record<GameId, Record<string, OwnedEntry>>
@@ -27,6 +66,8 @@ interface RosterState {
   isOwned: (game: GameId, characterId: string) => boolean
   getOwnedIds: (game: GameId) => Set<string>
   clearRoster: (game: GameId) => void
+  exportSnapshot: () => RosterSnapshot
+  importSnapshot: (snapshot: unknown) => void
 }
 
 const emptyGameRoster = (): Record<GameId, Record<string, OwnedEntry>> => ({
@@ -130,6 +171,33 @@ export const useRosterStore = create<RosterState>()(
         set((state) => ({
           owned: { ...state.owned, [game]: {} },
         })),
+
+      exportSnapshot: () => {
+        const state = get()
+        return {
+          version: 1,
+          activeGame: state.activeGame,
+          owned: state.owned,
+        }
+      },
+
+      importSnapshot: (snapshot) => {
+        if (!isRosterSnapshot(snapshot)) {
+          throw new Error('Invalid roster file: expected a version 1 Resonance roster snapshot.')
+        }
+
+        const owned = emptyGameRoster()
+        for (const game of gameIds) {
+          owned[game] = Object.fromEntries(
+            Object.entries(snapshot.owned[game]).map(([characterId, entry]) => [
+              characterId,
+              { ...entry },
+            ])
+          )
+        }
+
+        set({ owned, activeGame: snapshot.activeGame })
+      },
     }),
     {
       name: 'resonance-roster',

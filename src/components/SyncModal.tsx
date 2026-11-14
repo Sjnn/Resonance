@@ -9,6 +9,7 @@ import {
   Globe,
   Sparkles,
 } from 'lucide-react'
+import * as Dialog from '@radix-ui/react-dialog'
 import type { DataStatus, SyncResult, SourceSyncReport } from '@/types/electron'
 
 interface SyncModalProps {
@@ -139,14 +140,10 @@ function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
-      onClick={handleClose}
-    >
-      <div
-        className="relative w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl bg-surface-900 border border-surface-700 shadow-2xl overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <Dialog.Root open={isOpen} onOpenChange={(open) => !open && handleClose()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200" />
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-[51] flex max-h-[90vh] w-[calc(100%-1.5rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-3xl border border-surface-700 bg-surface-900 shadow-2xl">
         {/* Top Header */}
         <div className="p-5 sm:p-6 bg-gradient-to-r from-surface-950 via-surface-900 to-surface-950 border-b border-surface-800 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -154,17 +151,18 @@ function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
               <Database size={20} />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white tracking-wide">Data Synchronization</h2>
-              <p className="text-xs text-zinc-400">Multi-source verified game intelligence & diff manager</p>
+              <Dialog.Title className="text-base font-bold text-white tracking-wide">Data Synchronization</Dialog.Title>
+              <Dialog.Description className="text-xs text-zinc-400">Multi-source verified game intelligence & diff manager</Dialog.Description>
             </div>
           </div>
-          <button
-            onClick={handleClose}
-            className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-surface-800 transition-colors"
-            aria-label="Close"
-          >
-            <X size={18} />
-          </button>
+          <Dialog.Close asChild>
+            <button
+              className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-surface-800 transition-colors"
+              aria-label="Close"
+            >
+              <X size={18} />
+            </button>
+          </Dialog.Close>
         </div>
 
         {/* Modal Body */}
@@ -334,22 +332,25 @@ function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
             </button>
           </div>
           <div className="flex items-center gap-2">
-            <button
-              onClick={handleClose}
-              className="px-3 py-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-surface-800 transition-colors font-semibold"
-            >
-              Cancel
-            </button>
-            <button
-              onClick={handleClose}
-              className="px-4 py-1.5 rounded-xl bg-surface-800 text-zinc-200 hover:text-white hover:bg-surface-700 transition-colors font-semibold"
-            >
-              Done
-            </button>
+            <Dialog.Close asChild>
+              <button
+                className="px-3 py-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-surface-800 transition-colors font-semibold"
+              >
+                Cancel
+              </button>
+            </Dialog.Close>
+            <Dialog.Close asChild>
+              <button
+                className="px-4 py-1.5 rounded-xl bg-surface-800 text-zinc-200 hover:text-white hover:bg-surface-700 transition-colors font-semibold"
+              >
+                Done
+              </button>
+            </Dialog.Close>
           </div>
         </div>
-      </div>
-    </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }
 

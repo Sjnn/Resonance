@@ -47,4 +47,15 @@ describe('BuildsPage Component', () => {
     fireEvent.click(viewButtons[0])
     expect(onSelect).toHaveBeenCalledTimes(1)
   })
+
+  it('marks characters without a verified guide', () => {
+    render(
+      <BuildsPage
+        adapter={wuwaAdapter}
+        onSelectCharacterBuild={vi.fn()}
+      />
+    )
+
+    expect(screen.getAllByText('Guide not available yet').length).toBeGreaterThan(0)
+  })
 })

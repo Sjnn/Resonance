@@ -1,4 +1,5 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef } from 'react'
+import type { ChangeEvent } from 'react'
 import {
   Search,
   Filter,
@@ -14,6 +15,7 @@ import { CharacterCard } from '@/components/CharacterCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { WeaponSelectModal } from '@/components/WeaponSelectModal'
 import { ELEMENT_STYLES } from '@/components/elementUtils'
+import { ConfirmDialog } from '@/components/ConfirmDialog'
 
 interface RosterPageProps {
   adapter: GameAdapter
@@ -33,6 +35,8 @@ export function RosterPage({
   const setSequences = useRosterStore((state) => state.setSequences)
   const setEquippedWeapon = useRosterStore((state) => state.setEquippedWeapon)
   const clearRoster = useRosterStore((state) => state.clearRoster)
+  const exportSnapshot = useRosterStore((state) => state.exportSnapshot)
+  const importSnapshot = useRosterStore((state) => state.importSnapshot)
 
   const [search, setSearch] = useState('')
   const [selectedElement, setSelectedElement] = useState<Element | 'ALL'>('ALL')
@@ -40,9 +44,13 @@ export function RosterPage({
   const [selectedRole, setSelectedRole] = useState<Role | 'ALL'>('ALL')
   const [ownedOnly, setOwnedOnly] = useState(false)
   const [selectedWeaponChar, setSelectedWeaponChar] = useState<Character | null>(null)
+  const [isClearDialogOpen, setIsClearDialogOpen] = useState(false)
+  const [importError, setImportError] = useState<string | null>(null)
+  const importInputRef = useRef<HTMLInputElement>(null)
 
   const ownedCount = Object.keys(ownedRoster).length
   const totalCharacters = adapter.characters.length
+  const verifiedCharacters = adapter.characters.filter((char) => char.dataComplete).length
 
   const filteredCharacters = useMemo(() => {
     if (adapter.meta.status !== 'ACTIVE') return []
@@ -121,6 +129,32 @@ export function RosterPage({
     setOwnedOnly(false)
   }
 
+  const handleExport = () => {
+    const blob = new Blob([JSON.stringify(exportSnapshot(), null, 2)], {
+      type: 'application/json',
+    })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'resonance-roster.json'
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
+  const handleImport = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+
+    try {
+      const snapshot: unknown = JSON.parse(await file.text())
+      importSnapshot(snapshot)
+      setImportError(null)
+    } catch (error) {
+      setImportError(error instanceof Error ? error.message : 'Roster file could not be imported.')
+    }
+  }
+
   return (
     <div className="flex flex-col gap-6">
       {/* Header */}
@@ -142,17 +176,47 @@ export function RosterPage({
         <div className="flex items-center gap-3">
           <div className="px-3.5 py-1.5 rounded-xl bg-surface-900 border border-surface-700 text-xs font-semibold text-zinc-300">
             Owned: <strong className="text-game-wuwa">{ownedCount}</strong> / {totalCharacters}
+            <span className="text-zinc-500"> · Verified: {verifiedCharacters}</span>
           </div>
-          {onNavigateToBuilder && (
+          <div className="flex items-center gap-2">
             <button
-              onClick={onNavigateToBuilder}
-              className="px-4 py-1.5 rounded-xl text-xs font-bold bg-game-wuwa text-surface-950 hover:bg-game-wuwa/90 transition-all shadow-md cursor-pointer"
+              type="button"
+              onClick={handleExport}
+              className="px-3 py-1.5 rounded-xl text-xs font-semibold border border-surface-700 text-zinc-300 hover:bg-surface-800 hover:text-white"
             >
-              Build Teams
+              Export
             </button>
-          )}
+            <button
+              type="button"
+              onClick={() => importInputRef.current?.click()}
+              className="px-3 py-1.5 rounded-xl text-xs font-semibold border border-surface-700 text-zinc-300 hover:bg-surface-800 hover:text-white"
+            >
+              Import
+            </button>
+            <input
+              ref={importInputRef}
+              type="file"
+              accept="application/json,.json"
+              onChange={handleImport}
+              className="hidden"
+            />
+            {onNavigateToBuilder && (
+              <button
+                onClick={onNavigateToBuilder}
+                className="px-4 py-1.5 rounded-xl text-xs font-bold bg-game-wuwa text-surface-950 hover:bg-game-wuwa/90 transition-all shadow-md cursor-pointer"
+              >
+                Build Teams
+              </button>
+            )}
+          </div>
         </div>
       </div>
+
+      {importError && (
+        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+          {importError}
+        </div>
+      )}
 
       {/* Filter and Search Bar */}
       <section className="bg-surface-800/90 rounded-2xl border border-surface-700/80 p-4 shadow-lg flex flex-col gap-3.5">
@@ -341,16 +405,12 @@ export function RosterPage({
       {/* Footer Controls */}
       <div className="flex items-center justify-between text-xs text-zinc-500 pt-4 border-t border-surface-800">
         <span>
-          Showing {filteredCharacters.length} of {totalCharacters} verified resonators
+          Showing {filteredCharacters.length} of {totalCharacters} resonators ({verifiedCharacters} verified)
         </span>
         {ownedCount > 0 && (
           <button
             type="button"
-            onClick={() => {
-              if (window.confirm('Are you sure you want to clear your owned roster for this game?')) {
-                clearRoster(activeGame)
-              }
-            }}
+            onClick={() => setIsClearDialogOpen(true)}
             className="text-zinc-500 hover:text-rose-400 text-[11px] underline cursor-pointer"
           >
             Clear Roster Data
@@ -371,6 +431,18 @@ export function RosterPage({
           }}
         />
       )}
+
+      <ConfirmDialog
+        isOpen={isClearDialogOpen}
+        title="Clear roster data?"
+        description={`This removes all owned characters, sequences, and equipped weapons for ${activeGame}. This cannot be undone.`}
+        confirmLabel="Clear roster"
+        onCancel={() => setIsClearDialogOpen(false)}
+        onConfirm={() => {
+          clearRoster(activeGame)
+          setIsClearDialogOpen(false)
+        }}
+      />
     </div>
   )
 }

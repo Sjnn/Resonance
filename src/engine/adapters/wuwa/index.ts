@@ -61,9 +61,22 @@ export const wuwaAdapter: GameAdapter = {
   generateTeams(opts: GenerateOptions): OptimizerResult {
     const warnings: string[] = []
     const excludedModules: string[] = []
+    const unverifiedCharacters = this.characters.filter((character) => !character.dataComplete)
+
+    if (opts.planningMode && unverifiedCharacters.length > 0) {
+      warnings.push(
+        `Planning Mode includes ${unverifiedCharacters.length} unverified characters. Treat teams using them as exploratory only.`
+      )
+    }
 
     // 1. Filter roster by ownership
-    const candidates = filterByOwnership(this.characters, opts.ownedCharacterIds, opts.planningMode)
+    const candidates = filterByOwnership(
+      opts.planningMode
+        ? this.characters
+        : this.characters.filter((character) => character.dataComplete),
+      opts.ownedCharacterIds,
+      opts.planningMode
+    )
 
     if (candidates.length < TEAM_SIZE) {
       return {

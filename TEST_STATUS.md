@@ -4,9 +4,9 @@ All tests below are verified with Vitest (`npx vitest run`), ESLint (`npm run li
 Under project policy, no test is reported as passing unless it executes and passes.
 
 ## Test Summary
-- **Total Test Suites:** 19
-- **Total Executed Tests:** 102
-- **Total Passed:** 102 (100%)
+- **Total Test Suites:** 20
+- **Total Executed Tests:** 107
+- **Total Passed:** 107 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
 - **ESLint Errors:** 0 (`eslint src/ electron/` clean, 0 errors, 0 warnings)
@@ -17,6 +17,7 @@ Under project policy, no test is reported as passing unless it executes and pass
 - **Phase 3 (B-04 through B-14):** Complete; pipeline correctness fixes verified.
 - **Phase 4 (U-01, U-02, U-04, U-06, U-12):** Complete; UI/UX correctness fixes verified.
 - **Phase 5 (R-01, F-01, B-23, U-05, U-11, B-22):** Complete; unified dataset IPC/store, real sync states, and hydration gating verified.
+- **Phase 6 (F-04, F-05, F-09, U-07 to U-09, F-10):** Complete; guide availability, data-quality states, accessible dialogs, roster transfer, and asset cleanup verified.
 
 ### Phase 5 Focused Tests
 - [x] `dataStore-browser-fallback`: Uses bundled adapter data without network access (`dataStore.test.ts`)
@@ -25,6 +26,13 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] `SyncModal-browser-offline`: Does not fabricate synchronization results in browser mode (`SyncModal.test.tsx`)
 - [x] `SyncModal-conflicts`: Displays the reported conflict count (`SyncModal.test.tsx`)
 - [x] `SyncModal-reset`: Clears synchronization results after close and reopen (`SyncModal.test.tsx`)
+
+### Phase 6 Focused Tests
+- [x] `roster-snapshot-export-import`: Exports versioned roster data and restores it through schema validation (`rosterStore.test.ts`)
+- [x] `roster-snapshot-rejection`: Rejects malformed imports without changing the existing roster (`rosterStore.test.ts`)
+- [x] `CharacterCard-unverified`: Displays an explicit unverified-data badge (`CharacterCard.test.tsx`)
+- [x] `CharacterCard-image-reset`: Resets image fallback when the character image changes (`CharacterCard.test.tsx`)
+- [x] `BuildsPage-missing-guide`: Displays the missing-guide state for characters without verified builds (`BuildsPage.test.tsx`)
 
 ---
 
@@ -73,6 +81,7 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] `sequence-clamping`: Strictly clamps sequences between 0 and 6 (B-18) (`rosterStore.test.ts`)
 - [x] `weapon-sequence-preservation`: Repeated `setOwned` calls preserve equipped weapon and sequences (B-19) (`rosterStore.test.ts`)
 - [x] `schema-migration-v0-to-v1`: Migrates legacy unversioned state to version 1 while preserving all existing character IDs and deep-merging empty game defaults (B-21) (`rosterStore.test.ts`)
+- [x] `roster-snapshot-export-import`: Exports and imports only schema-validated version 1 roster snapshots (`rosterStore.test.ts`)
 
 ## 6. Engine & Optimizer Tests (`src/engine/optimizer.test.ts`, `src/engine/adapters/wuwa/synergy.test.ts`, `src/engine/adapters/wuwa/builds.test.ts`)
 - [x] `team-generation`: Given owned WuWa characters, generates team of 3 (`synergy.test.ts`)
@@ -105,6 +114,8 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] `RosterPage-owned-only`: "Owned only" toggle restricts view to owned resonators (`RosterPage.test.tsx`)
 - [x] `BossPage-tactics`: Renders boss counter-team recommendations and elemental vulnerabilities (`BossPage.test.tsx`)
 - [x] `BuildsPage-rotations`: Displays verified skill rotations and energy requirements (`BuildsPage.test.tsx`)
+- [x] `BuildsPage-missing-guide`: Clearly marks characters without a verified build guide (`BuildsPage.test.tsx`)
+- [x] `RosterPage-roster-transfer`: Provides JSON export/import controls and a confirmation dialog for clearing roster data (`RosterPage.tsx`)
 
 ## 8. Materials Planner & Aggregation Tests (`src/engine/adapters/wuwa/materials.test.ts`, `src/pages/MaterialsPage.test.tsx`)
 - [x] `materials-aggregate-owned`: Groups material requirements for owned characters (`materials.test.ts`)

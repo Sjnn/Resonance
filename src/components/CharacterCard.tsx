@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Plus, Minus, BookOpen, Sword } from 'lucide-react'
+import { Check, Plus, Minus, BookOpen, Sword, ShieldAlert } from 'lucide-react'
 import type { Character, Weapon } from '@/engine/types'
 import { getElementStyle } from './elementUtils'
 
@@ -26,7 +26,9 @@ export function CharacterCard({
   onViewBuild,
   onEquipWeapon,
 }: CharacterCardProps) {
-  const [imageError, setImageError] = useState(false)
+  const imageKey = `${character.id}:${character.imageUrl ?? ''}`
+  const [failedImageKey, setFailedImageKey] = useState<string | null>(null)
+  const imageError = failedImageKey === imageKey
   const elementStyle = getElementStyle(character.element)
   const isS = character.rarity === 'S'
 
@@ -57,7 +59,7 @@ export function CharacterCard({
               src={character.imageUrl}
               alt={character.name}
               className="w-full h-full object-cover"
-              onError={() => setImageError(true)}
+              onError={() => setFailedImageKey(imageKey)}
               loading="lazy"
             />
           ) : (
@@ -92,6 +94,11 @@ export function CharacterCard({
             {isOwned && sequences > 0 && (
               <span className="px-1 py-px rounded text-[9px] font-bold bg-game-wuwa/20 text-game-wuwa border border-game-wuwa/30">
                 S{sequences}
+              </span>
+            )}
+            {!character.dataComplete && (
+              <span className="px-1 py-px rounded text-[9px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                Unverified data
               </span>
             )}
           </div>
@@ -141,6 +148,7 @@ export function CharacterCard({
               <Sword size={12} className="text-zinc-400" />
             )}
           </div>
+
         )}
       </div>
     )
@@ -170,7 +178,7 @@ export function CharacterCard({
             className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
               isOwned ? '' : 'grayscale-[40%] contrast-90'
             }`}
-            onError={() => setImageError(true)}
+            onError={() => setFailedImageKey(imageKey)}
             loading="lazy"
           />
         ) : (
@@ -230,6 +238,12 @@ export function CharacterCard({
         {isOwned && (
           <div className="absolute bottom-2.5 right-2.5 w-6 h-6 rounded-full bg-game-wuwa text-surface-950 flex items-center justify-center shadow-lg font-bold">
             <Check size={14} strokeWidth={3} />
+          </div>
+        )}
+        {!character.dataComplete && (
+          <div className="absolute top-2.5 left-2.5 flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-950/85 text-amber-200 border border-amber-500/40 text-[10px] font-bold">
+            <ShieldAlert size={11} />
+            <span>Unverified data</span>
           </div>
         )}
       </div>

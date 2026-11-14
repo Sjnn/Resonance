@@ -127,4 +127,27 @@ describe('Roster Store & State Persistence', () => {
     expect(merged.owned.wuwa['jiyan'].characterId).toBe('jiyan')
     expect(merged.activeGame).toBe('wuwa')
   })
+
+  it('exports and imports a validated roster snapshot', () => {
+    useRosterStore.getState().setOwned('wuwa', 'jiyan', 2, 'verdant-summit')
+    useRosterStore.getState().setActiveGame('zzz')
+
+    const snapshot = useRosterStore.getState().exportSnapshot()
+    expect(snapshot.version).toBe(1)
+    expect(snapshot.owned.wuwa.jiyan.sequences).toBe(2)
+
+    useRosterStore.getState().clearRoster('wuwa')
+    useRosterStore.getState().importSnapshot(snapshot)
+    expect(useRosterStore.getState().activeGame).toBe('zzz')
+    expect(useRosterStore.getState().owned.wuwa.jiyan.weaponId).toBe('verdant-summit')
+  })
+
+  it('rejects malformed roster snapshots without changing state', () => {
+    useRosterStore.getState().setOwned('wuwa', 'jiyan')
+
+    expect(() => useRosterStore.getState().importSnapshot({ version: 1 })).toThrow(
+      /Invalid roster file/
+    )
+    expect(useRosterStore.getState().isOwned('wuwa', 'jiyan')).toBe(true)
+  })
 })

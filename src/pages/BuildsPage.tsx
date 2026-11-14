@@ -13,6 +13,7 @@ import type { Character, Element, Role } from '@/engine/types'
 import { useRosterStore } from '@/store/rosterStore'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ELEMENT_STYLES, getElementStyle } from '@/components/elementUtils'
+import { hasBuild } from '@/engine/adapters/wuwa'
 
 interface BuildsPageProps {
   adapter: GameAdapter
@@ -203,7 +204,7 @@ export function BuildsPage({
       {/* Builds Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredCharacters.map((char) => {
-          const build = builds[char.id]
+          const build = hasBuild(char.id) ? builds[char.id] : undefined
           const elementStyle = getElementStyle(char.element)
           const isS = char.rarity === 'S'
 
@@ -293,7 +294,7 @@ export function BuildsPage({
                   </div>
                 ) : (
                   <div className="mt-3 py-3 text-center text-zinc-500 text-xs">
-                    Guide in compilation
+                    Guide not available yet
                   </div>
                 )}
               </div>

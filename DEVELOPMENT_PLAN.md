@@ -88,13 +88,14 @@
   - [x] Fix U-05: Tie header/footer status text to the active dataset version and entity counts ✅ Done
   - [x] Fix U-11: Add offline browser notice, conflict reporting, roster protection, cancel/close, and seed restore controls ✅ Done
   - [x] Fix B-22: Gate the main UI on `hasHydrated()` and `onFinishHydration` ✅ Done
-- [ ] **Phase 6: Feature Polish (P1/P2)** 📝 To Do
-  - [ ] Fix F-04: Add "Guide not available yet" UI state 📝 To Do
-  - [ ] Fix F-05: Add "Unverified data" UI badge and optimizer guard 📝 To Do
-  - [ ] Fix F-09: Create About/Info screen with Kuro Games disclaimer 📝 To Do
-  - [ ] Fix U-07 to U-09: Radix Dialog for modals, fix image states/cleanup, roster clear dialog 📝 To Do
-  - [ ] Fix F-10: Add Roster Export/Import (JSON) 📝 To Do
-- [ ] **Phase 7: Architecture & Tech Debt (P1)** 📝 To Do
+- [x] **Phase 6: Feature Polish (P1/P2)** ✅ Done
+  - [x] Fix F-04: Add explicit "Guide not available yet" UI state for unverified guides ✅ Done
+  - [x] Fix F-05: Add "Unverified data" badges and exclude incomplete characters from normal optimization ✅ Done
+  - [x] Fix F-09: Add About/Info modal with app/dataset information and Kuro Games disclaimer ✅ Done
+  - [x] Fix U-07 to U-09: Migrate modals to Radix Dialog, reset image fallback state, and add roster clear confirmation ✅ Done
+  - [x] Fix F-10: Add schema-validated roster JSON export/import ✅ Done
+  - [x] Remove verified duplicate root character PNG assets and update fixture paths ✅ Done
+- [ ] **Phase 7: Architecture & Tech Debt (P1)** 📝 Next
   - [ ] Fix R-04, R-05, R-06, R-12: Dependency cleanup, lint coverage, electron-builder exclusion, missing tests 📝 To Do
   - [ ] Game Mechanic (B-24): Open Question logged for manual user verification (WuWa team resonance) 📝 To Do
 

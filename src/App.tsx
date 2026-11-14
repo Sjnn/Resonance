@@ -10,6 +10,7 @@ import {
   BookOpen,
   RefreshCw,
   Gem,
+  Info,
 } from 'lucide-react'
 import { getAllGames } from './engine/registry'
 import { useRosterStore } from './store/rosterStore'
@@ -21,6 +22,7 @@ import { MaterialsPage } from './pages/MaterialsPage'
 import { BuildDetailModal } from './components/BuildDetailModal'
 import { SyncModal } from './components/SyncModal'
 import { useDataStore } from './store/dataStore'
+import { AboutModal } from './components/AboutModal'
 import type { Character, GameId } from './engine/types'
 
 const games = getAllGames()
@@ -33,6 +35,7 @@ export default function App() {
   const [selectedBuildCharacter, setSelectedBuildCharacter] = useState<Character | null>(null)
   const [initialBossId, setInitialBossId] = useState<string>('')
   const [isSyncModalOpen, setIsSyncModalOpen] = useState(false)
+  const [isAboutModalOpen, setIsAboutModalOpen] = useState(false)
   const [rosterHydrated, setRosterHydrated] = useState(() =>
     useRosterStore.persist.hasHydrated()
   )
@@ -281,6 +284,13 @@ export default function App() {
             <span className="flex items-center gap-1.5">
               <Code2 size={14} /> DATA {dataset.version} · {dataset.characters.length} CHARACTERS · {dataset.weapons.length} WEAPONS · {rosterHydrated ? 'ROSTER READY' : 'ROSTER HYDRATING'}
             </span>
+            <button
+              type="button"
+              onClick={() => setIsAboutModalOpen(true)}
+              className="inline-flex items-center gap-1.5 text-zinc-500 hover:text-white transition-colors"
+            >
+              <Info size={14} /> About
+            </button>
           </footer>
         </div>
       </section>
@@ -300,6 +310,12 @@ export default function App() {
         isOpen={isSyncModalOpen}
         onClose={() => setIsSyncModalOpen(false)}
         onSyncComplete={() => void refreshData()}
+      />
+
+      <AboutModal
+        isOpen={isAboutModalOpen}
+        dataset={dataset}
+        onClose={() => setIsAboutModalOpen(false)}
       />
     </main>
   )
