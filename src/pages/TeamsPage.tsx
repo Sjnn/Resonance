@@ -294,7 +294,6 @@ export function TeamsPage({
             <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-surface-950 border-2 border-red-500/40 shadow-lg flex-shrink-0 flex items-center justify-center">
               <ImageWithFallback
                 imageUrl={selectedBoss.imageUrl}
-                remoteImageUrl={selectedBoss.remoteImageUrl}
                 fallbackImageUrl={`/images/wuwa/bosses/${selectedBoss.id}.svg`}
                 entityIdOrSlug={selectedBoss.id}
                 className="w-full h-full object-cover"

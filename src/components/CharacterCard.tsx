@@ -4,8 +4,6 @@ import { getElementStyle } from './elementUtils'
 import { ImageWithFallback } from './ImageWithFallback'
 import { ProceduralAvatar } from './ProceduralAvatar'
 
-const PRYDWEN_ROVER_CARD = 'https://cdn.prydwen.gg/images/ww/characters/rover_card.webp'
-
 function isRoverCharacter(character: Character): boolean {
   return (
     character.id === 'rover' ||
@@ -47,10 +45,6 @@ export function CharacterCard({
 }: CharacterCardProps) {
   const elementStyle = getElementStyle(character.element)
   const isS = character.rarity === 'S'
-  const isRover = isRoverCharacter(character)
-
-  const resolvedImageUrl = isRover ? PRYDWEN_ROVER_CARD : character.imageUrl
-  const resolvedRemoteUrl = isRover ? PRYDWEN_ROVER_CARD : character.remoteImageUrl
   const displayName = getDisplayCharacterName(character)
 
   if (compact) {
@@ -74,10 +68,9 @@ export function CharacterCard({
 
         <div className="relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-surface-950 border border-surface-700/80 flex items-center justify-center shadow-inner">
           <ImageWithFallback
-            imageUrl={resolvedImageUrl}
-            remoteImageUrl={resolvedRemoteUrl}
-            fallbackImageUrl={`/images/wuwa/characters/${isRover ? 'rover' : character.id}.svg`}
-            entityIdOrSlug={isRover ? 'rover' : character.id}
+            imageUrl={character.imageUrl}
+            fallbackImageUrl={`/images/wuwa/characters/${character.id}.svg`}
+            entityIdOrSlug={character.id}
             alt={displayName}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             loading="lazy"
@@ -184,10 +177,9 @@ export function CharacterCard({
       {/* Top Banner with Element & Rarity */}
       <div className="relative h-44 w-full bg-surface-950 overflow-hidden flex items-center justify-center">
         <ImageWithFallback
-          imageUrl={resolvedImageUrl}
-          remoteImageUrl={resolvedRemoteUrl}
-          fallbackImageUrl={`/images/wuwa/characters/${isRover ? 'rover' : character.id}.svg`}
-          entityIdOrSlug={isRover ? 'rover' : character.id}
+          imageUrl={character.imageUrl}
+          fallbackImageUrl={`/images/wuwa/characters/${character.id}.svg`}
+          entityIdOrSlug={character.id}
           alt={displayName}
           className={`w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${
             isOwned ? '' : 'grayscale-[35%] contrast-90'
@@ -292,7 +284,6 @@ export function CharacterCard({
                   <div className="w-7 h-7 rounded-lg overflow-hidden bg-surface-900 border border-surface-700 flex-shrink-0 flex items-center justify-center">
                     <ImageWithFallback
                       imageUrl={equippedWeapon.imageUrl}
-                      remoteImageUrl={equippedWeapon.remoteImageUrl}
                       fallbackImageUrl={`/images/wuwa/weapons/${equippedWeapon.id}.svg`}
                       alt={equippedWeapon.name}
                       className="w-full h-full object-cover"

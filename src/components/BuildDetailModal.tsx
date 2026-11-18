@@ -44,7 +44,6 @@ export function BuildDetailModal({
             <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-surface-950 border-2 border-surface-700 flex-shrink-0 flex items-center justify-center shadow-lg">
               <ImageWithFallback
                 imageUrl={character.imageUrl}
-                remoteImageUrl={character.remoteImageUrl}
                 fallbackImageUrl={`/images/wuwa/characters/${character.id}.svg`}
                 entityIdOrSlug={character.id}
                 alt={character.name}

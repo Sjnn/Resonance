@@ -131,17 +131,19 @@ async function cacheDatasetAssets(fetcher, userDataPath, payload, assetGroups, o
     console.warn('[Data Pipeline] Background asset caching failed:', error.message)
   }
 }
-function keepOnlyExistingBundledImages(records) {
-  const bundledRoots = [
-    path.join(process.cwd(), 'public'),
-    path.resolve(__dirname, '../../public'),
-    path.join(process.cwd(), 'dist'),
-  ]
+function keepOnlyExistingBundledImages(records, bundledRoots = []) {
+  const roots = Array.isArray(bundledRoots) && bundledRoots.length > 0
+    ? bundledRoots
+    : [
+        path.resolve(__dirname, '../../dist'),
+        path.resolve(__dirname, '../../public'),
+        ...(typeof process !== 'undefined' && process.resourcesPath ? [process.resourcesPath] : []),
+      ]
 
   for (const record of records) {
-    if (!record.imageUrl || !record.imageUrl.startsWith('/images/')) continue
+    if (!record || !record.imageUrl || !record.imageUrl.startsWith('/images/')) continue
     const relativePath = record.imageUrl.slice(1)
-    if (!bundledRoots.some((root) => fs.existsSync(path.join(root, relativePath)))) {
+    if (!roots.some((root) => fs.existsSync(path.join(root, relativePath)))) {
       delete record.imageUrl
     }
   }
@@ -205,6 +207,7 @@ async function runSyncPipeline({
   offlineOnly = false,
   fetcher: providedFetcher = null,
   onAssetsUpdated = null,
+  bundledRoots = [],
 }) {
   const fetcher = providedFetcher || new PoliteFetcher({ delayMs: 1000 })
   const sourceReports = []
@@ -576,14 +579,14 @@ async function runSyncPipeline({
   const normAkademiyaWeapons = normalizeWeapons(akademiyaRawWeapons, 'Akademiya', 'https://wuwa.akademiya.app/en/weapons')
   const normArabwuwaWeapons = normalizeWeapons(arabwuwaRawWeapons, 'ArabWuWa', 'https://arabwuwa.com/data/weapons.json')
 
-  keepOnlyExistingBundledImages(normAkademiyaChars)
-  keepOnlyExistingBundledImages(normArabwuwaChars)
-  keepOnlyExistingBundledImages(normAkademiyaWeapons)
-  keepOnlyExistingBundledImages(normArabwuwaWeapons)
-  keepOnlyExistingBundledImages(normAkademiyaBosses)
-  keepOnlyExistingBundledImages(normGame8Chars)
-  keepOnlyExistingBundledImages(normGame8Weapons)
-  keepOnlyExistingBundledImages(normGame8Bosses)
+  keepOnlyExistingBundledImages(normAkademiyaChars, bundledRoots)
+  keepOnlyExistingBundledImages(normArabwuwaChars, bundledRoots)
+  keepOnlyExistingBundledImages(normAkademiyaWeapons, bundledRoots)
+  keepOnlyExistingBundledImages(normArabwuwaWeapons, bundledRoots)
+  keepOnlyExistingBundledImages(normAkademiyaBosses, bundledRoots)
+  keepOnlyExistingBundledImages(normGame8Chars, bundledRoots)
+  keepOnlyExistingBundledImages(normGame8Weapons, bundledRoots)
+  keepOnlyExistingBundledImages(normGame8Bosses, bundledRoots)
 
   // 6. Merge Datasets
   const merged = mergeDatasets({
@@ -711,4 +714,5 @@ async function runSyncPipeline({
 module.exports = {
   runSyncPipeline,
   cacheRemoteAssets,
+  keepOnlyExistingBundledImages,
 }

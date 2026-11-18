@@ -98,7 +98,6 @@ export function WeaponSelectModal({
               <div className="w-10 h-10 rounded-xl overflow-hidden bg-surface-900 border border-surface-700 flex-shrink-0 flex items-center justify-center">
                 <ImageWithFallback
                     imageUrl={currentWeapon.imageUrl}
-                    remoteImageUrl={currentWeapon.remoteImageUrl}
                     fallbackImageUrl={`/images/wuwa/weapons/${currentWeapon.id}.svg`}
                     alt={currentWeapon.name}
                     className="w-full h-full object-cover"
@@ -188,7 +187,6 @@ export function WeaponSelectModal({
                     <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-900 border border-surface-700 flex-shrink-0 flex items-center justify-center shadow-md">
                       <ImageWithFallback
                           imageUrl={weapon.imageUrl}
-                          remoteImageUrl={weapon.remoteImageUrl}
                           fallbackImageUrl={`/images/wuwa/weapons/${weapon.id}.svg`}
                           alt={weapon.name}
                           className="w-full h-full object-cover"

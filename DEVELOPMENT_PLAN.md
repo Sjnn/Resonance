@@ -99,13 +99,28 @@
   - [x] Fix R-04, R-05, R-06: Remove unused package-manager metadata, backup snapshots, starter code, unused dependencies, and orphaned exports ✅ Done
   - [x] Fix R-12: Synchronize final architecture, phase status, and verification documentation ✅ Done
   - [x] B-24: Record the WuWa team resonance rule as an Open Question without changing synergy logic ✅ Done
-- [x] **Phase 8: Ultimate UI Modernization and Bulletproof Asset Resolution** ✅ Done
-  - [x] Bulletproof verified direct CDN image resolution for characters and bosses ✅ Done
-  - [x] Provision missing local SVG assets for all upcoming resonators and endgame bosses ✅ Done
-  - [x] Implement ProceduralAvatar and ProceduralBossAvatar to eliminate all blank circle / raw letter box fallbacks ✅ Done
-  - [x] Comprehensive glassmorphic dark theme overhaul (App shell, CharacterCard, BossPage, BuildsPage, TeamsPage) ✅ Done
-  - [x] Strict non-playable asset and junk entry filtering across data pipelines and store hydration ✅ Done
-  - [x] Full test suite verification (140 tests passing across 23 test suites, 0 TS errors, 0 ESLint warnings, successful production build) ✅ Done
+- [x] **Phase 8: UI Modernization and Asset Enhancements (Prior Session)** ✅ Done
+  - [x] Provision missing local SVG assets for upcoming resonators and endgame bosses ✅ Done
+  - [x] Implement ProceduralAvatar and ProceduralBossAvatar vector fallback avatars ✅ Done
+  - [x] Dark glassmorphism theme styling across App shell, CharacterCard, BossPage, BuildsPage, TeamsPage ✅ Done
+- [x] **Phase A: Offline-First Image Policy (Phase 9 Corrective Pass)** ✅ Done
+  - [x] A1: Remove all hardcoded external image URLs, hotlinks, and CDN helpers (`imageUrl.ts`, `CharacterCard.tsx`, `normalizer.cjs`, `BossPage.tsx`) ✅ Done
+  - [x] A2: Renderer image resolution order restricted strictly to (1) bundled `/images/...` or `resonance-asset://...`, (2) procedural avatars; `remoteImageUrl` stripped from renderer components ✅ Done
+  - [x] A3: Root `index.html` CSP updated to `img-src 'self' data: blob: file: resonance-asset:;` (no `https:`), UTF-8 BOM removed, relative favicon ✅ Done
+  - [x] A4: Rover duplicate image resolved: byte-identical `Rover-Havoc.png` removed; `rover-havoc` resolves via `ProceduralAvatar`; uniqueness test added ✅ Done
+  - [x] A5: `keepOnlyExistingBundledImages` in `pipeline.cjs` stops using `process.cwd()`; resolves via injected `bundledRoots` (`dist` + `resourcesPath`); test added ✅ Done
+  - [x] A6: Remote asset caching restricted strictly to user-triggered sync with scraped records ✅ Done
+  - [x] A7: De-duplicated `NON_CHARACTER_NAME_PATTERNS`: removed renderer blacklist in `dataStore.ts`, consolidated in pipeline validator with tests ✅ Done
+  - [x] A8: `src/assets/IMAGE_SOURCES.md` updated to document offline-first policy, unverified provenance of community PNGs, and procedural placeholders ✅ Done
+
+## Deferred / Noticed
+- **Desktop App Icon:** No app icon asset exists in the repository for electron-builder packaging (D1).
+- **Dead Code Cleanup:** `electron/pipeline/assetManager.cjs` and `autoprefixer` to be inspected in Phase D (D3).
+- **Licensing Restrictions:**
+  - ArabWuWa data is marked non-commercial only in `SOURCE.txt`, which restricts commercial distribution (L-01).
+  - Bundled character PNG files are community imports of unverified origin (L-02).
+  - Terms of use of scraped websites (Akademiya, Game8) are unverified (L-03).
+- **Element Resonance Rule (B-24):** Open design question regarding Wuthering Waves element team resonance synergy; synergy logic left untouched.
 
 ## Open Questions / Future Considerations
 - **B-24 — Wuthering Waves Element Resonance verification:** Confirm the exact in-game

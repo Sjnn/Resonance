@@ -249,7 +249,7 @@ export const wuwaCharacters: Character[] = [
   {
     id: 'rover-havoc',
     name: 'Rover (Havoc)',
-    imageUrl: '/images/wuwa/characters/Rover-Havoc.png',
+    imageUrl: undefined,
     game: 'wuwa',
     element: 'Havoc',
     weaponType: 'Sword',

@@ -18,7 +18,6 @@ import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ImageWithFallback } from '@/components/ImageWithFallback'
 import { getElementStyle } from '@/components/elementUtils'
 import { ProceduralBossAvatar } from '@/components/ProceduralBossAvatar'
-import { DIRECT_BOSS_IMAGE_URLS } from '@/utils/imageUrl'
 
 const NON_BOSS_NAMES = new Set([
   'jiyan', 'jinhsi', 'changli', 'calcharo', 'encore', 'yinlin', 'zhezhi',
@@ -201,8 +200,7 @@ export function BossPage({
                 >
                   <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-950 border border-surface-700 flex-shrink-0 flex items-center justify-center shadow-inner">
                     <ImageWithFallback
-                      imageUrl={DIRECT_BOSS_IMAGE_URLS[boss.id] ?? boss.imageUrl}
-                      remoteImageUrl={boss.remoteImageUrl ?? DIRECT_BOSS_IMAGE_URLS[boss.id]}
+                      imageUrl={boss.imageUrl}
                       fallbackImageUrl={`/images/wuwa/bosses/${boss.id}.svg`}
                       entityIdOrSlug={boss.id}
                       alt={boss.name}
@@ -287,8 +285,7 @@ export function BossPage({
                 <div className="flex items-start gap-4 min-w-0 flex-1">
                   <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-surface-950 border-2 border-red-500/30 flex-shrink-0 flex items-center justify-center shadow-lg">
                     <ImageWithFallback
-                      imageUrl={DIRECT_BOSS_IMAGE_URLS[selectedBoss.id] ?? selectedBoss.imageUrl}
-                      remoteImageUrl={selectedBoss.remoteImageUrl ?? DIRECT_BOSS_IMAGE_URLS[selectedBoss.id]}
+                      imageUrl={selectedBoss.imageUrl}
                       fallbackImageUrl={`/images/wuwa/bosses/${selectedBoss.id}.svg`}
                       entityIdOrSlug={selectedBoss.id}
                       alt={selectedBoss.name}

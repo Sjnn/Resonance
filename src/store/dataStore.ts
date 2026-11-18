@@ -42,23 +42,13 @@ function isDataset(value: unknown): value is UnifiedDataset {
   )
 }
 
-const NON_CHARACTER_NAME_PATTERNS = [
-  /\bhachikun\b/i,
-  /\b(?:camera|banner|logo|promo(?:tional)?|advert(?:isement)?|screenshot)\b/i,
-  /\bapp(?:lication)?\s+(?:icon|banner|asset)\b/i,
-  /\bevent\s+(?:asset|banner|icon)\b/i,
-]
-
 function isPlayableCharacter(c: Character): boolean {
   if (!c || !c.name || typeof c.name !== 'string') return false
-  if (NON_CHARACTER_NAME_PATTERNS.some((pattern) => pattern.test(c.name))) return false
   return Boolean(c.dataComplete || (c.element && c.rarity && c.weaponType))
 }
 
 function isValidBoss(b: Boss): boolean {
-  if (!b || !b.name || typeof b.name !== 'string') return false
-  if (NON_CHARACTER_NAME_PATTERNS.some((pattern) => pattern.test(b.name))) return false
-  return true
+  return Boolean(b && b.name && typeof b.name === 'string')
 }
 
 function applyDataset(dataset: UnifiedDataset) {

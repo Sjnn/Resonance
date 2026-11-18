@@ -242,10 +242,15 @@ ipcMain.handle('data:sync', async () => {
   isSyncing = true
   try {
     const userData = app.getPath('userData')
+    const bundledRoots = [
+      path.join(app.getAppPath(), 'dist'),
+      ...(process.resourcesPath ? [process.resourcesPath] : []),
+    ]
     return await runSyncPipeline({
       userDataPath: userData,
       seedSnapshot,
       offlineOnly: false,
+      bundledRoots,
       onAssetsUpdated: () => {
         if (mainWindow && !mainWindow.isDestroyed()) {
           mainWindow.webContents.send('data:updated')

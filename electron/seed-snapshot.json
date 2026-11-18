@@ -1,7 +1,7 @@
 {
   "version": "1.0.0-seed",
   "game": "wuwa",
-  "exportedAt": "2026-11-14T12:12:52.819Z",
+  "exportedAt": "2026-11-18T04:22:51.896Z",
   "entities": {
     "characters": 30,
     "weapons": 123,
@@ -364,7 +364,6 @@
       {
         "id": "rover-havoc",
         "name": "Rover (Havoc)",
-        "imageUrl": "/images/wuwa/characters/Rover-Havoc.png",
         "game": "wuwa",
         "element": "Havoc",
         "weaponType": "Sword",

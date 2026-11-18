@@ -226,7 +226,6 @@ export function BuildsPage({
                   <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-950 border border-surface-700 flex-shrink-0 flex items-center justify-center shadow-inner">
                     <ImageWithFallback
                       imageUrl={char.imageUrl}
-                      remoteImageUrl={char.remoteImageUrl}
                       fallbackImageUrl={`/images/wuwa/characters/${char.id}.svg`}
                       entityIdOrSlug={char.id}
                       alt={char.name}

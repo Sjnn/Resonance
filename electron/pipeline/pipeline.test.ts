@@ -20,7 +20,7 @@ import { mergeDatasets } from './mergeEngine.cjs'
 // @ts-expect-error CJS modules
 import { saveSourceCache, loadSourceCache, saveUnifiedDataset, loadUnifiedDataset } from './atomicStorage.cjs'
 // @ts-expect-error CJS modules
-import { runSyncPipeline } from './pipeline.cjs'
+import { runSyncPipeline, keepOnlyExistingBundledImages } from './pipeline.cjs'
 // @ts-expect-error CJS modules
 import { extractImageUrl, extractHtmlImageUrls } from './parsers/imageUtils.cjs'
 // @ts-expect-error CJS modules
@@ -376,15 +376,15 @@ describe('Data Pipeline — Normalization & Incomplete Character Handling', () =
     expect(normalized.map((character) => character.name)).toEqual(['Jiyan'])
   })
 
-  it('uses verified direct CDN mappings for missing portraits', () => {
+  it('does not use external CDN hotlinks and defaults to local SVG path', () => {
     const characters = normalizeCharacters([
       { rawId: 1, name: 'Lily', element: 'Spectro', weaponType: 'Pistols', rarity: 5 },
       { rawId: 2, name: 'Rover: Spectro', element: 'Spectro', weaponType: 'Sword', rarity: 5 },
     ])
     const bosses = normalizeBosses([{ rawId: 340000261, name: 'Desolate Apparition', category: 'Overlord' }])
 
-    expect(characters.find((character) => character.name === 'Lily').imageUrl).toContain('T_IconRoleHead256_77_UI.webp')
-    expect(bosses[0].imageUrl).toContain('T_IconMonsterHead_34026_UI.webp')
+    expect(characters.find((character: any) => character.name === 'Lily').imageUrl).toBe('/images/wuwa/characters/lily.svg')
+    expect(bosses[0].imageUrl).toBe('/images/wuwa/bosses/desolate-apparition.svg')
   })
 
   it('normalizes bosses to stable IDs and removes duplicate names', () => {
@@ -708,5 +708,38 @@ describe('Data Pipeline — End-to-End runSyncPipeline with Fixtures', () => {
     const saved = loadUnifiedDataset(tempDir, seedSnapshot)
     expect(saved.data.weapons).toHaveLength(1)
     expect(saved.data.bosses).toHaveLength(1)
+  })
+
+  it('keeps existing bundled images and removes truly missing ones with bundledRoots option (A5)', () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'resonance-bundled-roots-'))
+    const imagesDir = path.join(tempDir, 'images/wuwa/characters')
+    fs.mkdirSync(imagesDir, { recursive: true })
+    fs.writeFileSync(path.join(imagesDir, 'jiyan.png'), 'fake-image-bytes')
+
+    const records = [
+      { id: 'jiyan', name: 'Jiyan', imageUrl: '/images/wuwa/characters/jiyan.png' },
+      { id: 'missing', name: 'Missing', imageUrl: '/images/wuwa/characters/missing.png' },
+      { id: 'no-image', name: 'No Image' },
+    ]
+
+    keepOnlyExistingBundledImages(records, [tempDir])
+
+    expect(records[0].imageUrl).toBe('/images/wuwa/characters/jiyan.png')
+    expect(records[1].imageUrl).toBeUndefined()
+    expect(records[2].imageUrl).toBeUndefined()
+
+    fs.rmSync(tempDir, { recursive: true, force: true })
+  })
+
+  it('filters out junk entities matching NON_CHARACTER_NAME_PATTERNS during character normalization (A7)', () => {
+    const raw = [
+      { name: 'Jiyan', element: 'Aero', weaponType: 'Broadblade', rarity: 5 },
+      { name: 'Hachikun Promo', element: 'Aero', weaponType: 'Broadblade', rarity: 5 },
+      { name: 'Event Banner Announcement', element: 'Aero', weaponType: 'Broadblade', rarity: 5 },
+      { name: 'Game Camera Asset', element: 'Aero', weaponType: 'Broadblade', rarity: 5 },
+    ]
+    const normalized = normalizeCharacters(raw)
+    expect(normalized.length).toBe(1)
+    expect(normalized[0].name).toBe('Jiyan')
   })
 })

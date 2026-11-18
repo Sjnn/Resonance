@@ -2,51 +2,48 @@ import { describe, expect, it } from 'vitest'
 import {
   resolveImageUrl,
   getImageCandidates,
-  DIRECT_CHARACTER_IMAGE_URLS,
-  DIRECT_BOSS_IMAGE_URLS,
 } from './imageUrl'
 
-describe('resolveImageUrl', () => {
+describe('resolveImageUrl (Offline-First Policy)', () => {
   it('resolves bundled images relative to the Vite base URL for file-based Electron loads', () => {
     expect(resolveImageUrl('/images/wuwa/characters/Jiyan.png')).toBe('./images/wuwa/characters/Jiyan.png')
   })
 
   it.each([
     'resonance-asset://characters/jiyan.png',
-    'https://example.test/jiyan.png',
     'data:image/svg+xml;base64,abc',
-  ])('preserves %s URLs', (url) => {
+  ])('preserves %s local URLs', (url) => {
     expect(resolveImageUrl(url)).toBe(url)
+  })
+
+  it('rejects external http/https URLs at runtime', () => {
+    expect(resolveImageUrl('https://example.test/jiyan.png')).toBeUndefined()
+    expect(resolveImageUrl('http://example.test/jiyan.png')).toBeUndefined()
+    expect(resolveImageUrl('https://static.nanoka.cc/image.webp')).toBeUndefined()
   })
 })
 
-describe('getImageCandidates & Direct Verified CDNs', () => {
-  it('maps direct verified CDN URLs for characters with missing initial assets', () => {
-    expect(DIRECT_CHARACTER_IMAGE_URLS.lily).toContain('T_IconRoleHead256_77_UI.webp')
-    expect(DIRECT_CHARACTER_IMAGE_URLS.suoming).toContain('T_IconRoleHead256_76_UI.webp')
-    expect(DIRECT_CHARACTER_IMAGE_URLS['rover-spectro']).toContain('T_IconRoleHead256_5_UI.webp')
-    expect(DIRECT_CHARACTER_IMAGE_URLS['rover-havoc']).toContain('T_IconRoleHead256_5_UI.webp')
+describe('getImageCandidates (Offline-First Policy)', () => {
+  it('returns bundled image candidates and ignores remoteImageUrl', () => {
+    const candidates = getImageCandidates(
+      '/images/wuwa/characters/Jiyan.png',
+      'https://cdn.example.test/jiyan.webp',
+      '/images/wuwa/characters/jiyan.svg',
+      'jiyan'
+    )
+    expect(candidates).toEqual([
+      './images/wuwa/characters/Jiyan.png',
+      './images/wuwa/characters/jiyan.svg',
+    ])
+    expect(candidates.some((c) => c.startsWith('https://'))).toBe(false)
   })
 
-  it('maps direct verified CDN URLs for calamity boss encounters', () => {
-    expect(DIRECT_BOSS_IMAGE_URLS['desolate-apparition']).toContain('T_IconMonsterHead_34026_UI.webp')
-  })
-
-  it('injects verified CDN candidate when resolving Lily or Desolate Apparition', () => {
-    const lilyCandidates = getImageCandidates(
+  it('returns only bundled fallback when primary imageUrl is missing or external', () => {
+    const candidates = getImageCandidates(
+      'https://cdn.example.test/external.webp',
       undefined,
-      undefined,
-      '/images/wuwa/characters/lily.svg'
+      '/images/wuwa/characters/jiyan.svg'
     )
-    expect(lilyCandidates).toContain(DIRECT_CHARACTER_IMAGE_URLS.lily)
-    expect(lilyCandidates).toContain('./images/wuwa/characters/lily.svg')
-
-    const bossCandidates = getImageCandidates(
-      undefined,
-      undefined,
-      '/images/wuwa/bosses/desolate-apparition.svg'
-    )
-    expect(bossCandidates).toContain(DIRECT_BOSS_IMAGE_URLS['desolate-apparition'])
-    expect(bossCandidates).toContain('./images/wuwa/bosses/desolate-apparition.svg')
+    expect(candidates).toEqual(['./images/wuwa/characters/jiyan.svg'])
   })
 })
