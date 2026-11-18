@@ -5,12 +5,47 @@ Under project policy, no test is reported as passing unless it executes and pass
 
 ## Test Summary
 - **Total Test Files / Suites:** 25
-- **Total Executed Tests:** 146
-- **Total Passed:** 146 (100%)
+- **Total Executed Tests:** 161
+- **Total Passed:** 161 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
 - **ESLint Errors:** 0 (`eslint src/ electron/` clean, 0 errors, 0 warnings)
-- **Production Build:** Success (`npm run build` -> dist/ clean in ~930ms)
+- **Production Build:** Success (`npm run build` -> dist/ clean in ~699ms)
+
+## Phase B Verification: Pipeline Safety & Mutex (B1 - B8)
+- [x] **B1: Total-Failure Rule (B-06):**
+  - In `runSyncPipeline`, if no source produces live data (`status === 'Success'` or `'Success (Fixture)'`) and `offlineOnly: false`: returns `{ success: false, reason: 'No source reachable; dataset unchanged', sources }` without writing dataset.json, conflicts.json, or modifying timestamps.
+  - Verified by unit test asserting `dataset.json` and `conflicts.json` remain byte-identical before and after a totally failing sync.
+- [x] **B2: Extended Candidate Validation (`validateCandidate`):**
+  - Validates `characters`, `weapons`, `bosses`, and `echoes`.
+  - Ensures all 4 collections are arrays and non-empty when previous dataset was non-empty.
+  - Enforces count drop guard (<= 10% reduction per collection).
+  - Enforces non-empty string `id` and `name` on all records, and unique IDs within each collection.
+  - Enforces `element`, `weaponType`, and `rarity` on characters where `dataComplete === true`.
+  - Comprehensive unit tests covering all reject and accept scenarios.
+- [x] **B3: Single Atomic Write & Mutex Integration:**
+  - Asset caching bounded with a 60s total deadline and non-fatal error handling.
+  - Downloaded asset URLs applied directly to `candidate` before validation and single write.
+  - Fire-and-forget second write (`void cacheDatasetAssets`) completely eliminated.
+  - `isSyncing` mutex in `main.cjs` covers the entire sync pipeline lifecycle from initiation through single commit.
+- [x] **B4: Write Return Value Verification:**
+  - `saveConflicts` in `atomicStorage.cjs` updated to return `{ success: boolean, error?: string }`.
+  - `runSyncPipeline` verifies return values of both `saveUnifiedDataset` and `saveConflicts`; on failure returns `{ success: false, error }`.
+  - Unit tests verifying failure return when filesystem write fails.
+- [x] **B5: Polite Crawling Rate Limiting:**
+  - `PoliteFetcher` constructor enforces minimum `delayMs = Math.max(DEFAULT_ORIGIN_DELAY_MS, options.delayMs ?? DEFAULT_ORIGIN_DELAY_MS)` (2000ms minimum).
+  - Removed `delayMs: 1000` override from `pipeline.cjs`.
+  - Raised `SOURCE_DEADLINE_MS` to 45000ms to accommodate polite rate limiting.
+  - Unit test verifying fake timer throttling on repeated same-origin calls.
+- [x] **B6: Honest User-Agent Header:**
+  - Fabricated GitHub URL removed from `DEFAULT_USER_AGENT`.
+  - Set to `ResonanceApp/<version> (desktop fan tool)` with `// TODO(owner): add a real contact URL` comment.
+  - Unit test asserting string pattern and absence of fabricated URLs/emails.
+- [x] **B7: Schema Versioning & ISO Synced Version:**
+  - Hardcoded `'1.1.0-synced'` replaced with `schemaVersion: 1` and `version: 'synced-<ISO timestamp>'`.
+  - Backward compatibility verified: `loadUnifiedDataset` safely loads older payloads without `schemaVersion`.
+- [x] **B8: External Sources Inventory Documented:**
+  - Comprehensive inventory of all 12 external endpoints contacted by the pipeline recorded in `DEVELOPMENT_PLAN.md` with URL, purpose, and terms-of-use verification status.
 
 ## Phase A Verification: Offline-First Image Policy (A1 - A8)
 - [x] **A1: Remote Image URLs & Hotlinking Removed:**
@@ -39,11 +74,11 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] **A8: Image Attribution Registry Updated:**
   - `src/assets/IMAGE_SOURCES.md` updated to document offline-first policy, unverified provenance of community PNGs, and procedural SVG placeholders.
 
-## Test Suite Inventory (25 Test Files, 146 Tests)
+## Test Suite Inventory (25 Test Files, 161 Tests)
 1. `electron/csp.test.ts` (3 tests)
 2. `electron/characters.test.ts` (1 test)
 3. `electron/rosterStorage.test.ts` (7 tests)
-4. `electron/pipeline/pipeline.test.ts` (37 tests)
+4. `electron/pipeline/pipeline.test.ts` (52 tests)
 5. `electron/pipeline/crossVerification.test.ts` (3 tests)
 6. `src/App.test.tsx` (1 test)
 7. `src/components/BuildDetailModal.test.tsx` (2 tests)

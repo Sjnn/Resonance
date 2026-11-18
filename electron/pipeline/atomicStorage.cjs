@@ -67,6 +67,7 @@ function saveUnifiedDataset(userDataPath, dataset) {
 function normalizeDatasetShape(raw, isSeed = false) {
   if (!raw || typeof raw !== 'object') {
     return {
+      schemaVersion: 1,
       characters: [],
       weapons: [],
       echoes: [],
@@ -80,6 +81,7 @@ function normalizeDatasetShape(raw, isSeed = false) {
   const inner = raw.data && typeof raw.data === 'object' ? raw.data : raw
 
   return {
+    schemaVersion: raw.schemaVersion ?? inner.schemaVersion ?? 1,
     characters: Array.isArray(inner.characters)
       ? inner.characters
       : Array.isArray(raw.characters)
@@ -100,7 +102,7 @@ function normalizeDatasetShape(raw, isSeed = false) {
       : Array.isArray(raw.bosses)
         ? raw.bosses
         : [],
-    version: raw.version || inner.version || '1.0.0-seed',
+    version: raw.version || inner.version || (isSeed ? '1.0.0-seed' : 'unknown'),
     updatedAt: raw.updatedAt || inner.updatedAt || null,
     isSeed,
   }
@@ -173,11 +175,19 @@ function loadUnifiedDataset(userDataPath, seedFallback = null) {
  * Writes conflicts report to `userData/conflicts.json`.
  * @param {string} userDataPath
  * @param {any[]} conflicts
+ * @returns {{ success: boolean, error?: string }}
  */
 function saveConflicts(userDataPath, conflicts) {
-  if (!Array.isArray(conflicts)) return
-  const conflictsPath = path.join(userDataPath, 'conflicts.json')
-  writeJsonAtomic(conflictsPath, conflicts)
+  try {
+    if (!Array.isArray(conflicts)) {
+      return { success: false, error: 'Conflicts payload must be an array' }
+    }
+    const conflictsPath = path.join(userDataPath, 'conflicts.json')
+    writeJsonAtomic(conflictsPath, conflicts)
+    return { success: true }
+  } catch (err) {
+    return { success: false, error: err.message || 'Failed to save conflicts' }
+  }
 }
 
 module.exports = {

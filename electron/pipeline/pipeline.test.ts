@@ -1,8 +1,10 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import fs from 'fs'
 import path from 'path'
 import os from 'os'
 
+// @ts-expect-error CJS modules
+import { PoliteFetcher, DEFAULT_USER_AGENT } from './fetcher.cjs'
 // @ts-expect-error CJS modules
 import akademiyaParser from './parsers/akademiyaParser.cjs'
 // @ts-expect-error CJS modules
@@ -18,9 +20,9 @@ import { normalizeCharacters, normalizeWeapons, normalizeBosses, toSlug, normali
 // @ts-expect-error CJS modules
 import { mergeDatasets } from './mergeEngine.cjs'
 // @ts-expect-error CJS modules
-import { saveSourceCache, loadSourceCache, saveUnifiedDataset, loadUnifiedDataset } from './atomicStorage.cjs'
+import { saveSourceCache, loadSourceCache, saveUnifiedDataset, loadUnifiedDataset, saveConflicts } from './atomicStorage.cjs'
 // @ts-expect-error CJS modules
-import { runSyncPipeline, keepOnlyExistingBundledImages } from './pipeline.cjs'
+import { runSyncPipeline, keepOnlyExistingBundledImages, validateCandidate } from './pipeline.cjs'
 // @ts-expect-error CJS modules
 import { extractImageUrl, extractHtmlImageUrls } from './parsers/imageUtils.cjs'
 // @ts-expect-error CJS modules
@@ -582,38 +584,34 @@ describe('Data Pipeline — End-to-End runSyncPipeline with Fixtures', () => {
     expect(rosterAfterSync).toEqual(initialRoster)
   })
 
-  it('returns the dataset before slow background image caching completes', async () => {
+  it('resolves and caches images into candidate before single atomic write (B3)', async () => {
     const fixtures = {
       akademiyaCharactersHtml: fs.readFileSync(path.join(fixturesDir, 'akademiya-characters-sample.html'), 'utf8'),
       akademiyaWeaponsHtml: fs.readFileSync(path.join(fixturesDir, 'akademiya-weapons-sample.html'), 'utf8'),
     }
-    let assetsUpdated
-    const assetsUpdatedPromise = new Promise((resolve) => {
-      assetsUpdated = resolve
-    })
+    let assetsUpdatedCalled = false
     const fetcher = {
       downloadImage: async (_url: string, destination: string) => {
-        await new Promise((resolve) => setTimeout(resolve, 50))
         fs.mkdirSync(path.dirname(destination), { recursive: true })
         fs.writeFileSync(destination, 'cached')
         return { success: true, path: destination }
       },
     }
-    const startedAt = Date.now()
 
     const report = await runSyncPipeline({
       userDataPath: tempDir,
       fixtures,
       offlineOnly: false,
       fetcher,
-      onAssetsUpdated: assetsUpdated,
+      onAssetsUpdated: () => {
+        assetsUpdatedCalled = true
+      },
     })
 
-    expect(Date.now() - startedAt).toBeLessThan(150)
     expect(report.success).toBe(true)
+    expect(assetsUpdatedCalled).toBe(true)
     expect(report.summary.totalCharacters).toBeGreaterThan(0)
     expect(report.summary.totalWeapons).toBeGreaterThan(0)
-    await assetsUpdatedPromise
 
     const saved = loadUnifiedDataset(tempDir)
     const cachedImages = [...saved.data.characters, ...saved.data.weapons]
@@ -741,5 +739,281 @@ describe('Data Pipeline — End-to-End runSyncPipeline with Fixtures', () => {
     const normalized = normalizeCharacters(raw)
     expect(normalized.length).toBe(1)
     expect(normalized[0].name).toBe('Jiyan')
+  })
+
+  describe('Phase B — Pipeline Safety, Mutex, Validation, Politeness', () => {
+    // B1: Total-failure rule
+    it('total-failure rule: returns failure and writes nothing if all sources fail (B1)', async () => {
+      const initialDataset = {
+        schemaVersion: 1,
+        version: '1.0.0-seed',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+        characters: [{ id: 'jiyan', name: 'Jiyan' }],
+        weapons: [],
+        echoes: [],
+        bosses: [],
+      }
+      const initialConflicts = [{ recordId: 'test', field: 'element' }]
+      saveUnifiedDataset(tempDir, initialDataset)
+      saveConflicts(tempDir, initialConflicts)
+
+      const datasetPath = path.join(tempDir, 'dataset.json')
+      const conflictsPath = path.join(tempDir, 'conflicts.json')
+      const datasetBefore = fs.readFileSync(datasetPath, 'utf8')
+      const conflictsBefore = fs.readFileSync(conflictsPath, 'utf8')
+
+      // Mock fetcher that fails every request
+      const failingFetcher = {
+        fetch: vi.fn().mockResolvedValue({ success: false, error: 'Network error', status: 500 }),
+        fetchGame8: vi.fn().mockResolvedValue({
+          characters: { success: false, error: 'Game8 network error' },
+          weapons: { success: false, error: 'Game8 network error' },
+          bosses: { success: false, error: 'Game8 network error' },
+        }),
+        fetchWuWaIds: vi.fn().mockResolvedValue({
+          characters: { success: false, error: 'WuWa IDs network error' },
+          weapons: { success: false, error: 'WuWa IDs network error' },
+        }),
+      }
+
+      const report = await runSyncPipeline({
+        userDataPath: tempDir,
+        offlineOnly: false,
+        fetcher: failingFetcher,
+        bundledRoots: [tempDir],
+      })
+
+      expect(report.success).toBe(false)
+      expect(report.reason).toBe('No source reachable; dataset unchanged')
+
+      // Assert files are byte-identical before and after
+      const datasetAfter = fs.readFileSync(datasetPath, 'utf8')
+      const conflictsAfter = fs.readFileSync(conflictsPath, 'utf8')
+      expect(datasetAfter).toBe(datasetBefore)
+      expect(conflictsAfter).toBe(conflictsBefore)
+    })
+
+    // B2: validateCandidate tests (reject + accept cases)
+    describe('validateCandidate (B2)', () => {
+      const validPrev = {
+        characters: [{ id: 'c1', name: 'Char 1' }, { id: 'c2', name: 'Char 2' }],
+        weapons: [{ id: 'w1', name: 'Weap 1' }],
+        bosses: [{ id: 'b1', name: 'Boss 1' }],
+        echoes: [{ id: 'e1', name: 'Echo 1' }],
+      }
+
+      const validCandidate = {
+        characters: [{ id: 'c1', name: 'Char 1', dataComplete: true, element: 'Aero', weaponType: 'Sword', rarity: 5 }, { id: 'c2', name: 'Char 2' }],
+        weapons: [{ id: 'w1', name: 'Weap 1' }],
+        bosses: [{ id: 'b1', name: 'Boss 1' }],
+        echoes: [{ id: 'e1', name: 'Echo 1' }],
+      }
+
+      it('accepts a valid candidate', () => {
+        const result = validateCandidate(validPrev, validCandidate)
+        expect(result.valid).toBe(true)
+      })
+
+      it('rejects when payload is not an object', () => {
+        expect(validateCandidate(validPrev, null as any).valid).toBe(false)
+        expect(validateCandidate(validPrev, undefined as any).valid).toBe(false)
+      })
+
+      it('rejects when any collection is not an array', () => {
+        expect(validateCandidate(validPrev, { ...validCandidate, characters: null as any }).valid).toBe(false)
+        expect(validateCandidate(validPrev, { ...validCandidate, weapons: {} as any }).valid).toBe(false)
+        expect(validateCandidate(validPrev, { ...validCandidate, bosses: 'bad' as any }).valid).toBe(false)
+        expect(validateCandidate(validPrev, { ...validCandidate, echoes: undefined as any }).valid).toBe(false)
+      })
+
+      it('rejects when a non-empty prev collection becomes empty in candidate', () => {
+        expect(validateCandidate(validPrev, { ...validCandidate, characters: [] }).reason)
+          .toContain('characters collection is empty')
+        expect(validateCandidate(validPrev, { ...validCandidate, weapons: [] }).reason)
+          .toContain('weapons collection is empty')
+        expect(validateCandidate(validPrev, { ...validCandidate, bosses: [] }).reason)
+          .toContain('bosses collection is empty')
+        expect(validateCandidate(validPrev, { ...validCandidate, echoes: [] }).reason)
+          .toContain('echoes collection is empty')
+      })
+
+      it('rejects when a collection count drops > 10%', () => {
+        const tenCharsPrev = {
+          characters: Array.from({ length: 10 }, (_, i) => ({ id: `c${i}`, name: `C${i}` })),
+          weapons: [],
+          bosses: [],
+          echoes: [],
+        }
+        const eightCharsNext = {
+          characters: Array.from({ length: 8 }, (_, i) => ({ id: `c${i}`, name: `C${i}` })),
+          weapons: [],
+          bosses: [],
+          echoes: [],
+        }
+        const result = validateCandidate(tenCharsPrev, eightCharsNext)
+        expect(result.valid).toBe(false)
+        expect(result.reason).toContain('>10% drop')
+      })
+
+      it('rejects when any record is missing string id or name', () => {
+        const badId = {
+          ...validCandidate,
+          characters: [{ id: '', name: 'No ID' }, { id: 'c2', name: 'Char 2' }],
+        }
+        expect(validateCandidate(validPrev, badId).reason).toContain('missing non-empty string id')
+
+        const badName = {
+          ...validCandidate,
+          weapons: [{ id: 'w1', name: '   ' }],
+        }
+        expect(validateCandidate(validPrev, badName).reason).toContain('missing non-empty string name')
+      })
+
+      it('rejects duplicate ids within a collection', () => {
+        const dupCandidate = {
+          ...validCandidate,
+          characters: [
+            { id: 'c1', name: 'First' },
+            { id: 'c1', name: 'Duplicate' },
+          ],
+        }
+        const result = validateCandidate(validPrev, dupCandidate)
+        expect(result.valid).toBe(false)
+        expect(result.reason).toContain('duplicate id "c1"')
+      })
+
+      it('rejects dataComplete: true characters missing element, weaponType, or rarity', () => {
+        const missingElement = {
+          ...validCandidate,
+          characters: [
+            { id: 'c1', name: 'C1', dataComplete: true, weaponType: 'Sword', rarity: 'S' },
+            { id: 'c2', name: 'Char 2' },
+          ],
+        }
+        expect(validateCandidate(validPrev, missingElement).reason).toContain('missing valid element')
+
+        const missingWeapon = {
+          ...validCandidate,
+          characters: [
+            { id: 'c1', name: 'C1', dataComplete: true, element: 'Aero', rarity: 'S' },
+            { id: 'c2', name: 'Char 2' },
+          ],
+        }
+        expect(validateCandidate(validPrev, missingWeapon).reason).toContain('missing valid weaponType')
+
+        const missingRarity = {
+          ...validCandidate,
+          characters: [
+            { id: 'c1', name: 'C1', dataComplete: true, element: 'Aero', weaponType: 'Sword' },
+            { id: 'c2', name: 'Char 2' },
+          ],
+        }
+        expect(validateCandidate(validPrev, missingRarity).reason).toContain('missing valid rarity')
+      })
+    })
+
+    // B4: Check return values
+    it('saveConflicts returns { success: true } or { success: false, error } (B4)', () => {
+      expect(saveConflicts(tempDir, []).success).toBe(true)
+      const failResult = saveConflicts(tempDir, 'invalid' as any)
+      expect(failResult.success).toBe(false)
+      expect(failResult.error).toBeDefined()
+    })
+
+    it('pipeline returns { success: false, error } if storage write fails (B4)', async () => {
+      const fixturesDir = path.join(__dirname, 'fixtures')
+      const fixtures = {
+        akademiyaCharactersHtml: fs.readFileSync(path.join(fixturesDir, 'akademiya-characters-sample.html'), 'utf8'),
+      }
+
+      // Pass a path that is a file, causing atomic write to fail
+      const invalidUserDataPath = path.join(tempDir, 'file-not-a-dir')
+      fs.writeFileSync(invalidUserDataPath, 'blocking-file')
+
+      const report = await runSyncPipeline({
+        userDataPath: invalidUserDataPath,
+        fixtures,
+        offlineOnly: true,
+      })
+
+      expect(report.success).toBe(false)
+      expect(report.error).toBeDefined()
+    })
+
+    // B5: Politeness
+    it('PoliteFetcher enforces minimum 2000ms per-origin delay (B5)', () => {
+      const fetcherLow = new PoliteFetcher({ delayMs: 500 })
+      expect(fetcherLow.delayMs).toBe(2000)
+
+      const fetcherDefault = new PoliteFetcher()
+      expect(fetcherDefault.delayMs).toBe(2000)
+
+      const fetcherHigher = new PoliteFetcher({ delayMs: 3000 })
+      expect(fetcherHigher.delayMs).toBe(3000)
+    })
+
+    it('PoliteFetcher throttles consecutive requests to same origin by >= 2000ms using timers (B5)', async () => {
+      vi.useFakeTimers()
+      const fetcher = new PoliteFetcher({ delayMs: 2000 })
+      const origin = 'https://example.com'
+      fetcher.lastRequestTimes.set(origin, 1000)
+      vi.setSystemTime(1500) // 500ms elapsed, 1500ms remaining
+
+      let resolved = false
+      const delayPromise = fetcher._enforceOriginDelay(`${origin}/path`).then(() => {
+        resolved = true
+      })
+
+      // Fast-forward by 1400ms -> should not be resolved yet
+      await vi.advanceTimersByTimeAsync(1400)
+      expect(resolved).toBe(false)
+
+      // Fast-forward remaining 150ms -> should resolve
+      await vi.advanceTimersByTimeAsync(150)
+      await delayPromise
+      expect(resolved).toBe(true)
+    })
+
+    // B6: User-Agent format
+    it('DEFAULT_USER_AGENT adheres strictly to format and contains no fabricated URL (B6)', () => {
+      expect(DEFAULT_USER_AGENT).toMatch(/^ResonanceApp\/\d+\.\d+\.\d+ \(desktop fan tool\)$/)
+      expect(DEFAULT_USER_AGENT).not.toContain('http')
+      expect(DEFAULT_USER_AGENT).not.toContain('@')
+      expect(DEFAULT_USER_AGENT).not.toContain('github.com')
+    })
+
+    // B7: schemaVersion and synced version format
+    it('writes schemaVersion: 1 and synced-<date> version; loadUnifiedDataset handles old payloads (B7)', async () => {
+      const fixturesDir = path.join(__dirname, 'fixtures')
+      const fixtures = {
+        akademiyaCharactersHtml: fs.readFileSync(path.join(fixturesDir, 'akademiya-characters-sample.html'), 'utf8'),
+      }
+
+      const report = await runSyncPipeline({
+        userDataPath: tempDir,
+        fixtures,
+        offlineOnly: true,
+      })
+
+      expect(report.success).toBe(true)
+      const dataset = loadUnifiedDataset(tempDir)
+      expect(dataset.data.schemaVersion).toBe(1)
+      expect(dataset.data.version).toMatch(/^synced-\d{4}-\d{2}-\d{2}/)
+
+      // Legacy payload test: old payload without schemaVersion
+      const legacyPayload = {
+        version: '1.1.0-synced',
+        characters: [{ id: 'jiyan', name: 'Jiyan' }],
+        weapons: [],
+        echoes: [],
+        bosses: [],
+      }
+      fs.writeFileSync(path.join(tempDir, 'dataset.json'), JSON.stringify(legacyPayload), 'utf8')
+      const legacyLoaded = loadUnifiedDataset(tempDir)
+      expect(legacyLoaded.success).toBe(true)
+      expect(legacyLoaded.data.schemaVersion).toBe(1)
+      expect(legacyLoaded.data.version).toBe('1.1.0-synced')
+      expect(legacyLoaded.data.characters.length).toBe(1)
+    })
   })
 })

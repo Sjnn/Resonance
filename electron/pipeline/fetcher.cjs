@@ -3,7 +3,14 @@ const axios = axiosModule.default || axiosModule
 const fs = require('fs')
 const path = require('path')
 
-const DEFAULT_USER_AGENT = 'ResonanceApp/1.0.0 (Desktop Gacha Optimizer; https://github.com/resonance-app/resonance)'
+let packageVersion = '1.0.0'
+try {
+  packageVersion = require('../../package.json').version || '1.0.0'
+} catch {
+  // Fallback if package.json cannot be read directly
+}
+// TODO(owner): add a real contact URL
+const DEFAULT_USER_AGENT = `ResonanceApp/${packageVersion} (desktop fan tool)`
 const DEFAULT_ORIGIN_DELAY_MS = 2000
 const DEFAULT_CACHE_TTL_MS = 24 * 60 * 60 * 1000 // 24 hours
 const MAX_RETRIES = 2
@@ -30,7 +37,7 @@ class PoliteFetcher {
    */
   constructor(options = {}) {
     this.userAgent = options.userAgent || DEFAULT_USER_AGENT
-    this.delayMs = options.delayMs !== undefined ? options.delayMs : DEFAULT_ORIGIN_DELAY_MS
+    this.delayMs = Math.max(DEFAULT_ORIGIN_DELAY_MS, options.delayMs ?? DEFAULT_ORIGIN_DELAY_MS)
     this.enableCache = options.enableCache !== false
     this.cacheTtlMs = options.cacheTtlMs || DEFAULT_CACHE_TTL_MS
     this.lastRequestTimes = new Map() // origin -> timestamp

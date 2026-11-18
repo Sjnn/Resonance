@@ -15,7 +15,7 @@ const {
   saveConflicts,
 } = require('./atomicStorage.cjs')
 const DEFAULT_ASSET_TIMEOUT_MS = 5000
-const SOURCE_DEADLINE_MS = 12000
+const SOURCE_DEADLINE_MS = 45000
 
 function withDeadline(promise, timeoutMs) {
   let timeoutId
@@ -92,13 +92,23 @@ async function cacheRemoteAssets(
   await Promise.all(Array.from({ length: workerCount }, () => worker()))
 }
 
-async function cacheDatasetAssets(fetcher, userDataPath, payload, assetGroups, onAssetsUpdated) {
+async function downloadAndResolveAssets(fetcher, userDataPath, assetGroups, timeoutMs = 60000) {
+  const cachedImages = new Map()
+  if (!fetcher || typeof fetcher.downloadImage !== 'function') {
+    return cachedImages
+  }
   try {
-    await Promise.all(assetGroups.map((group) =>
-      cacheRemoteAssets(fetcher, userDataPath, group.rawRecords, group.normalizedRecords, group.kind)
-    ))
+    let timeoutId
+    const timeoutPromise = new Promise((resolve) => {
+      timeoutId = setTimeout(() => resolve('timeout'), timeoutMs)
+    })
+    const cachePromise = Promise.all(
+      assetGroups.map((group) =>
+        cacheRemoteAssets(fetcher, userDataPath, group.rawRecords, group.normalizedRecords, group.kind)
+      )
+    )
+    await Promise.race([cachePromise, timeoutPromise]).finally(() => clearTimeout(timeoutId))
 
-    const cachedImages = new Map()
     for (const group of assetGroups) {
       for (const record of group.normalizedRecords) {
         if (record.imageUrl?.startsWith('resonance-asset://')) {
@@ -109,27 +119,10 @@ async function cacheDatasetAssets(fetcher, userDataPath, payload, assetGroups, o
         }
       }
     }
-
-    const updatedPayload = {
-      ...payload,
-      characters: payload.characters.map((record) => ({
-        ...record,
-        ...(cachedImages.get(record.id) || {}),
-      })),
-      weapons: payload.weapons.map((record) => ({
-        ...record,
-        ...(cachedImages.get(record.id) || {}),
-      })),
-      bosses: payload.bosses.map((record) => ({
-        ...record,
-        ...(cachedImages.get(record.id) || {}),
-      })),
-    }
-    const saved = saveUnifiedDataset(userDataPath, updatedPayload)
-    if (saved.success) onAssetsUpdated?.()
   } catch (error) {
-    console.warn('[Data Pipeline] Background asset caching failed:', error.message)
+    console.warn('[Data Pipeline] Asset caching failed (non-fatal):', error.message)
   }
+  return cachedImages
 }
 function keepOnlyExistingBundledImages(records, bundledRoots = []) {
   const roots = Array.isArray(bundledRoots) && bundledRoots.length > 0
@@ -151,42 +144,107 @@ function keepOnlyExistingBundledImages(records, bundledRoots = []) {
 
 /**
  * Validates a newly synchronized candidate dataset before saving to disk.
- * Enforces non-empty collections and guards against unexpected data drops (>10%).
- * @param {{ characters: any[], weapons: any[], bosses: any[] }} prev
- * @param {{ characters: any[], weapons: any[], bosses: any[] }} next
+ * Enforces non-empty collections, guards against drops (>10%), validates record integrity and uniqueness.
+ * @param {{ characters?: any[], weapons?: any[], bosses?: any[], echoes?: any[] }} prev
+ * @param {{ characters?: any[], weapons?: any[], bosses?: any[], echoes?: any[] }} next
  * @returns {{ valid: boolean, reason?: string }}
  */
 function validateCandidate(prev, next) {
-  const previousCharacters = Array.isArray(prev?.characters) ? prev.characters : []
-  const previousWeapons = Array.isArray(prev?.weapons) ? prev.weapons : []
-  const previousBosses = Array.isArray(prev?.bosses) ? prev.bosses : []
-  if (
-    !next ||
-    !Array.isArray(next.characters) ||
-    !Array.isArray(next.weapons) ||
-    !Array.isArray(next.bosses)
-  ) {
+  if (!next || typeof next !== 'object') {
     return {
       valid: false,
-      reason: 'Invalid candidate structure: characters, weapons, and bosses must be arrays',
+      reason: 'Candidate rejected: payload must be a non-null object',
     }
   }
-  if (next.characters.length === 0 && previousCharacters.length > 0) {
-    return { valid: false, reason: 'Candidate rejected: characters collection is empty' }
-  }
-  if (next.weapons.length === 0 && previousWeapons.length > 0) {
-    return { valid: false, reason: 'Candidate rejected: weapons collection is empty' }
-  }
-  if (next.bosses.length === 0 && previousBosses.length > 0) {
-    return { valid: false, reason: 'Candidate rejected: bosses collection is empty' }
-  }
-  // Guard against catastrophic data loss (>10% drop in verified resonators)
-  if (previousCharacters.length > 0 && next.characters.length < previousCharacters.length * 0.9) {
-    return {
-      valid: false,
-      reason: `Candidate rejected: character count dropped from ${previousCharacters.length} to ${next.characters.length} (>10% drop)`,
+
+  const collections = ['characters', 'weapons', 'bosses', 'echoes']
+  for (const col of collections) {
+    if (!Array.isArray(next[col])) {
+      return {
+        valid: false,
+        reason: `Candidate rejected: ${col} must be an array`,
+      }
     }
   }
+
+  for (const col of collections) {
+    const prevList = Array.isArray(prev?.[col]) ? prev[col] : []
+    const nextList = next[col]
+
+    // None empty when prev was non-empty
+    if (prevList.length > 0 && nextList.length === 0) {
+      return {
+        valid: false,
+        reason: `Candidate rejected: ${col} collection is empty`,
+      }
+    }
+
+    // Each count >= 90% of prev count
+    if (prevList.length > 0 && nextList.length < prevList.length * 0.9) {
+      return {
+        valid: false,
+        reason: `Candidate rejected: ${col} count dropped from ${prevList.length} to ${nextList.length} (>10% drop)`,
+      }
+    }
+
+    // Every record has a non-empty string id and name; ids unique per collection
+    const seenIds = new Set()
+    for (const record of nextList) {
+      if (!record || typeof record !== 'object') {
+        return {
+          valid: false,
+          reason: `Candidate rejected: invalid record in ${col}`,
+        }
+      }
+      if (typeof record.id !== 'string' || !record.id.trim()) {
+        return {
+          valid: false,
+          reason: `Candidate rejected: record in ${col} missing non-empty string id`,
+        }
+      }
+      if (typeof record.name !== 'string' || !record.name.trim()) {
+        return {
+          valid: false,
+          reason: `Candidate rejected: record "${record.id}" in ${col} missing non-empty string name`,
+        }
+      }
+      if (seenIds.has(record.id)) {
+        return {
+          valid: false,
+          reason: `Candidate rejected: duplicate id "${record.id}" in ${col}`,
+        }
+      }
+      seenIds.add(record.id)
+    }
+  }
+
+  // Characters with dataComplete === true have element, weaponType, rarity
+  for (const char of next.characters) {
+    if (char.dataComplete === true) {
+      if (typeof char.element !== 'string' || !char.element.trim()) {
+        return {
+          valid: false,
+          reason: `Candidate rejected: character "${char.id}" has dataComplete: true but missing valid element`,
+        }
+      }
+      if (typeof char.weaponType !== 'string' || !char.weaponType.trim()) {
+        return {
+          valid: false,
+          reason: `Candidate rejected: character "${char.id}" has dataComplete: true but missing valid weaponType`,
+        }
+      }
+      const hasValidRarity =
+        (typeof char.rarity === 'string' && char.rarity.trim().length > 0) ||
+        (typeof char.rarity === 'number' && !Number.isNaN(char.rarity) && char.rarity > 0)
+      if (!hasValidRarity) {
+        return {
+          valid: false,
+          reason: `Candidate rejected: character "${char.id}" has dataComplete: true but missing valid rarity`,
+        }
+      }
+    }
+  }
+
   return { valid: true }
 }
 
@@ -209,7 +267,7 @@ async function runSyncPipeline({
   onAssetsUpdated = null,
   bundledRoots = [],
 }) {
-  const fetcher = providedFetcher || new PoliteFetcher({ delayMs: 1000 })
+  const fetcher = providedFetcher || new PoliteFetcher()
   const sourceReports = []
   const timestamp = new Date().toISOString()
   const networkSourcesPromise = !offlineOnly && !fixtures
@@ -474,9 +532,10 @@ async function runSyncPipeline({
   try {
     let charMarkdown = null
     let weaponMarkdown = null
+    let latest = null
     if (!offlineOnly) {
       const networkResults = networkSourcesPromise ? await networkSourcesPromise : []
-      const latest = getNetworkResult(networkResults, 3, 'yuhkix/wuwa-ids')
+      latest = getNetworkResult(networkResults, 3, 'yuhkix/wuwa-ids')
       if (!latest.characters) {
         latest.characters = { success: false, error: 'yuhkix/wuwa-ids request failed' }
         latest.weapons = { success: false, error: 'yuhkix/wuwa-ids request failed' }
@@ -511,10 +570,11 @@ async function runSyncPipeline({
 
     wuwaIdsChars = wuwaIdsParser.parseMarkdownTable(charMarkdown)
     wuwaIdsWeapons = wuwaIdsParser.parseMarkdownTable(weaponMarkdown)
+    const isWuwaIdsLive = Boolean(!offlineOnly && (latest?.characters?.success || latest?.weapons?.success))
     if (wuwaIdsChars.length > 0) {
       sourceReports.push({
         name: 'yuhkix/wuwa-ids',
-        status: charMarkdown && !offlineOnly ? 'Success (Live Reference)' : 'Success (Cached/Bundled Reference)',
+        status: isWuwaIdsLive ? 'Success (Live Reference)' : 'Success (Cached/Bundled Reference)',
         count: wuwaIdsChars.length,
       })
     } else {
@@ -522,6 +582,18 @@ async function runSyncPipeline({
     }
   } catch (err) {
     sourceReports.push({ name: 'yuhkix/wuwa-ids', status: 'Failed', error: err.message })
+  }
+
+  // B-06 total-failure rule (B1)
+  const hasLiveSource = sourceReports.some(
+    (report) => report.status === 'Success' || report.status === 'Success (Fixture)'
+  )
+  if (!offlineOnly && !hasLiveSource) {
+    return {
+      success: false,
+      reason: 'No source reachable; dataset unchanged',
+      sources: sourceReports,
+    }
   }
 
   // 5. Normalization with Alias Mapping (B-04)
@@ -623,13 +695,51 @@ async function runSyncPipeline({
     merged.echoes.length > 0 ? merged.echoes : prevEchoes.length > 0 ? prevEchoes : seedData.echoes || []
   const candidateBosses =
     merged.bosses.length > 0 ? merged.bosses : prevBosses.length > 0 ? prevBosses : seedData.bosses || []
-  const candidate = {
+
+  let candidate = {
     characters: merged.characters,
     weapons: candidateWeapons,
+    echoes: candidateEchoes,
     bosses: candidateBosses,
   }
 
-  const validation = validateCandidate({ characters: prevChars, weapons: prevWeapons }, candidate)
+  // Bounded asset caching (total cap 60s, failures non-fatal)
+  if (!offlineOnly && fetcher && typeof fetcher.downloadImage === 'function') {
+    const assetGroups = [
+      { rawRecords: akademiyaRawChars, normalizedRecords: normAkademiyaChars, kind: 'characters' },
+      { rawRecords: arabwuwaRawChars, normalizedRecords: normArabwuwaChars, kind: 'characters' },
+      { rawRecords: game8RawChars, normalizedRecords: normGame8Chars, kind: 'characters' },
+      { rawRecords: akademiyaRawWeapons, normalizedRecords: normAkademiyaWeapons, kind: 'weapons' },
+      { rawRecords: arabwuwaRawWeapons, normalizedRecords: normArabwuwaWeapons, kind: 'weapons' },
+      { rawRecords: game8RawWeapons, normalizedRecords: normGame8Weapons, kind: 'weapons' },
+      { rawRecords: akademiyaRawBosses, normalizedRecords: normAkademiyaBosses, kind: 'bosses' },
+      { rawRecords: game8RawBosses, normalizedRecords: normGame8Bosses, kind: 'bosses' },
+    ]
+    const cachedImages = await downloadAndResolveAssets(fetcher, userDataPath, assetGroups, 60000)
+    if (cachedImages.size > 0) {
+      candidate = {
+        ...candidate,
+        characters: candidate.characters.map((record) => ({
+          ...record,
+          ...(cachedImages.get(record.id) || {}),
+        })),
+        weapons: candidate.weapons.map((record) => ({
+          ...record,
+          ...(cachedImages.get(record.id) || {}),
+        })),
+        bosses: candidate.bosses.map((record) => ({
+          ...record,
+          ...(cachedImages.get(record.id) || {}),
+        })),
+      }
+    }
+  }
+
+  // Validate the FINAL candidate (B2)
+  const validation = validateCandidate(
+    { characters: prevChars, weapons: prevWeapons, echoes: prevEchoes, bosses: prevBosses },
+    candidate
+  )
   if (!validation.valid) {
     console.warn('[Data Pipeline] Candidate rejected:', validation.reason)
     return {
@@ -642,7 +752,7 @@ async function runSyncPipeline({
   // 8. Compute Diff Report
   const newCharacters = []
   const updatedCharacters = []
-  for (const char of merged.characters) {
+  for (const char of candidate.characters) {
     if (!prevCharMap.has(char.id)) {
       newCharacters.push(char.name)
     } else {
@@ -654,52 +764,57 @@ async function runSyncPipeline({
   }
 
   const newWeapons = []
-  for (const weapon of candidateWeapons) {
+  for (const weapon of candidate.weapons) {
     if (!prevWeaponMap.has(weapon.id)) {
       newWeapons.push(weapon.name)
     }
   }
 
-  // 9. Atomic Writes
+  // 9. Atomic Writes (ONE write - B3, B4, B7)
   const unifiedPayload = {
-    version: '1.1.0-synced',
+    schemaVersion: 1,
+    version: `synced-${timestamp}`,
     updatedAt: timestamp,
     entities: {
-      characters: merged.characters.length,
-      weapons: candidateWeapons.length,
-      echoes: candidateEchoes.length,
-      bosses: candidateBosses.length,
+      characters: candidate.characters.length,
+      weapons: candidate.weapons.length,
+      echoes: candidate.echoes.length,
+      bosses: candidate.bosses.length,
       conflicts: merged.conflicts.length,
     },
-    characters: merged.characters,
-    weapons: candidateWeapons,
-    echoes: candidateEchoes,
-    bosses: candidateBosses,
+    characters: candidate.characters,
+    weapons: candidate.weapons,
+    echoes: candidate.echoes,
+    bosses: candidate.bosses,
   }
 
-  saveUnifiedDataset(userDataPath, unifiedPayload)
-  saveConflicts(userDataPath, merged.conflicts)
-
-  if (!offlineOnly) {
-    void cacheDatasetAssets(fetcher, userDataPath, unifiedPayload, [
-      { rawRecords: akademiyaRawChars, normalizedRecords: normAkademiyaChars, kind: 'characters' },
-      { rawRecords: arabwuwaRawChars, normalizedRecords: normArabwuwaChars, kind: 'characters' },
-      { rawRecords: game8RawChars, normalizedRecords: normGame8Chars, kind: 'characters' },
-      { rawRecords: akademiyaRawWeapons, normalizedRecords: normAkademiyaWeapons, kind: 'weapons' },
-      { rawRecords: arabwuwaRawWeapons, normalizedRecords: normArabwuwaWeapons, kind: 'weapons' },
-      { rawRecords: game8RawWeapons, normalizedRecords: normGame8Weapons, kind: 'weapons' },
-      { rawRecords: akademiyaRawBosses, normalizedRecords: normAkademiyaBosses, kind: 'bosses' },
-      { rawRecords: game8RawBosses, normalizedRecords: normGame8Bosses, kind: 'bosses' },
-    ], onAssetsUpdated)
+  const saveDatasetResult = saveUnifiedDataset(userDataPath, unifiedPayload)
+  if (!saveDatasetResult.success) {
+    return {
+      success: false,
+      error: saveDatasetResult.error || 'Failed to save unified dataset',
+      sources: sourceReports,
+    }
   }
+
+  const saveConflictsResult = saveConflicts(userDataPath, merged.conflicts)
+  if (!saveConflictsResult.success) {
+    return {
+      success: false,
+      error: saveConflictsResult.error || 'Failed to save conflicts',
+      sources: sourceReports,
+    }
+  }
+
+  onAssetsUpdated?.()
 
   return {
     success: true,
     timestamp,
     sources: sourceReports,
     summary: {
-      totalCharacters: merged.characters.length,
-      totalWeapons: candidateWeapons.length,
+      totalCharacters: candidate.characters.length,
+      totalWeapons: candidate.weapons.length,
       totalConflicts: merged.conflicts.length,
     },
     diff: {
@@ -715,4 +830,5 @@ module.exports = {
   runSyncPipeline,
   cacheRemoteAssets,
   keepOnlyExistingBundledImages,
+  validateCandidate,
 }

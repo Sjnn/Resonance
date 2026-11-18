@@ -112,6 +112,33 @@
   - [x] A6: Remote asset caching restricted strictly to user-triggered sync with scraped records ✅ Done
   - [x] A7: De-duplicated `NON_CHARACTER_NAME_PATTERNS`: removed renderer blacklist in `dataStore.ts`, consolidated in pipeline validator with tests ✅ Done
   - [x] A8: `src/assets/IMAGE_SOURCES.md` updated to document offline-first policy, unverified provenance of community PNGs, and procedural placeholders ✅ Done
+- [x] **Phase B: Pipeline Safety (Phase 9 Corrective Pass)** ✅ Done
+  - [x] B1: Total-failure rule in `runSyncPipeline`: if no live data produced and not `offlineOnly`, return failure and write nothing; byte-identical test added ✅ Done
+  - [x] B2: Extended `validateCandidate(prev, next)` across characters, weapons, bosses, and echoes with array, drop-guard, non-empty string id/name, uniqueness, and dataComplete checks; unit tests added ✅ Done
+  - [x] B3: Single write + mutex: asset caching integrated before write (60s cap, non-fatal); fire-and-forget second write eliminated; `isSyncing` covers entire sync ✅ Done
+  - [x] B4: Return values checked: `saveUnifiedDataset` and `saveConflicts` return checked; failures return `{ success: false, error }` ✅ Done
+  - [x] B5: Politeness: `PoliteFetcher` minimum 2000ms delay enforced, `delayMs: 1000` removed from pipeline, `SOURCE_DEADLINE_MS` raised to 45000; timer test added ✅ Done
+  - [x] B6: User-Agent: fabricated URL removed; formatted as `ResonanceApp/<version> (desktop fan tool)` with TODO comment; test added ✅ Done
+  - [x] B7: Version format: hardcoded `1.1.0-synced` replaced with `schemaVersion: 1` and `synced-<ISO date>`; backward-compatibility test added ✅ Done
+  - [x] B8: External sources inventory recorded below with purpose and terms of use verification status ✅ Done
+
+## External Sources Inventory
+The main-process data synchronization pipeline (`electron/pipeline/`) can contact the following external endpoints when triggered by the user (`data:sync`):
+
+| External URL | Purpose | Terms of Use Status |
+| :--- | :--- | :--- |
+| `https://wuwa.akademiya.app/en/characters` | Ingestion of character names, raw IDs, elements, weapon types, and rarities | NOT VERIFIED |
+| `https://wuwa.akademiya.app/en/weapons` | Ingestion of weapon names, rarities, weapon types, and stats | NOT VERIFIED |
+| `https://wuwa.akademiya.app/enemies` | Ingestion of enemy/boss catalog, categories, and monster IDs | NOT VERIFIED |
+| `https://arabwuwa.com/data/characters.json` | Secondary character verification, skill metadata, and ascension stats | Non-commercial only (per `SOURCE.txt` in repo) |
+| `https://arabwuwa.com/data/weapons.json` | Secondary weapon verification, base stats, and stat curve definitions | Non-commercial only (per `SOURCE.txt` in repo) |
+| `https://game8.co/games/Wuthering-Waves/archives/452489` | Tertiary character directory and build guides cross-verification | NOT VERIFIED |
+| `https://game8.co/games/Wuthering-Waves/archives/452490` | Tertiary weapon directory and stat curves cross-verification | NOT VERIFIED |
+| `https://game8.co/games/Wuthering-Waves/archives/572519` | Tertiary boss catalog and weekly hologram encounters cross-verification | NOT VERIFIED |
+| `https://raw.githubusercontent.com/yuhkix/wuwa-ids/main/characters.md` | Authoritative ID cross-verification table for Kuro rawId to canonical slug mapping | MIT License (per `electron/sources/wuwa-ids/LICENSE`) |
+| `https://raw.githubusercontent.com/yuhkix/wuwa-ids/main/weapons.md` | Authoritative ID cross-verification table for weapon IDs | MIT License (per `electron/sources/wuwa-ids/LICENSE`) |
+| `https://wuwa.akademiya.app/UIResources/...` | Remote character/boss icon asset caching (bounded sync only, downloaded to `userData/assets`) | NOT VERIFIED |
+| `https://assets.game8.jp/...` | Remote character/boss icon asset caching (bounded sync only, downloaded to `userData/assets`) | NOT VERIFIED |
 
 ## Deferred / Noticed
 - **Desktop App Icon:** No app icon asset exists in the repository for electron-builder packaging (D1).
