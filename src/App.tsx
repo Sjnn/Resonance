@@ -95,6 +95,24 @@ export default function App() {
   const owned = useMemo(() => new Set(Object.keys(ownedRoster)), [ownedRoster])
   const game = games.find((item) => item.meta.id === activeGame) ?? games[0]
 
+  const activeAdapter = useMemo(() => {
+    if (game.meta.id === 'wuwa') {
+      return {
+        ...game,
+        characters: dataset.characters,
+        weapons: dataset.weapons,
+        bosses: dataset.bosses,
+        equipment: dataset.echoes,
+        meta: {
+          ...game.meta,
+          dataVersion: dataset.version,
+          dataUpdated: dataset.updatedAt?.slice(0, 10) ?? game.meta.dataUpdated,
+        },
+      }
+    }
+    return game
+  }, [game, dataset])
+
   useEffect(() => {
     let active = true
     const finishHydration = () => {
@@ -153,7 +171,7 @@ export default function App() {
   }
 
   const activeBuild = selectedBuildCharacter
-    ? game.builds?.[selectedBuildCharacter.id]
+    ? activeAdapter.builds?.[selectedBuildCharacter.id]
     : undefined
 
   const getBreadcrumbTitle = () => {
@@ -314,7 +332,7 @@ export default function App() {
           <PageErrorBoundary key={activeTab}>
             {activeTab === 'teams' && (
               <TeamsPage
-                adapter={game}
+                adapter={activeAdapter}
                 initialBossId={initialBossId}
                 onNavigateToRoster={() => setActiveTab('roster')}
                 onViewBuild={handleOpenBuild}
@@ -323,7 +341,7 @@ export default function App() {
 
             {activeTab === 'roster' && (
               <RosterPage
-                adapter={game}
+                adapter={activeAdapter}
                 onNavigateToBuilder={() => setActiveTab('teams')}
                 onViewBuild={handleOpenBuild}
               />
@@ -331,7 +349,7 @@ export default function App() {
 
             {activeTab === 'bosses' && (
               <BossPage
-                adapter={game}
+                adapter={activeAdapter}
                 onNavigateToBuilderWithBoss={handleNavigateToBuilderWithBoss}
                 onViewBuild={handleOpenBuild}
               />
@@ -339,13 +357,13 @@ export default function App() {
 
             {activeTab === 'builds' && (
               <BuildsPage
-                adapter={game}
+                adapter={activeAdapter}
                 onSelectCharacterBuild={handleOpenBuild}
               />
             )}
 
             {activeTab === 'materials' && (
-              <MaterialsPage adapter={game} />
+              <MaterialsPage adapter={activeAdapter} />
             )}
           </PageErrorBoundary>
 

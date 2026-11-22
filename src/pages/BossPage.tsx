@@ -11,8 +11,10 @@ import {
   Search,
 } from 'lucide-react'
 import type { GameAdapter } from '@/engine/GameAdapter'
+import { wuwaAdapter } from '@/engine/adapters/wuwa'
 import type { Boss, Character, Element } from '@/engine/types'
 import { useRosterStore } from '@/store/rosterStore'
+import { useDataStore } from '@/store/dataStore'
 import { TeamCard } from '@/components/TeamCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ImageWithFallback } from '@/components/ImageWithFallback'
@@ -72,9 +74,35 @@ export function BossPage({
 
   const ownedIds = useMemo(() => new Set(Object.keys(ownedMap)), [ownedMap])
 
+  const storeBosses = useDataStore((state) => state.dataset.bosses)
+  const storeCharacters = useDataStore((state) => state.dataset.characters)
+  const bosses =
+    adapter.bosses !== wuwaAdapter.bosses
+      ? adapter.bosses
+      : storeBosses.length > 0
+        ? storeBosses
+        : adapter.bosses
+  const characters =
+    adapter.characters !== wuwaAdapter.characters
+      ? adapter.characters
+      : storeCharacters.length > 0
+        ? storeCharacters
+        : adapter.characters
+
+  const activeAdapter = useMemo(() => {
+    if (adapter.meta.id === 'wuwa') {
+      return {
+        ...adapter,
+        characters,
+        bosses,
+      }
+    }
+    return adapter
+  }, [adapter, characters, bosses])
+
   const cleanBosses = useMemo(
-    () => adapter.bosses.filter(isCleanBoss),
-    [adapter.bosses]
+    () => bosses.filter(isCleanBoss),
+    [bosses]
   )
 
   const [searchQuery, setSearchQuery] = useState<string>('')
@@ -99,11 +127,11 @@ export function BossPage({
     )
 
   const counterResult = useMemo(() => {
-    if (!selectedBoss || adapter.meta.status !== 'ACTIVE') {
+    if (!selectedBoss || activeAdapter.meta.status !== 'ACTIVE') {
       return { teams: [], warnings: [], excludedModules: [] }
     }
 
-    return adapter.generateTeams({
+    return activeAdapter.generateTeams({
       game: activeGame,
       teamCount: 1,
       allowOverlap: false,
@@ -111,7 +139,7 @@ export function BossPage({
       bossId: selectedBoss.id,
       ownedCharacterIds: ownedIds,
     })
-  }, [adapter, activeGame, selectedBoss, planningMode, ownedIds])
+  }, [activeAdapter, activeGame, selectedBoss, planningMode, ownedIds])
 
   if (adapter.meta.status !== 'ACTIVE') {
     return (

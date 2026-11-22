@@ -1,8 +1,10 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, act } from '@testing-library/react'
 import { RosterPage } from './RosterPage'
 import { wuwaAdapter } from '@/engine/adapters/wuwa'
 import { useRosterStore } from '@/store/rosterStore'
+import { applyDataset, useDataStore } from '@/store/dataStore'
+import type { Character } from '@/engine/types'
 
 describe('RosterPage Component', () => {
   beforeEach(() => {
@@ -53,5 +55,35 @@ describe('RosterPage Component', () => {
 
     expect(screen.getByText('Jiyan')).toBeInTheDocument()
     expect(screen.queryByText('Verina')).toBeNull() // Verina not owned in state
+  })
+
+  it('updates dynamically when a new dataset is applied without touching filters (C5 reactivity)', () => {
+    render(<RosterPage adapter={wuwaAdapter} />)
+    expect(screen.queryByText('New Resonator Test')).toBeNull()
+
+    const currentDataset = useDataStore.getState().dataset
+    const newCharacter: Character = {
+      id: 'new-resonator-test',
+      name: 'New Resonator Test',
+      game: 'wuwa',
+      element: 'Havoc',
+      weaponType: 'Broadblade',
+      rarity: 'S',
+      roles: ['main-dps'],
+      synergyTags: [],
+      elementTags: ['havoc'],
+      dataComplete: true,
+      dataSource: 'Test Source',
+      imageUrl: '/images/wuwa/characters/new-resonator-test.svg',
+    }
+
+    act(() => {
+      applyDataset({
+        ...currentDataset,
+        characters: [...currentDataset.characters, newCharacter],
+      })
+    })
+
+    expect(screen.getByText('New Resonator Test')).toBeInTheDocument()
   })
 })

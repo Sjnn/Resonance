@@ -1,9 +1,11 @@
-const { app, BrowserWindow, ipcMain, shell, protocol } = require('electron')
+const { app, BrowserWindow, ipcMain, shell, protocol, session } = require('electron')
 const fs = require('fs')
 const path = require('path')
 const {
   loadRosterFile,
   saveRosterFile,
+  validateRosterPayload,
+  isSenderOriginValid,
 } = require('./rosterStorage.cjs')
 const { getDataStatus } = require('./dataService.cjs')
 const { runSyncPipeline } = require('./pipeline/pipeline.cjs')
@@ -114,13 +116,18 @@ function createWindow() {
 
       if (parsedUrl.protocol === 'file:') {
         const filePath = path.resolve(decodeURIComponent(parsedUrl.pathname).replace(/^\/([a-zA-Z]:)/, '$1'))
-        if (filePath.startsWith(distDir)) return
+        const rel = path.relative(distDir, filePath)
+        if (!rel.startsWith('..') && !path.isAbsolute(rel)) return
       }
     } catch {
       // Invalid URL - deny navigation
     }
 
     event.preventDefault()
+  })
+
+  mainWindow.webContents.on('render-process-gone', (_event, details) => {
+    console.error('[Resonance] Renderer process gone:', details.reason, details.exitCode)
   })
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
@@ -161,43 +168,39 @@ app.on('second-instance', () => {
 })
 
 // IPC Handlers
-ipcMain.handle('roster:load', async () => {
+ipcMain.handle('roster:load', async (event) => {
+  if (!isSenderOriginValid(event?.senderFrame)) {
+    return { success: false, error: 'Unauthorized IPC origin' }
+  }
   const userData = app.getPath('userData')
   return loadRosterFile(userData)
 })
 
-ipcMain.handle('roster:save', async (_event, data) => {
-  if (!data || typeof data !== 'object' || Array.isArray(data)) {
-    return { success: false, error: 'Invalid payload: roster data must be a plain object' }
+ipcMain.handle('roster:save', async (event, data) => {
+  if (!isSenderOriginValid(event?.senderFrame)) {
+    return { success: false, error: 'Unauthorized IPC origin' }
   }
-
-  let serialized
-  try {
-    serialized = JSON.stringify(data)
-  } catch {
-    return { success: false, error: 'Invalid payload: data could not be serialized to JSON' }
-  }
-
-  // Cap payload size at 1 MB
-  if (serialized.length > 1_000_000) {
-    return { success: false, error: 'Payload too large: exceeds maximum permitted size of 1MB' }
-  }
-
-  // Basic schema validation
-  if (data.owned !== undefined && (typeof data.owned !== 'object' || Array.isArray(data.owned))) {
-    return { success: false, error: 'Invalid payload: owned property must be an object' }
+  const validation = validateRosterPayload(data)
+  if (!validation.valid) {
+    return { success: false, error: validation.error }
   }
 
   const userData = app.getPath('userData')
   return saveRosterFile(userData, data)
 })
 
-ipcMain.handle('data:status', async () => {
+ipcMain.handle('data:status', async (event) => {
+  if (!isSenderOriginValid(event?.senderFrame)) {
+    return { success: false, error: 'Unauthorized IPC origin' }
+  }
   const userData = app.getPath('userData')
   return getDataStatus(userData, seedSnapshot)
 })
 
-ipcMain.handle('data:get', async () => {
+ipcMain.handle('data:get', async (event) => {
+  if (!isSenderOriginValid(event?.senderFrame)) {
+    return { success: false, error: 'Unauthorized IPC origin' }
+  }
   const userData = app.getPath('userData')
   const result = loadUnifiedDataset(userData, seedSnapshot)
   if (!result.success) return result
@@ -219,7 +222,10 @@ ipcMain.handle('data:get', async () => {
   }
 })
 
-ipcMain.handle('data:restoreSeed', async () => {
+ipcMain.handle('data:restoreSeed', async (event) => {
+  if (!isSenderOriginValid(event?.senderFrame)) {
+    return { success: false, error: 'Unauthorized IPC origin' }
+  }
   const userData = app.getPath('userData')
   const saved = saveUnifiedDataset(userData, seedSnapshot)
   if (!saved.success) return saved
@@ -234,7 +240,10 @@ ipcMain.handle('data:restoreSeed', async () => {
   }
 })
 
-ipcMain.handle('data:sync', async () => {
+ipcMain.handle('data:sync', async (event) => {
+  if (!isSenderOriginValid(event?.senderFrame)) {
+    return { success: false, error: 'Unauthorized IPC origin' }
+  }
   if (isSyncing) {
     return { success: false, error: 'Sync pipeline is already in progress' }
   }
@@ -263,6 +272,7 @@ ipcMain.handle('data:sync', async () => {
 })
 
 app.whenReady().then(() => {
+  session.defaultSession.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false))
   registerAssetProtocol()
   createWindow()
 
@@ -278,3 +288,8 @@ app.on('window-all-closed', () => {
     app.quit()
   }
 })
+
+module.exports = {
+  validateRosterPayload,
+  isSenderOriginValid,
+}

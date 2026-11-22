@@ -62,4 +62,25 @@ describe('BuildDetailModal Component', () => {
     fireEvent.click(closeBtn)
     expect(onClose).toHaveBeenCalledTimes(1)
   })
+
+  it('renders "Guide not available yet" and no weapon/echo/stat/rotation sections when build is undefined (C6)', () => {
+    const camellya = wuwaCharacters.find((c) => c.id === 'camellya') || character
+    render(
+      <BuildDetailModal
+        character={camellya}
+        build={undefined}
+        isOpen={true}
+        onClose={vi.fn()}
+      />
+    )
+
+    expect(screen.getByText('Guide not available yet')).toBeInTheDocument()
+    expect(screen.queryByText(/Weapon Recommendations/i)).toBeNull()
+    expect(screen.queryByText(/Echo Sonata Sets/i)).toBeNull()
+    expect(screen.queryByText(/Echo Stat Priorities/i)).toBeNull()
+    expect(screen.queryByText(/Skill Level Priority/i)).toBeNull()
+    expect(screen.queryByText(/Ascension & Progression Materials/i)).toBeNull()
+    expect(screen.queryByText(/Combat Rotation Guide/i)).toBeNull()
+    expect(screen.queryByText(/Source:/i)).toBeNull()
+  })
 })

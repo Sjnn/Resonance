@@ -4,13 +4,47 @@ All tests below are verified with Vitest (`npx vitest run`), ESLint (`npx eslint
 Under project policy, no test is reported as passing unless it executes and passes.
 
 ## Test Summary
-- **Total Test Files / Suites:** 25
-- **Total Executed Tests:** 161
-- **Total Passed:** 161 (100%)
+- **Total Test Files / Suites:** 26
+- **Total Executed Tests:** 186
+- **Total Passed:** 186 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
 - **ESLint Errors:** 0 (`eslint src/ electron/` clean, 0 errors, 0 warnings)
-- **Production Build:** Success (`npm run build` -> dist/ clean in ~699ms)
+- **Production Build:** Success (`npm run build` -> dist/ clean in ~727ms)
+
+## Phase C Verification: State, Reactivity, Security, F-04 (C1 - C6)
+- [x] **C1: Version Persistence (B-21):**
+  - `src/store/rosterStorageAdapter.ts` preserves `{ version, state }` through Electron IPC rather than stripping version.
+  - On load, returns `{ version, state }` unchanged when version is present; returns `{ version: 0, state }` for legacy files to trigger v0 -> v1 migration.
+  - Second load does not re-run migration.
+  - Legacy roster files (`{ activeGame, owned }` without version) load, migrate, and preserve all character IDs.
+  - Verified by tests in `src/store/rosterStorageAdapter.test.ts` and `src/store/rosterStore.test.ts`.
+- [x] **C2: IPC Roster Schema & Sender Origin Validation (B-16):**
+  - `validateRosterPayload` in `electron/rosterStorage.cjs` strictly validates payloads: `activeGame` allowlist (`['wuwa', 'zzz', 'endfield', 'nte']`), plain object `owned`, `characterId === key`, integer `sequences` 0..6, `planningOnly` boolean, optional `weaponId` string.
+  - Rejects unknown top-level keys, prototype pollution (`__proto__`, `constructor`), and payloads exceeding 1MB (`Buffer.byteLength`).
+  - Accepts both Shape A (`{ version: 1, state: {...} }`) and Shape B legacy (`{ activeGame, owned }`).
+  - `isSenderOriginValid` validates `event.senderFrame.url` across all IPC handlers (`roster:*`, `data:*`), allowing only dev origins (`http://localhost:5173`, `http://127.0.0.1:5173`) and packaged `file:` paths strictly relative to `dist/`.
+  - Verified by 21 unit tests in `electron/ipcSecurity.test.ts`.
+- [x] **C3: Secure Navigation & Process Monitoring (B-17):**
+  - `will-navigate` in `electron/main.cjs` replaces prefix check with strict `path.relative(distDir, filePath)` check (disallowing `..` and absolute traversal).
+  - Permission requests denied via `session.defaultSession.setPermissionRequestHandler((_, __, cb) => cb(false))`.
+  - Renderer crash logging wired via `webContents.on('render-process-gone', ...)`.
+- [x] **C4: Clean Encoding & Relative Favicon (U-12):**
+  - Root `index.html` confirmed without UTF-8 BOM (no U+FEFF).
+  - Favicon link set to relative `./favicon.svg` for `file://` compatibility.
+  - Verified by `electron/csp.test.ts`.
+- [x] **C5: Immutable DataStore & Page Reactivity:**
+  - `applyDataset` in `src/store/dataStore.ts` eliminates `splice` mutations on static adapter arrays, updating Zustand store state immutably (`useDataStore.setState({ dataset })`).
+  - `src/App.tsx` creates a reactive `activeAdapter` (`{ ...game, characters: dataset.characters, weapons: dataset.weapons, bosses: dataset.bosses, equipment: dataset.echoes }`) via `useMemo` and passes it to all workspace pages.
+  - Pages (`RosterPage`, `TeamsPage`, `BossPage`, `BuildsPage`, `MaterialsPage`) derive collections reactively from `useDataStore` selectors so `useMemo` deps update dynamically after sync.
+  - Verified by unit test in `src/pages/RosterPage.test.tsx` asserting new characters appear dynamically without filter interaction.
+- [x] **C6: Elimination of Fake Builds & F-04 Inversion:**
+  - `src/engine/fallbackBuild.ts` deleted.
+  - `createFallbackBuild` removed from `electron/pipeline/normalizer.cjs` and its exports.
+  - `BuildsPage` and `BuildDetailModal` render the exact text `Guide not available yet` with no weapons/echo/stat/rotation sections when `hasBuild(id) === false`.
+  - `BuildsPage.test.tsx` verified to assert `Guide not available yet` is present for characters in `CHARACTERS_WITHOUT_BUILD` and absent for characters with verified builds.
+  - `BuildDetailModal.test.tsx` verified for `build: undefined`.
+  - `MaterialsPage.test.tsx` verified to skip characters without builds without error.
 
 ## Phase B Verification: Pipeline Safety & Mutex (B1 - B8)
 - [x] **B1: Total-Failure Rule (B-06):**
@@ -74,29 +108,30 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] **A8: Image Attribution Registry Updated:**
   - `src/assets/IMAGE_SOURCES.md` updated to document offline-first policy, unverified provenance of community PNGs, and procedural SVG placeholders.
 
-## Test Suite Inventory (25 Test Files, 161 Tests)
-1. `electron/csp.test.ts` (3 tests)
-2. `electron/characters.test.ts` (1 test)
-3. `electron/rosterStorage.test.ts` (7 tests)
-4. `electron/pipeline/pipeline.test.ts` (52 tests)
-5. `electron/pipeline/crossVerification.test.ts` (3 tests)
-6. `src/App.test.tsx` (1 test)
-7. `src/components/BuildDetailModal.test.tsx` (2 tests)
-8. `src/components/CharacterCard.test.tsx` (7 tests)
-9. `src/components/ImageWithFallback.test.tsx` (2 tests)
-10. `src/components/SyncModal.test.tsx` (7 tests)
-11. `src/components/WeaponSelectModal.test.tsx` (4 tests)
-12. `src/engine/optimizer.test.ts` (4 tests)
-13. `src/engine/adapters/wuwa/builds.test.ts` (5 tests)
-14. `src/engine/adapters/wuwa/materials.test.ts` (7 tests)
-15. `src/engine/adapters/wuwa/synergy.test.ts` (8 tests)
-16. `src/pages/BossPage.test.tsx` (5 tests)
-17. `src/pages/BuildsPage.test.tsx` (4 tests)
-18. `src/pages/MaterialsPage.test.tsx` (5 tests)
-19. `src/pages/RosterPage.test.tsx` (4 tests)
-20. `src/pages/TeamsPage.test.tsx` (4 tests)
-21. `src/store/dataStore.test.ts` (3 tests)
-22. `src/store/rosterStorageAdapter.test.ts` (5 tests)
-23. `src/store/rosterStore.test.ts` (11 tests)
-24. `src/utils/imageUrl.test.ts` (6 tests)
-25. `scripts/exportSeed.test.ts` (1 test)
+## Test Suite Inventory (26 Test Files, 186 Tests)
+1. `electron/characters.test.ts` (1 test)
+2. `electron/csp.test.ts` (3 tests)
+3. `electron/ipcSecurity.test.ts` (21 tests)
+4. `electron/pipeline/crossVerification.test.ts` (3 tests)
+5. `electron/pipeline/pipeline.test.ts` (52 tests)
+6. `electron/rosterStorage.test.ts` (7 tests)
+7. `scripts/exportSeed.test.ts` (1 test)
+8. `src/App.test.tsx` (1 test)
+9. `src/components/BuildDetailModal.test.tsx` (3 tests)
+10. `src/components/CharacterCard.test.tsx` (7 tests)
+11. `src/components/ImageWithFallback.test.tsx` (2 tests)
+12. `src/components/SyncModal.test.tsx` (7 tests)
+13. `src/components/WeaponSelectModal.test.tsx` (4 tests)
+14. `src/engine/adapters/wuwa/builds.test.ts` (5 tests)
+15. `src/engine/adapters/wuwa/materials.test.ts` (7 tests)
+16. `src/engine/adapters/wuwa/synergy.test.ts` (8 tests)
+17. `src/engine/optimizer.test.ts` (4 tests)
+18. `src/pages/BossPage.test.tsx` (5 tests)
+19. `src/pages/BuildsPage.test.tsx` (4 tests)
+20. `src/pages/MaterialsPage.test.tsx` (6 tests)
+21. `src/pages/RosterPage.test.tsx` (5 tests)
+22. `src/pages/TeamsPage.test.tsx` (4 tests)
+23. `src/store/dataStore.test.ts` (3 tests)
+24. `src/store/rosterStorageAdapter.test.ts` (6 tests)
+25. `src/store/rosterStore.test.ts` (11 tests)
+26. `src/utils/imageUrl.test.ts` (6 tests)

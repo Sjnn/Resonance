@@ -11,6 +11,7 @@ import {
 import type { GameAdapter } from '@/engine/GameAdapter'
 import type { Character, Element, Rarity, Role } from '@/engine/types'
 import { useRosterStore } from '@/store/rosterStore'
+import { useDataStore } from '@/store/dataStore'
 import { CharacterCard } from '@/components/CharacterCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { WeaponSelectModal } from '@/components/WeaponSelectModal'
@@ -48,14 +49,17 @@ export function RosterPage({
   const [importError, setImportError] = useState<string | null>(null)
   const importInputRef = useRef<HTMLInputElement>(null)
 
+  const storeCharacters = useDataStore((state) => state.dataset.characters)
+  const characters = adapter.meta.id === 'wuwa' && storeCharacters.length > 0 ? storeCharacters : adapter.characters
+
   const ownedCount = Object.keys(ownedRoster).length
-  const totalCharacters = adapter.characters.length
-  const verifiedCharacters = adapter.characters.filter((char) => char.dataComplete).length
+  const totalCharacters = characters.length
+  const verifiedCharacters = characters.filter((char) => char.dataComplete).length
 
   const filteredCharacters = useMemo(() => {
     if (adapter.meta.status !== 'ACTIVE') return []
 
-    return adapter.characters.filter((char) => {
+    return characters.filter((char) => {
       if (
         search.trim() &&
         !char.name.toLowerCase().includes(search.toLowerCase().trim()) &&
@@ -83,7 +87,8 @@ export function RosterPage({
       return true
     })
   }, [
-    adapter,
+    adapter.meta.status,
+    characters,
     search,
     selectedElement,
     selectedRarity,

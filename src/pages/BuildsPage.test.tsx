@@ -48,7 +48,7 @@ describe('BuildsPage Component', () => {
     expect(onSelect).toHaveBeenCalledTimes(1)
   })
 
-  it('renders a verification-pending template for characters without a verified guide', () => {
+  it('renders "Guide not available yet" for characters in CHARACTERS_WITHOUT_BUILD, and build details for characters with verified guides (C6)', () => {
     render(
       <BuildsPage
         adapter={wuwaAdapter}
@@ -56,7 +56,23 @@ describe('BuildsPage Component', () => {
       />
     )
 
-    expect(screen.getAllByText('Pending verification').length).toBeGreaterThan(0)
+    // Characters without a verified guide must display "Guide not available yet"
+    expect(screen.getAllByText('Guide not available yet').length).toBeGreaterThan(0)
+    // No fake "Pending verification" strings anywhere
+    expect(screen.queryByText('Pending verification')).toBeNull()
+
+    // Filter to Camellya (in CHARACTERS_WITHOUT_BUILD)
+    const searchInput = screen.getByPlaceholderText(/Search by resonator name/i)
+    fireEvent.change(searchInput, { target: { value: 'Camellya' } })
+    expect(screen.getByText('Camellya')).toBeInTheDocument()
+    expect(screen.getByText('Guide not available yet')).toBeInTheDocument()
+    expect(screen.queryByText(/Weapon:/i)).toBeNull()
+
+    // Filter to Jiyan (has verified build)
+    fireEvent.change(searchInput, { target: { value: 'Jiyan' } })
+    expect(screen.getByText('Jiyan')).toBeInTheDocument()
     expect(screen.queryByText('Guide not available yet')).toBeNull()
+    expect(screen.getByText(/Weapon:/i)).toBeInTheDocument()
+    expect(screen.getByText('Verdant Summit')).toBeInTheDocument()
   })
 })

@@ -11,12 +11,12 @@ import {
 import type { GameAdapter } from '@/engine/GameAdapter'
 import type { Character, Element, Role } from '@/engine/types'
 import { useRosterStore } from '@/store/rosterStore'
+import { useDataStore } from '@/store/dataStore'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ELEMENT_STYLES, getElementStyle } from '@/components/elementUtils'
 import { ImageWithFallback } from '@/components/ImageWithFallback'
 import { ProceduralAvatar } from '@/components/ProceduralAvatar'
 import { hasBuild } from '@/engine/adapters/wuwa'
-import { createFallbackBuild } from '@/engine/fallbackBuild'
 
 interface BuildsPageProps {
   adapter: GameAdapter
@@ -33,12 +33,14 @@ export function BuildsPage({
   const [selectedElement, setSelectedElement] = useState<Element | 'ALL'>('ALL')
   const [selectedRole, setSelectedRole] = useState<Role | 'ALL'>('ALL')
 
+  const storeCharacters = useDataStore((state) => state.dataset.characters)
+  const characters = adapter.meta.id === 'wuwa' && storeCharacters.length > 0 ? storeCharacters : adapter.characters
   const builds = adapter.builds ?? {}
 
   const filteredCharacters = useMemo(() => {
     if (adapter.meta.status !== 'ACTIVE') return []
 
-    return adapter.characters.filter((char) => {
+    return characters.filter((char) => {
       if (
         search.trim() &&
         !char.name.toLowerCase().includes(search.toLowerCase().trim()) &&
@@ -57,7 +59,7 @@ export function BuildsPage({
 
       return true
     })
-  }, [adapter, search, selectedElement, selectedRole])
+  }, [adapter.meta.status, characters, search, selectedElement, selectedRole])
 
   if (adapter.meta.status !== 'ACTIVE') {
     return (
@@ -99,7 +101,7 @@ export function BuildsPage({
         <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-surface-900 border border-surface-700 text-xs font-semibold text-zinc-300">
           <span>Verified Guides:</span>
           <strong className="text-game-wuwa">{Object.keys(builds).length}</strong>
-          <span className="text-zinc-500">/ {adapter.characters.length}</span>
+          <span className="text-zinc-500">/ {characters.length}</span>
         </div>
       </div>
 
@@ -211,7 +213,7 @@ export function BuildsPage({
       {/* Builds Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredCharacters.map((char) => {
-          const build = hasBuild(char.id) ? builds[char.id] : createFallbackBuild(char)
+          const build = hasBuild(char.id) ? builds[char.id] : undefined
           const elementStyle = getElementStyle(char.element)
           const isS = char.rarity === 'S'
 
@@ -304,7 +306,11 @@ export function BuildsPage({
                       </div>
                     </div>
                   </div>
-                ) : null}
+                ) : (
+                  <div className="mt-3 p-3 rounded-xl bg-surface-950/60 border border-surface-800 text-center">
+                    <p className="text-xs text-zinc-500 font-medium">Guide not available yet</p>
+                  </div>
+                )}
               </div>
 
               {/* Action Button */}

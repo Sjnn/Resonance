@@ -113,4 +113,23 @@ describe('MaterialsPage Component', () => {
     expect(screen.getByText(/Database In Development/i)).toBeInTheDocument()
     expect(screen.getByText(/Switch to Wuthering Waves/i)).toBeInTheDocument()
   })
+
+  it('skips owned characters without builds/material data without error (C6)', () => {
+    useRosterStore.setState({
+      owned: {
+        wuwa: {
+          camellya: { characterId: 'camellya', sequences: 0, planningOnly: false },
+          jiyan: { characterId: 'jiyan', sequences: 0, planningOnly: false },
+        },
+        zzz: {},
+        endfield: {},
+        nte: {},
+      },
+      activeGame: 'wuwa',
+    })
+
+    render(<MaterialsPage adapter={wuwaAdapter} />)
+    expect(screen.getByText('Roaring Grief')).toBeInTheDocument()
+    expect(screen.queryByText('Camellya')).toBeNull()
+  })
 })

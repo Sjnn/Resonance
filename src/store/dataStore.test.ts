@@ -21,7 +21,7 @@ describe('dataStore', () => {
     expect(wuwaAdapter.bosses).toHaveLength(5)
   })
 
-  it('loads the active dataset through IPC and updates the adapter', async () => {
+  it('loads the active dataset through IPC and updates the store (immutable wuwaAdapter seed)', async () => {
     const dataset: UnifiedDataset = {
       characters: wuwaAdapter.characters.slice(0, 1),
       weapons: wuwaAdapter.weapons.slice(0, 1),
@@ -46,10 +46,12 @@ describe('dataStore', () => {
 
     expect(mockApi.getData).toHaveBeenCalledTimes(1)
     expect(useDataStore.getState().dataset.version).toBe('1.1.0-synced')
-    expect(wuwaAdapter.characters).toHaveLength(1)
-    expect(wuwaAdapter.weapons).toHaveLength(1)
-    expect(wuwaAdapter.bosses).toHaveLength(1)
-    expect(wuwaAdapter.meta.dataVersion).toBe('1.1.0-synced')
+    expect(useDataStore.getState().dataset.characters).toHaveLength(1)
+    expect(useDataStore.getState().dataset.weapons).toHaveLength(1)
+    expect(useDataStore.getState().dataset.bosses).toHaveLength(1)
+    // wuwaAdapter static exports remain intact as the seed (C5 immutable)
+    expect(wuwaAdapter.characters).toHaveLength(30)
+    expect(wuwaAdapter.weapons).toHaveLength(123)
   })
 
   it('restores bundled data through IPC', async () => {

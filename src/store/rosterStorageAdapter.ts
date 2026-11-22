@@ -38,9 +38,13 @@ export const rosterStorageAdapter: StateStorage = {
           if (result.recoveredFromBackup) {
             console.warn('[Resonance] Roster recovered from backup copy:', result.error)
           }
-          const version = typeof result.data.version === 'number' ? result.data.version : 0
+          // Return { version, state } unchanged if present
+          if (typeof result.data.version === 'number' && result.data.state !== undefined) {
+            return JSON.stringify({ version: result.data.version, state: result.data.state })
+          }
+          // Legacy format ({ owned, activeGame } without version) -> signal v0 to trigger migration
           const state = result.data.state ?? result.data
-          return JSON.stringify({ state, version })
+          return JSON.stringify({ state, version: 0 })
         }
         return null
       }
@@ -68,8 +72,12 @@ export const rosterStorageAdapter: StateStorage = {
     if (typeof window !== 'undefined' && window.api?.saveRoster) {
       try {
         const parsed = JSON.parse(value)
-        const stateToPersist = parsed?.state ?? parsed
-        const result = await window.api.saveRoster(stateToPersist)
+        // Preserve { version, state } rather than stripping version
+        const payloadToPersist =
+          parsed && typeof parsed === 'object' && 'state' in parsed
+            ? { version: typeof parsed.version === 'number' ? parsed.version : 1, state: parsed.state }
+            : { version: 1, state: parsed }
+        const result = await window.api.saveRoster(payloadToPersist)
         if (result && !result.success) {
           console.error('[Resonance] Failed to save roster via Electron IPC:', result.error)
           throw new Error(result.error || 'Failed to save roster')
@@ -101,8 +109,11 @@ export const rosterStorageAdapter: StateStorage = {
     if (typeof window !== 'undefined' && window.api?.saveRoster) {
       try {
         await window.api.saveRoster({
-          owned: { wuwa: {}, zzz: {}, endfield: {}, nte: {} },
-          activeGame: 'wuwa',
+          version: 1,
+          state: {
+            owned: { wuwa: {}, zzz: {}, endfield: {}, nte: {} },
+            activeGame: 'wuwa',
+          },
         })
         return
       } catch (err) {

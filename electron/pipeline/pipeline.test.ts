@@ -354,8 +354,8 @@ describe('Data Pipeline — Normalization & Incomplete Character Handling', () =
     expect(newChar.roles).toEqual([])
     expect(newChar.synergyTags).toEqual([])
     expect(newChar.notes).toMatch(/combat roles and rotation pending community verification/i)
-    expect(newChar.build.evidenceTier).toBe('placeholder')
-    expect(newChar.build.bestWeapons[0].name).toBe('Pending verification')
+    // F-04 reversed: no fake placeholder build objects
+    expect(newChar.build).toBeUndefined()
   })
 
   it('deduplicates source-specific aliases by canonical character name', () => {

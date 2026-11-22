@@ -121,6 +121,13 @@
   - [x] B6: User-Agent: fabricated URL removed; formatted as `ResonanceApp/<version> (desktop fan tool)` with TODO comment; test added ✅ Done
   - [x] B7: Version format: hardcoded `1.1.0-synced` replaced with `schemaVersion: 1` and `synced-<ISO date>`; backward-compatibility test added ✅ Done
   - [x] B8: External sources inventory recorded below with purpose and terms of use verification status ✅ Done
+- [x] **Phase C: State, Reactivity, Security, F-04 (Phase 9 Corrective Pass)** ✅ Done
+  - [x] C1: Version persistence (B-21): `rosterStorageAdapter.ts` preserves `{ version, state }`, legacy files load and migrate v0 -> v1, validation accepts both shapes, tests verify migration non-recurrence and ID preservation ✅ Done
+  - [x] C2: Roster save schema & sender origin validation (B-16): strict validation in `rosterStorage.cjs` (activeGame allowlist, plain object `owned`, integer sequences 0..6, planningOnly boolean, optional weaponId, prototype pollution check, 1MB cap, `isSenderOriginValid` origin verification on all IPC handlers, 21 unit tests in `electron/ipcSecurity.test.ts`) ✅ Done
+  - [x] C3: Navigation hardening (B-17): `will-navigate` uses `path.relative` check against `distDir`, `session.defaultSession.setPermissionRequestHandler` denies all permissions, `render-process-gone` logged ✅ Done
+  - [x] C4: Clean encoding (U-12): `index.html` confirmed free of UTF-8 BOM, relative favicon `./favicon.svg`, tested in `csp.test.ts` ✅ Done
+  - [x] C5: DataStore reactivity: `applyDataset` eliminates `splice` mutations, active dataset exposed through `useDataStore` selector, fresh adapter object passed to pages, tested dynamic character addition in `RosterPage.test.tsx` ✅ Done
+  - [x] C6: F-04 reversal: deleted `fallbackBuild.ts` and `createFallbackBuild` from `normalizer.cjs`, rendered exact text `Guide not available yet` without build sections when `hasBuild(id) === false`, updated tests in `BuildsPage.test.tsx`, `BuildDetailModal.test.tsx`, and `MaterialsPage.test.tsx` ✅ Done
 
 ## External Sources Inventory
 The main-process data synchronization pipeline (`electron/pipeline/`) can contact the following external endpoints when triggered by the user (`data:sync`):

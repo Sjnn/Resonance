@@ -51,15 +51,17 @@ function isValidBoss(b: Boss): boolean {
   return Boolean(b && b.name && typeof b.name === 'string')
 }
 
-function applyDataset(dataset: UnifiedDataset) {
+export function applyDataset(dataset: UnifiedDataset) {
   const cleanCharacters = dataset.characters.filter(isPlayableCharacter)
   const cleanBosses = dataset.bosses.filter(isValidBoss)
-  wuwaAdapter.characters.splice(0, wuwaAdapter.characters.length, ...cleanCharacters)
-  wuwaAdapter.weapons.splice(0, wuwaAdapter.weapons.length, ...dataset.weapons)
-  wuwaAdapter.equipment.splice(0, wuwaAdapter.equipment.length, ...dataset.echoes)
-  wuwaAdapter.bosses.splice(0, wuwaAdapter.bosses.length, ...cleanBosses)
-  wuwaAdapter.meta.dataVersion = dataset.version
-  wuwaAdapter.meta.dataUpdated = dataset.updatedAt?.slice(0, 10) ?? 'Unknown'
+  const cleaned: UnifiedDataset = {
+    ...dataset,
+    characters: cleanCharacters,
+    weapons: dataset.weapons,
+    echoes: dataset.echoes,
+    bosses: cleanBosses,
+  }
+  useDataStore.setState({ dataset: cleaned })
 }
 
 async function loadFromSource(): Promise<UnifiedDataset> {
@@ -94,7 +96,7 @@ export const useDataStore = create<DataState>((set) => ({
     try {
       const dataset = await loadFromSource()
       applyDataset(dataset)
-      set({ dataset, isLoading: false })
+      set({ isLoading: false })
     } catch (error) {
       const message = error instanceof Error ? error.message : 'The dataset could not be loaded.'
       set({ isLoading: false, error: message })
@@ -114,12 +116,12 @@ export const useDataStore = create<DataState>((set) => ({
           throw new Error(result.error || 'Bundled data could not be restored.')
         }
         applyDataset(result.data)
-        set({ dataset: result.data, isLoading: false })
+        set({ isLoading: false })
         return
       }
 
       applyDataset(fallbackDataset)
-      set({ dataset: fallbackDataset, isLoading: false })
+      set({ isLoading: false })
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Bundled data could not be restored.'
       set({ isLoading: false, error: message })

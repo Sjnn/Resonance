@@ -29,6 +29,186 @@ function getTempPath(userDataPath) {
   return path.join(userDataPath, 'roster.json.tmp')
 }
 
+const VALID_GAMES = ['wuwa', 'zzz', 'endfield', 'nte']
+const FORBIDDEN_PROTOTYPE_KEYS = ['__proto__', 'constructor', 'prototype']
+
+function isPlainObject(val) {
+  return Boolean(
+    val &&
+      typeof val === 'object' &&
+      !Array.isArray(val) &&
+      Object.prototype.toString.call(val) === '[object Object]'
+  )
+}
+
+function hasPrototypePollution(val) {
+  if (!val || typeof val !== 'object') return false
+  const keys = Object.getOwnPropertyNames(val)
+  for (const key of keys) {
+    if (FORBIDDEN_PROTOTYPE_KEYS.includes(key)) return true
+    if (typeof val[key] === 'object' && val[key] !== null) {
+      if (hasPrototypePollution(val[key])) return true
+    }
+  }
+  return false
+}
+
+/**
+ * Validates roster schema according to B-16:
+ * - activeGame in ['wuwa','zzz','endfield','nte']
+ * - owned is a plain object keyed by valid game IDs
+ * - each entry: characterId string === key, sequences integer 0..6, planningOnly boolean, weaponId optional string
+ * - rejects unknown top-level keys, prototype keys, and payloads > 1 MB
+ * - accepts both { version: 1, state: { ... } } and legacy { activeGame, owned }
+ * @param {any} data
+ * @returns {{ valid: boolean, error?: string }}
+ */
+function validateRosterPayload(data) {
+  if (!isPlainObject(data)) {
+    return { valid: false, error: 'Invalid payload: roster data must be an object' }
+  }
+
+  if (hasPrototypePollution(data)) {
+    return { valid: false, error: 'Invalid payload: prototype property injection detected' }
+  }
+
+  let serialized
+  try {
+    serialized = JSON.stringify(data)
+  } catch {
+    return { valid: false, error: 'Invalid payload: data could not be serialized to JSON' }
+  }
+
+  if (Buffer.byteLength(serialized, 'utf8') > 1_000_000) {
+    return { valid: false, error: 'Payload too large: exceeds maximum permitted size of 1MB' }
+  }
+
+  let state
+  const topKeys = Object.keys(data)
+  const isShapeA = topKeys.includes('version')
+
+  if (isShapeA) {
+    // Shape A: { version: 1, state: { ... } }
+    const allowedTopKeys = ['version', 'state']
+    for (const key of topKeys) {
+      if (!allowedTopKeys.includes(key)) {
+        return { valid: false, error: `Invalid payload: unknown top-level property "${key}"` }
+      }
+    }
+    if (data.version !== 1) {
+      return { valid: false, error: 'Invalid payload: version must be 1' }
+    }
+    if (!isPlainObject(data.state)) {
+      return { valid: false, error: 'Invalid payload: state must be a plain object' }
+    }
+    state = data.state
+  } else {
+    // Shape B: legacy { activeGame, owned }
+    const allowedTopKeys = ['activeGame', 'owned']
+    for (const key of topKeys) {
+      if (!allowedTopKeys.includes(key)) {
+        return { valid: false, error: `Invalid payload: unknown top-level property "${key}"` }
+      }
+    }
+    state = data
+  }
+
+  const stateKeys = Object.keys(state)
+  const allowedStateKeys = ['activeGame', 'owned']
+  for (const key of stateKeys) {
+    if (!allowedStateKeys.includes(key)) {
+      return { valid: false, error: `Invalid payload: unknown state property "${key}"` }
+    }
+  }
+
+  if (!VALID_GAMES.includes(state.activeGame)) {
+    return { valid: false, error: `Invalid payload: activeGame must be one of [${VALID_GAMES.join(', ')}]` }
+  }
+
+  if (!isPlainObject(state.owned)) {
+    return { valid: false, error: 'Invalid payload: owned property must be a plain object' }
+  }
+
+  for (const gameKey of Object.keys(state.owned)) {
+    if (!VALID_GAMES.includes(gameKey)) {
+      return { valid: false, error: `Invalid payload: unknown game in owned "${gameKey}"` }
+    }
+    const gameMap = state.owned[gameKey]
+    if (!isPlainObject(gameMap)) {
+      return { valid: false, error: `Invalid payload: owned.${gameKey} must be a plain object` }
+    }
+
+    for (const [charId, entry] of Object.entries(gameMap)) {
+      if (!isPlainObject(entry)) {
+        return { valid: false, error: `Invalid payload: entry for character "${charId}" must be an object` }
+      }
+
+      const entryKeys = Object.keys(entry)
+      const allowedEntryKeys = ['characterId', 'sequences', 'planningOnly', 'weaponId']
+      for (const k of entryKeys) {
+        if (!allowedEntryKeys.includes(k)) {
+          return { valid: false, error: `Invalid payload: unknown property "${k}" in character entry` }
+        }
+      }
+
+      if (entry.characterId !== charId) {
+        return { valid: false, error: `Invalid payload: characterId "${entry.characterId}" must match key "${charId}"` }
+      }
+
+      if (
+        typeof entry.sequences !== 'number' ||
+        !Number.isInteger(entry.sequences) ||
+        entry.sequences < 0 ||
+        entry.sequences > 6
+      ) {
+        return { valid: false, error: `Invalid payload: sequences for "${charId}" must be an integer between 0 and 6` }
+      }
+
+      if (isShapeA) {
+        if (typeof entry.planningOnly !== 'boolean') {
+          return { valid: false, error: `Invalid payload: planningOnly for "${charId}" must be a boolean` }
+        }
+      } else {
+        if (entry.planningOnly !== undefined && typeof entry.planningOnly !== 'boolean') {
+          return { valid: false, error: `Invalid payload: planningOnly for "${charId}" must be a boolean` }
+        }
+      }
+
+      if (entry.weaponId !== undefined && typeof entry.weaponId !== 'string') {
+        return { valid: false, error: `Invalid payload: weaponId for "${charId}" must be a string if defined` }
+      }
+    }
+  }
+
+  return { valid: true }
+}
+
+/**
+ * Validates that an IPC sender frame origin is authorized (dev server or packaged file in dist).
+ * @param {{ url?: string } | undefined} senderFrame
+ * @param {string} [baseDir]
+ * @returns {boolean}
+ */
+function isSenderOriginValid(senderFrame, baseDir = path.resolve(__dirname, '../dist')) {
+  if (!senderFrame || typeof senderFrame.url !== 'string') return false
+  try {
+    const parsedUrl = new URL(senderFrame.url)
+    const isDevOrigin =
+      parsedUrl.origin === 'http://localhost:5173' || parsedUrl.origin === 'http://127.0.0.1:5173'
+    if (isDevOrigin) return true
+
+    if (parsedUrl.protocol === 'file:') {
+      const distDir = path.resolve(baseDir)
+      const filePath = path.resolve(decodeURIComponent(parsedUrl.pathname).replace(/^\/([a-zA-Z]:)/, '$1'))
+      const rel = path.relative(distDir, filePath)
+      return !rel.startsWith('..') && !path.isAbsolute(rel)
+    }
+  } catch {
+    return false
+  }
+  return false
+}
+
 /**
  * Atomically saves roster data to `roster.json` with `.bak` preservation.
  * @param {string} userDataPath
@@ -37,8 +217,9 @@ function getTempPath(userDataPath) {
  */
 function saveRosterFile(userDataPath, data) {
   try {
-    if (!data || typeof data !== 'object' || Array.isArray(data)) {
-      return { success: false, error: 'Invalid roster data: payload must be an object' }
+    const validation = validateRosterPayload(data)
+    if (!validation.valid) {
+      return { success: false, error: validation.error }
     }
 
     const rosterPath = getRosterPath(userDataPath)
@@ -147,4 +328,6 @@ module.exports = {
   saveRosterFile,
   loadRosterFile,
   getDataStatus,
+  validateRosterPayload,
+  isSenderOriginValid,
 }

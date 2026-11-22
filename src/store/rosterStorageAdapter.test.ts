@@ -54,14 +54,17 @@ describe('RosterStorageAdapter', () => {
       version: 0,
     }
     await rosterStorageAdapter.setItem('resonance-roster', JSON.stringify(stateToSave))
-    expect(mockSave).toHaveBeenCalledWith(stateToSave.state)
+    expect(mockSave).toHaveBeenCalledWith({ version: 0, state: stateToSave.state })
 
     // Test remove
     await rosterStorageAdapter.removeItem('resonance-roster')
     expect(mockSave).toHaveBeenCalledWith(
       expect.objectContaining({
-        activeGame: 'wuwa',
-        owned: { wuwa: {}, zzz: {}, endfield: {}, nte: {} },
+        version: 1,
+        state: expect.objectContaining({
+          activeGame: 'wuwa',
+          owned: { wuwa: {}, zzz: {}, endfield: {}, nte: {} },
+        }),
       })
     )
   })
@@ -117,5 +120,75 @@ describe('RosterStorageAdapter', () => {
     await expect(
       rosterStorageAdapter.setItem('resonance-roster', JSON.stringify({ state: { hello: 'world' } }))
     ).rejects.toThrow(/Disk quota exceeded/i)
+  })
+
+  it('handles legacy v0 format, migrates to v1, and preserves version on second load (C1)', async () => {
+    let diskRoster: any = {
+      activeGame: 'wuwa',
+      owned: {
+        wuwa: {
+          jiyan: { characterId: 'jiyan', sequences: 2 },
+          rover: { characterId: 'rover_spectro', sequences: 6 },
+        },
+      },
+    }
+
+    const mockSave = vi.fn().mockImplementation(async (payload) => {
+      diskRoster = payload
+      return { success: true }
+    })
+    const mockLoad = vi.fn().mockImplementation(async () => {
+      return { success: true, data: diskRoster }
+    })
+
+    window.api = {
+      saveRoster: mockSave,
+      loadRoster: mockLoad,
+      getDataStatus: vi.fn(),
+      getData: vi.fn(),
+      restoreSeed: vi.fn(),
+      syncData: vi.fn(),
+    }
+
+    // 1. First load: legacy format (no version) returns version: 0 so Zustand runs migration
+    const firstLoadedRaw = await rosterStorageAdapter.getItem('resonance-roster')
+    const firstParsed = JSON.parse(firstLoadedRaw!)
+    expect(firstParsed.version).toBe(0)
+    expect(firstParsed.state.owned.wuwa.jiyan.characterId).toBe('jiyan')
+    expect(firstParsed.state.owned.wuwa.rover.characterId).toBe('rover_spectro')
+
+    // Simulate Zustand persisting migrated v1 state
+    const migratedStateToPersist = {
+      version: 1,
+      state: {
+        activeGame: 'wuwa',
+        owned: {
+          wuwa: {
+            jiyan: { characterId: 'jiyan', sequences: 2, planningOnly: false },
+            rover: { characterId: 'rover_spectro', sequences: 6, planningOnly: false },
+          },
+          zzz: {},
+          endfield: {},
+          nte: {},
+        },
+      },
+    }
+    await rosterStorageAdapter.setItem('resonance-roster', JSON.stringify(migratedStateToPersist))
+
+    // 2. Saved file contains version: 1
+    expect(diskRoster.version).toBe(1)
+    expect(diskRoster.state.owned.wuwa.jiyan.characterId).toBe('jiyan')
+    expect(diskRoster.state.owned.wuwa.rover.characterId).toBe('rover_spectro')
+
+    // 3. Second load: returns version: 1 unchanged, so Zustand does not re-run migration
+    const secondLoadedRaw = await rosterStorageAdapter.getItem('resonance-roster')
+    const secondParsed = JSON.parse(secondLoadedRaw!)
+    expect(secondParsed.version).toBe(1)
+    expect(secondParsed.state.owned.wuwa.jiyan.characterId).toBe('jiyan')
+    expect(secondParsed.state.owned.wuwa.rover.characterId).toBe('rover_spectro')
+
+    // 4. IDs preserved
+    expect(secondParsed.state.owned.wuwa.jiyan.characterId).toBe('jiyan')
+    expect(secondParsed.state.owned.wuwa.rover.characterId).toBe('rover_spectro')
   })
 })
