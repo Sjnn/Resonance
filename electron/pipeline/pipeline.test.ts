@@ -260,7 +260,7 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
       name: `Character ${index}`,
       imageUrl: `https://cdn.example.test/character-${index}.webp`,
     }))
-    const normalized = records.map((record, index) => ({
+    const normalized: Array<{ id: string; name: string; imageUrl?: string }> = records.map((record, index) => ({
       id: `character-${index}`,
       name: record.name,
     }))
@@ -292,7 +292,7 @@ describe('Data Pipeline — Parsers on Saved Fixtures', () => {
   it('returns promptly when an image downloader stalls', async () => {
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'resonance-stall-test-'))
     const records = [{ name: 'Jiyan', imageUrl: 'https://cdn.example.test/jiyan.webp' }]
-    const normalized = [{ id: 'jiyan', name: 'Jiyan' }]
+    const normalized: Array<{ id: string; name: string; imageUrl?: string }> = [{ id: 'jiyan', name: 'Jiyan' }]
     const fetcher = {
       downloadImage: () => new Promise(() => undefined),
     }
@@ -375,7 +375,7 @@ describe('Data Pipeline — Normalization & Incomplete Character Handling', () =
       { rawId: 4, name: 'Incomplete Asset', rarity: 5 },
     ])
 
-    expect(normalized.map((character) => character.name)).toEqual(['Jiyan'])
+    expect(normalized.map((character: { name: string }) => character.name)).toEqual(['Jiyan'])
   })
 
   it('does not use external CDN hotlinks and defaults to local SVG path', () => {

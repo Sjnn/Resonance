@@ -4,13 +4,40 @@ All tests below are verified with Vitest (`npx vitest run`), ESLint (`npx eslint
 Under project policy, no test is reported as passing unless it executes and passes.
 
 ## Test Summary
-- **Total Test Files / Suites:** 26
-- **Total Executed Tests:** 186
-- **Total Passed:** 186 (100%)
+- **Total Test Files / Suites:** 27
+- **Total Executed Tests:** 189
+- **Total Passed:** 189 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
 - **ESLint Errors:** 0 (`eslint src/ electron/` clean, 0 errors, 0 warnings)
-- **Production Build:** Success (`npm run build` -> dist/ clean in ~727ms)
+- **Production Build:** Success (`npm run build` -> dist/ clean in ~862ms)
+
+## Phase D Verification: Build Config, Electron Test Types, Seed Script, and Attribution (D1 - D6)
+- [x] **D1: Electron-builder Packaging Exclusions:**
+  - `package.json` `build.files` updated to include `dist/**/*`, `electron/**/*`, `package.json`, and explicitly exclude `!electron/**/*.test.*` and `!electron/**/fixtures/**`.
+  - `electron/sources/wuwa-ids/**` remains included so `LICENSE` ships.
+  - Packaging installer was neither executed nor verified; app icon remains unprovisioned.
+- [x] **D2: TypeScript Include & Electron Test Types:**
+  - Added `"electron/**/*.test.ts"` to `tsconfig.json` `include` and `"node"` to `compilerOptions.types`.
+  - Added declaration file `electron/rosterStorage.d.cts` and cleaned up inferred parameter types in `electron/pipeline/pipeline.test.ts`.
+  - `tsc --noEmit` runs with 0 errors without `@ts-expect-error` or loosening strictness.
+- [x] **D3: Dead Code Elimination & Seed Script Separation:**
+  - Verified and deleted orphaned `electron/pipeline/assetManager.cjs`.
+  - Removed unused `autoprefixer` from `package.json` `devDependencies`.
+  - Created standalone `scripts/export-seed.mjs` for `npm run build:seed`.
+  - Converted `scripts/exportSeed.test.ts` into a strictly read-only validation test that does not write to disk.
+- [x] **D4: AboutModal Attribution & Kuro Disclaimer:**
+  - Added "Data sources" section to `src/components/AboutModal.tsx` listing WuWa Akademiya ("Terms not verified"), ArabWuWa ("non-commercial only" per SOURCE.txt), Game8 ("Terms not verified"), and yuhkix/wuwa-ids (MIT License notice).
+  - Preserved Kuro Games non-affiliation disclaimer.
+  - Added 3 unit tests in `src/components/AboutModal.test.tsx` (all passing).
+- [x] **D5: Documentation and Blocker Synchronization:**
+  - Added Open Blockers (`L-01`, `L-02`, `L-03`, `B-24`) to `DEVELOPMENT_PLAN.md`.
+  - Recorded accurate status for `R-06` (open/partial) and `F-04` (completed).
+  - Recorded honest Phase 8 summary ("unrequested scope expansion, partially reverted in Phase 9").
+  - Removed unverified claims regarding packaged installer.
+- [x] **D6: Verification Suite Synchronization:**
+  - Vitest suite count: 27 files, 189 passing tests.
+  - `TEST_STATUS.md` and `DEVELOPMENT_PLAN.md` synchronized.
 
 ## Phase C Verification: State, Reactivity, Security, F-04 (C1 - C6)
 - [x] **C1: Version Persistence (B-21):**

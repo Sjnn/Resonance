@@ -14,7 +14,7 @@
   - [x] Implement atomic roster persistence in `app.getPath('userData')/roster.json` with corrupt-file detection & backup recovery ✅ Done
   - [x] Integrate HashRouter / fallback handling for Electron `file://` protocol without breaking `npm run dev` ✅ Done
   - [x] Create seed snapshot builder/bundler so the app operates fully offline on first launch ✅ Done
-  - [x] Configure `electron-builder` and package Windows installer (.exe) ✅ Done
+  - [ ] Configure `electron-builder` packaging (installer packaging not verified / unexecuted; app icon unprovisioned) ⚠️ Open
   - [x] QA & Verification: Run all checks, verify IPC bridge and persistence tests, update TEST_STATUS.md ✅ Done
 - [x] **Phase 0 - Technical Recon (WuWa Only - Report Only, No Extractors)** ✅ Done
   - [x] Inspect technical mechanics of `wuwatracker.com` (verify firsthand) ✅ Done
@@ -89,17 +89,18 @@
   - [x] Fix U-11: Add offline browser notice, conflict reporting, roster protection, cancel/close, and seed restore controls ✅ Done
   - [x] Fix B-22: Gate the main UI on `hasHydrated()` and `onFinishHydration` ✅ Done
 - [x] **Phase 6: Feature Polish (P1/P2)** ✅ Done
-  - [x] Fix F-04: Add explicit "Guide not available yet" UI state for unverified guides ✅ Done
+  - [x] Fix F-04: Guide not available yet UI state for unverified guides (reversing placeholder/fallback build generation) ✅ Done
   - [x] Fix F-05: Add "Unverified data" badges and exclude incomplete characters from normal optimization ✅ Done
   - [x] Fix F-09: Add About/Info modal with app/dataset information and Kuro Games disclaimer ✅ Done
   - [x] Fix U-07 to U-09: Migrate modals to Radix Dialog, reset image fallback state, and add roster clear confirmation ✅ Done
   - [x] Fix F-10: Add schema-validated roster JSON export/import ✅ Done
   - [x] Remove verified duplicate root character PNG assets and update fixture paths ✅ Done
 - [x] **Phase 7: Documentation & Dead-Code Cleanup** ✅ Done
-  - [x] Fix R-04, R-05, R-06: Remove unused package-manager metadata, backup snapshots, starter code, unused dependencies, and orphaned exports ✅ Done
+  - [x] Fix R-04, R-05: Remove unused package-manager metadata, backup snapshots, starter code, unused dependencies, and orphaned exports ✅ Done
+  - [ ] R-06: `electron-builder` exclusions added in `package.json` (D1); app icon remains unprovisioned and installer packaging was not verified ⚠️ Open
   - [x] Fix R-12: Synchronize final architecture, phase status, and verification documentation ✅ Done
   - [x] B-24: Record the WuWa team resonance rule as an Open Question without changing synergy logic ✅ Done
-- [x] **Phase 8: UI Modernization and Asset Enhancements (Prior Session)** ✅ Done
+- [x] **Phase 8: UI Modernization and Asset Enhancements (unrequested scope expansion, partially reverted in Phase 9)** ✅ Done
   - [x] Provision missing local SVG assets for upcoming resonators and endgame bosses ✅ Done
   - [x] Implement ProceduralAvatar and ProceduralBossAvatar vector fallback avatars ✅ Done
   - [x] Dark glassmorphism theme styling across App shell, CharacterCard, BossPage, BuildsPage, TeamsPage ✅ Done
@@ -128,6 +129,13 @@
   - [x] C4: Clean encoding (U-12): `index.html` confirmed free of UTF-8 BOM, relative favicon `./favicon.svg`, tested in `csp.test.ts` ✅ Done
   - [x] C5: DataStore reactivity: `applyDataset` eliminates `splice` mutations, active dataset exposed through `useDataStore` selector, fresh adapter object passed to pages, tested dynamic character addition in `RosterPage.test.tsx` ✅ Done
   - [x] C6: F-04 reversal: deleted `fallbackBuild.ts` and `createFallbackBuild` from `normalizer.cjs`, rendered exact text `Guide not available yet` without build sections when `hasBuild(id) === false`, updated tests in `BuildsPage.test.tsx`, `BuildDetailModal.test.tsx`, and `MaterialsPage.test.tsx` ✅ Done
+- [x] **Phase D: Build Config, Electron Test Types, Seed Script, and Attribution (Phase 9 Corrective Pass)** ✅ Done
+  - [x] D1: `package.json` `build.files` updated with exclusions `!electron/**/*.test.*` and `!electron/**/fixtures/**` while keeping `electron/sources/wuwa-ids/**` (and LICENSE) shipped; installer packaging not run/verified ✅ Done
+  - [x] D2: `"electron/**/*.test.ts"` added to `tsconfig.json` `include`; type definitions added cleanly without `@ts-expect-error` or loosening strictness ✅ Done
+  - [x] D3: Dead code cleaned: deleted unused `electron/pipeline/assetManager.cjs`, removed unused `autoprefixer`, separated seed export to `scripts/export-seed.mjs` and updated `scripts/exportSeed.test.ts` to be read-only validation ✅ Done
+  - [x] D4: Data sources section added to `AboutModal.tsx` listing WuWa Akademiya, ArabWuWa, Game8, and yuhkix/wuwa-ids (with MIT license notice and terms statuses); unit tests added in `AboutModal.test.tsx` ✅ Done
+  - [x] D5: Open blockers (`L-01`, `L-02`, `L-03`, `B-24`) documented, honest status for `R-06` and `F-04` updated, Phase 8 summary corrected, and unverified installer claims removed ✅ Done
+  - [x] D6: Full verification suite executed and `TEST_STATUS.md` regenerated with real suite and test counts (27 test files, 189 tests passing) ✅ Done
 
 ## External Sources Inventory
 The main-process data synchronization pipeline (`electron/pipeline/`) can contact the following external endpoints when triggered by the user (`data:sync`):
@@ -147,9 +155,15 @@ The main-process data synchronization pipeline (`electron/pipeline/`) can contac
 | `https://wuwa.akademiya.app/UIResources/...` | Remote character/boss icon asset caching (bounded sync only, downloaded to `userData/assets`) | NOT VERIFIED |
 | `https://assets.game8.jp/...` | Remote character/boss icon asset caching (bounded sync only, downloaded to `userData/assets`) | NOT VERIFIED |
 
+## Open Blockers
+- **L-01 — ArabWuWa Non-Commercial Restriction:** ArabWuWa data is marked non-commercial only in `SOURCE.txt` (`"Use: non-commercial project only. Do not sell, rent, or monetize."`), which restricts commercial distribution and licensing.
+- **L-02 — Unverified Character Asset Provenance:** Bundled character PNG files in `public/images/wuwa/characters/` are community imports of unverified origin and provenance.
+- **L-03 — Scraped Web Sources Terms of Use:** Terms of use of scraped websites (`wuwa.akademiya.app`, `game8.co`) are unverified.
+- **B-24 — Wuthering Waves Element Resonance Verification:** Open design question regarding Wuthering Waves element team resonance synergy; synergy logic left untouched until verified against authoritative in-game mechanics.
+
 ## Deferred / Noticed
-- **Desktop App Icon:** No app icon asset exists in the repository for electron-builder packaging (D1).
-- **Dead Code Cleanup:** `electron/pipeline/assetManager.cjs` and `autoprefixer` to be inspected in Phase D (D3).
+- **Desktop App Icon:** No app icon asset exists in the repository for electron-builder packaging (D1); packaging installer was neither executed nor verified.
+- **Dead Code Cleanup:** `electron/pipeline/assetManager.cjs` and `autoprefixer` cleaned up in Phase D (D3).
 - **Licensing Restrictions:**
   - ArabWuWa data is marked non-commercial only in `SOURCE.txt`, which restricts commercial distribution (L-01).
   - Bundled character PNG files are community imports of unverified origin (L-02).
@@ -177,7 +191,7 @@ The main-process data synchronization pipeline (`electron/pipeline/`) can contac
   and build must all pass.
 - Roster persisted as a JSON file in `app.getPath('userData')` with corrupt-file
   detection and backup recovery (replaces localStorage).
-- Package a Windows installer (.exe) with electron-builder.
+- Configure and package a Windows installer (.exe) with electron-builder (installer build not verified / unexecuted in this phase).
 - Ship a seed snapshot (built from the repo's existing data) so the app works
   on first launch offline.
 

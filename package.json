@@ -9,7 +9,7 @@
     "dev": "vite",
     "dev:electron": "electron .",
     "build": "tsc && vite build",
-    "build:seed": "vitest run scripts/exportSeed.test.ts",
+    "build:seed": "node scripts/export-seed.mjs",
     "test": "vitest run",
     "lint": "eslint src/ electron/",
     "preview": "vite preview",
@@ -27,7 +27,6 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "@vitest/ui": "^5.0.5",
-    "autoprefixer": "^10.6.1",
     "electron": "^45.2.1",
     "electron-builder": "^26.18.0",
     "eslint": "^10.13.0",
@@ -62,6 +61,8 @@
     "files": [
       "dist/**/*",
       "electron/**/*",
+      "!electron/**/*.test.*",
+      "!electron/**/fixtures/**",
       "package.json"
     ],
     "win": {
