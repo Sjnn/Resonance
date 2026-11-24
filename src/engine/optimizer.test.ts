@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { combinations, meetsRoleMinimums, filterByOwnership } from './optimizer'
+import { combinations, meetsRoleMinimums, filterByOwnership, getEffectiveRoles } from './optimizer'
 import type { Character } from './types'
 
 describe('optimizer engine utilities', () => {
@@ -97,5 +97,54 @@ describe('optimizer engine utilities', () => {
     // Planning mode: returns all characters
     const planning = filterByOwnership(dummyCharacters, owned, true)
     expect(planning).toHaveLength(dummyCharacters.length)
+  })
+
+  it('infers roles cleanly when character has no explicit roles', () => {
+    const healerRectifier: Character = {
+      id: 'healer-1',
+      name: 'Healer One',
+      game: 'wuwa',
+      element: 'Spectro',
+      weaponType: 'Rectifier',
+      rarity: 'S',
+      roles: [],
+      synergyTags: [],
+      elementTags: ['spectro'],
+      dataComplete: false,
+      dataSource: 'test',
+    }
+    const dpsBroadblade: Character = {
+      id: 'dps-broad',
+      name: 'DPS Broadblade',
+      game: 'wuwa',
+      element: 'Fusion',
+      weaponType: 'Broadblade',
+      rarity: 'S',
+      roles: [],
+      synergyTags: [],
+      elementTags: ['fusion'],
+      dataComplete: false,
+      dataSource: 'test',
+    }
+    const subPistols: Character = {
+      id: 'sub-pistols',
+      name: 'Sub Pistols',
+      game: 'wuwa',
+      element: 'Aero',
+      weaponType: 'Pistols',
+      rarity: 'A',
+      roles: [],
+      synergyTags: [],
+      elementTags: ['aero'],
+      dataComplete: false,
+      dataSource: 'test',
+    }
+
+    expect(getEffectiveRoles(healerRectifier)).toContain('sustain')
+    expect(getEffectiveRoles(dpsBroadblade)).toContain('main-dps')
+    expect(getEffectiveRoles(subPistols)).toContain('sub-dps')
+
+    // Together they form a valid Main DPS + Sub-DPS + Sustain team
+    expect(meetsRoleMinimums([healerRectifier, dpsBroadblade, subPistols])).toBe(true)
   })
 })

@@ -1,4 +1,5 @@
-import type { Character, ModuleScore, OptimizeContext, TeamScore } from '../../types'
+import type { Character, ModuleScore, OptimizeContext, RotationType, TeamScore } from '../../types'
+import { getEffectiveRoles } from '../../optimizer'
 import { wuwaWeights } from './weights'
 
 /**
@@ -21,8 +22,14 @@ const SYNERGY_PAIRS: [string, string][] = [
   ['fusion-dmg', 'fusion-buff'],
   ['electro-dmg', 'electro-buff'],
   ['glacio-dmg', 'glacio-buff'],
+  ['spectro-dmg', 'spectro-buff'],
+  ['havoc-dmg', 'havoc-buff'],
   ['spectro-dmg', 'universal-buffer'],
   ['havoc-dmg', 'universal-buffer'],
+  ['aero-dmg', 'universal-buffer'],
+  ['fusion-dmg', 'universal-buffer'],
+  ['electro-dmg', 'universal-buffer'],
+  ['glacio-dmg', 'universal-buffer'],
   ['coordinated-attack', 'quickswap'],
   ['forte-gauge-gen', 'quickswap'],
   ['basic-atk-chain', 'coordinated-attack'],
@@ -40,6 +47,55 @@ const SYNERGY_PAIRS: [string, string][] = [
   ['atk-buff', 'havoc-dmg'],
 ]
 
+/**
+ * Resolves the effective synergy tags for a character.
+ * Preserves all verified community tags, and falls back cleanly to core dataset attributes
+ * (element, weaponType, rarity, inferred roles, and notes) when tags or builds are absent.
+ */
+export function getEffectiveSynergyTags(character: Character): string[] {
+  const tags = new Set<string>(character.synergyTags ?? [])
+  const roles = getEffectiveRoles(character)
+  const el = character.element ? character.element.toLowerCase() : ''
+
+  // 1. Damage tag: DPS and Sub-DPS deal their elemental damage
+  if (el && (roles.includes('main-dps') || roles.includes('sub-dps') || !roles.includes('sustain'))) {
+    tags.add(`${el}-dmg`)
+  }
+
+  // 2. Buff tags: Sub-DPS / Buffers provide Outro buffs for their element or team ATK
+  if (el && (roles.includes('buffer') || roles.includes('sub-dps'))) {
+    tags.add(`${el}-buff`)
+    tags.add('atk-buff')
+  }
+
+  // 3. Support/Healer tags: Sustainers provide healing and teamwide amplification
+  if (roles.includes('sustain')) {
+    tags.add('healing')
+    tags.add('universal-buffer')
+    tags.add('atk-buff')
+  }
+
+  // 4. Weapon / mechanic hints from notes
+  const notes = (character.notes ?? '').toLowerCase()
+  if (notes.includes('coordinated')) tags.add('coordinated-attack')
+  if (notes.includes('quickswap')) tags.add('quickswap')
+
+  return Array.from(tags)
+}
+
+/**
+ * Resolves the effective rotation archetype for a character.
+ * Uses explicit rotationType if set, otherwise infers sustained vs quickswap from roles.
+ */
+export function getEffectiveRotationType(character: Character): RotationType {
+  if (character.rotationType) return character.rotationType
+  const roles = getEffectiveRoles(character)
+  if (roles.includes('main-dps') && !roles.includes('sub-dps')) {
+    return 'sustained'
+  }
+  return 'quickswap'
+}
+
 // ─── Scoring Modules ──────────────────────────────────────────────────────────
 
 /**
@@ -47,10 +103,10 @@ const SYNERGY_PAIRS: [string, string][] = [
  * Evidence: game-mechanic — team composition roles are observable in-game.
  */
 export function scoreRoleCoverage(team: Character[]): ModuleScore {
-  const hasDPS = team.some((c) => c.roles.includes('main-dps'))
-  const hasSustain = team.some((c) => c.roles.includes('sustain'))
-  const hasSupport = team.some(
-    (c) => c.roles.includes('buffer') || c.roles.includes('sub-dps') || c.roles.includes('debuffer')
+  const hasDPS = team.some((c) => getEffectiveRoles(c).includes('main-dps'))
+  const hasSustain = team.some((c) => getEffectiveRoles(c).includes('sustain'))
+  const hasSupport = team.some((c) =>
+    getEffectiveRoles(c).some((r) => r === 'buffer' || r === 'sub-dps' || r === 'debuffer')
   )
 
   let value = 0
@@ -107,7 +163,7 @@ export function scoreElementResonance(team: Character[]): ModuleScore {
  * Evidence: community-consensus — tag pairs from community meta guides.
  */
 export function scoreBuffSynergy(team: Character[]): ModuleScore {
-  const allTags = team.flatMap((c) => c.synergyTags)
+  const allTags = team.flatMap((c) => getEffectiveSynergyTags(c))
   const tagSet = new Set(allTags)
 
   let matchCount = 0
@@ -141,7 +197,7 @@ export function scoreBuffSynergy(team: Character[]): ModuleScore {
  * Evidence: estimate — rotation types are community-classified, not official.
  */
 export function scoreRotationCompatibility(team: Character[]): ModuleScore {
-  const types = team.map((c) => c.rotationType).filter(Boolean)
+  const types = team.map((c) => getEffectiveRotationType(c)).filter(Boolean)
 
   // If fewer than 2 chars have rotation data, skip
   if (types.length < 2) {

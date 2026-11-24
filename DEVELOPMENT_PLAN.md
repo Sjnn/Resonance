@@ -135,7 +135,7 @@
   - [x] D3: Dead code cleaned: deleted unused `electron/pipeline/assetManager.cjs`, removed unused `autoprefixer`, separated seed export to `scripts/export-seed.mjs` and updated `scripts/exportSeed.test.ts` to be read-only validation ✅ Done
   - [x] D4: Data sources section added to `AboutModal.tsx` listing WuWa Akademiya, ArabWuWa, Game8, and yuhkix/wuwa-ids (with MIT license notice and terms statuses); unit tests added in `AboutModal.test.tsx` ✅ Done
   - [x] D5: Open blockers (`L-01`, `L-02`, `L-03`, `B-24`) documented, honest status for `R-06` and `F-04` updated, Phase 8 summary corrected, and unverified installer claims removed ✅ Done
-  - [x] D6: Full verification suite executed and `TEST_STATUS.md` regenerated with real suite and test counts (27 test files, 189 tests passing) ✅ Done
+  - [x] D6: Full verification suite executed and `TEST_STATUS.md` regenerated with real suite and test counts (27 test files, 192 tests passing) ✅ Done
 
 ## External Sources Inventory
 The main-process data synchronization pipeline (`electron/pipeline/`) can contact the following external endpoints when triggered by the user (`data:sync`):

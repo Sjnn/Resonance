@@ -67,13 +67,20 @@ export const wuwaAdapter: GameAdapter = {
       warnings.push(
         `Planning Mode includes ${unverifiedCharacters.length} unverified characters. Treat teams using them as exploratory only.`
       )
+    } else if (!opts.planningMode) {
+      const unverifiedOwned = this.characters.filter(
+        (character) => !character.dataComplete && opts.ownedCharacterIds.has(character.id)
+      )
+      if (unverifiedOwned.length > 0) {
+        warnings.push(
+          `Roster includes ${unverifiedOwned.length} unverified characters. Treat teams using them as exploratory only.`
+        )
+      }
     }
 
     // 1. Filter roster by ownership
     const candidates = filterByOwnership(
-      opts.planningMode
-        ? this.characters
-        : this.characters.filter((character) => character.dataComplete),
+      this.characters,
       opts.ownedCharacterIds,
       opts.planningMode
     )

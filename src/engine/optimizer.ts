@@ -40,13 +40,87 @@ export function combinations<T>(arr: T[], k: number): T[][] {
 
 // ─── Constraint Checks ───────────────────────────────────────────────────────
 
+/**
+ * Resolves the effective combat roles for a character.
+ * If the character has explicit verified roles, those are used.
+ * Otherwise, falls back cleanly to core dataset attributes (notes/tags, element, weaponType, rarity)
+ * so uncurated or newly synced resonators can fulfill Main DPS, Sub-DPS/Hybrid, or Support/Healer roles.
+ */
+export function getEffectiveRoles(character: Character): Role[] {
+  if (character.roles && character.roles.length > 0) {
+    return character.roles
+  }
+
+  const inferred: Role[] = []
+  const textHint = `${character.notes ?? ''} ${(character.synergyTags ?? []).join(' ')}`.toLowerCase()
+
+  // 1. Check textual hints in notes and tags (e.g. Outro descriptions or tags)
+  if (/heal|shield|sustain|restore hp|revive|def-scaling/.test(textHint)) {
+    inferred.push('sustain')
+  }
+  if (/buff|outro|amplify|coordinated|deepen|energy/.test(textHint)) {
+    inferred.push('sub-dps', 'buffer')
+  }
+  if (/main-dps|hypercarry|carry|dps/.test(textHint)) {
+    inferred.push('main-dps')
+  }
+
+  // 2. If no explicit role was inferred from text hints, infer from core attributes
+  if (inferred.length === 0) {
+    switch (character.weaponType) {
+      case 'Rectifier':
+        // Rectifiers in WuWa are primarily Support/Healers (Spectro/Glacio) or Sub-DPS/Buffers
+        if (character.element === 'Spectro' || character.element === 'Glacio') {
+          inferred.push('sustain', 'buffer')
+        } else {
+          inferred.push('sub-dps', 'buffer')
+          if (character.rarity === 'S') inferred.push('main-dps')
+        }
+        break
+      case 'Broadblade':
+        // Heavy frontline weapon
+        inferred.push('main-dps')
+        if (character.rarity === 'A') inferred.push('sub-dps')
+        break
+      case 'Pistols':
+        if (character.rarity === 'S') {
+          inferred.push('main-dps', 'sub-dps')
+        } else {
+          inferred.push('sub-dps', 'buffer')
+        }
+        break
+      case 'Gauntlets':
+        if (
+          character.element === 'Aero' ||
+          character.element === 'Spectro' ||
+          character.element === 'Glacio'
+        ) {
+          inferred.push('sustain', 'buffer', 'sub-dps')
+        } else {
+          inferred.push('main-dps', 'sub-dps')
+        }
+        break
+      case 'Sword':
+      default:
+        if (character.rarity === 'S') {
+          inferred.push('main-dps', 'sub-dps')
+        } else {
+          inferred.push('sub-dps', 'buffer')
+        }
+        break
+    }
+  }
+
+  return inferred.length > 0 ? Array.from(new Set(inferred)) : ['flex']
+}
+
 /** Returns true if the team has at least one character fulfilling each required role. */
 export function meetsRoleMinimums(
   team: Character[],
   required: Role[] = ['main-dps', 'sustain'],
 ): boolean {
   for (const role of required) {
-    if (!team.some((c) => c.roles.includes(role))) return false
+    if (!team.some((c) => getEffectiveRoles(c).includes(role))) return false
   }
   return true
 }

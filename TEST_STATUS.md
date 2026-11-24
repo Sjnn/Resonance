@@ -5,12 +5,12 @@ Under project policy, no test is reported as passing unless it executes and pass
 
 ## Test Summary
 - **Total Test Files / Suites:** 27
-- **Total Executed Tests:** 189
-- **Total Passed:** 189 (100%)
+- **Total Executed Tests:** 192
+- **Total Passed:** 192 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
 - **ESLint Errors:** 0 (`eslint src/ electron/` clean, 0 errors, 0 warnings)
-- **Production Build:** Success (`npm run build` -> dist/ clean in ~862ms)
+- **Production Build:** Success (`npm run build` -> dist/ clean in ~1.08s)
 
 ## Phase D Verification: Build Config, Electron Test Types, Seed Script, and Attribution (D1 - D6)
 - [x] **D1: Electron-builder Packaging Exclusions:**

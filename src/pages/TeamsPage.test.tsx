@@ -67,4 +67,27 @@ describe('TeamsPage Component', () => {
     expect(screen.getByText('Mortefi')).toBeInTheDocument()
     expect(screen.getByText('Verina')).toBeInTheDocument()
   })
+
+  it('generates teams when owned characters are from non-build roster', () => {
+    useRosterStore.setState({
+      owned: {
+        wuwa: {
+          camellya: { characterId: 'camellya', sequences: 0, planningOnly: false },
+          danjin: { characterId: 'danjin', sequences: 0, planningOnly: false },
+          youhu: { characterId: 'youhu', sequences: 0, planningOnly: false },
+        },
+        zzz: {},
+        endfield: {},
+        nte: {},
+      },
+      activeGame: 'wuwa',
+    })
+
+    render(<TeamsPage adapter={wuwaAdapter} />)
+
+    expect(screen.getByText(/Team 1/i)).toBeInTheDocument()
+    expect(screen.getByText('Camellya')).toBeInTheDocument()
+    expect(screen.getByText('Danjin')).toBeInTheDocument()
+    expect(screen.getByText('Youhu')).toBeInTheDocument()
+  })
 })
