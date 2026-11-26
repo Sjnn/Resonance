@@ -10,72 +10,88 @@ import { wuwaWeights } from './weights'
  * No damage numbers or stat values are computed — only structural synergy.
  */
 
-// ─── Tag Pair Rules ───────────────────────────────────────────────────────────
+// ─── Tag Helpers & Synergy Rules ──────────────────────────────────────────────
 
-/**
- * Pairs of synergy tags that complement each other.
- * Source: community consensus (Prydwen meta-team recommendations).
- * These are NOT official game mechanics — they are qualitative labels.
- */
-const SYNERGY_PAIRS: [string, string][] = [
-  ['aero-dmg', 'aero-buff'],
-  ['fusion-dmg', 'fusion-buff'],
-  ['electro-dmg', 'electro-buff'],
-  ['glacio-dmg', 'glacio-buff'],
-  ['spectro-dmg', 'spectro-buff'],
-  ['havoc-dmg', 'havoc-buff'],
-  ['spectro-dmg', 'universal-buffer'],
-  ['havoc-dmg', 'universal-buffer'],
-  ['aero-dmg', 'universal-buffer'],
-  ['fusion-dmg', 'universal-buffer'],
-  ['electro-dmg', 'universal-buffer'],
-  ['glacio-dmg', 'universal-buffer'],
-  ['coordinated-attack', 'quickswap'],
-  ['forte-gauge-gen', 'quickswap'],
-  ['basic-atk-chain', 'coordinated-attack'],
-  ['crit-buff', 'aero-dmg'],
-  ['crit-buff', 'fusion-dmg'],
-  ['crit-buff', 'electro-dmg'],
-  ['crit-buff', 'glacio-dmg'],
-  ['crit-buff', 'spectro-dmg'],
-  ['crit-buff', 'havoc-dmg'],
-  ['atk-buff', 'aero-dmg'],
-  ['atk-buff', 'fusion-dmg'],
-  ['atk-buff', 'electro-dmg'],
-  ['atk-buff', 'glacio-dmg'],
-  ['atk-buff', 'spectro-dmg'],
-  ['atk-buff', 'havoc-dmg'],
+const DMG_ELEMENT_TAGS = [
+  'aero-dmg',
+  'fusion-dmg',
+  'electro-dmg',
+  'glacio-dmg',
+  'spectro-dmg',
+  'havoc-dmg',
 ]
+
+const DAMAGE_ARCHETYPE_TAGS = [
+  'basic-attack',
+  'basic-atk-chain',
+  'heavy-attack',
+  'skill-dmg',
+  'resonance-skill',
+  'resonance-skill-dmg',
+  'liberation-dmg',
+  'resonance-liberation-dmg',
+  'death-messenger',
+  'echo-skill',
+]
+
+const TUNE_TAGS = ['tune-break', 'tune-rupture', 'tune-strain']
+
+const NEGATIVE_STATUS_TAGS = [
+  'fusion-burst',
+  'electro-flare',
+  'havoc-bane',
+  'glacio-chafe',
+]
+
+interface SynergyMatch {
+  key: string
+  description: string
+}
+
+function hasAnyTag(tagSet: Set<string>, candidates: string[]): boolean {
+  return candidates.some((tag) => tagSet.has(tag))
+}
+
+function isDamageDealer(character: Character, tagSet: Set<string>): boolean {
+  const roles = getEffectiveRoles(character)
+  if (roles.includes('main-dps') || roles.includes('sub-dps')) return true
+  return hasAnyTag(tagSet, DMG_ELEMENT_TAGS) || hasAnyTag(tagSet, DAMAGE_ARCHETYPE_TAGS)
+}
+
+function isAtkScalingCarry(character: Character, tagSet: Set<string>): boolean {
+  if (tagSet.has('hp-scaling') || tagSet.has('def-scaling')) return false
+  return isDamageDealer(character, tagSet)
+}
 
 /**
  * Resolves the effective synergy tags for a character.
- * Preserves all verified community tags, and falls back cleanly to core dataset attributes
- * (element, weaponType, rarity, inferred roles, and notes) when tags or builds are absent.
+ * Preserves all verified community tags, and falls back cleanly only to non-buff core
+ * attributes when tags are missing — never blindly injecting `atk-buff` or `<element>-buff`.
  */
 export function getEffectiveSynergyTags(character: Character): string[] {
-  const tags = new Set<string>(character.synergyTags ?? [])
+  const explicitTags = character.synergyTags ?? []
+  const tags = new Set<string>(explicitTags)
   const roles = getEffectiveRoles(character)
   const el = character.element ? character.element.toLowerCase() : ''
 
-  // 1. Damage tag: DPS and Sub-DPS deal their elemental damage
-  if (el && (roles.includes('main-dps') || roles.includes('sub-dps') || !roles.includes('sustain'))) {
-    tags.add(`${el}-dmg`)
+  // Damage identity: Main DPS and Sub-DPS deal their elemental damage (do NOT inject <element>-buff or atk-buff)
+  if (el && (roles.includes('main-dps') || roles.includes('sub-dps'))) {
+    if (!tags.has(`${el}-buff`)) {
+      tags.add(`${el}-dmg`)
+    }
   }
 
-  // 2. Buff tags: Sub-DPS / Buffers provide Outro buffs for their element or team ATK
-  if (el && (roles.includes('buffer') || roles.includes('sub-dps'))) {
-    tags.add(`${el}-buff`)
-    tags.add('atk-buff')
+  // Fallback for uncurated characters with empty synergyTags
+  if (explicitTags.length === 0) {
+    if (el && !roles.includes('sustain')) {
+      tags.add(`${el}-dmg`)
+    }
+    if (roles.includes('sustain')) {
+      tags.add('healing')
+    }
   }
 
-  // 3. Support/Healer tags: Sustainers provide healing and teamwide amplification
-  if (roles.includes('sustain')) {
-    tags.add('healing')
-    tags.add('universal-buffer')
-    tags.add('atk-buff')
-  }
-
-  // 4. Weapon / mechanic hints from notes
+  // Mechanic hints from notes when present
   const notes = (character.notes ?? '').toLowerCase()
   if (notes.includes('coordinated')) tags.add('coordinated-attack')
   if (notes.includes('quickswap')) tags.add('quickswap')
@@ -160,29 +176,216 @@ export function scoreElementResonance(team: Character[]): ModuleScore {
 
 /**
  * Module 3: Buff/Debuff Synergy
- * Evidence: community-consensus — tag pairs from community meta guides.
+ * Evidence: community-consensus — Outro amplifiers and combat mechanics across distinct teammates.
  */
 export function scoreBuffSynergy(team: Character[]): ModuleScore {
-  const allTags = team.flatMap((c) => getEffectiveSynergyTags(c))
-  const tagSet = new Set(allTags)
+  const charTags = team.map((character) => ({
+    character,
+    tags: new Set(getEffectiveSynergyTags(character)),
+  }))
 
-  let matchCount = 0
-  const matchedPairs: string[] = []
-
-  for (const [a, b] of SYNERGY_PAIRS) {
-    if (tagSet.has(a) && tagSet.has(b)) {
-      matchCount++
-      matchedPairs.push(`${a} + ${b}`)
+  const matches = new Map<string, string>()
+  const addMatch = (m: SynergyMatch) => {
+    if (!matches.has(m.key)) {
+      matches.set(m.key, m.description)
     }
   }
 
-  // Diminishing returns: each pair adds less
-  const value = Math.min(100, matchCount === 0 ? 20 : 40 + matchCount * 20)
+  const directedRules: Array<{
+    id: string
+    providerTags: string[]
+    receiverTags: string[]
+    label: string
+  }> = [
+    // Elemental Outro Amps
+    { id: 'aero-amp', providerTags: ['aero-buff'], receiverTags: ['aero-dmg'], label: 'Aero DMG Outro Amp' },
+    { id: 'fusion-amp', providerTags: ['fusion-buff'], receiverTags: ['fusion-dmg'], label: 'Fusion DMG Outro Amp' },
+    { id: 'electro-amp', providerTags: ['electro-buff'], receiverTags: ['electro-dmg'], label: 'Electro DMG Outro Amp' },
+    { id: 'glacio-amp', providerTags: ['glacio-buff'], receiverTags: ['glacio-dmg'], label: 'Glacio DMG Outro Amp' },
+    { id: 'spectro-amp', providerTags: ['spectro-buff'], receiverTags: ['spectro-dmg'], label: 'Spectro DMG Outro Amp' },
+    { id: 'havoc-amp', providerTags: ['havoc-buff'], receiverTags: ['havoc-dmg'], label: 'Havoc DMG Outro Amp' },
+    // Damage Archetype Outro Amps
+    {
+      id: 'basic-amp',
+      providerTags: ['basic-attack-buff', 'basic-attack-amp'],
+      receiverTags: ['basic-attack', 'basic-atk-chain'],
+      label: 'Basic Attack Amp',
+    },
+    {
+      id: 'heavy-amp',
+      providerTags: ['heavy-attack-amp', 'heavy-attack-buff'],
+      receiverTags: ['heavy-attack'],
+      label: 'Heavy Attack Amp',
+    },
+    {
+      id: 'skill-amp',
+      providerTags: ['resonance-skill-amp', 'skill-buff', 'skill-dmg-buff'],
+      receiverTags: ['skill-dmg', 'resonance-skill', 'resonance-skill-dmg'],
+      label: 'Resonance Skill Amp',
+    },
+    {
+      id: 'liberation-amp',
+      providerTags: ['liberation-buff', 'liberation-amp'],
+      receiverTags: ['liberation-dmg', 'resonance-liberation-dmg', 'death-messenger'],
+      label: 'Resonance Liberation Amp',
+    },
+    {
+      id: 'echo-amp',
+      providerTags: ['echo-skill-amp'],
+      receiverTags: ['echo-skill'],
+      label: 'Echo Skill Amp',
+    },
+    {
+      id: 'coord-amp',
+      providerTags: ['coordinated-attack-buff'],
+      receiverTags: ['coordinated-attack'],
+      label: 'Coordinated Attack Buff',
+    },
+    {
+      id: 'coord-skill',
+      providerTags: ['coordinated-attack'],
+      receiverTags: ['skill-dmg', 'resonance-skill', 'resonance-skill-dmg'],
+      label: 'Coordinated Attacks + Skill DPS',
+    },
+    // Stat Scaling
+    {
+      id: 'def-amp',
+      providerTags: ['def-buff'],
+      receiverTags: ['def-scaling'],
+      label: 'DEF Buff + DEF Scaling',
+    },
+    // Energy
+    {
+      id: 'energy-support',
+      providerTags: ['energy-buff', 'energy-regen'],
+      receiverTags: ['liberation-dmg', 'resonance-liberation-dmg', 'skill-dmg', 'resonance-skill'],
+      label: 'Resonance Energy Support',
+    },
+  ]
+
+  for (let i = 0; i < charTags.length; i++) {
+    const { character: provider, tags: pTags } = charTags[i]
+
+    for (let j = 0; j < charTags.length; j++) {
+      if (i === j) continue
+      const { character: receiver, tags: rTags } = charTags[j]
+
+      for (const rule of directedRules) {
+        if (hasAnyTag(pTags, rule.providerTags) && hasAnyTag(rTags, rule.receiverTags)) {
+          addMatch({
+            key: `${rule.id}:${provider.id}->${receiver.id}`,
+            description: `${rule.label} (${provider.name} → ${receiver.name})`,
+          })
+        }
+      }
+
+      // ATK Buff applies ONLY to non-HP/non-DEF scaling carries
+      if (pTags.has('atk-buff') && isAtkScalingCarry(receiver, rTags)) {
+        addMatch({
+          key: `atk-buff:${provider.id}->${receiver.id}`,
+          description: `ATK Buff (${provider.name} → ${receiver.name})`,
+        })
+      }
+
+      // Universal / All-DMG / Crit / DEF Shred amplifiers apply to any damage dealer
+      if (isDamageDealer(receiver, rTags)) {
+        if (pTags.has('all-dmg-amp')) {
+          addMatch({
+            key: `all-dmg-amp:${provider.id}->${receiver.id}`,
+            description: `All-DMG Deepen (${provider.name} → ${receiver.name})`,
+          })
+        } else if (pTags.has('universal-buffer')) {
+          addMatch({
+            key: `universal-buffer:${provider.id}->${receiver.id}`,
+            description: `Universal DMG Buff (${provider.name} → ${receiver.name})`,
+          })
+        }
+
+        if (pTags.has('crit-buff') || pTags.has('crit-dmg-buff')) {
+          addMatch({
+            key: `crit-buff:${provider.id}->${receiver.id}`,
+            description: `Team Crit Buff (${provider.name} → ${receiver.name})`,
+          })
+        }
+
+        if (pTags.has('def-shred')) {
+          addMatch({
+            key: `def-shred:${provider.id}->${receiver.id}`,
+            description: `DEF Shred (${provider.name} → ${receiver.name})`,
+          })
+        }
+      }
+
+      // HP Scaling carry pairs well with healing / HP sustain partners
+      if (rTags.has('hp-scaling') && !pTags.has('atk-buff') && (pTags.has('healing') || pTags.has('hp-scaling'))) {
+        addMatch({
+          key: `hp-sustain:${[provider.id, receiver.id].sort().join('+')}`,
+          description: `HP Scaling + Sustain (${provider.name} & ${receiver.name})`,
+        })
+      }
+    }
+  }
+
+  // Symmetric Cross-Character Mechanic Synergies (Negative Status, Tune Mechanics, Unison)
+  for (let i = 0; i < charTags.length; i++) {
+    for (let j = i + 1; j < charTags.length; j++) {
+      const a = charTags[i]
+      const b = charTags[j]
+      const pairKey = `${a.character.id}+${b.character.id}`
+
+      // Same specific Negative Status or one partner triggers Negative Status
+      for (const negTag of NEGATIVE_STATUS_TAGS) {
+        const aMatches = a.tags.has(negTag)
+        const bMatches = b.tags.has(negTag)
+        if (
+          (aMatches && (bMatches || b.tags.has('negative-status'))) ||
+          (bMatches && a.tags.has('negative-status'))
+        ) {
+          const label = negTag.replace(/-/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase())
+          addMatch({
+            key: `neg-status:${negTag}:${pairKey}`,
+            description: `${label} synergy (${a.character.name} + ${b.character.name})`,
+          })
+        }
+      }
+      if (a.tags.has('negative-status') && b.tags.has('negative-status')) {
+        addMatch({
+          key: `neg-status:generic:${pairKey}`,
+          description: `Negative Status synergy (${a.character.name} + ${b.character.name})`,
+        })
+      }
+
+      // Tune Mechanics: tune-break, tune-rupture, tune-strain across distinct teammates
+      if (hasAnyTag(a.tags, TUNE_TAGS) && hasAnyTag(b.tags, TUNE_TAGS)) {
+        addMatch({
+          key: `tune:${pairKey}`,
+          description: `Tune Mechanic synergy (${a.character.name} + ${b.character.name})`,
+        })
+      }
+
+      // Unison Mechanic
+      if (a.tags.has('unison') && b.tags.has('unison')) {
+        addMatch({
+          key: `unison:${pairKey}`,
+          description: `Unison synergy (${a.character.name} + ${b.character.name})`,
+        })
+      }
+    }
+  }
+
+  const priority = (desc: string) => {
+    if (desc.startsWith('ATK Buff (')) return 2
+    if (desc.startsWith('All-DMG Deepen (') || desc.startsWith('Universal DMG Buff (')) return 1
+    return 0
+  }
+  const matchedDescriptions = Array.from(matches.values()).sort((a, b) => priority(a) - priority(b))
+  const matchCount = matchedDescriptions.length
+  const value = Math.min(100, matchCount === 0 ? 20 : 40 + matchCount * 15)
 
   const explanation =
-    matchedPairs.length > 0
-      ? `Synergy pairs found: ${matchedPairs.slice(0, 3).join('; ')}${matchedPairs.length > 3 ? ' …' : ''}`
-      : 'No strong synergy tag pairs detected (community estimate)'
+    matchCount > 0
+      ? `Outro & mechanic synergies: ${matchedDescriptions.slice(0, 3).join('; ')}${matchCount > 3 ? ` (+${matchCount - 3} more)` : ''}`
+      : 'No strong Outro or mechanic synergy detected between teammates'
 
   return {
     moduleId: 'buffDebuffSynergy',

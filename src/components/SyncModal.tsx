@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import * as Dialog from '@radix-ui/react-dialog'
+import { wuwaAdapter } from '@/engine/adapters/wuwa'
 import type { DataStatus, SyncResult, SourceSyncReport } from '@/types/electron'
 
 interface SyncModalProps {
@@ -64,7 +65,12 @@ function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
           version: '1.0.0-seed (Browser fallback)',
           isSeed: true,
           conflicts: 0,
-          entities: { characters: 30, weapons: 123, echoes: 9, bosses: 5 },
+          entities: {
+            characters: wuwaAdapter.characters.length,
+            weapons: wuwaAdapter.weapons.length,
+            echoes: wuwaAdapter.equipment.length,
+            bosses: wuwaAdapter.bosses.length,
+          },
         })
       }
     }
@@ -173,7 +179,7 @@ function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
             </div>
             <div>
               <Dialog.Title className="text-base font-bold text-white tracking-wide">Data Synchronization</Dialog.Title>
-              <Dialog.Description className="text-xs text-zinc-400">Multi-source verified game intelligence & diff manager</Dialog.Description>
+              <Dialog.Description className="text-xs text-zinc-400">Authoritative game dataset & icon bundle synchronizer</Dialog.Description>
             </div>
           </div>
           <Dialog.Close asChild>
@@ -237,7 +243,7 @@ function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
               <div className="text-[11px] text-zinc-400">
                 {browserMode
                   ? 'Available only in the Electron app with an explicit user action.'
-                  : 'Polite fetching across confirmed community sources (Akademiya, ArabWuWa, Game8, wuwa-ids).'}
+                  : 'Syncs verified characters, weapons, bosses, echoes, and builds from Sjnn/resonance-data.'}
               </div>
             </div>
             <button

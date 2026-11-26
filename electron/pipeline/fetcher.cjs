@@ -182,8 +182,6 @@ class PoliteFetcher {
         return { success: false, error: 'Only HTTPS image URLs are permitted' }
       }
 
-      await this._enforceOriginDelay(imageUrl)
-
       const dir = path.dirname(destinationFilePath)
       if (!fs.existsSync(dir)) {
         fs.mkdirSync(dir, { recursive: true })

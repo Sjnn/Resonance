@@ -76,15 +76,15 @@ export function MaterialsPage({ adapter }: MaterialsPageProps) {
 
   const materials = useMemo(() => {
     if (adapter.meta.status !== 'ACTIVE') return []
-    return aggregateMaterials(ownedIds)
-  }, [adapter.meta.status, ownedIds])
+    return aggregateMaterials(ownedIds, adapter.builds)
+  }, [adapter.meta.status, adapter.builds, ownedIds])
 
   const summary = useMemo(() => {
     if (adapter.meta.status !== 'ACTIVE') {
       return { totalCharacters: 0, withMaterialData: 0, withoutMaterialData: 0, uniqueMaterials: 0 }
     }
-    return getMaterialSummary(ownedIds)
-  }, [adapter.meta.status, ownedIds])
+    return getMaterialSummary(ownedIds, adapter.builds)
+  }, [adapter.meta.status, adapter.builds, ownedIds])
 
   // Group by category for section rendering
   const groupedMaterials = useMemo(() => {

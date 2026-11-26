@@ -48,7 +48,7 @@ describe('BuildsPage Component', () => {
     expect(onSelect).toHaveBeenCalledTimes(1)
   })
 
-  it('renders "Guide not available yet" for characters in CHARACTERS_WITHOUT_BUILD, and build details for characters with verified guides (C6)', () => {
+  it('renders build details for all 61 resonators and "Guide not available yet" when a build is omitted', () => {
     render(
       <BuildsPage
         adapter={wuwaAdapter}
@@ -56,23 +56,30 @@ describe('BuildsPage Component', () => {
       />
     )
 
-    // Characters without a verified guide must display "Guide not available yet"
-    expect(screen.getAllByText('Guide not available yet').length).toBeGreaterThan(0)
-    // No fake "Pending verification" strings anywhere
+    // All 61 resonators now have verified builds
+    expect(screen.queryByText('Guide not available yet')).toBeNull()
     expect(screen.queryByText('Pending verification')).toBeNull()
 
-    // Filter to Camellya (in CHARACTERS_WITHOUT_BUILD)
+    // Filter to Camellya
     const searchInput = screen.getByPlaceholderText(/Search by resonator name/i)
     fireEvent.change(searchInput, { target: { value: 'Camellya' } })
     expect(screen.getByText('Camellya')).toBeInTheDocument()
-    expect(screen.getByText('Guide not available yet')).toBeInTheDocument()
-    expect(screen.queryByText(/Weapon:/i)).toBeNull()
+    expect(screen.getByText('Red Spring')).toBeInTheDocument()
 
-    // Filter to Jiyan (has verified build)
+    // Filter to Jiyan
     fireEvent.change(searchInput, { target: { value: 'Jiyan' } })
     expect(screen.getByText('Jiyan')).toBeInTheDocument()
-    expect(screen.queryByText('Guide not available yet')).toBeNull()
     expect(screen.getByText(/Weapon:/i)).toBeInTheDocument()
     expect(screen.getByText('Verdant Summit')).toBeInTheDocument()
+
+    // Verify empty-build fallback still works honestly when an adapter lacks a build
+    const adapterWithoutBuilds = { ...wuwaAdapter, builds: {} }
+    render(
+      <BuildsPage
+        adapter={adapterWithoutBuilds}
+        onSelectCharacterBuild={vi.fn()}
+      />
+    )
+    expect(screen.getAllByText('Guide not available yet').length).toBeGreaterThan(0)
   })
 })

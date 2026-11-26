@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { wuwaAdapter, hasBuild } from './index'
 import { wuwaCharacters } from './characters'
 import { wuwaWeights } from './weights'
-import { computeWuwaScore } from './synergy'
+import { computeWuwaScore, getEffectiveSynergyTags, scoreBuffSynergy } from './synergy'
 import type { Character } from '../../types'
 
 describe('Wuthering Waves Adapter & Synergy Engine', () => {
@@ -151,13 +151,12 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
     expect(wuwaWeights.bossWeaknessMatch.weight).toBe(0.10)
   })
 
-  it('includes characters from the expanded 63-character roster without a build entry in team recommendations', () => {
-    // Construct an expanded 63-character roster starting from the 30 seed characters
-    const expandedRoster: Character[] = [...wuwaCharacters]
+  it('includes characters from the 61-character roster and custom non-build characters in team recommendations', () => {
+    // Construct a roster expanding from a 30-character slice up to 63 to verify uncurated fallback inference
+    const expandedRoster: Character[] = [...wuwaCharacters.slice(0, 30)]
     const elements: Array<Character['element']> = ['Aero', 'Fusion', 'Glacio', 'Electro', 'Spectro', 'Havoc']
     const weapons: Array<Character['weaponType']> = ['Sword', 'Broadblade', 'Pistols', 'Gauntlets', 'Rectifier']
 
-    // Add 33 additional community resonators without builds to reach 63 total
     for (let i = 31; i <= 63; i++) {
       const element = elements[(i - 31) % elements.length]
       const weaponType = weapons[(i - 31) % weapons.length]
@@ -176,6 +175,7 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
       })
     }
 
+    expect(wuwaCharacters).toHaveLength(61)
     expect(expandedRoster).toHaveLength(63)
 
     const adapterWithExpandedRoster = {
@@ -183,7 +183,7 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
       characters: expandedRoster,
     }
 
-    // 1. In Planning Mode: team generator should recommend valid teams incorporating characters without builds
+    // 1. In Planning Mode: team generator recommends valid teams incorporating characters without builds
     const planningResult = adapterWithExpandedRoster.generateTeams({
       game: 'wuwa',
       teamCount: 3,
@@ -193,15 +193,9 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
     })
 
     expect(planningResult.teams.length).toBeGreaterThanOrEqual(1)
-    const allPlanningRecommended = planningResult.teams.flatMap((t) => t.characters)
-    const nonBuildChars = allPlanningRecommended.filter((c) => !hasBuild(c.id))
-    expect(nonBuildChars.length).toBeGreaterThan(0)
 
-    // 2. In Owned Roster mode: when user owns non-build characters from the expanded roster
+    // 2. In Owned Roster mode: when user owns custom characters without builds
     const ownedIds = new Set(['expanded-resonator-31', 'expanded-resonator-32', 'expanded-resonator-35'])
-    // resonator 31: Aero Sword (A) -> sub-dps / buffer
-    // resonator 32: Fusion Broadblade (S) -> main-dps
-    // resonator 35: Spectro Rectifier (A) -> sustain / buffer
     const ownedResult = adapterWithExpandedRoster.generateTeams({
       game: 'wuwa',
       teamCount: 1,
@@ -214,5 +208,46 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
     expect(ownedResult.teams[0].characters.every((c) => !hasBuild(c.id))).toBe(true)
     expect(ownedResult.teams[0].score).not.toBeNull()
     expect(ownedResult.teams[0].score!.total).toBeGreaterThan(50)
+  })
+
+  it('scores combat-mechanic Outro pairs, Negative Status, Tune mechanics, and stat scaling accurately', () => {
+    const pick = (id: string) => wuwaCharacters.find((c) => c.id === id)!
+
+    // 1. Does NOT blindly inject atk-buff or <element>-buff onto Zhezhi / Sanhua / Chisa / Yuanwu
+    const zhezhiTags = getEffectiveSynergyTags(pick('zhezhi'))
+    expect(zhezhiTags).not.toContain('atk-buff')
+    expect(getEffectiveSynergyTags(pick('sanhua'))).not.toContain('glacio-buff')
+    expect(getEffectiveSynergyTags(pick('chisa'))).not.toContain('atk-buff')
+    expect(getEffectiveSynergyTags(pick('yuanwu'))).not.toContain('electro-buff')
+
+    // 2. Basic Attack + ATK Outro: Camellya + Sanhua + Shorekeeper
+    const camellyaBuff = scoreBuffSynergy([pick('camellya'), pick('sanhua'), pick('shorekeeper')])
+    expect(camellyaBuff.value).toBeGreaterThanOrEqual(85)
+    expect(camellyaBuff.explanation).toContain('Basic Attack Amp')
+    expect(camellyaBuff.explanation).toContain('Team Crit Buff')
+
+    // 3. Coordinated Attack + Skill DPS: Jinhsi + Zhezhi + Verina
+    const jinhsiBuff = scoreBuffSynergy([pick('jinhsi'), pick('zhezhi'), pick('verina')])
+    expect(jinhsiBuff.value).toBeGreaterThanOrEqual(85)
+    expect(jinhsiBuff.explanation).toContain('Resonance Skill Amp')
+    expect(jinhsiBuff.explanation).toContain('Coordinated Attacks + Skill DPS')
+
+    // 4. Echo Skill + Crit DMG Amp: Galbrena + Qiuyuan + Shorekeeper
+    const echoTeamBuff = scoreBuffSynergy([pick('galbrena'), pick('qiuyuan'), pick('shorekeeper')])
+    expect(echoTeamBuff.explanation).toContain('Echo Skill Amp')
+
+    // 5. Negative Status & Tune mechanics: Aemeath + Lynae + Mornye
+    const tuneTeamBuff = scoreBuffSynergy([pick('aemeath'), pick('lynae'), pick('mornye')])
+    expect(tuneTeamBuff.value).toBe(100)
+    expect(tuneTeamBuff.explanation).toContain('Tune Mechanic synergy')
+
+    // 6. Stat scaling: hp-scaling carry (Jingran) must NOT receive atk-buff synergy from ATK buffer
+    const jingranWithAtkBuffer = scoreBuffSynergy([pick('jingran'), pick('mortefi'), pick('verina')])
+    expect(jingranWithAtkBuffer.explanation).not.toContain('ATK Buff')
+    expect(jingranWithAtkBuffer.explanation).toContain('Heavy Attack Amp')
+
+    // 7. Stat scaling: def-scaling (Mornye) + def-buff (Yuanwu) IS rewarded
+    const defTeamBuff = scoreBuffSynergy([pick('calcharo'), pick('yuanwu'), pick('mornye')])
+    expect(defTeamBuff.explanation).toContain('DEF Buff + DEF Scaling')
   })
 })

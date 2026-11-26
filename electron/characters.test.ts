@@ -7,7 +7,7 @@ import { wuwaCharacters } from '../src/engine/adapters/wuwa/characters'
 describe('wuwaCharacters image asset uniqueness (A4)', () => {
   it('ensures no two different character ids map to byte-identical bundled image files in public/images/wuwa/characters', () => {
     const charsDir = path.resolve(__dirname, '../public/images/wuwa/characters')
-    const md5ToCharId = new Map<string, string>()
+    const md5ToCharGroup = new Map<string, string>()
 
     for (const char of wuwaCharacters) {
       if (!char.imageUrl || !char.imageUrl.startsWith('/images/wuwa/characters/')) {
@@ -19,14 +19,15 @@ describe('wuwaCharacters image asset uniqueness (A4)', () => {
       if (fs.existsSync(filePath)) {
         const bytes = fs.readFileSync(filePath)
         const hash = crypto.createHash('md5').update(bytes).digest('hex')
+        const canonicalGroup = char.id.startsWith('rover-') ? 'rover' : char.id
 
-        if (md5ToCharId.has(hash)) {
-          const prevId = md5ToCharId.get(hash)
+        if (md5ToCharGroup.has(hash) && md5ToCharGroup.get(hash) !== canonicalGroup) {
+          const prevGroup = md5ToCharGroup.get(hash)
           expect.fail(
-            `Duplicate bundled image detected: characters '${prevId}' and '${char.id}' map to byte-identical file '${filename}' (MD5: ${hash})`
+            `Duplicate bundled image detected: characters '${prevGroup}' and '${char.id}' map to byte-identical file '${filename}' (MD5: ${hash})`
           )
         }
-        md5ToCharId.set(hash, char.id)
+        md5ToCharGroup.set(hash, canonicalGroup)
       }
     }
   })

@@ -1015,5 +1015,93 @@ describe('Data Pipeline — End-to-End runSyncPipeline with Fixtures', () => {
       expect(legacyLoaded.data.version).toBe('1.1.0-synced')
       expect(legacyLoaded.data.characters.length).toBe(1)
     })
+
+    it('syncs from resonance-data schema, builds all guides, and caches icons for all 4 categories', async () => {
+      const sampleResonanceData = {
+        schemaVersion: 1,
+        updatedAt: '2026-11-26T00:00:00.000Z',
+        characters: [
+          {
+            id: 'jiyan',
+            name: 'Jiyan',
+            element: 'Aero',
+            weaponType: 'Broadblade',
+            rarity: 5,
+            roles: ['main-dps'],
+            rotationType: 'sustained',
+            synergyTags: ['aero-dmg', 'heavy-attack'],
+            dataComplete: true,
+            remoteImageUrl: 'https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/characters/jiyan/icon.png',
+          },
+        ],
+        weapons: [
+          {
+            id: 'verdant-summit',
+            name: 'Verdant Summit',
+            weaponType: 'Broadblade',
+            rarity: 5,
+            baseAtk: 587,
+            subStat: 'Crit DMG',
+            subStatValue: '48.6%',
+            passive: 'Heavy Attack DMG boost.',
+            remoteImageUrl: 'https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/weapons/verdant-summit/icon.png',
+          },
+        ],
+        bosses: [
+          {
+            id: 'crownless',
+            name: 'Crownless',
+            element: 'Havoc',
+            cost: 4,
+            echoSetId: 'havoc-eclipse',
+            location: 'Gorges of Spirits',
+            remoteImageUrl: 'https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/crownless/icon.png',
+          },
+        ],
+        echoes: [
+          {
+            id: 'havoc-eclipse',
+            name: 'Havoc Eclipse',
+            twoPiece: 'Havoc DMG +10%',
+            fivePiece: 'Havoc DMG stacking.',
+            remoteImageUrl: 'https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/echoes/havoc-eclipse/icon.png',
+          },
+        ],
+        builds: [
+          {
+            characterId: 'jiyan',
+            role: 'main-dps',
+            weapons: ['verdant-summit'],
+            echoSets: ['havoc-eclipse'],
+            mainStats: { cost4: 'Crit Rate / Crit DMG', cost3: 'Aero DMG', cost1: 'ATK%' },
+            substats: ['Crit Rate', 'Crit DMG'],
+          },
+        ],
+      }
+
+      const fetcher = {
+        downloadImage: async (_url: string, destination: string) => {
+          fs.mkdirSync(path.dirname(destination), { recursive: true })
+          fs.writeFileSync(destination, 'cached-icon')
+          return { success: true, path: destination }
+        },
+      }
+
+      const report = await runSyncPipeline({
+        userDataPath: tempDir,
+        fixtures: { resonanceDataJson: JSON.stringify(sampleResonanceData) },
+        offlineOnly: false,
+        fetcher,
+      })
+
+      expect(report.success).toBe(true)
+      const saved = loadUnifiedDataset(tempDir)
+      expect(saved.data.characters[0].imageUrl).toBe('resonance-asset://characters/jiyan.png')
+      expect(saved.data.weapons[0].imageUrl).toBe('resonance-asset://weapons/verdant-summit.png')
+      expect(saved.data.bosses[0].imageUrl).toBe('resonance-asset://bosses/crownless.png')
+      expect(saved.data.echoes[0].imageUrl).toBe('resonance-asset://echoes/havoc-eclipse.png')
+      expect(saved.data.echoes[0].twoPieceBonus).toBe('Havoc DMG +10%')
+      expect(saved.data.builds.jiyan.bestWeapons[0].name).toBe('Verdant Summit')
+    })
   })
 })

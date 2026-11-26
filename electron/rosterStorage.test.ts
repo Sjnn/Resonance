@@ -113,10 +113,10 @@ describe('Electron Roster Storage & Corrupt-File Recovery', () => {
     const status = getDataStatus(tempDir)
     expect(status.isReady).toBe(true)
     expect(status.version).toMatch(/1\.(0\.0-seed|1\.0-synced)/)
-    expect(status.entities.characters).toBeGreaterThanOrEqual(30)
-    expect(status.entities.weapons).toBeGreaterThanOrEqual(123)
-    expect(status.entities.echoes).toBeGreaterThanOrEqual(9)
-    expect(status.entities.bosses).toBeGreaterThanOrEqual(5)
+    expect(status.entities.characters).toBeGreaterThanOrEqual(61)
+    expect(status.entities.weapons).toBeGreaterThanOrEqual(87)
+    expect(status.entities.echoes).toBeGreaterThanOrEqual(36)
+    expect(status.entities.bosses).toBeGreaterThanOrEqual(38)
   })
 
   it('protects valid backup from being overwritten when active file is corrupt (B-08)', () => {

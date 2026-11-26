@@ -10,6 +10,7 @@
     "dev:electron": "electron .",
     "build": "tsc && vite build",
     "build:seed": "node scripts/export-seed.mjs",
+    "import:data": "node scripts/import-dataset.mjs",
     "test": "vitest run",
     "lint": "eslint src/ electron/",
     "preview": "vite preview",

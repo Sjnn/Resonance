@@ -9,6 +9,7 @@ export interface DataStatus {
     weapons: number
     echoes: number
     bosses: number
+    builds?: number
   }
 }
 
@@ -17,6 +18,7 @@ export interface UnifiedDataset {
   weapons: import('@/engine/types').Weapon[]
   echoes: import('@/engine/types').EquipmentSet[]
   bosses: import('@/engine/types').Boss[]
+  builds?: Record<string, import('@/engine/types').CharacterBuild>
   version: string
   updatedAt: string | null
   isSeed: boolean

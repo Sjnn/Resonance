@@ -16,7 +16,7 @@ import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ELEMENT_STYLES, getElementStyle } from '@/components/elementUtils'
 import { ImageWithFallback } from '@/components/ImageWithFallback'
 import { ProceduralAvatar } from '@/components/ProceduralAvatar'
-import { hasBuild } from '@/engine/adapters/wuwa'
+import { wuwaAdapter } from '@/engine/adapters/wuwa'
 
 interface BuildsPageProps {
   adapter: GameAdapter
@@ -34,8 +34,14 @@ export function BuildsPage({
   const [selectedRole, setSelectedRole] = useState<Role | 'ALL'>('ALL')
 
   const storeCharacters = useDataStore((state) => state.dataset.characters)
+  const storeBuilds = useDataStore((state) => state.dataset.builds)
   const characters = adapter.meta.id === 'wuwa' && storeCharacters.length > 0 ? storeCharacters : adapter.characters
-  const builds = adapter.builds ?? {}
+  const builds =
+    adapter.builds !== wuwaAdapter.builds
+      ? adapter.builds ?? {}
+      : storeBuilds && Object.keys(storeBuilds).length > 0
+        ? storeBuilds
+        : adapter.builds ?? {}
 
   const filteredCharacters = useMemo(() => {
     if (adapter.meta.status !== 'ACTIVE') return []
@@ -213,7 +219,7 @@ export function BuildsPage({
       {/* Builds Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredCharacters.map((char) => {
-          const build = hasBuild(char.id) ? builds[char.id] : undefined
+          const build = builds[char.id]
           const elementStyle = getElementStyle(char.element)
           const isS = char.rarity === 'S'
 

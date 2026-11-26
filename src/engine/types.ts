@@ -97,6 +97,12 @@ export interface Character {
    */
   elementTags: string[]
   rotationType?: RotationType
+  /** Optional base level-90 stats from verified dataset. */
+  stats?: {
+    hp: number
+    atk: number
+    def: number
+  }
   /** True only if all required fields are verified from at least two sources. */
   dataComplete: boolean
   /** Where the data for this character came from. */
@@ -126,6 +132,7 @@ export interface EquipmentSet {
   id: string
   name: string
   imageUrl?: string
+  remoteImageUrl?: string
   game: GameId
   /** Bonus from equipping 2 pieces */
   twoPieceBonus: string
@@ -150,6 +157,10 @@ export interface Boss {
   /** Key combat mechanics and tips for defeating this boss */
   description?: string
   tactics?: string[]
+  element?: Element
+  cost?: number
+  echoSetId?: string
+  location?: string
   dataSource: string
 }
 

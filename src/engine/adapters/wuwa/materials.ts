@@ -23,7 +23,10 @@ export interface MaterialRequirement {
  * Aggregate all material requirements for a set of character IDs.
  * Returns materials grouped by unique material name with the characters that need them.
  */
-export function aggregateMaterials(characterIds: string[]): MaterialRequirement[] {
+export function aggregateMaterials(
+  characterIds: string[],
+  builds: Record<string, CharacterBuild> = wuwaBuilds,
+): MaterialRequirement[] {
   const materialMap = new Map<string, MaterialRequirement>()
 
   const categoryLabels: Record<keyof AscensionMaterials, string> = {
@@ -34,7 +37,7 @@ export function aggregateMaterials(characterIds: string[]): MaterialRequirement[
   }
 
   for (const charId of characterIds) {
-    const build: CharacterBuild | undefined = wuwaBuilds[charId]
+    const build: CharacterBuild | undefined = builds[charId]
     if (!build?.ascensionMaterials) continue
 
     const materials = build.ascensionMaterials
@@ -91,7 +94,10 @@ export function getCharactersWithMaterials(): string[] {
 /**
  * Get material summary statistics for a set of character IDs.
  */
-export function getMaterialSummary(characterIds: string[]): {
+export function getMaterialSummary(
+  characterIds: string[],
+  builds: Record<string, CharacterBuild> = wuwaBuilds,
+): {
   totalCharacters: number
   withMaterialData: number
   withoutMaterialData: number
@@ -101,14 +107,14 @@ export function getMaterialSummary(characterIds: string[]): {
   let withoutData = 0
 
   for (const id of characterIds) {
-    if (wuwaBuilds[id]?.ascensionMaterials) {
+    if (builds[id]?.ascensionMaterials) {
       withData++
     } else {
       withoutData++
     }
   }
 
-  const materials = aggregateMaterials(characterIds)
+  const materials = aggregateMaterials(characterIds, builds)
 
   return {
     totalCharacters: characterIds.length,

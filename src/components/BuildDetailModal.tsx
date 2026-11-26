@@ -257,24 +257,26 @@ export function BuildDetailModal({
               </div>
 
               {/* Section 4: Skill Upgrade Priority */}
-              <div>
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
-                  <ListOrdered size={14} className="text-emerald-400" />
-                  <span>Skill Level Priority</span>
-                </div>
-                <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-wrap items-center gap-1.5 text-xs">
-                  {build.skillPriority.map((skill, idx) => (
-                    <span key={skill} className="inline-flex items-center gap-1.5">
-                      <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold">
-                        {idx + 1}. {skill}
+              {build.skillPriority && build.skillPriority.length > 0 && (
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
+                    <ListOrdered size={14} className="text-emerald-400" />
+                    <span>Skill Level Priority</span>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-wrap items-center gap-1.5 text-xs">
+                    {build.skillPriority.map((skill, idx) => (
+                      <span key={skill} className="inline-flex items-center gap-1.5">
+                        <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold">
+                          {idx + 1}. {skill}
+                        </span>
+                        {idx < build.skillPriority.length - 1 && (
+                          <ArrowRight size={12} className="text-zinc-600" />
+                        )}
                       </span>
-                      {idx < build.skillPriority.length - 1 && (
-                        <ArrowRight size={12} className="text-zinc-600" />
-                      )}
-                    </span>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Section 5: Ascension & Talent Progression Materials */}
               {build.ascensionMaterials && (
@@ -324,26 +326,32 @@ export function BuildDetailModal({
               )}
 
               {/* Section 6: Combat Rotation Walkthrough */}
-              <div>
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
-                  <Sparkles size={14} className="text-purple-400" />
-                  <span>Combat Rotation Guide</span>
-                </div>
+              {build.rotationGuide && (build.rotationGuide.overview || build.rotationGuide.steps.length > 0) && (
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
+                    <Sparkles size={14} className="text-purple-400" />
+                    <span>Combat Rotation Guide</span>
+                  </div>
 
-                <div className="p-4 rounded-xl bg-surface-950/70 border border-surface-800 space-y-3">
-                  <p className="text-xs text-zinc-400 italic">
-                    {build.rotationGuide.overview}
-                  </p>
+                  <div className="p-4 rounded-xl bg-surface-950/70 border border-surface-800 space-y-3">
+                    {build.rotationGuide.overview && (
+                      <p className="text-xs text-zinc-400 italic">
+                        {build.rotationGuide.overview}
+                      </p>
+                    )}
 
-                  <ol className="space-y-2 list-decimal list-inside text-xs text-zinc-300">
-                    {build.rotationGuide.steps.map((step, idx) => (
-                      <li key={idx} className="leading-relaxed pl-1">
-                        <span className="text-zinc-200">{step}</span>
-                      </li>
-                    ))}
-                  </ol>
+                    {build.rotationGuide.steps.length > 0 && (
+                      <ol className="space-y-2 list-decimal list-inside text-xs text-zinc-300">
+                        {build.rotationGuide.steps.map((step, idx) => (
+                          <li key={idx} className="leading-relaxed pl-1">
+                            <span className="text-zinc-200">{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </div>
                 </div>
-              </div>
+              )}
             </>
           ) : (
             <div className="py-16 px-6 text-center flex flex-col items-center justify-center gap-2">

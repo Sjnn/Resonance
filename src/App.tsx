@@ -103,6 +103,7 @@ export default function App() {
         weapons: dataset.weapons,
         bosses: dataset.bosses,
         equipment: dataset.echoes,
+        builds: dataset.builds ?? game.builds,
         meta: {
           ...game.meta,
           dataVersion: dataset.version,

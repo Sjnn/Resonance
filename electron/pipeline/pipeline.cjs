@@ -7,6 +7,7 @@ const game8Parser = require('./parsers/game8Parser.cjs')
 const wuwaIdsParser = require('./parsers/wuwaIdsParser.cjs')
 const { normalizeCharacters, normalizeWeapons, normalizeBosses } = require('./normalizer.cjs')
 const { mergeDatasets } = require('./mergeEngine.cjs')
+const { transformResonanceDataset } = require('./datasetTransform.cjs')
 const {
   saveSourceCache,
   loadSourceCache,
@@ -14,6 +15,9 @@ const {
   loadUnifiedDataset,
   saveConflicts,
 } = require('./atomicStorage.cjs')
+const RESONANCE_DATA_BASE_URL = 'https://raw.githubusercontent.com/Sjnn/resonance-data/main'
+const RESONANCE_DATA_MANIFEST_URL = `${RESONANCE_DATA_BASE_URL}/manifest.json`
+const RESONANCE_DATA_DATASET_URL = `${RESONANCE_DATA_BASE_URL}/wuwa/dataset.json`
 const DEFAULT_ASSET_TIMEOUT_MS = 5000
 const SOURCE_DEADLINE_MS = 45000
 
@@ -43,14 +47,19 @@ async function cacheRemoteAssets(
   concurrency = 6,
   timeoutMs = DEFAULT_ASSET_TIMEOUT_MS
 ) {
+  const normalizedById = new Map(
+    normalizedRecords.map((record) => [record.id, record])
+  )
   const normalizedByName = new Map(
     normalizedRecords.map((record) => [record.name.toLowerCase(), record])
   )
 
   const pending = []
   for (const rawRecord of rawRecords) {
-    const normalized = normalizedByName.get(String(rawRecord?.name || '').toLowerCase())
-    const imageUrl = rawRecord?.imageUrl || rawRecord?.iconUrl || normalized?.remoteImageUrl || normalized?.imageUrl
+    const normalized =
+      (rawRecord?.id && normalizedById.get(rawRecord.id)) ||
+      normalizedByName.get(String(rawRecord?.name || '').toLowerCase())
+    const imageUrl = rawRecord?.remoteImageUrl || rawRecord?.imageUrl || rawRecord?.iconUrl || normalized?.remoteImageUrl || normalized?.imageUrl
     if (!imageUrl || !/^https:\/\//i.test(imageUrl)) continue
 
     if (!normalized) continue
@@ -112,7 +121,7 @@ async function downloadAndResolveAssets(fetcher, userDataPath, assetGroups, time
     for (const group of assetGroups) {
       for (const record of group.normalizedRecords) {
         if (record.imageUrl?.startsWith('resonance-asset://')) {
-          cachedImages.set(record.id, {
+          cachedImages.set(`${group.kind}:${record.id}`, {
             imageUrl: record.imageUrl,
             remoteImageUrl: record.remoteImageUrl,
           })
@@ -248,9 +257,151 @@ function validateCandidate(prev, next) {
   return { valid: true }
 }
 
+function applyCachedImagesToCandidate(candidate, cachedImages) {
+  if (!cachedImages || cachedImages.size === 0) return candidate
+  return {
+    ...candidate,
+    characters: candidate.characters.map((record) => ({
+      ...record,
+      ...(cachedImages.get(`characters:${record.id}`) || {}),
+    })),
+    weapons: candidate.weapons.map((record) => ({
+      ...record,
+      ...(cachedImages.get(`weapons:${record.id}`) || {}),
+    })),
+    bosses: candidate.bosses.map((record) => ({
+      ...record,
+      ...(cachedImages.get(`bosses:${record.id}`) || {}),
+    })),
+    echoes: candidate.echoes.map((record) => ({
+      ...record,
+      ...(cachedImages.get(`echoes:${record.id}`) || {}),
+    })),
+  }
+}
+
+function finalizeAndSaveCandidate({
+  userDataPath,
+  timestamp,
+  prevChars,
+  prevWeapons,
+  prevEchoes,
+  prevBosses,
+  candidate,
+  conflicts,
+  sourceReports,
+  onAssetsUpdated,
+}) {
+  const prevCharMap = new Map(prevChars.map((c) => [c.id, c]))
+  const prevWeaponMap = new Map(prevWeapons.map((w) => [w.id, w]))
+
+  const validation = validateCandidate(
+    { characters: prevChars, weapons: prevWeapons, echoes: prevEchoes, bosses: prevBosses },
+    candidate
+  )
+  if (!validation.valid) {
+    console.warn('[Data Pipeline] Candidate rejected:', validation.reason)
+    return {
+      success: false,
+      reason: validation.reason,
+      sources: sourceReports,
+    }
+  }
+
+  const newCharacters = []
+  const updatedCharacters = []
+  for (const char of candidate.characters) {
+    if (!prevCharMap.has(char.id)) {
+      newCharacters.push(char.name)
+    } else {
+      const prev = prevCharMap.get(char.id)
+      if (prev.rarity !== char.rarity || prev.weaponType !== char.weaponType || prev.element !== char.element) {
+        updatedCharacters.push(char.name)
+      }
+    }
+  }
+
+  const newWeapons = []
+  for (const weapon of candidate.weapons) {
+    if (!prevWeaponMap.has(weapon.id)) {
+      newWeapons.push(weapon.name)
+    }
+  }
+
+  const unifiedPayload = {
+    schemaVersion: 1,
+    version: `synced-${timestamp}`,
+    updatedAt: timestamp,
+    entities: {
+      characters: candidate.characters.length,
+      weapons: candidate.weapons.length,
+      echoes: candidate.echoes.length,
+      bosses: candidate.bosses.length,
+      ...(candidate.builds ? { builds: Object.keys(candidate.builds).length } : {}),
+      conflicts: conflicts.length,
+    },
+    characters: candidate.characters,
+    weapons: candidate.weapons,
+    echoes: candidate.echoes,
+    bosses: candidate.bosses,
+    ...(candidate.builds ? { builds: candidate.builds } : {}),
+  }
+
+  const saveDatasetResult = saveUnifiedDataset(userDataPath, unifiedPayload)
+  if (!saveDatasetResult.success) {
+    return {
+      success: false,
+      error: saveDatasetResult.error || 'Failed to save unified dataset',
+      sources: sourceReports,
+    }
+  }
+
+  const saveConflictsResult = saveConflicts(userDataPath, conflicts)
+  if (!saveConflictsResult.success) {
+    return {
+      success: false,
+      error: saveConflictsResult.error || 'Failed to save conflicts',
+      sources: sourceReports,
+    }
+  }
+
+  onAssetsUpdated?.()
+
+  return {
+    success: true,
+    timestamp,
+    sources: sourceReports,
+    summary: {
+      totalCharacters: candidate.characters.length,
+      totalWeapons: candidate.weapons.length,
+      totalConflicts: conflicts.length,
+    },
+    diff: {
+      newCharacters,
+      updatedCharacters,
+      newWeapons,
+      removedCharacters: [],
+    },
+  }
+}
+
+function parseJsonSafe(raw) {
+  if (!raw) return null
+  if (typeof raw === 'object') return raw
+  if (typeof raw === 'string') {
+    try {
+      return JSON.parse(raw)
+    } catch {
+      return null
+    }
+  }
+  return null
+}
+
 /**
  * Runs the data ingestion and synchronization pipeline.
- * Can run online via PoliteFetcher or offline via pre-loaded fixtures.
+ * Primary authoritative source: Sjnn/resonance-data on GitHub.
+ * Can also run offline via pre-loaded fixtures for testing.
  * @param {object} options
  * @param {string} options.userDataPath
  * @param {object} [options.fixtures] Mock fixtures for testing
@@ -270,30 +421,6 @@ async function runSyncPipeline({
   const fetcher = providedFetcher || new PoliteFetcher()
   const sourceReports = []
   const timestamp = new Date().toISOString()
-  const networkSourcesPromise = !offlineOnly && !fixtures
-    ? withDeadline(
-      Promise.allSettled([
-        Promise.all([
-          fetcher.fetch('https://wuwa.akademiya.app/en/characters'),
-          fetcher.fetch('https://wuwa.akademiya.app/en/weapons'),
-          fetcher.fetch('https://wuwa.akademiya.app/enemies'),
-        ]),
-        Promise.all([
-          fetcher.fetch('https://arabwuwa.com/data/characters.json'),
-          fetcher.fetch('https://arabwuwa.com/data/weapons.json'),
-        ]),
-        fetcher.fetchGame8(),
-        fetcher.fetchWuWaIds(),
-      ]),
-      SOURCE_DEADLINE_MS
-    )
-    : null
-  const getNetworkResult = (results, index, label) => {
-    const result = results?.[index]
-    return result?.status === 'fulfilled'
-      ? result.value
-      : { success: false, error: result?.reason?.message || `${label} request failed` }
-  }
 
   // Load existing normalized dataset to compute diffs and carry forward unchanged collections
   const previousState = loadUnifiedDataset(userDataPath, seedSnapshot)
@@ -301,10 +428,154 @@ async function runSyncPipeline({
   const prevWeapons = previousState.data?.weapons || []
   const prevEchoes = previousState.data?.echoes || []
   const prevBosses = previousState.data?.bosses || []
+  const prevBuilds = previousState.data?.builds
   const seedData = seedSnapshot?.data || {}
 
-  const prevCharMap = new Map(prevChars.map((c) => [c.id, c]))
-  const prevWeaponMap = new Map(prevWeapons.map((w) => [w.id, w]))
+  // Primary Authoritative Path: Sjnn/resonance-data (live online sync or resonanceDataJson fixture)
+  const usePrimaryResonanceData = Boolean(fixtures?.resonanceDataJson) || (!offlineOnly && !fixtures)
+  if (usePrimaryResonanceData) {
+    let manifest = null
+    let rawDataset = null
+
+    if (fixtures?.resonanceDataJson) {
+      manifest = parseJsonSafe(fixtures.resonanceManifestJson)
+      rawDataset = parseJsonSafe(fixtures.resonanceDataJson)
+      sourceReports.push({
+        name: 'Resonance Data (Manifest)',
+        status: manifest ? 'Success (Fixture)' : 'Skipped (Fixture)',
+      })
+      if (rawDataset) {
+        const entityTotal =
+          (rawDataset.characters?.length || 0) +
+          (rawDataset.weapons?.length || 0) +
+          (rawDataset.bosses?.length || 0) +
+          (rawDataset.echoes?.length || 0)
+        sourceReports.push({
+          name: 'Resonance Data (GitHub)',
+          status: 'Success (Fixture)',
+          count: entityTotal,
+        })
+      } else {
+        sourceReports.push({
+          name: 'Resonance Data (GitHub)',
+          status: 'Failed',
+          error: 'Invalid resonance-data fixture JSON',
+        })
+      }
+    } else {
+      const manifestRes = await withDeadline(fetcher.fetch(RESONANCE_DATA_MANIFEST_URL), SOURCE_DEADLINE_MS)
+      if (manifestRes?.success) {
+        manifest = parseJsonSafe(manifestRes.data)
+        if (manifest) {
+          saveSourceCache(userDataPath, 'resonance-data-manifest', manifest)
+          sourceReports.push({ name: 'Resonance Data (Manifest)', status: 'Success' })
+        } else {
+          sourceReports.push({ name: 'Resonance Data (Manifest)', status: 'Failed', error: 'Invalid manifest JSON' })
+        }
+      } else {
+        sourceReports.push({
+          name: 'Resonance Data (Manifest)',
+          status: manifestRes?.blocked ? 'Blocked' : 'Failed',
+          error: manifestRes?.error || 'Manifest request failed',
+        })
+      }
+
+      const relPath = manifest?.games?.wuwa?.path
+      const safeRelPath =
+        typeof relPath === 'string' && /^[a-z0-9/_-]+\.json$/i.test(relPath) && !relPath.includes('..')
+          ? relPath
+          : null
+      const datasetUrl = safeRelPath ? `${RESONANCE_DATA_BASE_URL}/${safeRelPath}` : RESONANCE_DATA_DATASET_URL
+
+      const datasetRes = await withDeadline(fetcher.fetch(datasetUrl), SOURCE_DEADLINE_MS)
+      if (datasetRes?.success) {
+        rawDataset = parseJsonSafe(datasetRes.data)
+        if (rawDataset) {
+          saveSourceCache(userDataPath, 'resonance-data-dataset', rawDataset)
+          const entityTotal =
+            (rawDataset.characters?.length || 0) +
+            (rawDataset.weapons?.length || 0) +
+            (rawDataset.bosses?.length || 0) +
+            (rawDataset.echoes?.length || 0)
+          sourceReports.push({
+            name: 'Resonance Data (GitHub)',
+            status: 'Success',
+            count: entityTotal,
+          })
+        } else {
+          sourceReports.push({
+            name: 'Resonance Data (GitHub)',
+            status: 'Failed',
+            error: 'Invalid dataset JSON payload',
+          })
+        }
+      } else {
+        sourceReports.push({
+          name: 'Resonance Data (GitHub)',
+          status: datasetRes?.blocked ? 'Blocked' : 'Failed',
+          error: datasetRes?.error || 'Dataset request failed',
+        })
+      }
+    }
+
+    if (!rawDataset) {
+      return {
+        success: false,
+        reason: 'No source reachable; dataset unchanged',
+        sources: sourceReports,
+      }
+    }
+
+    const transformed = transformResonanceDataset(rawDataset, {
+      dataSource: 'Resonance Data (Sjnn/resonance-data)',
+    })
+
+    keepOnlyExistingBundledImages(transformed.characters, bundledRoots)
+    keepOnlyExistingBundledImages(transformed.weapons, bundledRoots)
+    keepOnlyExistingBundledImages(transformed.bosses, bundledRoots)
+    keepOnlyExistingBundledImages(transformed.echoes, bundledRoots)
+
+    let candidate = {
+      characters: transformed.characters,
+      weapons: transformed.weapons,
+      echoes: transformed.echoes,
+      bosses: transformed.bosses,
+      builds: transformed.builds,
+    }
+
+    if (!offlineOnly && fetcher && typeof fetcher.downloadImage === 'function') {
+      const assetGroups = [
+        { rawRecords: rawDataset.characters || [], normalizedRecords: transformed.characters, kind: 'characters' },
+        { rawRecords: rawDataset.weapons || [], normalizedRecords: transformed.weapons, kind: 'weapons' },
+        { rawRecords: rawDataset.bosses || [], normalizedRecords: transformed.bosses, kind: 'bosses' },
+        { rawRecords: rawDataset.echoes || [], normalizedRecords: transformed.echoes, kind: 'echoes' },
+      ]
+      const cachedImages = await downloadAndResolveAssets(fetcher, userDataPath, assetGroups, 60000)
+      candidate = applyCachedImagesToCandidate(candidate, cachedImages)
+    }
+
+    return finalizeAndSaveCandidate({
+      userDataPath,
+      timestamp,
+      prevChars,
+      prevWeapons,
+      prevEchoes,
+      prevBosses,
+      candidate,
+      conflicts: [],
+      sourceReports,
+      onAssetsUpdated,
+    })
+  }
+
+  // Legacy / Fixture / Offline Ingestion Path
+  const networkSourcesPromise = null
+  const getNetworkResult = (results, index, label) => {
+    const result = results?.[index]
+    return result?.status === 'fulfilled'
+      ? result.value
+      : { success: false, error: result?.reason?.message || `${label} request failed` }
+  }
 
   // 1. Ingest WuWa Akademiya (Primary)
   let akademiyaRawChars = []
@@ -701,6 +972,7 @@ async function runSyncPipeline({
     weapons: candidateWeapons,
     echoes: candidateEchoes,
     bosses: candidateBosses,
+    ...(prevBuilds || seedData.builds ? { builds: prevBuilds || seedData.builds } : {}),
   }
 
   // Bounded asset caching (total cap 60s, failures non-fatal)
@@ -716,114 +988,21 @@ async function runSyncPipeline({
       { rawRecords: game8RawBosses, normalizedRecords: normGame8Bosses, kind: 'bosses' },
     ]
     const cachedImages = await downloadAndResolveAssets(fetcher, userDataPath, assetGroups, 60000)
-    if (cachedImages.size > 0) {
-      candidate = {
-        ...candidate,
-        characters: candidate.characters.map((record) => ({
-          ...record,
-          ...(cachedImages.get(record.id) || {}),
-        })),
-        weapons: candidate.weapons.map((record) => ({
-          ...record,
-          ...(cachedImages.get(record.id) || {}),
-        })),
-        bosses: candidate.bosses.map((record) => ({
-          ...record,
-          ...(cachedImages.get(record.id) || {}),
-        })),
-      }
-    }
+    candidate = applyCachedImagesToCandidate(candidate, cachedImages)
   }
 
-  // Validate the FINAL candidate (B2)
-  const validation = validateCandidate(
-    { characters: prevChars, weapons: prevWeapons, echoes: prevEchoes, bosses: prevBosses },
-    candidate
-  )
-  if (!validation.valid) {
-    console.warn('[Data Pipeline] Candidate rejected:', validation.reason)
-    return {
-      success: false,
-      reason: validation.reason,
-      sources: sourceReports,
-    }
-  }
-
-  // 8. Compute Diff Report
-  const newCharacters = []
-  const updatedCharacters = []
-  for (const char of candidate.characters) {
-    if (!prevCharMap.has(char.id)) {
-      newCharacters.push(char.name)
-    } else {
-      const prev = prevCharMap.get(char.id)
-      if (prev.rarity !== char.rarity || prev.weaponType !== char.weaponType || prev.element !== char.element) {
-        updatedCharacters.push(char.name)
-      }
-    }
-  }
-
-  const newWeapons = []
-  for (const weapon of candidate.weapons) {
-    if (!prevWeaponMap.has(weapon.id)) {
-      newWeapons.push(weapon.name)
-    }
-  }
-
-  // 9. Atomic Writes (ONE write - B3, B4, B7)
-  const unifiedPayload = {
-    schemaVersion: 1,
-    version: `synced-${timestamp}`,
-    updatedAt: timestamp,
-    entities: {
-      characters: candidate.characters.length,
-      weapons: candidate.weapons.length,
-      echoes: candidate.echoes.length,
-      bosses: candidate.bosses.length,
-      conflicts: merged.conflicts.length,
-    },
-    characters: candidate.characters,
-    weapons: candidate.weapons,
-    echoes: candidate.echoes,
-    bosses: candidate.bosses,
-  }
-
-  const saveDatasetResult = saveUnifiedDataset(userDataPath, unifiedPayload)
-  if (!saveDatasetResult.success) {
-    return {
-      success: false,
-      error: saveDatasetResult.error || 'Failed to save unified dataset',
-      sources: sourceReports,
-    }
-  }
-
-  const saveConflictsResult = saveConflicts(userDataPath, merged.conflicts)
-  if (!saveConflictsResult.success) {
-    return {
-      success: false,
-      error: saveConflictsResult.error || 'Failed to save conflicts',
-      sources: sourceReports,
-    }
-  }
-
-  onAssetsUpdated?.()
-
-  return {
-    success: true,
+  return finalizeAndSaveCandidate({
+    userDataPath,
     timestamp,
-    sources: sourceReports,
-    summary: {
-      totalCharacters: candidate.characters.length,
-      totalWeapons: candidate.weapons.length,
-      totalConflicts: merged.conflicts.length,
-    },
-    diff: {
-      newCharacters,
-      updatedCharacters,
-      newWeapons,
-      removedCharacters: [], // Only reported if valid authoritative deletion
-    },
-  }
+    prevChars,
+    prevWeapons,
+    prevEchoes,
+    prevBosses,
+    candidate,
+    conflicts: merged.conflicts,
+    sourceReports,
+    onAssetsUpdated,
+  })
 }
 
 module.exports = {
@@ -831,4 +1010,6 @@ module.exports = {
   cacheRemoteAssets,
   keepOnlyExistingBundledImages,
   validateCandidate,
+  RESONANCE_DATA_MANIFEST_URL,
+  RESONANCE_DATA_DATASET_URL,
 }

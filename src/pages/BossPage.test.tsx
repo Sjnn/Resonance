@@ -33,6 +33,7 @@ describe('BossPage Component', () => {
 
   it('displays tactical strategy for selected boss', () => {
     render(<BossPage adapter={wuwaAdapter} />)
+    fireEvent.click(screen.getByRole('button', { name: /^Crownless/i }))
     expect(screen.getByText(/Tactical Strategy & Encounter Mechanics/i)).toBeInTheDocument()
     expect(screen.getByText(/Relentless humanoid boss/i)).toBeInTheDocument()
   })
@@ -54,6 +55,7 @@ describe('BossPage Component', () => {
       />
     )
 
+    fireEvent.click(screen.getByRole('button', { name: /^Crownless/i }))
     const openBtn = screen.getByRole('button', { name: /Open in Optimizer/i })
     fireEvent.click(openBtn)
     expect(onNavigate).toHaveBeenCalledWith('crownless')

@@ -37,7 +37,7 @@ describe('BuildDetailModal Component', () => {
 
     // Weapon recs
     expect(screen.getByText('Verdant Summit')).toBeInTheDocument()
-    expect(screen.getByText('Autumntrace')).toBeInTheDocument()
+    expect(screen.getByText('Lustrous Razor')).toBeInTheDocument()
 
     // Echo set
     expect(screen.getAllByText(/Sierra Gale/i).length).toBeGreaterThan(0)
@@ -45,7 +45,7 @@ describe('BuildDetailModal Component', () => {
 
     // Stats
     expect(screen.getByText('Crit Rate / Crit DMG')).toBeInTheDocument()
-    expect(screen.getByText('Aero DMG% + Aero DMG%')).toBeInTheDocument()
+    expect(screen.getByText('Aero DMG')).toBeInTheDocument()
 
     // Ascension materials
     expect(screen.getByText(/Ascension & Progression Materials/i)).toBeInTheDocument()

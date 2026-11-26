@@ -13,12 +13,14 @@ describe('dataStore', () => {
     await useDataStore.getState().loadData()
 
     expect(useDataStore.getState().dataset.isSeed).toBe(true)
-    expect(useDataStore.getState().dataset.characters).toHaveLength(30)
-    expect(useDataStore.getState().dataset.weapons).toHaveLength(123)
-    expect(useDataStore.getState().dataset.bosses).toHaveLength(5)
-    expect(wuwaAdapter.characters).toHaveLength(30)
-    expect(wuwaAdapter.weapons).toHaveLength(123)
-    expect(wuwaAdapter.bosses).toHaveLength(5)
+    expect(useDataStore.getState().dataset.characters).toHaveLength(61)
+    expect(useDataStore.getState().dataset.weapons).toHaveLength(87)
+    expect(useDataStore.getState().dataset.echoes).toHaveLength(36)
+    expect(useDataStore.getState().dataset.bosses).toHaveLength(38)
+    expect(Object.keys(useDataStore.getState().dataset.builds ?? {})).toHaveLength(61)
+    expect(wuwaAdapter.characters).toHaveLength(61)
+    expect(wuwaAdapter.weapons).toHaveLength(87)
+    expect(wuwaAdapter.bosses).toHaveLength(38)
   })
 
   it('loads the active dataset through IPC and updates the store (immutable wuwaAdapter seed)', async () => {
@@ -50,8 +52,8 @@ describe('dataStore', () => {
     expect(useDataStore.getState().dataset.weapons).toHaveLength(1)
     expect(useDataStore.getState().dataset.bosses).toHaveLength(1)
     // wuwaAdapter static exports remain intact as the seed (C5 immutable)
-    expect(wuwaAdapter.characters).toHaveLength(30)
-    expect(wuwaAdapter.weapons).toHaveLength(123)
+    expect(wuwaAdapter.characters).toHaveLength(61)
+    expect(wuwaAdapter.weapons).toHaveLength(87)
   })
 
   it('restores bundled data through IPC', async () => {

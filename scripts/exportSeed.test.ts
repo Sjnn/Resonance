@@ -21,10 +21,10 @@ describe('Seed Snapshot Validator (Read-Only)', () => {
 
     expect(dataContent.version).toBe('1.0.0-seed')
     expect(dataContent.game).toBe('wuwa')
-    expect(dataContent.entities.characters).toBe(30)
-    expect(dataContent.entities.weapons).toBe(123)
-    expect(dataContent.entities.echoes).toBe(9)
-    expect(dataContent.entities.bosses).toBe(5)
+    expect(dataContent.entities.characters).toBe(61)
+    expect(dataContent.entities.weapons).toBe(87)
+    expect(dataContent.entities.echoes).toBe(36)
+    expect(dataContent.entities.bosses).toBe(38)
     expect(dataContent.entities.builds).toBe(Object.keys(wuwaBuilds).length)
 
     expect(dataContent.data.characters.length).toBe(wuwaCharacters.length)

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { wuwaAdapter } from '@/engine/adapters/wuwa'
-import type { Boss, Character, EquipmentSet, Weapon } from '@/engine/types'
+import type { Boss, Character, CharacterBuild, EquipmentSet, Weapon } from '@/engine/types'
 import type { UnifiedDataset } from '@/types/electron'
 
 interface DataState {
@@ -17,6 +17,7 @@ const fallbackDataset: UnifiedDataset = {
   weapons: [...wuwaAdapter.weapons],
   echoes: [...wuwaAdapter.equipment],
   bosses: [...wuwaAdapter.bosses],
+  builds: wuwaAdapter.builds ? { ...wuwaAdapter.builds } : undefined,
   version: wuwaAdapter.meta.dataVersion,
   updatedAt: wuwaAdapter.meta.dataUpdated,
   isSeed: true,
@@ -54,12 +55,17 @@ function isValidBoss(b: Boss): boolean {
 export function applyDataset(dataset: UnifiedDataset) {
   const cleanCharacters = dataset.characters.filter(isPlayableCharacter)
   const cleanBosses = dataset.bosses.filter(isValidBoss)
+  const cleanBuilds: Record<string, CharacterBuild> | undefined =
+    dataset.builds && typeof dataset.builds === 'object'
+      ? dataset.builds
+      : fallbackDataset.builds
   const cleaned: UnifiedDataset = {
     ...dataset,
     characters: cleanCharacters,
     weapons: dataset.weapons,
     echoes: dataset.echoes,
     bosses: cleanBosses,
+    ...(cleanBuilds ? { builds: cleanBuilds } : {}),
   }
   useDataStore.setState({ dataset: cleaned })
 }
