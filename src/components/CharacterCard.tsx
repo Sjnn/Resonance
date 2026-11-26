@@ -1,6 +1,7 @@
 import { Check, Plus, Minus, BookOpen, Sword, ShieldAlert } from 'lucide-react'
 import type { Character, Weapon } from '@/engine/types'
 import { getElementStyle } from './elementUtils'
+import { ElementIcon } from './ElementIcon'
 import { ImageWithFallback } from './ImageWithFallback'
 import { ProceduralAvatar } from './ProceduralAvatar'
 
@@ -116,7 +117,7 @@ export function CharacterCard({
               className="font-medium flex items-center gap-0.5"
               style={{ color: elementStyle.color }}
             >
-              <span>{elementStyle.iconSymbol}</span>
+              <ElementIcon element={character.element} size={13} />
               <span>{character.element}</span>
             </span>
             <span className="text-zinc-600">·</span>
@@ -206,7 +207,7 @@ export function CharacterCard({
             color: elementStyle.color,
           }}
         >
-          <span>{elementStyle.iconSymbol}</span>
+          <ElementIcon element={character.element} size={13} />
           <span>{character.element}</span>
         </div>
 

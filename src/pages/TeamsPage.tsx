@@ -17,6 +17,7 @@ import { useDataStore } from '@/store/dataStore'
 import { TeamCard } from '@/components/TeamCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { getElementStyle } from '@/components/elementUtils'
+import { ElementIcon } from '@/components/ElementIcon'
 import { ImageWithFallback } from '@/components/ImageWithFallback'
 import { ProceduralBossAvatar } from '@/components/ProceduralBossAvatar'
 
@@ -357,7 +358,7 @@ export function TeamsPage({
                         color: style.color,
                       }}
                     >
-                      <span>{style.iconSymbol}</span>
+                      <ElementIcon element={elName} size={13} />
                       <span>{elName}</span>
                     </span>
                   )

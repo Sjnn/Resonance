@@ -19,6 +19,7 @@ import { TeamCard } from '@/components/TeamCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ImageWithFallback } from '@/components/ImageWithFallback'
 import { getElementStyle } from '@/components/elementUtils'
+import { ElementIcon } from '@/components/ElementIcon'
 import { ProceduralBossAvatar } from '@/components/ProceduralBossAvatar'
 
 const NON_BOSS_NAMES = new Set([
@@ -267,14 +268,14 @@ export function BossPage({
                           return (
                             <span
                               key={w}
-                              className="px-1.5 py-px rounded text-[9px] font-bold border"
+                              className="inline-flex items-center gap-1 px-1.5 py-px rounded text-[9px] font-bold border"
                               style={{
                                 backgroundColor: elStyle.bg,
                                 borderColor: elStyle.border,
                                 color: elStyle.color,
                               }}
                             >
-                              {elStyle.iconSymbol} {w}
+                              <ElementIcon element={w.charAt(0).toUpperCase() + w.slice(1)} size={12} /> {w}
                             </span>
                           )
                         })

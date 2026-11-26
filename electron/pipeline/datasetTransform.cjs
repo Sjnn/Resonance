@@ -220,6 +220,7 @@ function transformResonanceDataset(rawDataset, options = {}) {
   const builds = {}
   for (const b of rawBuilds) {
     const char = charById.get(b.characterId)
+    const rawChar = rawCharacters.find((rc) => rc.id === b.characterId)
     if (!char) continue
 
     const curated = curatedEnrichment.builds?.[b.characterId]
@@ -275,7 +276,7 @@ function transformResonanceDataset(rawDataset, options = {}) {
         overview: `${char.name} plays as a ${ROLE_LABELS[b.role] || b.role || 'resonator'} using a ${char.rotationType || 'standard'} rotation.`,
         steps: [],
       },
-      ...(curated?.ascensionMaterials ? { ascensionMaterials: curated.ascensionMaterials } : {}),
+      ...((rawChar?.ascensionMaterials || curated?.ascensionMaterials) ? { ascensionMaterials: rawChar?.ascensionMaterials || curated.ascensionMaterials } : {}),
       evidenceTier: 'community-consensus',
       dataSource,
       lastUpdated,

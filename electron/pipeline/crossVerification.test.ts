@@ -143,6 +143,6 @@ describe('Cross-Verification — wuwa-ids & Seed Data Integrity', () => {
       }
     }
 
-    expect(materialBuilds).toBe(14)
+    expect(materialBuilds).toBe(60)
   })
 })

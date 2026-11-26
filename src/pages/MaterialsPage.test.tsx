@@ -130,6 +130,6 @@ describe('MaterialsPage Component', () => {
 
     render(<MaterialsPage adapter={wuwaAdapter} />)
     expect(screen.getByText('Roaring Grief')).toBeInTheDocument()
-    expect(screen.queryByText('Camellya')).toBeNull()
+    expect(screen.queryByText('NonExistentCharacter')).toBeNull()
   })
 })

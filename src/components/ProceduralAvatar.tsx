@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { Element, Rarity } from '@/engine/types'
 import { getElementStyle } from './elementUtils'
+import { ElementIcon } from './ElementIcon'
 
 interface ProceduralAvatarProps {
   name: string
@@ -70,7 +71,7 @@ export function ProceduralAvatar({
             className="text-[9px] font-bold opacity-80"
             style={{ color: elementStyle.color }}
           >
-            {elementStyle.iconSymbol}
+            <ElementIcon element={element} size={10} />
           </span>
         </div>
       </div>
@@ -162,7 +163,7 @@ export function ProceduralAvatar({
               className="text-[11px] font-extrabold uppercase tracking-widest flex items-center gap-1"
               style={{ color: elementStyle.color }}
             >
-              <span>{elementStyle.iconSymbol}</span>
+              <ElementIcon element={element} size={12} />
               <span>{element}</span>
             </span>
           </div>

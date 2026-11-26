@@ -3,6 +3,7 @@ import type { TeamResult, Element, Character } from '@/engine/types'
 import { CharacterCard } from './CharacterCard'
 import { ScoreBar } from './ScoreBar'
 import { getElementStyle } from './elementUtils'
+import { ElementIcon } from './ElementIcon'
 
 interface TeamCardProps {
   teamResult: TeamResult
@@ -55,7 +56,7 @@ export function TeamCard({ teamResult, ownedIds, onToggleOwned, onViewBuild }: T
                       color: elStyle.color,
                     }}
                   >
-                    <span>{elStyle.iconSymbol}</span>
+                    <ElementIcon element={el} size={13} />
                     <span>{el} Resonance</span>
                   </span>
                 )

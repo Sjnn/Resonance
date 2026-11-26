@@ -2,6 +2,7 @@ import { X, Sword, Shield, Zap, Sparkles, ArrowRight, ListOrdered } from 'lucide
 import * as Dialog from '@radix-ui/react-dialog'
 import type { Character, CharacterBuild } from '@/engine/types'
 import { getElementStyle } from './elementUtils'
+import { ElementIcon } from './ElementIcon'
 import { ImageWithFallback } from './ImageWithFallback'
 import { ProceduralAvatar } from './ProceduralAvatar'
 
@@ -72,14 +73,14 @@ export function BuildDetailModal({
                   {character.name}
                 </Dialog.Title>
                 <span
-                  className="px-2 py-0.5 rounded text-[10px] font-bold border"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold border"
                   style={{
                     backgroundColor: elementStyle.bg,
                     borderColor: elementStyle.border,
                     color: elementStyle.color,
                   }}
                 >
-                  {elementStyle.iconSymbol} {character.element}
+                  <ElementIcon element={character.element} size={13} /> {character.element}
                 </span>
               </div>
 

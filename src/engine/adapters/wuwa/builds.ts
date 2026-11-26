@@ -60,6 +60,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Aalto plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Roaring Rock Fist",
+      "specialty": "Wintry Bell",
+      "forgeryMaterial": "Phlogiston",
+      "weeklyBossMaterial": "Monument Bell"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -103,6 +109,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Aemeath plays as a Main DPS using a sustained rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Our Choice",
+      "specialty": "Moss Amber",
+      "forgeryMaterial": "Polarizer",
+      "weeklyBossMaterial": "Gold in Memory"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -151,6 +163,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Augusta plays as a Main DPS using a sustained rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Blighted Crown of Puppet King",
+      "specialty": "Luminous Calendula",
+      "forgeryMaterial": "Waveworn Residue",
+      "weeklyBossMaterial": "When Irises Bloom"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -288,6 +306,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Brant plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Blazing Bone",
+      "specialty": "Golden Fleece",
+      "forgeryMaterial": "Metallic Drip",
+      "weeklyBossMaterial": "The Netherworld"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -330,6 +354,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Buling plays as a Sustain using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Blighted Crown of Puppet King",
+      "specialty": "Pecok Flower",
+      "forgeryMaterial": "Helix",
+      "weeklyBossMaterial": "Curse of the Abyss"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -458,6 +488,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Camellya plays as a Main DPS using a sustained rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Topological Confinement",
+      "specialty": "Nova",
+      "forgeryMaterial": "Metallic Drip",
+      "weeklyBossMaterial": "Dreamless Feather"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -501,6 +537,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Cantarella plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Cleansing Conch",
+      "specialty": "Seaside Cendrelis",
+      "forgeryMaterial": "Helix",
+      "weeklyBossMaterial": "When Irises Bloom"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -552,6 +594,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Carlotta plays as a Main DPS using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Platinum Core",
+      "specialty": "Sword Acorus",
+      "forgeryMaterial": "Phlogiston",
+      "weeklyBossMaterial": "The Netherworld"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -609,6 +657,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Cartethyia plays as a Main DPS using a sustained rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Unfading Glory",
+      "specialty": "Bamboo Iris",
+      "forgeryMaterial": "Metallic Drip",
+      "weeklyBossMaterial": "When Irises Bloom"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -730,6 +784,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Chisa plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Abyssal Husk",
+      "specialty": "Summer Flower",
+      "forgeryMaterial": "Waveworn Residue",
+      "weeklyBossMaterial": "When Irises Bloom"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -786,6 +846,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Chixia plays as a Main DPS using a sustained rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Rage Tacet Core",
+      "specialty": "Belle Poppy",
+      "forgeryMaterial": "Phlogiston",
+      "weeklyBossMaterial": "Monument Bell"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -840,6 +906,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Ciaccona plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Blazing Bone",
+      "specialty": "Golden Fleece",
+      "forgeryMaterial": "Phlogiston",
+      "weeklyBossMaterial": "When Irises Bloom"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -897,6 +969,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Danjin plays as a Main DPS using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Strife Tacet Core",
+      "specialty": "Belle Poppy",
+      "forgeryMaterial": "Metallic Drip",
+      "weeklyBossMaterial": "Dreamless Feather"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -940,6 +1018,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Denia plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Burning Judgment",
+      "specialty": "Dream of Stars",
+      "forgeryMaterial": "Spliced String",
+      "weeklyBossMaterial": "We Who Question"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -1060,6 +1144,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Galbrena plays as a Main DPS using a sustained rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Blighted Crown of Puppet King",
+      "specialty": "Stone Rose",
+      "forgeryMaterial": "Phlogiston",
+      "weeklyBossMaterial": "Curse of the Abyss"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -1104,6 +1194,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Hiyuki plays as a Main DPS using a sustained rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Our Choice",
+      "specialty": "Redbell",
+      "forgeryMaterial": "Polarizer",
+      "weeklyBossMaterial": "We Who Question"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -1147,6 +1243,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Hsin plays as a Main DPS using a sustained rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Solidarity",
+      "specialty": "Bloom of Hearkening",
+      "forgeryMaterial": "Spliced String",
+      "weeklyBossMaterial": "Remnant of the Wheel"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -1195,6 +1297,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Iuno plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Abyssal Husk",
+      "specialty": "Sliverglow Bloom",
+      "forgeryMaterial": "Cadence Seed",
+      "weeklyBossMaterial": "The Netherworld"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -1245,6 +1353,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Jianxin plays as a Sustain using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Roaring Rock Fist",
+      "specialty": "Lanternberry",
+      "forgeryMaterial": "Cadence Seed",
+      "weeklyBossMaterial": "Unending Destruction"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -1288,6 +1402,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Jingran plays as a Main DPS using a sustained rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Forged Empyrean",
+      "specialty": "Cloudperch Seed",
+      "forgeryMaterial": "Carved Crystal",
+      "weeklyBossMaterial": "Skyward Glazed Heart"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -1476,6 +1596,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Lily plays as a Sustain using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Suncoveter",
+      "specialty": "Reverie Lily",
+      "forgeryMaterial": "Incomplete Combustor",
+      "weeklyBossMaterial": "Gold in Memory"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -1536,6 +1662,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Lingyang plays as a Main DPS using a sustained rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Sound-Keeping Tacet Core",
+      "specialty": "Coriolus",
+      "forgeryMaterial": "Cadence Seed",
+      "weeklyBossMaterial": "Unending Destruction"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -1579,6 +1711,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Lucilla plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Suncoveter\\",
+      "specialty": "Forget-Me-Not",
+      "forgeryMaterial": "Spliced String",
+      "weeklyBossMaterial": "We Who Question"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -1631,6 +1769,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Lucy plays as a Main DPS using a sustained rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Nightmare Flashdrive",
+      "specialty": "Past Reveries",
+      "forgeryMaterial": "Incomplete Combustor",
+      "weeklyBossMaterial": "Gold in Memory"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -1693,6 +1837,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Lumi plays as a Main DPS using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Thundering Tacet Core",
+      "specialty": "Terraspawn Fungus",
+      "forgeryMaterial": "Waveworn Residue",
+      "weeklyBossMaterial": "Sentinel"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -1753,6 +1903,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Lupa plays as a Main DPS using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Unfading Glory",
+      "specialty": "Bloodleaf Viburnum",
+      "forgeryMaterial": "Waveworn Residue",
+      "weeklyBossMaterial": "The Netherworld"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -1796,6 +1952,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Luuk Herssen plays as a Main DPS using a sustained rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Suncoveter\\",
+      "specialty": "Edelschnee",
+      "forgeryMaterial": "Waveworn Shard",
+      "weeklyBossMaterial": "Gold in Memory"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -1841,6 +2003,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Lynae plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Suncoveter\\",
+      "specialty": "Rimewisp",
+      "forgeryMaterial": "Incomplete Combustor",
+      "weeklyBossMaterial": "Dreamless Feather"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -1884,6 +2052,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Mornye plays as a Sustain using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Burning Judgment",
+      "specialty": "Gemini Spore",
+      "forgeryMaterial": "Carved Crystal",
+      "weeklyBossMaterial": "The Netherworld"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -2014,6 +2188,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Phoebe plays as a Main DPS using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Cleansing Conch",
+      "specialty": "Firecracker Jewelweed",
+      "forgeryMaterial": "Helix",
+      "weeklyBossMaterial": "Sentinel"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -2106,6 +2286,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Qingxiao plays as a Main DPS using a sustained rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Forged Empyrean",
+      "specialty": "Blade Blossom",
+      "forgeryMaterial": "Polarizer",
+      "weeklyBossMaterial": "We Who Question"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -2153,6 +2339,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Qiuyuan plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Truth in Lies",
+      "specialty": "Wintry Bell",
+      "forgeryMaterial": "Metallic Drip",
+      "weeklyBossMaterial": "Curse of the Abyss"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -2204,6 +2396,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Rebecca plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Nightmare Flashdrive",
+      "specialty": "Past Reveries",
+      "forgeryMaterial": "Incomplete Combustor",
+      "weeklyBossMaterial": "We Who Question"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -2264,6 +2462,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Roccia plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Cleansing Conch",
+      "specialty": "Firecracker Jewelweed",
+      "forgeryMaterial": "Cadence Seed",
+      "weeklyBossMaterial": "The Netherworld"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -2326,6 +2530,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Rover (Aero) plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Mysterious Code",
+      "specialty": "Pecok Flower",
+      "forgeryMaterial": "Metallic Drip",
+      "weeklyBossMaterial": "When Irises Bloom"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -2369,6 +2579,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Rover (Electro) plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Mysterious Code",
+      "specialty": "Pecok Flower",
+      "forgeryMaterial": "Metallic Drip",
+      "weeklyBossMaterial": "Monument Bell"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -2706,6 +2922,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Sigrika plays as a Main DPS using a sustained rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Our Choice",
+      "specialty": "Arithmetic Shell",
+      "forgeryMaterial": "Waveworn Shard",
+      "weeklyBossMaterial": "Gold in Memory"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -2748,6 +2970,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Suisui plays as a Sustain using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Solidarity\\",
+      "specialty": "Flowborne Dream",
+      "forgeryMaterial": "Spliced String",
+      "weeklyBossMaterial": "Skyward Glazed Heart"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -2792,6 +3020,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Suoming plays as a Main DPS using a sustained rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Forged Empyrean",
+      "specialty": "Miasmic Branch",
+      "forgeryMaterial": "Polarizer",
+      "weeklyBossMaterial": "Remnant of the Wheel"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -2842,6 +3076,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Taoqi plays as a Sustain using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Gold-Dissolving Feather",
+      "specialty": "Iris",
+      "forgeryMaterial": "Waveworn Residue",
+      "weeklyBossMaterial": "Dreamless Feather"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -2963,6 +3203,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Xiangli Yao plays as a Main DPS using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Hidden Thunder Tacet Core",
+      "specialty": "Violet Coral",
+      "forgeryMaterial": "Cadence Seed",
+      "weeklyBossMaterial": "Unending Destruction"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -3019,6 +3265,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Yangyang plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Roaring Rock Fist",
+      "specialty": "Wintry Bell",
+      "forgeryMaterial": "Metallic Drip",
+      "weeklyBossMaterial": "Unending Destruction"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -3062,6 +3314,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Yangyang Xuanling plays as a Main DPS using a sustained rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Roaring Rock Fist",
+      "specialty": "Wintry Bell",
+      "forgeryMaterial": "Metallic Drip",
+      "weeklyBossMaterial": "Unending Destruction"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -3197,6 +3455,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "overview": "Youhu plays as a Sustain using a quickswap rotation.",
       "steps": []
     },
+    "ascensionMaterials": {
+      "bossMaterial": "Topological Confinement",
+      "specialty": "Violet Coral",
+      "forgeryMaterial": "Cadence Seed",
+      "weeklyBossMaterial": "Monument Bell"
+    },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-11-26"
@@ -3250,6 +3514,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Yuanwu plays as a Sub-DPS using a quickswap rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Hidden Thunder Tacet Core",
+      "specialty": "Terraspawn Fungus",
+      "forgeryMaterial": "Cadence Seed",
+      "weeklyBossMaterial": "Unending Destruction"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -3306,6 +3576,12 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "rotationGuide": {
       "overview": "Zani plays as a Main DPS using a sustained rotation.",
       "steps": []
+    },
+    "ascensionMaterials": {
+      "bossMaterial": "Platinum Core",
+      "specialty": "Sword Acorus",
+      "forgeryMaterial": "Cadence Seed",
+      "weeklyBossMaterial": "The Netherworld"
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",

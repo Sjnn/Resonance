@@ -16,6 +16,7 @@ import { CharacterCard } from '@/components/CharacterCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { WeaponSelectModal } from '@/components/WeaponSelectModal'
 import { ELEMENT_STYLES } from '@/components/elementUtils'
+import { ElementIcon } from '@/components/ElementIcon'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
 
 interface RosterPageProps {
@@ -298,7 +299,7 @@ export function RosterPage({
                     color: elStyle.color,
                   }}
                 >
-                  {elStyle.iconSymbol} {el}
+                  <ElementIcon element={el} size={13} /> {el}
                 </button>
               )
             })}

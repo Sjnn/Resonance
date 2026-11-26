@@ -14,6 +14,7 @@ import { useRosterStore } from '@/store/rosterStore'
 import { useDataStore } from '@/store/dataStore'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ELEMENT_STYLES, getElementStyle } from '@/components/elementUtils'
+import { ElementIcon } from '@/components/ElementIcon'
 import { ImageWithFallback } from '@/components/ImageWithFallback'
 import { ProceduralAvatar } from '@/components/ProceduralAvatar'
 import { wuwaAdapter } from '@/engine/adapters/wuwa'
@@ -185,7 +186,7 @@ export function BuildsPage({
                     color: elStyle.color,
                   }}
                 >
-                  {elStyle.iconSymbol} {el}
+                  <ElementIcon element={el} size={13} /> {el}
                 </button>
               )
             })}
