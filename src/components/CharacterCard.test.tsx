@@ -30,7 +30,7 @@ describe('CharacterCard Component', () => {
     )
 
     expect(screen.getByText('Jiyan')).toBeInTheDocument()
-    expect(screen.getByText('Aero')).toBeInTheDocument()
+    expect(screen.getByLabelText('Aero')).toBeInTheDocument()
     expect(screen.getByText('S-RANK')).toBeInTheDocument()
     const addButton = screen.getByText(/Add to Roster/i)
     expect(addButton).toBeInTheDocument()
@@ -107,7 +107,7 @@ describe('CharacterCard Component', () => {
 
     expect(screen.getByText('Jiyan')).toBeInTheDocument()
     expect(screen.getByText('S1')).toBeInTheDocument()
-    expect(screen.getByText('Aero')).toBeInTheDocument()
+    expect(screen.getByLabelText('Aero')).toBeInTheDocument()
     expect(screen.getByText('main dps')).toBeInTheDocument()
   })
 

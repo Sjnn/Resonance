@@ -323,6 +323,55 @@ export function scoreBuffSynergy(team: Character[]): ModuleScore {
           description: `HP Scaling + Sustain (${provider.name} & ${receiver.name})`,
         })
       }
+
+      // Newer Sub-DPS sharing the same element as a Main DPS provide elemental resonance & energy synergy
+      const pRoles = getEffectiveRoles(provider)
+      const rRoles = getEffectiveRoles(receiver)
+      const elKey = provider.element ? provider.element.toLowerCase() : ''
+      if (
+        provider.element &&
+        provider.element === receiver.element &&
+        pRoles.includes('sub-dps') &&
+        rRoles.includes('main-dps') &&
+        !matches.has(`${elKey}-amp:${provider.id}->${receiver.id}`)
+      ) {
+        addMatch({
+          key: `same-el-subdps:${provider.id}->${receiver.id}`,
+          description: `${provider.element} Sub-DPS Pairing (${provider.name} → ${receiver.name})`,
+        })
+      }
+
+      // Debuffers amplify damage dealers even outside Def-Shred-tagged kits
+      if (pRoles.includes('debuffer') && isDamageDealer(receiver, rTags) && !pTags.has('def-shred')) {
+        addMatch({
+          key: `debuffer-amp:${provider.id}->${receiver.id}`,
+          description: `Debuff Amplification (${provider.name} → ${receiver.name})`,
+        })
+      }
+
+      // Shielders protect on-field Main DPS carries
+      if (pTags.has('shield') && rRoles.includes('main-dps')) {
+        addMatch({
+          key: `shield-protect:${provider.id}->${receiver.id}`,
+          description: `Shield Protection (${provider.name} → ${receiver.name})`,
+        })
+      }
+
+      // Support/Buffer characters without universal/ATK tags still provide team utility to Main DPS
+      if (
+        pRoles.includes('buffer') &&
+        rRoles.includes('main-dps') &&
+        !pTags.has('universal-buffer') &&
+        !pTags.has('all-dmg-amp') &&
+        !pTags.has('atk-buff') &&
+        !pTags.has('crit-buff') &&
+        !pTags.has('crit-dmg-buff')
+      ) {
+        addMatch({
+          key: `buffer-utility:${provider.id}->${receiver.id}`,
+          description: `Support Buff Utility (${provider.name} → ${receiver.name})`,
+        })
+      }
     }
   }
 

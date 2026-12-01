@@ -76,4 +76,29 @@ describe('Wuthering Waves Character Builds & Rotation Guides', () => {
     expect(jinhsi.ascensionMaterials?.bossMaterial).toBe('Elegy Tacet Core')
     expect(jinhsi.ascensionMaterials?.specialty).toBe("Loong's Pearl")
   })
+
+  it('provides complete build guides and clean ascension materials for all 61 resonators', () => {
+    const builds = Object.values(wuwaBuilds)
+    expect(builds.length).toBe(61)
+
+    for (const build of builds) {
+      expect(build.skillPriority.length).toBeGreaterThan(0)
+      expect(build.rotationGuide?.steps?.length ?? 0).toBeGreaterThan(0)
+      expect(build.bestEchoSets[0]?.mainEchoSkill).toBeTruthy()
+
+      const materials = build.ascensionMaterials
+      if (materials) {
+        for (const value of [
+          materials.bossMaterial,
+          materials.specialty,
+          materials.forgeryMaterial,
+          materials.weeklyBossMaterial,
+        ]) {
+          if (value) {
+            expect(value).not.toContain('\\')
+          }
+        }
+      }
+    }
+  })
 })

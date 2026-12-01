@@ -114,11 +114,12 @@ export function CharacterCard({
 
           <div className="flex items-center gap-2 mt-0.5 text-[10px]">
             <span
-              className="font-medium flex items-center gap-0.5"
+              className="inline-flex items-center"
               style={{ color: elementStyle.color }}
+              title={character.element}
+              aria-label={character.element}
             >
               <ElementIcon element={character.element} size={13} />
-              <span>{character.element}</span>
             </span>
             <span className="text-zinc-600">·</span>
             <span className="text-zinc-400 font-medium truncate capitalize">
@@ -200,15 +201,16 @@ export function CharacterCard({
 
         {/* Element badge (top-left) */}
         <div
-          className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1.5 backdrop-blur-md border shadow-sm"
+          className="absolute top-2.5 left-2.5 p-1.5 rounded-lg flex items-center justify-center backdrop-blur-md border shadow-sm"
           style={{
             backgroundColor: 'rgba(12, 14, 22, 0.85)',
             borderColor: elementStyle.border,
             color: elementStyle.color,
           }}
+          title={character.element}
+          aria-label={character.element}
         >
-          <ElementIcon element={character.element} size={13} />
-          <span>{character.element}</span>
+          <ElementIcon element={character.element} size={15} />
         </div>
 
         {/* Rarity Badge (top-right) */}

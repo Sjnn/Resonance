@@ -249,5 +249,23 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
     // 7. Stat scaling: def-scaling (Mornye) + def-buff (Yuanwu) IS rewarded
     const defTeamBuff = scoreBuffSynergy([pick('calcharo'), pick('yuanwu'), pick('mornye')])
     expect(defTeamBuff.explanation).toContain('DEF Buff + DEF Scaling')
+
+    // 8. Newer 3.x resonator lineups receive strong buff & overall team scores
+    for (const ids of [
+      ['hiyuki', 'lucilla', 'suisui'],
+      ['aemeath', 'denia', 'mornye'],
+      ['hsin', 'lily', 'suoming'],
+    ] as const) {
+      const members = ids.map(pick)
+      expect(scoreBuffSynergy(members).value).toBeGreaterThanOrEqual(75)
+      expect(
+        computeWuwaScore(members, {
+          game: 'wuwa',
+          teamCount: 1,
+          allowOverlap: false,
+          planningMode: false,
+        }).total
+      ).toBeGreaterThanOrEqual(70)
+    }
   })
 })

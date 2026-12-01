@@ -7,7 +7,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "aalto": {
     "characterId": "aalto",
     "characterName": "Aalto",
-    "roleSummary": "Aero Sub-DPS / Buffer (Pistols, quickswap rotation). Focus: aero buff, atk buff.",
+    "roleSummary": "Aero Sub-DPS / Buffer (Pistols, quickswap rotation). Key strengths: aero buff, atk buff.",
     "bestWeapons": [
       {
         "name": "Static Mist",
@@ -28,7 +28,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Moonlit Clouds",
-        "description": "2pc: Energy Regen +10% · 5pc: After using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s."
+        "description": "2pc: Energy Regen +10% · 5pc: After using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s.",
+        "mainEchoSkill": "Impermanence Heron (4-Cost · Moonlit Clouds)"
       },
       {
         "setName": "Sierra Gale",
@@ -55,10 +56,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Basic Attack DMG"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Forte Circuit",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Aalto plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Aalto operates as a Sub-DPS / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping.",
+      "steps": [
+        "Swap into Aalto via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Moonlit Clouds effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team buffs or debuffs.",
+        "Cast Impermanence Heron before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Roaring Rock Fist",
@@ -73,7 +85,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "aemeath": {
     "characterId": "aemeath",
     "characterName": "Aemeath",
-    "roleSummary": "Fusion Main DPS (Sword, sustained rotation). Focus: fusion dmg, tune rupture, fusion burst.",
+    "roleSummary": "Fusion Main DPS (Sword, sustained rotation). Key strengths: tune rupture, fusion burst.",
     "bestWeapons": [
       {
         "name": "Everbright Polestar",
@@ -85,7 +97,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Trailblazing Star",
-        "description": "2pc: Fusion DMG +10% · 5pc: Inflicting Fusion Burst or Tune Rupture - Shifting increases the Resonator's Crit Rate by 20% and grants 20% Fusion DMG Bonus for 8s."
+        "description": "2pc: Fusion DMG +10% · 5pc: Inflicting Fusion Burst or Tune Rupture - Shifting increases the Resonator's Crit Rate by 20% and grants 20% Fusion DMG Bonus for 8s.",
+        "mainEchoSkill": "Twin Nova: Collapsar Blade (4-Cost · Trailblazing Star)"
       }
     ],
     "statPriorities": {
@@ -105,10 +118,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Forte Circuit",
+      "Resonance Skill",
+      "Basic Attack",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Aemeath plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Aemeath anchors the team as a Fusion Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs. Focuses on Tune mechanics and Negative Status stacks.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Aemeath's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Trailblazing Star bonuses.",
+        "Activate Twin Nova: Collapsar Blade right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Our Choice",
@@ -123,7 +147,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "augusta": {
     "characterId": "augusta",
     "characterName": "Augusta",
-    "roleSummary": "Electro Main DPS (Broadblade, sustained rotation). Focus: electro dmg, heavy attack.",
+    "roleSummary": "Electro Main DPS (Broadblade, sustained rotation). Key strengths: heavy attack.",
     "bestWeapons": [
       {
         "name": "Thunderflare Dominion",
@@ -135,7 +159,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Crown of Valor",
-        "description": "2pc: ATK +10% · 5pc: Gaining a Shield increases ATK by 6% and Crit DMG by 4% for 4s, stacking up to 5 times."
+        "description": "2pc: ATK +10% · 5pc: Gaining a Shield increases ATK by 6% and Crit DMG by 4% for 4s, stacking up to 5 times.",
+        "mainEchoSkill": "Lady of the Sea (4-Cost · Crown of Valor)"
       },
       {
         "setName": "Void Thunder",
@@ -159,10 +184,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Heavy Attack DMG"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Forte Circuit",
+      "Basic Attack",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Augusta plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Augusta anchors the team as a Electro Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Augusta's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Crown of Valor bonuses.",
+        "Activate Lady of the Sea right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Blighted Crown of Puppet King",
@@ -252,7 +288,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "brant": {
     "characterId": "brant",
     "characterName": "Brant",
-    "roleSummary": "Fusion Sub-DPS / Sustain / Buffer (Sword, quickswap rotation). Focus: fusion buff, skill buff, healing.",
+    "roleSummary": "Fusion Sub-DPS / Sustain / Buffer (Sword, quickswap rotation). Key strengths: fusion buff, skill buff, healing.",
     "bestWeapons": [
       {
         "name": "Unflickering Valor",
@@ -274,7 +310,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Tidebreaking Courage",
-        "description": "2pc: Energy Regen +10% · 5pc: Increases ATK by 15%. Reaching 250% Energy Regen increases all Attribute DMG by 30%."
+        "description": "2pc: Energy Regen +10% · 5pc: Increases ATK by 15%. Reaching 250% Energy Regen increases all Attribute DMG by 30%.",
+        "mainEchoSkill": "Dragon of Dirge (4-Cost · Tidebreaking Courage)"
       },
       {
         "setName": "Molten Rift",
@@ -301,10 +338,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "ATK%"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Forte Circuit",
+      "Resonance Skill",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Brant plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Brant operates as a Sub-DPS / Sustain / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping.",
+      "steps": [
+        "Swap into Brant via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Tidebreaking Courage effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team healing / buffs or debuffs.",
+        "Cast Dragon of Dirge before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Blazing Bone",
@@ -319,7 +367,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "buling": {
     "characterId": "buling",
     "characterName": "Buling",
-    "roleSummary": "Electro Sustain / Buffer (Rectifier, quickswap rotation). Focus: healing, resonance skill amp, electro flare.",
+    "roleSummary": "Electro Sustain / Buffer (Rectifier, quickswap rotation). Key strengths: healing, resonance skill amp, electro flare.",
     "bestWeapons": [
       {
         "name": "Stellar Symphony",
@@ -331,7 +379,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Rejuvenating Glow",
-        "description": "2pc: Healing Bonus +10% · 5pc: Increases the ATK of all party members by 15% for 30s upon healing allies."
+        "description": "2pc: Healing Bonus +10% · 5pc: Increases the ATK of all party members by 15% for 30s upon healing allies.",
+        "mainEchoSkill": "Bell-Borne Geochelone (4-Cost · Rejuvenating Glow)"
       }
     ],
     "statPriorities": {
@@ -350,10 +399,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "HP%"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Forte Circuit",
+      "Resonance Skill",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Buling plays as a Sustain using a quickswap rotation.",
-      "steps": []
+      "overview": "Buling operates as a Sustain / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping. Focuses on Negative Status stacks.",
+      "steps": [
+        "Swap into Buling via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Rejuvenating Glow effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team healing / buffs or debuffs.",
+        "Cast Bell-Borne Geochelone before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Blighted Crown of Puppet King",
@@ -443,7 +503,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "camellya": {
     "characterId": "camellya",
     "characterName": "Camellya",
-    "roleSummary": "Havoc Main DPS (Sword, sustained rotation). Focus: havoc dmg, basic attack.",
+    "roleSummary": "Havoc Main DPS (Sword, sustained rotation). Key strengths: basic attack.",
     "bestWeapons": [
       {
         "name": "Red Spring",
@@ -460,7 +520,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Havoc Eclipse",
-        "description": "2pc: Havoc DMG +10% · 5pc: Havoc DMG +7.5% after releasing Basic Attack or Heavy Attack, stacking up to 4 times for 15s."
+        "description": "2pc: Havoc DMG +10% · 5pc: Havoc DMG +7.5% after releasing Basic Attack or Heavy Attack, stacking up to 4 times for 15s.",
+        "mainEchoSkill": "Crownless (4-Cost · Havoc Eclipse)"
       }
     ],
     "statPriorities": {
@@ -483,10 +544,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Basic Attack",
+      "Forte Circuit",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Camellya plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Camellya anchors the team as a Havoc Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Camellya's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Havoc Eclipse bonuses.",
+        "Activate Crownless right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Topological Confinement",
@@ -501,7 +573,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "cantarella": {
     "characterId": "cantarella",
     "characterName": "Cantarella",
-    "roleSummary": "Havoc Sub-DPS / Sustain (Rectifier, quickswap rotation). Focus: havoc dmg, resonance skill, coordinated attack.",
+    "roleSummary": "Havoc Sub-DPS / Sustain (Rectifier, quickswap rotation). Key strengths: resonance skill, coordinated attack, healing.",
     "bestWeapons": [
       {
         "name": "Whispers of Sirens",
@@ -513,7 +585,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Midnight Veil",
-        "description": "2pc: Havoc DMG +10% · 5pc: Triggering Outro Skill deals 480% Havoc DMG to nearby enemies and grants the incoming Resonator 15% Havoc DMG Bonus for 15s."
+        "description": "2pc: Havoc DMG +10% · 5pc: Triggering Outro Skill deals 480% Havoc DMG to nearby enemies and grants the incoming Resonator 15% Havoc DMG Bonus for 15s.",
+        "mainEchoSkill": "Fenrico (4-Cost · Midnight Veil)"
       }
     ],
     "statPriorities": {
@@ -533,10 +606,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Skill",
+      "Forte Circuit",
+      "Resonance Liberation",
+      "Basic Attack",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Cantarella plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Cantarella operates as a Sub-DPS / Sustain in a quickswap rotation, generating Concerto Energy quickly before Outro swapping. Focuses on off-field Coordinated Attacks.",
+      "steps": [
+        "Swap into Cantarella via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Midnight Veil effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team healing / buffs or debuffs.",
+        "Cast Fenrico before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Cleansing Conch",
@@ -551,7 +635,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "carlotta": {
     "characterId": "carlotta",
     "characterName": "Carlotta",
-    "roleSummary": "Glacio Main DPS (Pistols, quickswap rotation). Focus: glacio dmg, skill dmg.",
+    "roleSummary": "Glacio Main DPS (Pistols, quickswap rotation).",
     "bestWeapons": [
       {
         "name": "The Last Dance",
@@ -568,7 +652,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Frosty Resolve",
-        "description": "2pc: Resonance Skill DMG +12% · 5pc: Casting Resonance Skill grants 22.5% Glacio DMG Bonus for 15s; casting Resonance Liberation increases Skill DMG by 18%, stacking up to 2 times."
+        "description": "2pc: Resonance Skill DMG +12% · 5pc: Casting Resonance Skill grants 22.5% Glacio DMG Bonus for 15s; casting Resonance Liberation increases Skill DMG by 18%, stacking up to 2 times.",
+        "mainEchoSkill": "Nightmare: Lampylumen Myriad (4-Cost · Frosty Resolve)"
       }
     ],
     "statPriorities": {
@@ -590,10 +675,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Skill",
+      "Forte Circuit",
+      "Resonance Liberation",
+      "Basic Attack",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Carlotta plays as a Main DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Carlotta anchors the team as a Glacio Main DPS (quickswap rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Carlotta's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Frosty Resolve bonuses.",
+        "Activate Nightmare: Lampylumen Myriad right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Platinum Core",
@@ -608,7 +704,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "cartethyia": {
     "characterId": "cartethyia",
     "characterName": "Cartethyia",
-    "roleSummary": "Aero Main DPS (Sword, sustained rotation). Focus: aero dmg, basic attack.",
+    "roleSummary": "Aero Main DPS (Sword, sustained rotation). Key strengths: basic attack.",
     "bestWeapons": [
       {
         "name": "Defier's Thorn",
@@ -630,7 +726,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Gusts of Welkin",
-        "description": "2pc: Aero DMG +10% · 5pc: Inflicting Aero Erosion increases Aero DMG of all party members by 15% and the wearer by an additional 15% for 20s."
+        "description": "2pc: Aero DMG +10% · 5pc: Inflicting Aero Erosion increases Aero DMG of all party members by 15% and the wearer by an additional 15% for 20s.",
+        "mainEchoSkill": "Fleurdelys (4-Cost · Gusts of Welkin)"
       }
     ],
     "statPriorities": {
@@ -653,10 +750,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Basic Attack",
+      "Forte Circuit",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Cartethyia plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Cartethyia anchors the team as a Aero Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Cartethyia's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Gusts of Welkin bonuses.",
+        "Activate Fleurdelys right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Unfading Glory",
@@ -743,7 +851,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "chisa": {
     "characterId": "chisa",
     "characterName": "Chisa",
-    "roleSummary": "Havoc Sub-DPS / Debuffer / Sustain (Broadblade, quickswap rotation). Focus: havoc bane, def shred, healing.",
+    "roleSummary": "Havoc Sub-DPS / Debuffer / Sustain (Broadblade, quickswap rotation). Key strengths: havoc bane, def shred, healing.",
     "bestWeapons": [
       {
         "name": "Kumokiri",
@@ -755,7 +863,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Thread of Severed Fate",
-        "description": "2pc: Havoc DMG +10% · 5pc: Inflicting Havoc Bane increases the Resonator's ATK by 20% and Resonance Liberation DMG Bonus by 30% for 5s."
+        "description": "2pc: Havoc DMG +10% · 5pc: Inflicting Havoc Bane increases the Resonator's ATK by 20% and Resonance Liberation DMG Bonus by 30% for 5s.",
+        "mainEchoSkill": "Leviathan (4-Cost · Thread of Severed Fate)"
       },
       {
         "setName": "Havoc Eclipse",
@@ -779,10 +888,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Forte Circuit",
+      "Resonance Skill",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Chisa plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Chisa operates as a Sub-DPS / Debuffer / Sustain in a quickswap rotation, generating Concerto Energy quickly before Outro swapping. Focuses on Negative Status stacks.",
+      "steps": [
+        "Swap into Chisa via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Thread of Severed Fate effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team healing / buffs or debuffs.",
+        "Cast Leviathan before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Abyssal Husk",
@@ -797,7 +917,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "chixia": {
     "characterId": "chixia",
     "characterName": "Chixia",
-    "roleSummary": "Fusion Main DPS (Pistols, sustained rotation). Focus: fusion dmg, skill dmg.",
+    "roleSummary": "Fusion Main DPS (Pistols, sustained rotation).",
     "bestWeapons": [
       {
         "name": "The Last Dance",
@@ -819,7 +939,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Molten Rift",
-        "description": "2pc: Fusion DMG +10% · 5pc: Fusion DMG +30% for 15s after releasing Resonance Skill."
+        "description": "2pc: Fusion DMG +10% · 5pc: Fusion DMG +30% for 15s after releasing Resonance Skill.",
+        "mainEchoSkill": "Inferno Rider (4-Cost · Molten Rift)"
       }
     ],
     "statPriorities": {
@@ -841,10 +962,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Skill",
+      "Forte Circuit",
+      "Resonance Liberation",
+      "Basic Attack",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Chixia plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Chixia anchors the team as a Fusion Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Chixia's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Molten Rift bonuses.",
+        "Activate Inferno Rider right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Rage Tacet Core",
@@ -859,7 +991,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "ciaccona": {
     "characterId": "ciaccona",
     "characterName": "Ciaccona",
-    "roleSummary": "Aero Sub-DPS / Buffer (Pistols, quickswap rotation). Focus: aero buff, atk buff.",
+    "roleSummary": "Aero Sub-DPS / Buffer (Pistols, quickswap rotation). Key strengths: aero buff, atk buff.",
     "bestWeapons": [
       {
         "name": "Woodland Aria",
@@ -876,7 +1008,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Gusts of Welkin",
-        "description": "2pc: Aero DMG +10% · 5pc: Inflicting Aero Erosion increases Aero DMG of all party members by 15% and the wearer by an additional 15% for 20s."
+        "description": "2pc: Aero DMG +10% · 5pc: Inflicting Aero Erosion increases Aero DMG of all party members by 15% and the wearer by an additional 15% for 20s.",
+        "mainEchoSkill": "Fleurdelys (4-Cost · Gusts of Welkin)"
       },
       {
         "setName": "Moonlit Clouds",
@@ -902,10 +1035,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Resonance Liberation DMG"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Forte Circuit",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Ciaccona plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Ciaccona operates as a Sub-DPS / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping.",
+      "steps": [
+        "Swap into Ciaccona via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Gusts of Welkin effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team buffs or debuffs.",
+        "Cast Fleurdelys before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Blazing Bone",
@@ -920,7 +1064,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "danjin": {
     "characterId": "danjin",
     "characterName": "Danjin",
-    "roleSummary": "Havoc Main DPS / Sub-DPS (Sword, quickswap rotation). Focus: havoc dmg, havoc buff, heavy attack.",
+    "roleSummary": "Havoc Main DPS / Sub-DPS (Sword, quickswap rotation). Key strengths: havoc buff, heavy attack.",
     "bestWeapons": [
       {
         "name": "Blazing Brilliance",
@@ -942,7 +1086,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Havoc Eclipse",
-        "description": "2pc: Havoc DMG +10% · 5pc: Havoc DMG +7.5% after releasing Basic Attack or Heavy Attack, stacking up to 4 times for 15s."
+        "description": "2pc: Havoc DMG +10% · 5pc: Havoc DMG +7.5% after releasing Basic Attack or Heavy Attack, stacking up to 4 times for 15s.",
+        "mainEchoSkill": "Crownless (4-Cost · Havoc Eclipse)"
       }
     ],
     "statPriorities": {
@@ -964,10 +1109,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Forte Circuit",
+      "Basic Attack",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Danjin plays as a Main DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Danjin anchors the team as a Havoc Main DPS / Sub-DPS (quickswap rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Danjin's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Havoc Eclipse bonuses.",
+        "Activate Crownless right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Strife Tacet Core",
@@ -982,7 +1138,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "denia": {
     "characterId": "denia",
     "characterName": "Denia",
-    "roleSummary": "Fusion Sub-DPS (Rectifier, quickswap rotation). Focus: fusion dmg, fusion burst.",
+    "roleSummary": "Fusion Sub-DPS (Rectifier, quickswap rotation). Key strengths: fusion burst.",
     "bestWeapons": [
       {
         "name": "Forged Dwarf Star",
@@ -994,7 +1150,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Chromatic Foam",
-        "description": "2pc: Fusion DMG +10% · 5pc: Inflicting Fusion Burst grants 10% Fusion DMG Bonus for 15s and boosts the next incoming Resonator's Fusion DMG by 25% for 15s."
+        "description": "2pc: Fusion DMG +10% · 5pc: Inflicting Fusion Burst grants 10% Fusion DMG Bonus for 15s and boosts the next incoming Resonator's Fusion DMG by 25% for 15s.",
+        "mainEchoSkill": "Twin Nova: Nebulous Cannon (4-Cost · Chromatic Foam)"
       }
     ],
     "statPriorities": {
@@ -1014,10 +1171,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Forte Circuit",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Denia plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Denia anchors the team as a Fusion Sub-DPS (quickswap rotation), maximizing burst windows after teammate Outro buffs. Focuses on Negative Status stacks.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Denia's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Chromatic Foam bonuses.",
+        "Activate Twin Nova: Nebulous Cannon right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Burning Judgment",
@@ -1103,7 +1271,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "galbrena": {
     "characterId": "galbrena",
     "characterName": "Galbrena",
-    "roleSummary": "Fusion Main DPS (Pistols, sustained rotation). Focus: fusion dmg, echo skill, heavy attack.",
+    "roleSummary": "Fusion Main DPS (Pistols, sustained rotation). Key strengths: echo skill, heavy attack.",
     "bestWeapons": [
       {
         "name": "Lux & Umbra",
@@ -1115,7 +1283,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Flamewing's Shadow",
-        "description": "2pc: Fusion DMG +10% · 5pc: Dealing Echo Skill DMG increases Heavy Attack Crit Rate by 20% for 6s; dealing Heavy Attack DMG increases Echo Skill Crit Rate by 20% for 6s. While both effects are active, gains 16% Fusion DMG Bonus."
+        "description": "2pc: Fusion DMG +10% · 5pc: Dealing Echo Skill DMG increases Heavy Attack Crit Rate by 20% for 6s; dealing Heavy Attack DMG increases Echo Skill Crit Rate by 20% for 6s. While both effects are active, gains 16% Fusion DMG Bonus.",
+        "mainEchoSkill": "4-Cost Echo (Flamewing's Shadow)"
       },
       {
         "setName": "Flaming Clawprint",
@@ -1139,10 +1308,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Forte Circuit",
+      "Basic Attack",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Galbrena plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Galbrena anchors the team as a Fusion Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs. Focuses on Echo Skill triggers.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Galbrena's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Flamewing's Shadow bonuses.",
+        "Activate Flamewing's Shadow 4-Cost Echo right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Blighted Crown of Puppet King",
@@ -1157,7 +1337,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "hiyuki": {
     "characterId": "hiyuki",
     "characterName": "Hiyuki",
-    "roleSummary": "Glacio Main DPS (Sword, sustained rotation). Focus: glacio dmg, glacio chafe.",
+    "roleSummary": "Glacio Main DPS (Sword, sustained rotation). Key strengths: glacio chafe.",
     "bestWeapons": [
       {
         "name": "Frostburn",
@@ -1169,7 +1349,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Wishes of Quiet Snowfall",
-        "description": "2pc: Glacio DMG +10% · 5pc: Casting Intro Skill or Resonance Skill increases Glacio DMG by 18% and boosts Resonance Skill and Resonance Liberation DMG by 24% for 12s."
+        "description": "2pc: Glacio DMG +10% · 5pc: Casting Intro Skill or Resonance Skill increases Glacio DMG by 18% and boosts Resonance Skill and Resonance Liberation DMG by 24% for 12s.",
+        "mainEchoSkill": "4-Cost Echo (Wishes of Quiet Snowfall)"
       }
     ],
     "statPriorities": {
@@ -1189,10 +1370,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Forte Circuit",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Basic Attack",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Hiyuki plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Hiyuki anchors the team as a Glacio Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs. Focuses on Negative Status stacks.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Hiyuki's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Wishes of Quiet Snowfall bonuses.",
+        "Activate Wishes of Quiet Snowfall 4-Cost Echo right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Our Choice",
@@ -1207,7 +1399,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "hsin": {
     "characterId": "hsin",
     "characterName": "Hsin",
-    "roleSummary": "Electro Main DPS (Rectifier, sustained rotation). Focus: electro dmg, electro flare, unison.",
+    "roleSummary": "Electro Main DPS (Rectifier, sustained rotation). Key strengths: electro flare, unison.",
     "bestWeapons": [
       {
         "name": "Blooming Jadehaven",
@@ -1219,7 +1411,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Heart of Sworn Vigil",
-        "description": "2pc: Havoc DMG +10% · 5pc: Dealing Resonance Skill or Echo Skill DMG increases Havoc DMG by 20% and Heavy Attack DMG Bonus by 24% for 12s."
+        "description": "2pc: Havoc DMG +10% · 5pc: Dealing Resonance Skill or Echo Skill DMG increases Havoc DMG by 20% and Heavy Attack DMG Bonus by 24% for 12s.",
+        "mainEchoSkill": "4-Cost Echo (Heart of Sworn Vigil)"
       }
     ],
     "statPriorities": {
@@ -1239,10 +1432,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Forte Circuit",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Basic Attack",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Hsin plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Hsin anchors the team as a Electro Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs. Focuses on Negative Status stacks and Unison timing.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Hsin's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Heart of Sworn Vigil bonuses.",
+        "Activate Heart of Sworn Vigil 4-Cost Echo right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Solidarity",
@@ -1257,7 +1461,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "iuno": {
     "characterId": "iuno",
     "characterName": "Iuno",
-    "roleSummary": "Aero Sub-DPS / Buffer (Gauntlets, quickswap rotation). Focus: aero dmg, heavy attack amp, shield.",
+    "roleSummary": "Aero Sub-DPS / Buffer (Gauntlets, quickswap rotation). Key strengths: heavy attack amp, shield.",
     "bestWeapons": [
       {
         "name": "Moongazer's Sigil",
@@ -1269,7 +1473,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Crown of Valor",
-        "description": "2pc: ATK +10% · 5pc: Gaining a Shield increases ATK by 6% and Crit DMG by 4% for 4s, stacking up to 5 times."
+        "description": "2pc: ATK +10% · 5pc: Gaining a Shield increases ATK by 6% and Crit DMG by 4% for 4s, stacking up to 5 times.",
+        "mainEchoSkill": "Lady of the Sea (4-Cost · Crown of Valor)"
       },
       {
         "setName": "Sierra Gale",
@@ -1293,10 +1498,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Forte Circuit",
+      "Resonance Skill",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Iuno plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Iuno operates as a Sub-DPS / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping.",
+      "steps": [
+        "Swap into Iuno via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Crown of Valor effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team buffs or debuffs.",
+        "Cast Lady of the Sea before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Abyssal Husk",
@@ -1311,7 +1527,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "jianxin": {
     "characterId": "jianxin",
     "characterName": "Jianxin",
-    "roleSummary": "Aero Sustain / Buffer / Sub-DPS (Gauntlets, quickswap rotation). Focus: liberation buff, healing, shield.",
+    "roleSummary": "Aero Sustain / Buffer / Sub-DPS (Gauntlets, quickswap rotation). Key strengths: liberation buff, healing, shield.",
     "bestWeapons": [
       {
         "name": "Abyss Surges",
@@ -1322,7 +1538,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Moonlit Clouds",
-        "description": "2pc: Energy Regen +10% · 5pc: After using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s."
+        "description": "2pc: Energy Regen +10% · 5pc: After using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s.",
+        "mainEchoSkill": "Impermanence Heron (4-Cost · Moonlit Clouds)"
       },
       {
         "setName": "Rejuvenating Glow",
@@ -1348,10 +1565,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Crit DMG"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Forte Circuit",
+      "Resonance Skill",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Jianxin plays as a Sustain using a quickswap rotation.",
-      "steps": []
+      "overview": "Jianxin operates as a Sustain / Buffer / Sub-DPS in a quickswap rotation, generating Concerto Energy quickly before Outro swapping.",
+      "steps": [
+        "Swap into Jianxin via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Moonlit Clouds effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team healing / buffs or debuffs.",
+        "Cast Impermanence Heron before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Roaring Rock Fist",
@@ -1366,7 +1594,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "jingran": {
     "characterId": "jingran",
     "characterName": "Jingran",
-    "roleSummary": "Fusion Main DPS (Broadblade, sustained rotation). Focus: fusion dmg, heavy attack, hp scaling.",
+    "roleSummary": "Fusion Main DPS (Broadblade, sustained rotation). Key strengths: heavy attack, hp scaling.",
     "bestWeapons": [
       {
         "name": "Thousandfold Deliverance",
@@ -1378,7 +1606,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Lamp of Nether Road",
-        "description": "2pc: Havoc DMG +10% · 5pc: Dealing Resonance Skill DMG increases Havoc DMG by 18% and boosts off-field or coordinated Resonance Skill DMG by 28% for 14s."
+        "description": "2pc: Havoc DMG +10% · 5pc: Dealing Resonance Skill DMG increases Havoc DMG by 18% and boosts off-field or coordinated Resonance Skill DMG by 28% for 14s.",
+        "mainEchoSkill": "4-Cost Echo (Lamp of Nether Road)"
       }
     ],
     "statPriorities": {
@@ -1398,10 +1627,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Heavy Attack DMG"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Forte Circuit",
+      "Basic Attack",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Jingran plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Jingran anchors the team as a Fusion Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Jingran's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Lamp of Nether Road bonuses.",
+        "Activate Lamp of Nether Road 4-Cost Echo right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Forged Empyrean",
@@ -1560,7 +1800,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "lily": {
     "characterId": "lily",
     "characterName": "Lily",
-    "roleSummary": "Spectro Sustain / Buffer (Pistols, quickswap rotation). Focus: healing, unison, hp scaling.",
+    "roleSummary": "Spectro Sustain / Buffer (Pistols, quickswap rotation). Key strengths: healing, unison, hp scaling.",
     "bestWeapons": [
       {
         "name": "Lullaby",
@@ -1572,7 +1812,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Flower of Tinged Yearning",
-        "description": "2pc: Spectro DMG +10% · 5pc: Casting Intro Skill or Resonance Liberation increases Heavy Attack DMG by 28% and grants 16% Spectro DMG Bonus for 14s."
+        "description": "2pc: Spectro DMG +10% · 5pc: Casting Intro Skill or Resonance Liberation increases Heavy Attack DMG by 28% and grants 16% Spectro DMG Bonus for 14s.",
+        "mainEchoSkill": "4-Cost Echo (Flower of Tinged Yearning)"
       }
     ],
     "statPriorities": {
@@ -1591,10 +1832,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Crit DMG"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Forte Circuit",
+      "Resonance Skill",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Lily plays as a Sustain using a quickswap rotation.",
-      "steps": []
+      "overview": "Lily operates as a Sustain / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping. Focuses on Unison timing.",
+      "steps": [
+        "Swap into Lily via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Flower of Tinged Yearning effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team healing / buffs or debuffs.",
+        "Cast Flower of Tinged Yearning 4-Cost Echo before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Suncoveter",
@@ -1609,7 +1861,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "lingyang": {
     "characterId": "lingyang",
     "characterName": "Lingyang",
-    "roleSummary": "Glacio Main DPS (Gauntlets, sustained rotation). Focus: glacio dmg, basic attack.",
+    "roleSummary": "Glacio Main DPS (Gauntlets, sustained rotation). Key strengths: basic attack.",
     "bestWeapons": [
       {
         "name": "Verity's Handle",
@@ -1631,7 +1883,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Freezing Frost",
-        "description": "2pc: Glacio DMG +10% · 5pc: Glacio DMG +10% after releasing Basic Attack or Heavy Attack, stacking up to 3 times for 15s."
+        "description": "2pc: Glacio DMG +10% · 5pc: Glacio DMG +10% after releasing Basic Attack or Heavy Attack, stacking up to 3 times for 15s.",
+        "mainEchoSkill": "Lampylumen Myriad (4-Cost · Freezing Frost)"
       },
       {
         "setName": "Lingering Tunes",
@@ -1657,10 +1910,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Basic Attack",
+      "Forte Circuit",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Lingyang plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Lingyang anchors the team as a Glacio Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Lingyang's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Freezing Frost bonuses.",
+        "Activate Lampylumen Myriad right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Sound-Keeping Tacet Core",
@@ -1675,7 +1939,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "lucilla": {
     "characterId": "lucilla",
     "characterName": "Lucilla",
-    "roleSummary": "Glacio Sub-DPS / Debuffer (Rectifier, quickswap rotation). Focus: glacio dmg, glacio chafe.",
+    "roleSummary": "Glacio Sub-DPS / Debuffer (Rectifier, quickswap rotation). Key strengths: glacio chafe.",
     "bestWeapons": [
       {
         "name": "Freeze Frame",
@@ -1687,7 +1951,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Wishes of Quiet Snowfall",
-        "description": "2pc: Glacio DMG +10% · 5pc: Casting Intro Skill or Resonance Skill increases Glacio DMG by 18% and boosts Resonance Skill and Resonance Liberation DMG by 24% for 12s."
+        "description": "2pc: Glacio DMG +10% · 5pc: Casting Intro Skill or Resonance Skill increases Glacio DMG by 18% and boosts Resonance Skill and Resonance Liberation DMG by 24% for 12s.",
+        "mainEchoSkill": "4-Cost Echo (Wishes of Quiet Snowfall)"
       }
     ],
     "statPriorities": {
@@ -1707,10 +1972,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Forte Circuit",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Lucilla plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Lucilla operates as a Sub-DPS / Debuffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping. Focuses on Negative Status stacks.",
+      "steps": [
+        "Swap into Lucilla via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Wishes of Quiet Snowfall effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team buffs or debuffs.",
+        "Cast Wishes of Quiet Snowfall 4-Cost Echo before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Suncoveter",
@@ -1725,7 +2001,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "lucy": {
     "characterId": "lucy",
     "characterName": "Lucy",
-    "roleSummary": "Spectro Main DPS (Pistols, sustained rotation). Focus: spectro dmg, heavy attack.",
+    "roleSummary": "Spectro Main DPS (Pistols, sustained rotation). Key strengths: heavy attack.",
     "bestWeapons": [
       {
         "name": "Spectral Trigger",
@@ -1737,7 +2013,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Shadow of Shattered Dreams",
-        "description": "2pc: Aero DMG +10% · 5pc: Casting Resonance Skill increases Aero DMG by 18% and Basic Attack DMG Bonus by 28% for 14s."
+        "description": "2pc: Aero DMG +10% · 5pc: Casting Resonance Skill increases Aero DMG by 18% and Basic Attack DMG Bonus by 28% for 14s.",
+        "mainEchoSkill": "4-Cost Echo (Shadow of Shattered Dreams)"
       },
       {
         "setName": "Rite of Gilded Revelation",
@@ -1765,10 +2042,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "ATK%"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Forte Circuit",
+      "Basic Attack",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Lucy plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Lucy anchors the team as a Spectro Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Lucy's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Shadow of Shattered Dreams bonuses.",
+        "Activate Shadow of Shattered Dreams 4-Cost Echo right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Nightmare Flashdrive",
@@ -1783,7 +2071,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "lumi": {
     "characterId": "lumi",
     "characterName": "Lumi",
-    "roleSummary": "Electro Main DPS / Sub-DPS (Broadblade, quickswap rotation). Focus: skill buff, electro dmg.",
+    "roleSummary": "Electro Main DPS / Sub-DPS (Broadblade, quickswap rotation). Key strengths: skill buff.",
     "bestWeapons": [
       {
         "name": "Ages of Harvest",
@@ -1805,7 +2093,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Moonlit Clouds",
-        "description": "2pc: Energy Regen +10% · 5pc: After using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s."
+        "description": "2pc: Energy Regen +10% · 5pc: After using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s.",
+        "mainEchoSkill": "Impermanence Heron (4-Cost · Moonlit Clouds)"
       },
       {
         "setName": "Void Thunder",
@@ -1832,10 +2121,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "ATK%"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Forte Circuit",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Lumi plays as a Main DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Lumi anchors the team as a Electro Main DPS / Sub-DPS (quickswap rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Lumi's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Moonlit Clouds bonuses.",
+        "Activate Impermanence Heron right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Thundering Tacet Core",
@@ -1850,7 +2150,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "lupa": {
     "characterId": "lupa",
     "characterName": "Lupa",
-    "roleSummary": "Fusion Main DPS / Sub-DPS (Broadblade, quickswap rotation). Focus: fusion dmg, fusion buff, basic attack buff.",
+    "roleSummary": "Fusion Main DPS / Sub-DPS (Broadblade, quickswap rotation). Key strengths: fusion buff, basic attack buff.",
     "bestWeapons": [
       {
         "name": "Wildfire Mark",
@@ -1872,7 +2172,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Flaming Clawprint",
-        "description": "2pc: Fusion DMG +10% · 5pc: Casting Resonance Liberation increases Fusion DMG of all party members by 15% and the wearer Resonance Liberation DMG by 20% for 35s."
+        "description": "2pc: Fusion DMG +10% · 5pc: Casting Resonance Liberation increases Fusion DMG of all party members by 15% and the wearer Resonance Liberation DMG by 20% for 35s.",
+        "mainEchoSkill": "Lioness of Glory (4-Cost · Flaming Clawprint)"
       },
       {
         "setName": "Molten Rift",
@@ -1898,10 +2199,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Forte Circuit",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Lupa plays as a Main DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Lupa anchors the team as a Fusion Main DPS / Sub-DPS (quickswap rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Lupa's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Flaming Clawprint bonuses.",
+        "Activate Lioness of Glory right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Unfading Glory",
@@ -1916,7 +2228,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "luuk-herssen": {
     "characterId": "luuk-herssen",
     "characterName": "Luuk Herssen",
-    "roleSummary": "Spectro Main DPS (Gauntlets, sustained rotation). Focus: spectro dmg, tune strain, basic attack.",
+    "roleSummary": "Spectro Main DPS (Gauntlets, sustained rotation). Key strengths: tune strain, basic attack.",
     "bestWeapons": [
       {
         "name": "Daybreaker's Spine",
@@ -1928,7 +2240,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Rite of Gilded Revelation",
-        "description": "2pc: Spectro DMG +10% · 5pc: Dealing Basic Attack DMG increases Spectro DMG by 10% for 5s, stacking up to 3 times. At 3 stacks, casting Resonance Liberation grants 40% Basic Attack DMG Bonus."
+        "description": "2pc: Spectro DMG +10% · 5pc: Dealing Basic Attack DMG increases Spectro DMG by 10% for 5s, stacking up to 3 times. At 3 stacks, casting Resonance Liberation grants 40% Basic Attack DMG Bonus.",
+        "mainEchoSkill": "Nameless Explorer (4-Cost · Rite of Gilded Revelation)"
       }
     ],
     "statPriorities": {
@@ -1948,10 +2261,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Basic Attack DMG"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Basic Attack",
+      "Forte Circuit",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Luuk Herssen plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Luuk Herssen anchors the team as a Spectro Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs. Focuses on Tune mechanics.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Luuk Herssen's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Rite of Gilded Revelation bonuses.",
+        "Activate Nameless Explorer right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Suncoveter",
@@ -1966,7 +2290,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "lynae": {
     "characterId": "lynae",
     "characterName": "Lynae",
-    "roleSummary": "Spectro Sub-DPS / Buffer (Pistols, quickswap rotation). Focus: spectro dmg, tune break, all dmg amp.",
+    "roleSummary": "Spectro Sub-DPS / Buffer (Pistols, quickswap rotation). Key strengths: tune break, all dmg amp.",
     "bestWeapons": [
       {
         "name": "Spectrum Blaster",
@@ -1978,7 +2302,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Pact of Neonlight Leap",
-        "description": "2pc: Spectro DMG +10% · 5pc: Casting Outro Skill increases the incoming Resonator's ATK by 15%, with an additional 0.3% ATK boost per point of Tune Break Boost (up to 15%) for 15s."
+        "description": "2pc: Spectro DMG +10% · 5pc: Casting Outro Skill increases the incoming Resonator's ATK by 15%, with an additional 0.3% ATK boost per point of Tune Break Boost (up to 15%) for 15s.",
+        "mainEchoSkill": "Reactor Husk (4-Cost · Pact of Neonlight Leap)"
       }
     ],
     "statPriorities": {
@@ -1998,10 +2323,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "ATK%"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Forte Circuit",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Lynae plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Lynae operates as a Sub-DPS / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping. Focuses on Tune mechanics.",
+      "steps": [
+        "Swap into Lynae via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Pact of Neonlight Leap effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team buffs or debuffs.",
+        "Cast Reactor Husk before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Suncoveter",
@@ -2016,7 +2352,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "mornye": {
     "characterId": "mornye",
     "characterName": "Mornye",
-    "roleSummary": "Fusion Sustain / Buffer (Broadblade, quickswap rotation). Focus: healing, def scaling, tune rupture.",
+    "roleSummary": "Fusion Sustain / Buffer (Broadblade, quickswap rotation). Key strengths: healing, def scaling, tune rupture.",
     "bestWeapons": [
       {
         "name": "Starfield Calibrator",
@@ -2028,7 +2364,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Halo of Starry Radiance",
-        "description": "2pc: Healing Bonus +10% · 5pc: When healing a Resonator in the team, every 1% of Off-Tune Buildup Rate grants 0.2% All-Attribute DMG Bonus to all Resonators in the team (up to 25%) for 4s."
+        "description": "2pc: Healing Bonus +10% · 5pc: When healing a Resonator in the team, every 1% of Off-Tune Buildup Rate grants 0.2% All-Attribute DMG Bonus to all Resonators in the team (up to 25%) for 4s.",
+        "mainEchoSkill": "Hyvatia (4-Cost · Halo of Starry Radiance)"
       }
     ],
     "statPriorities": {
@@ -2048,10 +2385,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "HP%"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Forte Circuit",
+      "Resonance Skill",
+      "Basic Attack",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Mornye plays as a Sustain using a quickswap rotation.",
-      "steps": []
+      "overview": "Mornye operates as a Sustain / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping. Focuses on Tune mechanics.",
+      "steps": [
+        "Swap into Mornye via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Halo of Starry Radiance effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team healing / buffs or debuffs.",
+        "Cast Hyvatia before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Burning Judgment",
@@ -2135,7 +2483,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "phoebe": {
     "characterId": "phoebe",
     "characterName": "Phoebe",
-    "roleSummary": "Spectro Main DPS / Sub-DPS (Rectifier, quickswap rotation). Focus: spectro dmg, spectro buff, heavy attack.",
+    "roleSummary": "Spectro Main DPS / Sub-DPS (Rectifier, quickswap rotation). Key strengths: spectro buff, heavy attack.",
     "bestWeapons": [
       {
         "name": "Luminous Hymn",
@@ -2157,7 +2505,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Eternal Radiance",
-        "description": "2pc: Spectro DMG +10% · 5pc: Inflicting Spectro Frazzle increases Crit Rate by 20% for 15s; attacking enemies with 10 stacks grants 15% Spectro DMG Bonus for 15s."
+        "description": "2pc: Spectro DMG +10% · 5pc: Inflicting Spectro Frazzle increases Crit Rate by 20% for 15s; attacking enemies with 10 stacks grants 15% Spectro DMG Bonus for 15s.",
+        "mainEchoSkill": "Nightmare: Mourning Aix (4-Cost · Eternal Radiance)"
       },
       {
         "setName": "Moonlit Clouds",
@@ -2183,10 +2532,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Forte Circuit",
+      "Basic Attack",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Phoebe plays as a Main DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Phoebe anchors the team as a Spectro Main DPS / Sub-DPS (quickswap rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Phoebe's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Eternal Radiance bonuses.",
+        "Activate Nightmare: Mourning Aix right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Cleansing Conch",
@@ -2201,7 +2561,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "phrolova": {
     "characterId": "phrolova",
     "characterName": "Phrolova",
-    "roleSummary": "Havoc Main DPS (Rectifier, sustained rotation). Focus: havoc dmg, echo skill, resonance skill.",
+    "roleSummary": "Havoc Main DPS (Rectifier, sustained rotation). Key strengths: echo skill, resonance skill.",
     "bestWeapons": [
       {
         "name": "Lethean Elegy",
@@ -2213,7 +2573,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Dream of the Lost",
-        "description": "2pc: Resonance Energy 0 State: Crit Rate +20% · 5pc: While holding 0 Resonance Energy, increases Crit Rate by 20% and grants 35% Echo Skill DMG Bonus."
+        "description": "2pc: Resonance Energy 0 State: Crit Rate +20% · 5pc: While holding 0 Resonance Energy, increases Crit Rate by 20% and grants 35% Echo Skill DMG Bonus.",
+        "mainEchoSkill": "4-Cost Echo (Dream of the Lost)"
       },
       {
         "setName": "Havoc Eclipse",
@@ -2237,10 +2598,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Resonance Skill DMG"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Skill",
+      "Forte Circuit",
+      "Resonance Liberation",
+      "Basic Attack",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Phrolova plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Phrolova anchors the team as a Havoc Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs. Focuses on Echo Skill triggers.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Phrolova's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Dream of the Lost bonuses.",
+        "Activate Dream of the Lost 4-Cost Echo right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "evidenceTier": "community-consensus",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
@@ -2249,7 +2621,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "qingxiao": {
     "characterId": "qingxiao",
     "characterName": "Qingxiao",
-    "roleSummary": "Aero Main DPS (Sword, sustained rotation). Focus: aero dmg, tune strain.",
+    "roleSummary": "Aero Main DPS (Sword, sustained rotation). Key strengths: tune strain.",
     "bestWeapons": [
       {
         "name": "Glint of Clouds",
@@ -2261,7 +2633,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Heart of Evil's Purge",
-        "description": "2pc: Electro DMG +10% · 5pc: Casting Resonance Liberation increases Heavy Attack DMG by 28% and grants 16% Electro DMG Bonus for 14s."
+        "description": "2pc: Electro DMG +10% · 5pc: Casting Resonance Liberation increases Heavy Attack DMG by 28% and grants 16% Electro DMG Bonus for 14s.",
+        "mainEchoSkill": "4-Cost Echo (Heart of Evil's Purge)"
       }
     ],
     "statPriorities": {
@@ -2281,10 +2654,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Forte Circuit",
+      "Basic Attack",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Qingxiao plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Qingxiao anchors the team as a Aero Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs. Focuses on Tune mechanics.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Qingxiao's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Heart of Evil's Purge bonuses.",
+        "Activate Heart of Evil's Purge 4-Cost Echo right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Forged Empyrean",
@@ -2299,7 +2683,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "qiuyuan": {
     "characterId": "qiuyuan",
     "characterName": "Qiuyuan",
-    "roleSummary": "Aero Sub-DPS / Buffer (Sword, quickswap rotation). Focus: aero dmg, echo skill amp, crit dmg buff.",
+    "roleSummary": "Aero Sub-DPS / Buffer (Sword, quickswap rotation). Key strengths: echo skill amp, crit dmg buff.",
     "bestWeapons": [
       {
         "name": "Emerald Sentence",
@@ -2311,7 +2695,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Law of Harmony",
-        "description": "2pc: Heavy Attack DMG +12% · 5pc: Casting Echo Skill grants 30% Heavy Attack DMG Bonus to the wearer and 4% Echo Skill DMG Bonus to the team, stacking up to 4 times."
+        "description": "2pc: Heavy Attack DMG +12% · 5pc: Casting Echo Skill grants 30% Heavy Attack DMG Bonus to the wearer and 4% Echo Skill DMG Bonus to the team, stacking up to 4 times.",
+        "mainEchoSkill": "4-Cost Echo (Law of Harmony)"
       },
       {
         "setName": "Sierra Gale",
@@ -2335,10 +2720,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Forte Circuit",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Qiuyuan plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Qiuyuan operates as a Sub-DPS / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping.",
+      "steps": [
+        "Swap into Qiuyuan via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Law of Harmony effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team buffs or debuffs.",
+        "Cast Law of Harmony 4-Cost Echo before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Truth in Lies",
@@ -2353,7 +2749,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "rebecca": {
     "characterId": "rebecca",
     "characterName": "Rebecca",
-    "roleSummary": "Electro Sub-DPS / Buffer (Pistols, quickswap rotation). Focus: electro dmg, heavy attack amp.",
+    "roleSummary": "Electro Sub-DPS / Buffer (Pistols, quickswap rotation). Key strengths: heavy attack amp.",
     "bestWeapons": [
       {
         "name": "Skull Thrasher",
@@ -2364,7 +2760,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Shadow of Shattered Dreams",
-        "description": "2pc: Aero DMG +10% · 5pc: Casting Resonance Skill increases Aero DMG by 18% and Basic Attack DMG Bonus by 28% for 14s."
+        "description": "2pc: Aero DMG +10% · 5pc: Casting Resonance Skill increases Aero DMG by 18% and Basic Attack DMG Bonus by 28% for 14s.",
+        "mainEchoSkill": "4-Cost Echo (Shadow of Shattered Dreams)"
       },
       {
         "setName": "Void Thunder",
@@ -2392,10 +2789,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "ATK%"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Forte Circuit",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Rebecca plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Rebecca operates as a Sub-DPS / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping.",
+      "steps": [
+        "Swap into Rebecca via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Shadow of Shattered Dreams effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team buffs or debuffs.",
+        "Cast Shadow of Shattered Dreams 4-Cost Echo before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Nightmare Flashdrive",
@@ -2410,7 +2818,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "roccia": {
     "characterId": "roccia",
     "characterName": "Roccia",
-    "roleSummary": "Havoc Sub-DPS / Buffer (Gauntlets, quickswap rotation). Focus: havoc buff, basic attack buff, atk buff.",
+    "roleSummary": "Havoc Sub-DPS / Buffer (Gauntlets, quickswap rotation). Key strengths: havoc buff, basic attack buff, atk buff.",
     "bestWeapons": [
       {
         "name": "Tragicomedy",
@@ -2432,7 +2840,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Midnight Veil",
-        "description": "2pc: Havoc DMG +10% · 5pc: Triggering Outro Skill deals 480% Havoc DMG to nearby enemies and grants the incoming Resonator 15% Havoc DMG Bonus for 15s."
+        "description": "2pc: Havoc DMG +10% · 5pc: Triggering Outro Skill deals 480% Havoc DMG to nearby enemies and grants the incoming Resonator 15% Havoc DMG Bonus for 15s.",
+        "mainEchoSkill": "Fenrico (4-Cost · Midnight Veil)"
       },
       {
         "setName": "Moonlit Clouds",
@@ -2458,10 +2867,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Forte Circuit",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Roccia plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Roccia operates as a Sub-DPS / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping.",
+      "steps": [
+        "Swap into Roccia via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Midnight Veil effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team buffs or debuffs.",
+        "Cast Fenrico before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Cleansing Conch",
@@ -2476,7 +2896,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "rover-aero": {
     "characterId": "rover-aero",
     "characterName": "Rover (Aero)",
-    "roleSummary": "Aero Sub-DPS / Sustain (Sword, quickswap rotation). Focus: aero buff, healing.",
+    "roleSummary": "Aero Sub-DPS / Sustain (Sword, quickswap rotation). Key strengths: aero buff, healing.",
     "bestWeapons": [
       {
         "name": "Bloodpact's Pledge",
@@ -2498,7 +2918,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Rejuvenating Glow",
-        "description": "2pc: Healing Bonus +10% · 5pc: Increases the ATK of all party members by 15% for 30s upon healing allies."
+        "description": "2pc: Healing Bonus +10% · 5pc: Increases the ATK of all party members by 15% for 30s upon healing allies.",
+        "mainEchoSkill": "Bell-Borne Geochelone (4-Cost · Rejuvenating Glow)"
       },
       {
         "setName": "Gusts of Welkin",
@@ -2525,10 +2946,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Resonance Skill DMG"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Forte Circuit",
+      "Resonance Skill",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Rover (Aero) plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Rover (Aero) operates as a Sub-DPS / Sustain in a quickswap rotation, generating Concerto Energy quickly before Outro swapping.",
+      "steps": [
+        "Swap into Rover (Aero) via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Rejuvenating Glow effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team healing / buffs or debuffs.",
+        "Cast Bell-Borne Geochelone before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Mysterious Code",
@@ -2543,7 +2975,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "rover-electro": {
     "characterId": "rover-electro",
     "characterName": "Rover (Electro)",
-    "roleSummary": "Electro Sub-DPS (Sword, quickswap rotation). Focus: electro dmg, electro flare.",
+    "roleSummary": "Electro Sub-DPS (Sword, quickswap rotation). Key strengths: electro flare.",
     "bestWeapons": [
       {
         "name": "Blazing Brilliance",
@@ -2555,7 +2987,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Flash of Electric Reflection",
-        "description": "2pc: Electro DMG +10% · 5pc: Dealing Resonance Liberation DMG increases Electro DMG by 18% and Resonance Liberation DMG Bonus by 28% for 12s."
+        "description": "2pc: Electro DMG +10% · 5pc: Dealing Resonance Liberation DMG increases Electro DMG by 18% and Resonance Liberation DMG Bonus by 28% for 12s.",
+        "mainEchoSkill": "4-Cost Echo (Flash of Electric Reflection)"
       }
     ],
     "statPriorities": {
@@ -2575,10 +3008,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Forte Circuit",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Rover (Electro) plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Rover (Electro) anchors the team as a Electro Sub-DPS (quickswap rotation), maximizing burst windows after teammate Outro buffs. Focuses on Negative Status stacks.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Rover (Electro)'s Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Flash of Electric Reflection bonuses.",
+        "Activate Flash of Electric Reflection 4-Cost Echo right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Mysterious Code",
@@ -2885,7 +3329,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "sigrika": {
     "characterId": "sigrika",
     "characterName": "Sigrika",
-    "roleSummary": "Aero Main DPS (Gauntlets, sustained rotation). Focus: aero dmg, echo skill.",
+    "roleSummary": "Aero Main DPS (Gauntlets, sustained rotation). Key strengths: echo skill.",
     "bestWeapons": [
       {
         "name": "Solsworn Ciphers",
@@ -2897,7 +3341,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Sound of True Name",
-        "description": "2pc: Aero DMG +10% · 5pc: Dealing Echo Skill DMG increases Echo Skill DMG by 15% for 5s, stacking up to 2 times. At 2 stacks, grants 15% Aero DMG Bonus."
+        "description": "2pc: Aero DMG +10% · 5pc: Dealing Echo Skill DMG increases Echo Skill DMG by 15% for 5s, stacking up to 2 times. At 2 stacks, grants 15% Aero DMG Bonus.",
+        "mainEchoSkill": "Sigillum (4-Cost · Sound of True Name)"
       }
     ],
     "statPriorities": {
@@ -2917,10 +3362,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "ATK%"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Skill",
+      "Forte Circuit",
+      "Resonance Liberation",
+      "Basic Attack",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Sigrika plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Sigrika anchors the team as a Aero Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs. Focuses on Echo Skill triggers.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Sigrika's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Sound of True Name bonuses.",
+        "Activate Sigillum right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Our Choice",
@@ -2935,7 +3391,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "suisui": {
     "characterId": "suisui",
     "characterName": "Suisui",
-    "roleSummary": "Glacio Sustain / Buffer / Debuffer (Rectifier, quickswap rotation). Focus: healing, negative status, hp scaling.",
+    "roleSummary": "Glacio Sustain / Buffer / Debuffer (Rectifier, quickswap rotation). Key strengths: healing, negative status, hp scaling.",
     "bestWeapons": [
       {
         "name": "Firstlight's Herald",
@@ -2947,7 +3403,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Song of Feathered Trace",
-        "description": "2pc: Aero DMG +10% · 5pc: Casting Resonance Skill or Resonance Liberation increases Aero DMG by 20% and Resonance Liberation DMG Bonus by 28% for 14s."
+        "description": "2pc: Aero DMG +10% · 5pc: Casting Resonance Skill or Resonance Liberation increases Aero DMG by 20% and Resonance Liberation DMG Bonus by 28% for 14s.",
+        "mainEchoSkill": "4-Cost Echo (Song of Feathered Trace)"
       }
     ],
     "statPriorities": {
@@ -2966,10 +3423,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "ATK%"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Forte Circuit",
+      "Resonance Skill",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Suisui plays as a Sustain using a quickswap rotation.",
-      "steps": []
+      "overview": "Suisui operates as a Sustain / Buffer / Debuffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping. Focuses on Negative Status stacks.",
+      "steps": [
+        "Swap into Suisui via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Song of Feathered Trace effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team healing / buffs or debuffs.",
+        "Cast Song of Feathered Trace 4-Cost Echo before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Solidarity",
@@ -2984,7 +3452,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "suoming": {
     "characterId": "suoming",
     "characterName": "Suoming",
-    "roleSummary": "Electro Main DPS (Sword, sustained rotation). Focus: electro dmg, unison.",
+    "roleSummary": "Electro Main DPS (Sword, sustained rotation). Key strengths: unison.",
     "bestWeapons": [
       {
         "name": "Unspoken Rue",
@@ -2996,7 +3464,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Heart of Sworn Vigil",
-        "description": "2pc: Havoc DMG +10% · 5pc: Dealing Resonance Skill or Echo Skill DMG increases Havoc DMG by 20% and Heavy Attack DMG Bonus by 24% for 12s."
+        "description": "2pc: Havoc DMG +10% · 5pc: Dealing Resonance Skill or Echo Skill DMG increases Havoc DMG by 20% and Heavy Attack DMG Bonus by 24% for 12s.",
+        "mainEchoSkill": "4-Cost Echo (Heart of Sworn Vigil)"
       }
     ],
     "statPriorities": {
@@ -3016,10 +3485,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Forte Circuit",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Basic Attack",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Suoming plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Suoming anchors the team as a Electro Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs. Focuses on Unison timing.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Suoming's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Heart of Sworn Vigil bonuses.",
+        "Activate Heart of Sworn Vigil 4-Cost Echo right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Forged Empyrean",
@@ -3034,7 +3514,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "taoqi": {
     "characterId": "taoqi",
     "characterName": "Taoqi",
-    "roleSummary": "Havoc Sustain / Buffer (Broadblade, quickswap rotation). Focus: skill buff, shield, healing.",
+    "roleSummary": "Havoc Sustain / Buffer (Broadblade, quickswap rotation). Key strengths: skill buff, shield, healing.",
     "bestWeapons": [
       {
         "name": "Discord",
@@ -3050,7 +3530,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Moonlit Clouds",
-        "description": "2pc: Energy Regen +10% · 5pc: After using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s."
+        "description": "2pc: Energy Regen +10% · 5pc: After using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s.",
+        "mainEchoSkill": "Impermanence Heron (4-Cost · Moonlit Clouds)"
       }
     ],
     "statPriorities": {
@@ -3072,10 +3553,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Crit DMG"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Forte Circuit",
+      "Resonance Skill",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Taoqi plays as a Sustain using a quickswap rotation.",
-      "steps": []
+      "overview": "Taoqi operates as a Sustain / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping.",
+      "steps": [
+        "Swap into Taoqi via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Moonlit Clouds effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team healing / buffs or debuffs.",
+        "Cast Impermanence Heron before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Gold-Dissolving Feather",
@@ -3159,7 +3651,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "xiangli-yao": {
     "characterId": "xiangli-yao",
     "characterName": "Xiangli Yao",
-    "roleSummary": "Electro Main DPS (Gauntlets, quickswap rotation). Focus: electro dmg, liberation dmg.",
+    "roleSummary": "Electro Main DPS (Gauntlets, quickswap rotation).",
     "bestWeapons": [
       {
         "name": "Verity's Handle",
@@ -3176,7 +3668,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Void Thunder",
-        "description": "2pc: Electro DMG +10% · 5pc: Electro DMG +15% after releasing Heavy Attack or Resonance Skill, stacking up to 2 times for 15s."
+        "description": "2pc: Electro DMG +10% · 5pc: Electro DMG +15% after releasing Heavy Attack or Resonance Skill, stacking up to 2 times for 15s.",
+        "mainEchoSkill": "Nightmare: Tempest Mephis (4-Cost · Void Thunder)"
       }
     ],
     "statPriorities": {
@@ -3198,10 +3691,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Forte Circuit",
+      "Resonance Skill",
+      "Basic Attack",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Xiangli Yao plays as a Main DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Xiangli Yao anchors the team as a Electro Main DPS (quickswap rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Xiangli Yao's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Void Thunder bonuses.",
+        "Activate Nightmare: Tempest Mephis right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Hidden Thunder Tacet Core",
@@ -3216,7 +3720,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "yangyang": {
     "characterId": "yangyang",
     "characterName": "Yangyang",
-    "roleSummary": "Aero Sub-DPS / Buffer (Sword, quickswap rotation). Focus: energy buff, atk buff.",
+    "roleSummary": "Aero Sub-DPS / Buffer (Sword, quickswap rotation). Key strengths: energy buff, atk buff.",
     "bestWeapons": [
       {
         "name": "Emerald of Genesis",
@@ -3237,7 +3741,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Moonlit Clouds",
-        "description": "2pc: Energy Regen +10% · 5pc: After using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s."
+        "description": "2pc: Energy Regen +10% · 5pc: After using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s.",
+        "mainEchoSkill": "Impermanence Heron (4-Cost · Moonlit Clouds)"
       }
     ],
     "statPriorities": {
@@ -3260,10 +3765,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Resonance Liberation DMG"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Forte Circuit",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Yangyang plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Yangyang operates as a Sub-DPS / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping.",
+      "steps": [
+        "Swap into Yangyang via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Moonlit Clouds effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team buffs or debuffs.",
+        "Cast Impermanence Heron before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Roaring Rock Fist",
@@ -3278,7 +3794,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "yangyang-xuanling": {
     "characterId": "yangyang-xuanling",
     "characterName": "Yangyang Xuanling",
-    "roleSummary": "Havoc Main DPS (Sword, sustained rotation). Focus: havoc dmg, havoc bane.",
+    "roleSummary": "Havoc Main DPS (Sword, sustained rotation). Key strengths: havoc bane.",
     "bestWeapons": [
       {
         "name": "Azure Oath",
@@ -3290,7 +3806,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Song of Feathered Trace",
-        "description": "2pc: Aero DMG +10% · 5pc: Casting Resonance Skill or Resonance Liberation increases Aero DMG by 20% and Resonance Liberation DMG Bonus by 28% for 14s."
+        "description": "2pc: Aero DMG +10% · 5pc: Casting Resonance Skill or Resonance Liberation increases Aero DMG by 20% and Resonance Liberation DMG Bonus by 28% for 14s.",
+        "mainEchoSkill": "4-Cost Echo (Song of Feathered Trace)"
       }
     ],
     "statPriorities": {
@@ -3310,10 +3827,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Forte Circuit",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Basic Attack",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Yangyang Xuanling plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Yangyang Xuanling anchors the team as a Havoc Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs. Focuses on Negative Status stacks.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Yangyang Xuanling's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Song of Feathered Trace bonuses.",
+        "Activate Song of Feathered Trace 4-Cost Echo right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Roaring Rock Fist",
@@ -3403,7 +3931,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "youhu": {
     "characterId": "youhu",
     "characterName": "Youhu",
-    "roleSummary": "Glacio Sustain / Buffer (Gauntlets, quickswap rotation). Focus: coordinated attack buff, healing.",
+    "roleSummary": "Glacio Sustain / Buffer (Gauntlets, quickswap rotation). Key strengths: coordinated attack buff, healing.",
     "bestWeapons": [
       {
         "name": "Variation",
@@ -3424,7 +3952,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Rejuvenating Glow",
-        "description": "2pc: Healing Bonus +10% · 5pc: Increases the ATK of all party members by 15% for 30s upon healing allies."
+        "description": "2pc: Healing Bonus +10% · 5pc: Increases the ATK of all party members by 15% for 30s upon healing allies.",
+        "mainEchoSkill": "Bell-Borne Geochelone (4-Cost · Rejuvenating Glow)"
       },
       {
         "setName": "Moonlit Clouds",
@@ -3450,10 +3979,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Crit DMG"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Forte Circuit",
+      "Resonance Skill",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Youhu plays as a Sustain using a quickswap rotation.",
-      "steps": []
+      "overview": "Youhu operates as a Sustain / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping.",
+      "steps": [
+        "Swap into Youhu via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Rejuvenating Glow effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team healing / buffs or debuffs.",
+        "Cast Bell-Borne Geochelone before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Topological Confinement",
@@ -3468,7 +4008,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "yuanwu": {
     "characterId": "yuanwu",
     "characterName": "Yuanwu",
-    "roleSummary": "Electro Sub-DPS / Buffer (Gauntlets, quickswap rotation). Focus: coordinated attack, def buff.",
+    "roleSummary": "Electro Sub-DPS / Buffer (Gauntlets, quickswap rotation). Key strengths: coordinated attack, def buff.",
     "bestWeapons": [
       {
         "name": "Marcato",
@@ -3484,7 +4024,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Rejuvenating Glow",
-        "description": "2pc: Healing Bonus +10% · 5pc: Increases the ATK of all party members by 15% for 30s upon healing allies."
+        "description": "2pc: Healing Bonus +10% · 5pc: Increases the ATK of all party members by 15% for 30s upon healing allies.",
+        "mainEchoSkill": "Bell-Borne Geochelone (4-Cost · Rejuvenating Glow)"
       },
       {
         "setName": "Moonlit Clouds",
@@ -3510,10 +4051,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Crit Rate"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Forte Circuit",
+      "Intro Skill",
+      "Basic Attack"
+    ],
     "rotationGuide": {
-      "overview": "Yuanwu plays as a Sub-DPS using a quickswap rotation.",
-      "steps": []
+      "overview": "Yuanwu operates as a Sub-DPS / Buffer in a quickswap rotation, generating Concerto Energy quickly before Outro swapping. Focuses on off-field Coordinated Attacks.",
+      "steps": [
+        "Swap into Yuanwu via Intro Skill to initiate Concerto generation.",
+        "Cast Resonance Skill and Basic/Heavy combos to trigger Rejuvenating Glow effects and build Forte Gauge.",
+        "Activate Resonance Liberation when available to apply team buffs or debuffs.",
+        "Cast Bell-Borne Geochelone before swapping via Outro Skill into your primary carry."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Hidden Thunder Tacet Core",
@@ -3528,7 +4080,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
   "zani": {
     "characterId": "zani",
     "characterName": "Zani",
-    "roleSummary": "Spectro Main DPS (Gauntlets, sustained rotation). Focus: spectro dmg, heavy attack.",
+    "roleSummary": "Spectro Main DPS (Gauntlets, sustained rotation). Key strengths: heavy attack.",
     "bestWeapons": [
       {
         "name": "Blazing Justice",
@@ -3550,7 +4102,8 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     "bestEchoSets": [
       {
         "setName": "Eternal Radiance",
-        "description": "2pc: Spectro DMG +10% · 5pc: Inflicting Spectro Frazzle increases Crit Rate by 20% for 15s; attacking enemies with 10 stacks grants 15% Spectro DMG Bonus for 15s."
+        "description": "2pc: Spectro DMG +10% · 5pc: Inflicting Spectro Frazzle increases Crit Rate by 20% for 15s; attacking enemies with 10 stacks grants 15% Spectro DMG Bonus for 15s.",
+        "mainEchoSkill": "Nightmare: Mourning Aix (4-Cost · Eternal Radiance)"
       }
     ],
     "statPriorities": {
@@ -3572,10 +4125,21 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
         "Energy Regen"
       ]
     },
-    "skillPriority": [],
+    "skillPriority": [
+      "Forte Circuit",
+      "Basic Attack",
+      "Resonance Liberation",
+      "Resonance Skill",
+      "Intro Skill"
+    ],
     "rotationGuide": {
-      "overview": "Zani plays as a Main DPS using a sustained rotation.",
-      "steps": []
+      "overview": "Zani anchors the team as a Spectro Main DPS (sustained rotation), maximizing burst windows after teammate Outro buffs.",
+      "steps": [
+        "Receive teammate Outro buffs and enter with Zani's Intro Skill.",
+        "Use Resonance Skill and Basic/Heavy attacks to fill Forte Gauge and trigger Eternal Radiance bonuses.",
+        "Activate Nightmare: Mourning Aix right before your main burst window.",
+        "Cast Resonance Liberation and unleash enhanced Forte combos, then Outro back to supports."
+      ]
     },
     "ascensionMaterials": {
       "bossMaterial": "Platinum Core",
