@@ -299,7 +299,7 @@ export function RosterPage({
                     color: elStyle.color,
                   }}
                 >
-                  <ElementIcon element={el} size={13} /> {el}
+                  <ElementIcon element={el} size={18} /> {el}
                 </button>
               )
             })}

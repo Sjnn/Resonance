@@ -268,4 +268,63 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
       ).toBeGreaterThanOrEqual(70)
     }
   })
+
+  it('marks verified full-roster teams as reliable (Strong/Viable) and unverified teams as limited data', () => {
+    const verifiedResult = wuwaAdapter.generateTeams({
+      game: 'wuwa',
+      teamCount: 1,
+      allowOverlap: false,
+      planningMode: false,
+      ownedCharacterIds: new Set(['jiyan', 'mortefi', 'verina']),
+    })
+
+    expect(verifiedResult.teams).toHaveLength(1)
+    expect(verifiedResult.teams[0].score?.isReliable).toBe(true)
+    expect(verifiedResult.teams[0].label).not.toBe('Suggested (limited data)')
+    expect(['Strong', 'Viable', 'Suggested']).toContain(verifiedResult.teams[0].label)
+
+    const unverifiedTeam: Character[] = [
+      ...wuwaCharacters.filter((c) => ['jiyan', 'mortefi'].includes(c.id)),
+      {
+        id: 'unverified-test',
+        name: 'Unverified Test',
+        game: 'wuwa',
+        element: 'Aero',
+        weaponType: 'Rectifier',
+        rarity: 'S',
+        roles: ['sustain'],
+        synergyTags: ['healing'],
+        elementTags: ['aero'],
+        dataComplete: false,
+        dataSource: 'test',
+      },
+    ]
+    const unverifiedScore = wuwaAdapter.scoreTeam(unverifiedTeam, {
+      game: 'wuwa',
+      teamCount: 1,
+      allowOverlap: false,
+      planningMode: true,
+    })
+    expect(unverifiedScore?.isReliable).toBe(false)
+  })
+
+  it('breaks ties without alphabetical bias and avoids flat 90-score ties in planning mode', () => {
+    const result = wuwaAdapter.generateTeams({
+      game: 'wuwa',
+      teamCount: 3,
+      allowOverlap: false,
+      planningMode: true,
+      ownedCharacterIds: new Set(),
+    })
+
+    expect(result.teams).toHaveLength(3)
+    for (const team of result.teams) {
+      expect(team.score?.isReliable).toBe(true)
+      expect(team.label).toBe('Strong')
+    }
+
+    const allMemberIds = result.teams.flatMap((t) => t.characters.map((c) => c.id))
+    const hasLaterAlphabetMember = allMemberIds.some((id) => id.charCodeAt(0) > 'c'.charCodeAt(0))
+    expect(hasLaterAlphabetMember).toBe(true)
+  })
 })

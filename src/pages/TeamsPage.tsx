@@ -358,7 +358,7 @@ export function TeamsPage({
                         color: style.color,
                       }}
                     >
-                      <ElementIcon element={elName} size={13} />
+                      <ElementIcon element={elName} size={18} />
                       <span>{elName}</span>
                     </span>
                   )

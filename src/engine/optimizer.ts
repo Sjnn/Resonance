@@ -157,3 +157,45 @@ export function assignNoOverlap(
 
   return selected.length === teamCount ? selected : null
 }
+
+/**
+ * Deterministic 32-bit FNV-1a hash of a team's sorted character IDs.
+ * Used as a final tie-breaker so equal-scoring teams are never ordered
+ * by alphabetical roster position (which would otherwise bias toward A/B names).
+ */
+export function hashTeamIds(team: Character[]): number {
+  const key = team
+    .map((c) => c.id)
+    .sort()
+    .join('|')
+  let hash = 2166136261
+  for (let i = 0; i < key.length; i++) {
+    hash ^= key.charCodeAt(i)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+
+/**
+ * Computes a deterministic, non-alphabetical tie-breaker tuple for teams
+ * that share the same integer score:
+ * 1. Count of 5-star ('S') resonators (higher is better)
+ * 2. Count of distinct effective roles covered (higher is better)
+ * 3. Total synergy tag richness across members (higher is better)
+ * 4. Deterministic non-alphabetical ID hash (breaks remaining exact ties)
+ */
+export function compareTeamTieBreakers(a: Character[], b: Character[]): number {
+  const aFiveStars = a.filter((c) => c.rarity === 'S').length
+  const bFiveStars = b.filter((c) => c.rarity === 'S').length
+  if (bFiveStars !== aFiveStars) return bFiveStars - aFiveStars
+
+  const aRoles = new Set(a.flatMap((c) => getEffectiveRoles(c))).size
+  const bRoles = new Set(b.flatMap((c) => getEffectiveRoles(c))).size
+  if (bRoles !== aRoles) return bRoles - aRoles
+
+  const aTags = a.reduce((sum, c) => sum + (c.synergyTags?.length ?? 0), 0)
+  const bTags = b.reduce((sum, c) => sum + (c.synergyTags?.length ?? 0), 0)
+  if (bTags !== aTags) return bTags - aTags
+
+  return hashTeamIds(b) - hashTeamIds(a)
+}

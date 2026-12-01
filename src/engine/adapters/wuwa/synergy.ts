@@ -119,7 +119,8 @@ export function getEffectiveRotationType(character: Character): RotationType {
  * Evidence: game-mechanic — team composition roles are observable in-game.
  */
 export function scoreRoleCoverage(team: Character[]): ModuleScore {
-  const hasDPS = team.some((c) => getEffectiveRoles(c).includes('main-dps'))
+  const mainDpsChars = team.filter((c) => getEffectiveRoles(c).includes('main-dps'))
+  const hasDPS = mainDpsChars.length > 0
   const hasSustain = team.some((c) => getEffectiveRoles(c).includes('sustain'))
   const hasSupport = team.some((c) =>
     getEffectiveRoles(c).some((r) => r === 'buffer' || r === 'sub-dps' || r === 'debuffer')
@@ -135,6 +136,15 @@ export function scoreRoleCoverage(team: Character[]): ModuleScore {
   else notes.push('⚠ No sustain — team may not be viable')
 
   if (hasSupport) { value += 20; notes.push('Support / sub-DPS present') }
+
+  // Penalize teams with multiple non-quickswap main DPS competing for field time
+  const sustainedCarryCount = mainDpsChars.filter(
+    (c) => getEffectiveRotationType(c) !== 'quickswap'
+  ).length
+  if (sustainedCarryCount >= 2) {
+    value = Math.max(0, value - 8)
+    notes.push('Multiple sustained carries compete for field time')
+  }
 
   return {
     moduleId: 'roleCoverage',
@@ -159,7 +169,16 @@ export function scoreElementResonance(team: Character[]): ModuleScore {
     .filter(([, count]) => count >= 2)
     .map(([el]) => el)
 
-  const value = resonatingElements.length > 0 ? 80 + Math.min(resonatingElements.length - 1, 1) * 20 : 30
+  const maxSameElement = Math.max(0, ...Object.values(elementCounts))
+  const distinctElements = Object.keys(elementCounts).length
+  const value =
+    maxSameElement >= 3
+      ? 95
+      : resonatingElements.length > 0
+        ? 80
+        : distinctElements === 3
+          ? 35
+          : 30
 
   const explanation =
     resonatingElements.length > 0
@@ -429,7 +448,18 @@ export function scoreBuffSynergy(team: Character[]): ModuleScore {
   }
   const matchedDescriptions = Array.from(matches.values()).sort((a, b) => priority(a) - priority(b))
   const matchCount = matchedDescriptions.length
-  const value = Math.min(100, matchCount === 0 ? 20 : 40 + matchCount * 15)
+  const highValueCount = Array.from(matches.keys()).filter(
+    (k) =>
+      k.includes('-amp:') ||
+      k.startsWith('tune:') ||
+      k.startsWith('neg:') ||
+      k.startsWith('all-deepen:') ||
+      k.startsWith('uni-buff:')
+  ).length
+  const value = Math.min(
+    100,
+    matchCount === 0 ? 20 : 40 + matchCount * 11 + Math.min(highValueCount, 3) * 4
+  )
 
   const explanation =
     matchCount > 0
@@ -560,7 +590,12 @@ export function computeWuwaScore(team: Character[], context: OptimizeContext): T
     'game-mechanic' as string
   )
 
-  const isReliable = lowestTier === 'game-mechanic' || lowestTier === 'community-consensus'
+  const CORE_MODULE_IDS = new Set(['roleCoverage', 'elementResonance', 'buffDebuffSynergy'])
+  const coreModulesReliable = activeModules
+    .filter((m) => CORE_MODULE_IDS.has(m.moduleId))
+    .every((m) => tierOrder[m.confidence] >= 2)
+  const allMembersComplete = team.every((c) => c.dataComplete !== false)
+  const isReliable = coreModulesReliable && allMembersComplete
 
   return {
     total: Math.round(total),

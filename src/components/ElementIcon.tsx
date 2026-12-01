@@ -10,7 +10,7 @@ interface ElementIconProps {
   className?: string
 }
 
-export function ElementIcon({ element, size = 14, className = '' }: ElementIconProps) {
+export function ElementIcon({ element, size = 18, className = '' }: ElementIconProps) {
   const style = getElementStyle(element as Element)
   const syncedElements = useDataStore((state) => state.dataset.elements)
   const syncedUrl = useMemo(() => {

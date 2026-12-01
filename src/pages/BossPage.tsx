@@ -275,7 +275,7 @@ export function BossPage({
                                 color: elStyle.color,
                               }}
                             >
-                              <ElementIcon element={w.charAt(0).toUpperCase() + w.slice(1)} size={12} /> {w}
+                              <ElementIcon element={w.charAt(0).toUpperCase() + w.slice(1)} size={16} /> {w}
                             </span>
                           )
                         })

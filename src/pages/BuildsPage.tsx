@@ -186,7 +186,7 @@ export function BuildsPage({
                     color: elStyle.color,
                   }}
                 >
-                  <ElementIcon element={el} size={13} /> {el}
+                  <ElementIcon element={el} size={18} /> {el}
                 </button>
               )
             })}
@@ -271,7 +271,7 @@ export function BuildsPage({
                           color: elementStyle.color,
                         }}
                       >
-                        <ElementIcon element={char.element} size={11} />
+                        <ElementIcon element={char.element} size={16} />
                         <span>{char.element}</span>
                       </span>
                     </div>

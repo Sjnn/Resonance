@@ -119,7 +119,7 @@ export function CharacterCard({
               title={character.element}
               aria-label={character.element}
             >
-              <ElementIcon element={character.element} size={13} />
+              <ElementIcon element={character.element} size={16} />
             </span>
             <span className="text-zinc-600">·</span>
             <span className="text-zinc-400 font-medium truncate capitalize">
@@ -210,7 +210,7 @@ export function CharacterCard({
           title={character.element}
           aria-label={character.element}
         >
-          <ElementIcon element={character.element} size={15} />
+          <ElementIcon element={character.element} size={20} />
         </div>
 
         {/* Rarity Badge (top-right) */}

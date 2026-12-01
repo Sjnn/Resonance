@@ -80,7 +80,7 @@ export function BuildDetailModal({
                     color: elementStyle.color,
                   }}
                 >
-                  <ElementIcon element={character.element} size={13} /> {character.element}
+                  <ElementIcon element={character.element} size={18} /> {character.element}
                 </span>
               </div>
 

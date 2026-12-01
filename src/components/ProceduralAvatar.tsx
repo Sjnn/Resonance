@@ -71,7 +71,7 @@ export function ProceduralAvatar({
             className="mt-0.5 flex items-center justify-center opacity-90"
             style={{ color: elementStyle.color }}
           >
-            <ElementIcon element={element} size={10} />
+            <ElementIcon element={element} size={14} />
           </span>
         </div>
       </div>
@@ -163,7 +163,7 @@ export function ProceduralAvatar({
               className="text-[11px] font-extrabold uppercase tracking-widest flex items-center gap-1"
               style={{ color: elementStyle.color }}
             >
-              <ElementIcon element={element} size={12} />
+              <ElementIcon element={element} size={16} />
               <span>{element}</span>
             </span>
           </div>

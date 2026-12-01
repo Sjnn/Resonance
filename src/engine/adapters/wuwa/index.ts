@@ -8,7 +8,7 @@ import type {
   TeamResult,
   TeamScore,
 } from '../../types'
-import { combinations, filterByOwnership, meetsRoleMinimums } from '../../optimizer'
+import { combinations, compareTeamTieBreakers, filterByOwnership, meetsRoleMinimums } from '../../optimizer'
 import { wuwaCharacters } from './characters'
 import { wuwaWeapons } from './weapons'
 import { wuwaEchoSets } from './echoes'
@@ -107,7 +107,7 @@ export const wuwaAdapter: GameAdapter = {
       return { teams: [], warnings, excludedModules }
     }
 
-    // 4. Score all valid combinations
+    // 4. Score all valid combinations and break ties without alphabetical bias
     const scored = validCombos
       .map((team) => {
         const score = this.scoreTeam(team, opts)
@@ -116,7 +116,8 @@ export const wuwaAdapter: GameAdapter = {
       .sort((a, b) => {
         const aTotal = a.score?.total ?? -1
         const bTotal = b.score?.total ?? -1
-        return bTotal - aTotal
+        if (bTotal !== aTotal) return bTotal - aTotal
+        return compareTeamTieBreakers(a.team, b.team)
       })
 
     // 5. Track excluded placeholder modules from the top result

@@ -56,7 +56,7 @@ export function TeamCard({ teamResult, ownedIds, onToggleOwned, onViewBuild }: T
                       color: elStyle.color,
                     }}
                   >
-                    <ElementIcon element={el} size={13} />
+                    <ElementIcon element={el} size={16} />
                     <span>{el} Resonance</span>
                   </span>
                 )
