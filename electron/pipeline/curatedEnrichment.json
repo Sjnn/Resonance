@@ -670,7 +670,7 @@
     },
     "lucilla": {
       "ascensionMaterials": {
-        "bossMaterial": "Suncoveter\\",
+        "bossMaterial": "Suncoveter",
         "specialty": "Forget-Me-Not",
         "forgeryMaterial": "Spliced String",
         "weeklyBossMaterial": "We Who Question"
@@ -702,7 +702,7 @@
     },
     "luuk-herssen": {
       "ascensionMaterials": {
-        "bossMaterial": "Suncoveter\\",
+        "bossMaterial": "Suncoveter",
         "specialty": "Edelschnee",
         "forgeryMaterial": "Waveworn Shard",
         "weeklyBossMaterial": "Gold in Memory"
@@ -710,7 +710,7 @@
     },
     "lynae": {
       "ascensionMaterials": {
-        "bossMaterial": "Suncoveter\\",
+        "bossMaterial": "Suncoveter",
         "specialty": "Rimewisp",
         "forgeryMaterial": "Incomplete Combustor",
         "weeklyBossMaterial": "Dreamless Feather"
@@ -790,7 +790,7 @@
     },
     "suisui": {
       "ascensionMaterials": {
-        "bossMaterial": "Solidarity\\",
+        "bossMaterial": "Solidarity",
         "specialty": "Flowborne Dream",
         "forgeryMaterial": "Spliced String",
         "weeklyBossMaterial": "Skyward Glazed Heart"

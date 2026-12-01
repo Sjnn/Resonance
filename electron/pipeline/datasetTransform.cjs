@@ -68,6 +68,23 @@ function splitCost4Stats(value, fallback = ['Crit Rate', 'Crit DMG']) {
   return parts.length > 0 ? parts : fallback
 }
 
+function sanitizeMaterialText(value) {
+  if (typeof value !== 'string') return ''
+  return value.replace(/\\+/g, '').replace(/\s+/g, ' ').trim()
+}
+
+function normalizeAscensionMaterials(materials) {
+  if (!materials || typeof materials !== 'object') return undefined
+  const bossMaterial = sanitizeMaterialText(materials.bossMaterial)
+  const specialty = sanitizeMaterialText(materials.specialty)
+  const forgeryMaterial = sanitizeMaterialText(materials.forgeryMaterial)
+  const weeklyBossMaterial = sanitizeMaterialText(materials.weeklyBossMaterial)
+  if (!bossMaterial || !specialty || !forgeryMaterial || !weeklyBossMaterial) {
+    return undefined
+  }
+  return { bossMaterial, specialty, forgeryMaterial, weeklyBossMaterial }
+}
+
 function formatRoleSummary(character, build) {
   const curated = curatedEnrichment.builds?.[character.id]?.roleSummary
   if (curated) return curated
@@ -259,6 +276,11 @@ function transformResonanceDataset(rawDataset, options = {}) {
     const cost3 = splitStatList(b.mainStats?.cost3, fallbackCost3)
     const cost1 = splitStatList(b.mainStats?.cost1, ['ATK%'])
 
+    const ascensionMaterials =
+      normalizeAscensionMaterials(rawChar?.ascensionMaterials) ||
+      normalizeAscensionMaterials(b.ascensionMaterials) ||
+      normalizeAscensionMaterials(curated?.ascensionMaterials)
+
     builds[b.characterId] = {
       characterId: b.characterId,
       characterName: char.name,
@@ -276,7 +298,7 @@ function transformResonanceDataset(rawDataset, options = {}) {
         overview: `${char.name} plays as a ${ROLE_LABELS[b.role] || b.role || 'resonator'} using a ${char.rotationType || 'standard'} rotation.`,
         steps: [],
       },
-      ...((rawChar?.ascensionMaterials || curated?.ascensionMaterials) ? { ascensionMaterials: rawChar?.ascensionMaterials || curated.ascensionMaterials } : {}),
+      ...(ascensionMaterials ? { ascensionMaterials } : {}),
       evidenceTier: 'community-consensus',
       dataSource,
       lastUpdated,

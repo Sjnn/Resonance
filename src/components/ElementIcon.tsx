@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { Element } from '@/engine/types'
+import { useDataStore } from '@/store/dataStore'
+import { getImageCandidates } from '@/utils/imageUrl'
 import { getElementStyle } from './elementUtils'
 
 interface ElementIconProps {
@@ -10,9 +12,25 @@ interface ElementIconProps {
 
 export function ElementIcon({ element, size = 14, className = '' }: ElementIconProps) {
   const style = getElementStyle(element as Element)
-  const [failed, setFailed] = useState(false)
+  const syncedElements = useDataStore((state) => state.dataset.elements)
+  const syncedUrl = useMemo(() => {
+    if (!syncedElements || syncedElements.length === 0) return undefined
+    const normalizedId = String(element).trim().toLowerCase()
+    return syncedElements.find(
+      (entry) => entry.id.toLowerCase() === normalizedId || entry.name.toLowerCase() === normalizedId
+    )?.imageUrl
+  }, [syncedElements, element])
 
-  if (!style.iconUrl || failed) {
+  const candidates = useMemo(
+    () => getImageCandidates(syncedUrl, undefined, style.iconUrl),
+    [syncedUrl, style.iconUrl]
+  )
+  const candidateKey = candidates.join('|')
+  const [failedState, setFailedState] = useState({ key: '', index: 0 })
+  const candidateIndex = failedState.key === candidateKey ? failedState.index : 0
+
+  const resolvedUrl = candidates[candidateIndex]
+  if (!resolvedUrl) {
     return (
       <span aria-hidden="true" className={className}>
         {style.iconSymbol}
@@ -22,12 +40,17 @@ export function ElementIcon({ element, size = 14, className = '' }: ElementIconP
 
   return (
     <img
-      src={style.iconUrl}
+      src={resolvedUrl}
       alt=""
       aria-hidden="true"
       width={size}
       height={size}
-      onError={() => setFailed(true)}
+      onError={() => {
+        setFailedState((state) => ({
+          key: candidateKey,
+          index: Math.min((state.key === candidateKey ? state.index : 0) + 1, candidates.length),
+        }))
+      }}
       className={`inline-block object-contain shrink-0 ${className}`}
       style={{ width: size, height: size }}
     />

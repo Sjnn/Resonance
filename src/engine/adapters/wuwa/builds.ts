@@ -1713,7 +1713,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "steps": []
     },
     "ascensionMaterials": {
-      "bossMaterial": "Suncoveter\\",
+      "bossMaterial": "Suncoveter",
       "specialty": "Forget-Me-Not",
       "forgeryMaterial": "Spliced String",
       "weeklyBossMaterial": "We Who Question"
@@ -1954,7 +1954,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "steps": []
     },
     "ascensionMaterials": {
-      "bossMaterial": "Suncoveter\\",
+      "bossMaterial": "Suncoveter",
       "specialty": "Edelschnee",
       "forgeryMaterial": "Waveworn Shard",
       "weeklyBossMaterial": "Gold in Memory"
@@ -2004,7 +2004,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "steps": []
     },
     "ascensionMaterials": {
-      "bossMaterial": "Suncoveter\\",
+      "bossMaterial": "Suncoveter",
       "specialty": "Rimewisp",
       "forgeryMaterial": "Incomplete Combustor",
       "weeklyBossMaterial": "Dreamless Feather"
@@ -2972,7 +2972,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "steps": []
     },
     "ascensionMaterials": {
-      "bossMaterial": "Solidarity\\",
+      "bossMaterial": "Solidarity",
       "specialty": "Flowborne Dream",
       "forgeryMaterial": "Spliced String",
       "weeklyBossMaterial": "Skyward Glazed Heart"

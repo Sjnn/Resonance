@@ -40,6 +40,18 @@ if (!fs.existsSync(datasetPath)) {
 const rawDataset = JSON.parse(fs.readFileSync(datasetPath, 'utf8'))
 
 const publicImagesRoot = path.join(appRoot, 'public', 'images', 'wuwa')
+const sourceElementsDir = path.join(dataRepoRoot, 'wuwa', 'elements')
+const targetElementsDir = path.join(publicImagesRoot, 'elements')
+if (fs.existsSync(sourceElementsDir)) {
+  fs.mkdirSync(targetElementsDir, { recursive: true })
+  for (const file of fs.readdirSync(sourceElementsDir)) {
+    const ext = path.extname(file).toLowerCase()
+    if (!/\.(png|webp|jpe?g|gif|svg)$/.test(ext)) continue
+    const cleanName = `${path.basename(file, path.extname(file)).toLowerCase()}${ext}`
+    fs.copyFileSync(path.join(sourceElementsDir, file), path.join(targetElementsDir, cleanName))
+  }
+}
+
 const bundledImages = {}
 for (const category of ['characters', 'weapons', 'bosses', 'echoes']) {
   bundledImages[category] = {}

@@ -13,11 +13,25 @@ export interface DataStatus {
   }
 }
 
+export interface SyncedElementIcon {
+  id: string
+  name: string
+  imageUrl?: string
+  remoteImageUrl?: string
+}
+
+export interface SyncProgress {
+  stage: 'starting' | 'manifest' | 'dataset' | 'transform' | 'assets' | 'saving' | 'complete' | 'error'
+  message: string
+  percent?: number
+}
+
 export interface UnifiedDataset {
   characters: import('@/engine/types').Character[]
   weapons: import('@/engine/types').Weapon[]
   echoes: import('@/engine/types').EquipmentSet[]
   bosses: import('@/engine/types').Boss[]
+  elements?: SyncedElementIcon[]
   builds?: Record<string, import('@/engine/types').CharacterBuild>
   version: string
   updatedAt: string | null
@@ -43,6 +57,8 @@ export interface SourceSyncReport {
 export interface SyncResult {
   success: boolean
   message?: string
+  reason?: string
+  error?: string
   timestamp: string
   sources?: SourceSyncReport[]
   summary?: {
@@ -78,6 +94,8 @@ export interface ElectronAPI {
   restoreSeed: () => Promise<LoadDataResult>
   syncData: () => Promise<SyncResult>
   onDataUpdated?: (callback: () => void) => () => void
+  onSyncProgress?: (callback: (progress: SyncProgress) => void) => () => void
+  onOpenSyncReport?: (callback: () => void) => () => void
 }
 
 declare global {

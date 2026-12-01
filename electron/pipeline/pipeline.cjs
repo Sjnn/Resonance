@@ -18,8 +18,23 @@ const {
 const RESONANCE_DATA_BASE_URL = 'https://raw.githubusercontent.com/Sjnn/resonance-data/main'
 const RESONANCE_DATA_MANIFEST_URL = `${RESONANCE_DATA_BASE_URL}/manifest.json`
 const RESONANCE_DATA_DATASET_URL = `${RESONANCE_DATA_BASE_URL}/wuwa/dataset.json`
+const RESONANCE_ELEMENTS = ['aero', 'electro', 'fusion', 'glacio', 'havoc', 'spectro'].map((id) => ({
+  id,
+  name: id.charAt(0).toUpperCase() + id.slice(1),
+  imageUrl: `/images/wuwa/elements/${id}.png`,
+  remoteImageUrl: `${RESONANCE_DATA_BASE_URL}/wuwa/elements/${id}.png`,
+}))
 const DEFAULT_ASSET_TIMEOUT_MS = 5000
 const SOURCE_DEADLINE_MS = 45000
+
+function emitProgress(onProgress, stage, message, percent) {
+  if (typeof onProgress !== 'function') return
+  try {
+    onProgress({ stage, message, percent })
+  } catch {
+    // Non-fatal UI progress reporting
+  }
+}
 
 function withDeadline(promise, timeoutMs) {
   let timeoutId
@@ -45,7 +60,8 @@ async function cacheRemoteAssets(
   normalizedRecords,
   kind,
   concurrency = 6,
-  timeoutMs = DEFAULT_ASSET_TIMEOUT_MS
+  timeoutMs = DEFAULT_ASSET_TIMEOUT_MS,
+  onItemComplete = null
 ) {
   const normalizedById = new Map(
     normalizedRecords.map((record) => [record.id, record])
@@ -70,6 +86,7 @@ async function cacheRemoteAssets(
     const destination = path.join(userDataPath, 'assets', kind, filename)
     if (fs.existsSync(destination) && fs.statSync(destination).size > 0) {
       normalized.imageUrl = `resonance-asset://${kind}/${encodeURIComponent(filename)}`
+      if (typeof onItemComplete === 'function') onItemComplete()
       continue
     }
     if (fs.existsSync(destination)) fs.rmSync(destination, { force: true })
@@ -93,6 +110,8 @@ async function cacheRemoteAssets(
         }
       } catch (error) {
         console.warn(`[Data Pipeline] Could not cache ${kind} asset:`, error.message)
+      } finally {
+        if (typeof onItemComplete === 'function') onItemComplete()
       }
     }
   }
@@ -101,11 +120,24 @@ async function cacheRemoteAssets(
   await Promise.all(Array.from({ length: workerCount }, () => worker()))
 }
 
-async function downloadAndResolveAssets(fetcher, userDataPath, assetGroups, timeoutMs = 60000) {
+async function downloadAndResolveAssets(fetcher, userDataPath, assetGroups, timeoutMs = 60000, onProgress = null) {
   const cachedImages = new Map()
   if (!fetcher || typeof fetcher.downloadImage !== 'function') {
     return cachedImages
   }
+  const totalCount = assetGroups.reduce((sum, group) => sum + (group.rawRecords?.length || 0), 0)
+  let processedCount = 0
+  const reportAssetTick = () => {
+    processedCount += 1
+    if (totalCount <= 0) return
+    if (processedCount === totalCount || processedCount % 12 === 0) {
+      const ratio = Math.min(1, processedCount / totalCount)
+      const percent = Math.round(62 + ratio * 28)
+      emitProgress(onProgress, 'assets', `Caching icons (${Math.min(processedCount, totalCount)}/${totalCount})...`, percent)
+    }
+  }
+  emitProgress(onProgress, 'assets', 'Caching character, weapon, boss, echo & element icons...', 62)
+
   try {
     let timeoutId
     const timeoutPromise = new Promise((resolve) => {
@@ -113,7 +145,7 @@ async function downloadAndResolveAssets(fetcher, userDataPath, assetGroups, time
     })
     const cachePromise = Promise.all(
       assetGroups.map((group) =>
-        cacheRemoteAssets(fetcher, userDataPath, group.rawRecords, group.normalizedRecords, group.kind)
+        cacheRemoteAssets(fetcher, userDataPath, group.rawRecords, group.normalizedRecords, group.kind, 6, DEFAULT_ASSET_TIMEOUT_MS, reportAssetTick)
       )
     )
     await Promise.race([cachePromise, timeoutPromise]).finally(() => clearTimeout(timeoutId))
@@ -277,6 +309,14 @@ function applyCachedImagesToCandidate(candidate, cachedImages) {
       ...record,
       ...(cachedImages.get(`echoes:${record.id}`) || {}),
     })),
+    ...(Array.isArray(candidate.elements)
+      ? {
+          elements: candidate.elements.map((record) => ({
+            ...record,
+            ...(cachedImages.get(`elements:${record.id}`) || {}),
+          })),
+        }
+      : {}),
   }
 }
 
@@ -291,9 +331,12 @@ function finalizeAndSaveCandidate({
   conflicts,
   sourceReports,
   onAssetsUpdated,
+  onProgress,
 }) {
   const prevCharMap = new Map(prevChars.map((c) => [c.id, c]))
   const prevWeaponMap = new Map(prevWeapons.map((w) => [w.id, w]))
+
+  emitProgress(onProgress, 'saving', 'Validating and saving synchronized dataset...', 95)
 
   const validation = validateCandidate(
     { characters: prevChars, weapons: prevWeapons, echoes: prevEchoes, bosses: prevBosses },
@@ -301,6 +344,7 @@ function finalizeAndSaveCandidate({
   )
   if (!validation.valid) {
     console.warn('[Data Pipeline] Candidate rejected:', validation.reason)
+    emitProgress(onProgress, 'error', validation.reason, 100)
     return {
       success: false,
       reason: validation.reason,
@@ -344,28 +388,34 @@ function finalizeAndSaveCandidate({
     weapons: candidate.weapons,
     echoes: candidate.echoes,
     bosses: candidate.bosses,
+    ...(Array.isArray(candidate.elements) ? { elements: candidate.elements } : {}),
     ...(candidate.builds ? { builds: candidate.builds } : {}),
   }
 
   const saveDatasetResult = saveUnifiedDataset(userDataPath, unifiedPayload)
   if (!saveDatasetResult.success) {
+    const errMsg = saveDatasetResult.error || 'Failed to save unified dataset'
+    emitProgress(onProgress, 'error', errMsg, 100)
     return {
       success: false,
-      error: saveDatasetResult.error || 'Failed to save unified dataset',
+      error: errMsg,
       sources: sourceReports,
     }
   }
 
   const saveConflictsResult = saveConflicts(userDataPath, conflicts)
   if (!saveConflictsResult.success) {
+    const errMsg = saveConflictsResult.error || 'Failed to save conflicts'
+    emitProgress(onProgress, 'error', errMsg, 100)
     return {
       success: false,
-      error: saveConflictsResult.error || 'Failed to save conflicts',
+      error: errMsg,
       sources: sourceReports,
     }
   }
 
   onAssetsUpdated?.()
+  emitProgress(onProgress, 'complete', 'Dataset synchronization complete.', 100)
 
   return {
     success: true,
@@ -416,11 +466,14 @@ async function runSyncPipeline({
   offlineOnly = false,
   fetcher: providedFetcher = null,
   onAssetsUpdated = null,
+  onProgress = null,
   bundledRoots = [],
 }) {
   const fetcher = providedFetcher || new PoliteFetcher()
   const sourceReports = []
   const timestamp = new Date().toISOString()
+
+  emitProgress(onProgress, 'starting', 'Preparing data synchronization...', 5)
 
   // Load existing normalized dataset to compute diffs and carry forward unchanged collections
   const previousState = loadUnifiedDataset(userDataPath, seedSnapshot)
@@ -438,6 +491,7 @@ async function runSyncPipeline({
     let rawDataset = null
 
     if (fixtures?.resonanceDataJson) {
+      emitProgress(onProgress, 'dataset', 'Loading resonance-data fixture...', 25)
       manifest = parseJsonSafe(fixtures.resonanceManifestJson)
       rawDataset = parseJsonSafe(fixtures.resonanceDataJson)
       sourceReports.push({
@@ -463,6 +517,7 @@ async function runSyncPipeline({
         })
       }
     } else {
+      emitProgress(onProgress, 'manifest', 'Checking latest dataset manifest...', 15)
       const manifestRes = await withDeadline(fetcher.fetch(RESONANCE_DATA_MANIFEST_URL), SOURCE_DEADLINE_MS)
       if (manifestRes?.success) {
         manifest = parseJsonSafe(manifestRes.data)
@@ -487,6 +542,7 @@ async function runSyncPipeline({
           : null
       const datasetUrl = safeRelPath ? `${RESONANCE_DATA_BASE_URL}/${safeRelPath}` : RESONANCE_DATA_DATASET_URL
 
+      emitProgress(onProgress, 'dataset', 'Downloading game dataset from Sjnn/resonance-data...', 35)
       const datasetRes = await withDeadline(fetcher.fetch(datasetUrl), SOURCE_DEADLINE_MS)
       if (datasetRes?.success) {
         rawDataset = parseJsonSafe(datasetRes.data)
@@ -519,27 +575,42 @@ async function runSyncPipeline({
     }
 
     if (!rawDataset) {
+      const reason = 'No source reachable; dataset unchanged'
+      emitProgress(onProgress, 'error', reason, 100)
       return {
         success: false,
-        reason: 'No source reachable; dataset unchanged',
+        reason,
         sources: sourceReports,
       }
     }
 
+    emitProgress(onProgress, 'transform', 'Processing characters, weapons, bosses, echoes & builds...', 55)
     const transformed = transformResonanceDataset(rawDataset, {
       dataSource: 'Resonance Data (Sjnn/resonance-data)',
     })
+
+    const rawElements = Array.isArray(rawDataset.elements) && rawDataset.elements.length > 0
+      ? rawDataset.elements
+      : RESONANCE_ELEMENTS
+    const normalizedElements = rawElements.map((el) => ({
+      id: String(el.id || el.name || '').toLowerCase(),
+      name: el.name || String(el.id || ''),
+      imageUrl: `/images/wuwa/elements/${String(el.id || el.name || '').toLowerCase()}.png`,
+      ...(el.remoteImageUrl ? { remoteImageUrl: el.remoteImageUrl } : {}),
+    }))
 
     keepOnlyExistingBundledImages(transformed.characters, bundledRoots)
     keepOnlyExistingBundledImages(transformed.weapons, bundledRoots)
     keepOnlyExistingBundledImages(transformed.bosses, bundledRoots)
     keepOnlyExistingBundledImages(transformed.echoes, bundledRoots)
+    keepOnlyExistingBundledImages(normalizedElements, bundledRoots)
 
     let candidate = {
       characters: transformed.characters,
       weapons: transformed.weapons,
       echoes: transformed.echoes,
       bosses: transformed.bosses,
+      elements: normalizedElements,
       builds: transformed.builds,
     }
 
@@ -549,8 +620,9 @@ async function runSyncPipeline({
         { rawRecords: rawDataset.weapons || [], normalizedRecords: transformed.weapons, kind: 'weapons' },
         { rawRecords: rawDataset.bosses || [], normalizedRecords: transformed.bosses, kind: 'bosses' },
         { rawRecords: rawDataset.echoes || [], normalizedRecords: transformed.echoes, kind: 'echoes' },
+        { rawRecords: rawElements, normalizedRecords: normalizedElements, kind: 'elements' },
       ]
-      const cachedImages = await downloadAndResolveAssets(fetcher, userDataPath, assetGroups, 60000)
+      const cachedImages = await downloadAndResolveAssets(fetcher, userDataPath, assetGroups, 60000, onProgress)
       candidate = applyCachedImagesToCandidate(candidate, cachedImages)
     }
 
@@ -565,6 +637,7 @@ async function runSyncPipeline({
       conflicts: [],
       sourceReports,
       onAssetsUpdated,
+      onProgress,
     })
   }
 
@@ -987,7 +1060,7 @@ async function runSyncPipeline({
       { rawRecords: akademiyaRawBosses, normalizedRecords: normAkademiyaBosses, kind: 'bosses' },
       { rawRecords: game8RawBosses, normalizedRecords: normGame8Bosses, kind: 'bosses' },
     ]
-    const cachedImages = await downloadAndResolveAssets(fetcher, userDataPath, assetGroups, 60000)
+    const cachedImages = await downloadAndResolveAssets(fetcher, userDataPath, assetGroups, 60000, onProgress)
     candidate = applyCachedImagesToCandidate(candidate, cachedImages)
   }
 
@@ -1002,6 +1075,7 @@ async function runSyncPipeline({
     conflicts: merged.conflicts,
     sourceReports,
     onAssetsUpdated,
+    onProgress,
   })
 }
 

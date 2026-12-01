@@ -288,7 +288,7 @@ export function RosterPage({
                   key={el}
                   type="button"
                   onClick={() => setSelectedElement(isSelected ? 'ALL' : el)}
-                  className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
                     isSelected
                       ? 'shadow-sm'
                       : 'bg-surface-950/80 opacity-70 hover:opacity-100'
@@ -315,7 +315,7 @@ export function RosterPage({
                   key={rarity}
                   type="button"
                   onClick={() => setSelectedRarity(isSelected ? 'ALL' : rarity)}
-                  className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
                     isSelected
                       ? rarity === 'S'
                         ? 'bg-amber-400/20 text-amber-300 border-amber-400/50'

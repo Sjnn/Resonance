@@ -89,7 +89,40 @@ function getDataStatus(userDataPath, customSeed = null) {
   }
 }
 
+/**
+ * Formats desktop notification title and body for background sync completion.
+ * @param {object|null} result
+ * @param {string|null} [errorMessage]
+ * @returns {{ title: string, body: string, isError: boolean }}
+ */
+function buildSyncNotificationPayload(result, errorMessage = null) {
+  if (!result || !result.success) {
+    const reason = errorMessage || result?.reason || result?.error || 'Could not synchronize dataset.'
+    return {
+      title: 'Resonance — Data Sync Failed',
+      body: `${reason} Click to return to the app and view details.`,
+      isError: true,
+    }
+  }
+
+  const totalChars = result.summary?.totalCharacters ?? 0
+  const totalWeapons = result.summary?.totalWeapons ?? 0
+  const newChars = result.diff?.newCharacters?.length ?? 0
+  const newWeapons = result.diff?.newWeapons?.length ?? 0
+  const additions =
+    newChars > 0 || newWeapons > 0
+      ? ` (+${newChars} new character${newChars === 1 ? '' : 's'}, +${newWeapons} new weapon${newWeapons === 1 ? '' : 's'})`
+      : ''
+
+  return {
+    title: 'Resonance — Data Sync Complete',
+    body: `Synced ${totalChars} characters and ${totalWeapons} weapons${additions}. Click to open the sync report.`,
+    isError: false,
+  }
+}
+
 module.exports = {
   getDataStatus,
   getSeedSnapshot,
+  buildSyncNotificationPayload,
 }

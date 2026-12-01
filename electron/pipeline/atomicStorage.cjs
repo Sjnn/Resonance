@@ -85,6 +85,11 @@ function normalizeDatasetShape(raw, isSeed = false) {
       : raw.builds && typeof raw.builds === 'object' && !Array.isArray(raw.builds)
         ? raw.builds
         : undefined
+  const elements = Array.isArray(inner.elements)
+    ? inner.elements
+    : Array.isArray(raw.elements)
+      ? raw.elements
+      : undefined
 
   return {
     schemaVersion: raw.schemaVersion ?? inner.schemaVersion ?? 1,
@@ -108,6 +113,7 @@ function normalizeDatasetShape(raw, isSeed = false) {
       : Array.isArray(raw.bosses)
         ? raw.bosses
         : [],
+    ...(elements ? { elements } : {}),
     ...(builds ? { builds } : {}),
     version: raw.version || inner.version || (isSeed ? '1.0.0-seed' : 'unknown'),
     updatedAt: raw.updatedAt || inner.updatedAt || null,
@@ -137,6 +143,10 @@ function loadUnifiedDataset(userDataPath, seedFallback = null) {
           normalized.builds && Object.keys(normalized.builds).length > 0
             ? normalized.builds
             : seed.builds
+        const preservedElements =
+          normalized.elements && normalized.elements.length > 0
+            ? normalized.elements
+            : seed.elements
         const preserved = {
           ...normalized,
           characters:
@@ -144,6 +154,7 @@ function loadUnifiedDataset(userDataPath, seedFallback = null) {
           weapons: normalized.weapons.length > 0 ? normalized.weapons : seed.weapons,
           echoes: normalized.echoes.length > 0 ? normalized.echoes : seed.echoes,
           bosses: normalized.bosses.length > 0 ? normalized.bosses : seed.bosses,
+          ...(preservedElements ? { elements: preservedElements } : {}),
           ...(preservedBuilds ? { builds: preservedBuilds } : {}),
         }
         return { success: true, data: preserved, rolledBack: false, isSeed: false }

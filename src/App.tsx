@@ -78,7 +78,6 @@ export default function App() {
   const [search, setSearch] = useState('')
   const [selectedBuildCharacter, setSelectedBuildCharacter] = useState<Character | null>(null)
   const [initialBossId, setInitialBossId] = useState<string>('')
-  const [isSyncModalOpen, setIsSyncModalOpen] = useState(false)
   const [isAboutModalOpen, setIsAboutModalOpen] = useState(false)
   const [rosterHydrated, setRosterHydrated] = useState(() =>
     useRosterStore.persist.hasHydrated()
@@ -90,6 +89,13 @@ export default function App() {
   const dataset = useDataStore((state) => state.dataset)
   const dataLoading = useDataStore((state) => state.isLoading)
   const dataError = useDataStore((state) => state.error)
+  const isSyncing = useDataStore((state) => state.isSyncing)
+  const syncProgress = useDataStore((state) => state.syncProgress)
+  const syncError = useDataStore((state) => state.syncError)
+  const hasUnreadSyncReport = useDataStore((state) => state.hasUnreadSyncReport)
+  const isSyncModalOpen = useDataStore((state) => state.isSyncModalOpen)
+  const openSyncModal = useDataStore((state) => state.openSyncModal)
+  const closeSyncModal = useDataStore((state) => state.closeSyncModal)
   const loadData = useDataStore((state) => state.loadData)
   const refreshData = useDataStore((state) => state.refreshData)
   const owned = useMemo(() => new Set(Object.keys(ownedRoster)), [ownedRoster])
@@ -276,13 +282,45 @@ export default function App() {
             <strong>{getBreadcrumbTitle()}</strong>
           </div>
           <div className="topbar-right">
+            {isSyncing && (
+              <button
+                type="button"
+                onClick={openSyncModal}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-200 hover:bg-cyan-500/20 text-xs font-semibold transition-all cursor-pointer shadow-sm"
+                title={syncProgress?.message || 'Background sync in progress'}
+              >
+                <RefreshCw size={13} className="text-cyan-400 animate-spin flex-shrink-0" />
+                <span className="max-w-[190px] truncate">
+                  {syncProgress?.message || 'Syncing dataset...'}
+                </span>
+                {typeof syncProgress?.percent === 'number' && (
+                  <span className="font-mono text-[10px] text-cyan-300">
+                    {syncProgress.percent}%
+                  </span>
+                )}
+              </button>
+            )}
+            {!isSyncing && hasUnreadSyncReport && (
+              <button
+                type="button"
+                onClick={openSyncModal}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shadow-sm ${
+                  syncError
+                    ? 'bg-rose-500/15 border-rose-500/35 text-rose-300 hover:bg-rose-500/25'
+                    : 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/25'
+                }`}
+                title="Open completed sync report"
+              >
+                <span>{syncError ? 'Sync Failed · View Report' : 'Sync Complete · View Report'}</span>
+              </button>
+            )}
             <button
-              onClick={() => setIsSyncModalOpen(true)}
+              onClick={openSyncModal}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-800/80 border border-surface-700/80 text-zinc-300 hover:text-white hover:border-cyan-500/40 text-xs font-semibold transition-all cursor-pointer shadow-sm"
               title="Synchronize game dataset and view source reports"
             >
-              <RefreshCw size={13} className="text-cyan-400" />
-              <span>Sync Data</span>
+              <RefreshCw size={13} className={`text-cyan-400 ${isSyncing ? 'animate-spin' : ''}`} />
+              <span>{isSyncing ? 'Syncing' : 'Sync Data'}</span>
             </button>
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -397,7 +435,7 @@ export default function App() {
       {/* Sync Data Modal */}
       <SyncModal
         isOpen={isSyncModalOpen}
-        onClose={() => setIsSyncModalOpen(false)}
+        onClose={closeSyncModal}
         onSyncComplete={() => void refreshData()}
       />
 

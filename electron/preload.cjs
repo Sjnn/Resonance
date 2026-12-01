@@ -17,4 +17,14 @@ contextBridge.exposeInMainWorld('api', {
     ipcRenderer.on('data:updated', listener)
     return () => ipcRenderer.removeListener('data:updated', listener)
   },
+  onSyncProgress: (callback) => {
+    const listener = (_event, progress) => callback(progress)
+    ipcRenderer.on('data:sync-progress', listener)
+    return () => ipcRenderer.removeListener('data:sync-progress', listener)
+  },
+  onOpenSyncReport: (callback) => {
+    const listener = () => callback()
+    ipcRenderer.on('data:open-sync-report', listener)
+    return () => ipcRenderer.removeListener('data:open-sync-report', listener)
+  },
 })

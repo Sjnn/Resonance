@@ -1,11 +1,29 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react'
 import { SyncModal, formatSyncTimestamp } from './SyncModal'
+import { useDataStore } from '@/store/dataStore'
 import type { ElectronAPI } from '@/types/electron'
 
 describe('SyncModal Component', () => {
+  const originalNotification = globalThis.Notification
+
   beforeEach(() => {
     window.api = undefined
+    useDataStore.setState({
+      isLoading: false,
+      error: null,
+      isSyncing: false,
+      syncProgress: null,
+      syncStatus: null,
+      syncResult: null,
+      syncError: null,
+      hasUnreadSyncReport: false,
+      isSyncModalOpen: false,
+    })
+  })
+
+  afterEach(() => {
+    globalThis.Notification = originalNotification
   })
 
   it('formats valid sync timestamps and handles invalid dates safely', () => {
@@ -89,32 +107,92 @@ describe('SyncModal Component', () => {
     })
   })
 
-  it('resets the sync report after closing and reopening', async () => {
-    const mockApi = {
-      syncData: vi.fn().mockResolvedValue({
-        success: true,
-        timestamp: new Date().toISOString(),
-        summary: { totalCharacters: 30, totalWeapons: 123, totalConflicts: 0 },
-      }),
+  it('continues syncing in background after closing and keeps report available when reopened', async () => {
+    let resolveSync!: (value: any) => void
+    const syncPromise = new Promise((resolve) => {
+      resolveSync = resolve
+    })
+
+    const mockNotificationInstances: Array<{ title: string; options?: NotificationOptions; onclick: (() => void) | null }> = []
+    class MockNotification {
+      static permission: NotificationPermission = 'granted'
+      static requestPermission = vi.fn().mockResolvedValue('granted')
+      title: string
+      options?: NotificationOptions
+      onclick: (() => void) | null = null
+      constructor(title: string, options?: NotificationOptions) {
+        this.title = title
+        this.options = options
+        mockNotificationInstances.push(this)
+      }
+    }
+    globalThis.Notification = MockNotification as unknown as typeof Notification
+
+    const mockApi: ElectronAPI = {
+      syncData: vi.fn().mockReturnValue(syncPromise),
       getDataStatus: vi.fn().mockResolvedValue({
         isReady: true,
         lastSync: null,
         version: '1.0.0-seed',
-        entities: { characters: 30, weapons: 123, echoes: 9, bosses: 5 },
+        entities: { characters: 61, weapons: 87, echoes: 36, bosses: 38 },
       }),
-      getData: vi.fn(),
+      getData: vi.fn().mockResolvedValue({
+        success: true,
+        data: {
+          characters: [],
+          weapons: [],
+          echoes: [],
+          bosses: [],
+          version: '1.1.0-synced',
+          updatedAt: '2026-12-01T00:00:00.000Z',
+          isSeed: false,
+        },
+      }),
       restoreSeed: vi.fn(),
       loadRoster: vi.fn(),
       saveRoster: vi.fn(),
-    } satisfies ElectronAPI
+    }
     window.api = mockApi
-    const { rerender } = render(<SyncModal isOpen={true} onClose={vi.fn()} />)
+
+    useDataStore.getState().openSyncModal()
+    const { rerender } = render(<SyncModal isOpen={true} onClose={useDataStore.getState().closeSyncModal} />)
 
     fireEvent.click(screen.getByRole('button', { name: /Sync Data Now/i }))
-    await waitFor(() => expect(screen.getByText(/Sync Report/i)).toBeDefined())
+    expect(useDataStore.getState().isSyncing).toBe(true)
 
-    rerender(<SyncModal isOpen={false} onClose={vi.fn()} />)
-    rerender(<SyncModal isOpen={true} onClose={vi.fn()} />)
+    // User hides/closes the modal while sync runs in background
+    useDataStore.getState().closeSyncModal()
+    rerender(<SyncModal isOpen={false} onClose={useDataStore.getState().closeSyncModal} />)
+    expect(useDataStore.getState().isSyncing).toBe(true)
+
+    await act(async () => {
+      resolveSync({
+        success: true,
+        timestamp: '2026-12-01T00:00:00.000Z',
+        summary: { totalCharacters: 61, totalWeapons: 87, totalConflicts: 0 },
+      })
+      await Promise.resolve()
+    })
+
+    await waitFor(() => {
+      expect(useDataStore.getState().isSyncing).toBe(false)
+      expect(useDataStore.getState().hasUnreadSyncReport).toBe(true)
+      expect(mockNotificationInstances).toHaveLength(1)
+      expect(mockNotificationInstances[0].title).toContain('Data Sync Complete')
+    })
+
+    // Clicking the notification reopens the modal with the preserved report
+    act(() => {
+      mockNotificationInstances[0].onclick?.()
+    })
+    expect(useDataStore.getState().isSyncModalOpen).toBe(true)
+    expect(useDataStore.getState().hasUnreadSyncReport).toBe(false)
+
+    rerender(<SyncModal isOpen={true} onClose={useDataStore.getState().closeSyncModal} />)
+    expect(screen.getByText(/Sync Report/i)).toBeDefined()
+
+    // Explicit Clear Report resets it
+    fireEvent.click(screen.getByRole('button', { name: /Clear Report/i }))
     expect(screen.queryByText(/Sync Report/i)).toBeNull()
   })
 

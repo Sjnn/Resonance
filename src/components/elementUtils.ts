@@ -18,7 +18,7 @@ export const ELEMENT_STYLES: Record<string, ElementStyle> = {
     border: 'rgba(52, 211, 153, 0.35)',
     glow: 'rgba(52, 211, 153, 0.25)',
     iconUrl: '/images/wuwa/elements/aero.png',
-    iconSymbol: '?',
+    iconSymbol: '▲',
   },
   Spectro: {
     name: 'Spectro',
@@ -27,7 +27,7 @@ export const ELEMENT_STYLES: Record<string, ElementStyle> = {
     border: 'rgba(253, 224, 71, 0.35)',
     glow: 'rgba(253, 224, 71, 0.25)',
     iconUrl: '/images/wuwa/elements/spectro.png',
-    iconSymbol: '?',
+    iconSymbol: '✦',
   },
   Fusion: {
     name: 'Fusion',
@@ -36,7 +36,7 @@ export const ELEMENT_STYLES: Record<string, ElementStyle> = {
     border: 'rgba(251, 146, 60, 0.35)',
     glow: 'rgba(251, 146, 60, 0.25)',
     iconUrl: '/images/wuwa/elements/fusion.png',
-    iconSymbol: '?',
+    iconSymbol: '✹',
   },
   Glacio: {
     name: 'Glacio',
@@ -45,7 +45,7 @@ export const ELEMENT_STYLES: Record<string, ElementStyle> = {
     border: 'rgba(125, 211, 252, 0.35)',
     glow: 'rgba(125, 211, 252, 0.25)',
     iconUrl: '/images/wuwa/elements/glacio.png',
-    iconSymbol: '?',
+    iconSymbol: '❄',
   },
   Electro: {
     name: 'Electro',
@@ -54,7 +54,7 @@ export const ELEMENT_STYLES: Record<string, ElementStyle> = {
     border: 'rgba(192, 132, 252, 0.35)',
     glow: 'rgba(192, 132, 252, 0.25)',
     iconUrl: '/images/wuwa/elements/electro.png',
-    iconSymbol: '?',
+    iconSymbol: '⚡',
   },
   Havoc: {
     name: 'Havoc',
@@ -63,7 +63,7 @@ export const ELEMENT_STYLES: Record<string, ElementStyle> = {
     border: 'rgba(244, 114, 182, 0.35)',
     glow: 'rgba(244, 114, 182, 0.25)',
     iconUrl: '/images/wuwa/elements/havoc.png',
-    iconSymbol: '?',
+    iconSymbol: '❖',
   },
 }
 
@@ -76,7 +76,7 @@ export function getElementStyle(element: Element): ElementStyle {
       border: 'rgba(148, 163, 184, 0.35)',
       glow: 'rgba(148, 163, 184, 0.25)',
       iconUrl: '',
-      iconSymbol: '?',
+      iconSymbol: '•',
     }
   )
 }

@@ -24,6 +24,10 @@ import { saveSourceCache, loadSourceCache, saveUnifiedDataset, loadUnifiedDatase
 // @ts-expect-error CJS modules
 import { runSyncPipeline, keepOnlyExistingBundledImages, validateCandidate } from './pipeline.cjs'
 // @ts-expect-error CJS modules
+import { transformResonanceDataset } from './datasetTransform.cjs'
+// @ts-expect-error CJS modules
+import { buildSyncNotificationPayload } from '../dataService.cjs'
+// @ts-expect-error CJS modules
 import { extractImageUrl, extractHtmlImageUrls } from './parsers/imageUtils.cjs'
 // @ts-expect-error CJS modules
 import { cacheRemoteAssets } from './pipeline.cjs'
@@ -1087,11 +1091,15 @@ describe('Data Pipeline — End-to-End runSyncPipeline with Fixtures', () => {
         },
       }
 
+      const progressEvents: Array<{ stage: string; percent?: number }> = []
       const report = await runSyncPipeline({
         userDataPath: tempDir,
         fixtures: { resonanceDataJson: JSON.stringify(sampleResonanceData) },
         offlineOnly: false,
         fetcher,
+        onProgress: (progress: { stage: string; percent?: number }) => {
+          progressEvents.push(progress)
+        },
       })
 
       expect(report.success).toBe(true)
@@ -1100,8 +1108,68 @@ describe('Data Pipeline — End-to-End runSyncPipeline with Fixtures', () => {
       expect(saved.data.weapons[0].imageUrl).toBe('resonance-asset://weapons/verdant-summit.png')
       expect(saved.data.bosses[0].imageUrl).toBe('resonance-asset://bosses/crownless.png')
       expect(saved.data.echoes[0].imageUrl).toBe('resonance-asset://echoes/havoc-eclipse.png')
+      expect(saved.data.elements?.find((el: any) => el.id === 'aero')?.imageUrl).toBe('resonance-asset://elements/aero.png')
       expect(saved.data.echoes[0].twoPieceBonus).toBe('Havoc DMG +10%')
       expect(saved.data.builds.jiyan.bestWeapons[0].name).toBe('Verdant Summit')
+      expect(progressEvents.some((p) => p.stage === 'assets')).toBe(true)
+      expect(progressEvents[progressEvents.length - 1]).toMatchObject({ stage: 'complete', percent: 100 })
+    })
+
+    it('sanitizes stray trailing backslashes and extra whitespace in ascensionMaterials', () => {
+      const transformed = transformResonanceDataset({
+        characters: [
+          {
+            id: 'lynae',
+            name: 'Lynae',
+            element: 'Spectro',
+            weaponType: 'Pistols',
+            rarity: 5,
+            roles: ['sub-dps'],
+            ascensionMaterials: {
+              bossMaterial: 'Suncoveter\\ ',
+              specialty: ' Rimewisp ',
+              forgeryMaterial: 'Incomplete   Combustor\\',
+              weeklyBossMaterial: 'Dreamless Feather\\',
+            },
+          },
+        ],
+        weapons: [],
+        bosses: [],
+        echoes: [],
+        builds: [
+          {
+            characterId: 'lynae',
+            role: 'sub-dps',
+            weapons: [],
+            echoSets: [],
+            substats: [],
+          },
+        ],
+      })
+
+      expect(transformed.builds.lynae.ascensionMaterials).toEqual({
+        bossMaterial: 'Suncoveter',
+        specialty: 'Rimewisp',
+        forgeryMaterial: 'Incomplete Combustor',
+        weeklyBossMaterial: 'Dreamless Feather',
+      })
+    })
+
+    it('formats desktop sync notification payloads for success and failure outcomes', () => {
+      const okPayload = buildSyncNotificationPayload({
+        success: true,
+        summary: { totalCharacters: 61, totalWeapons: 87, totalConflicts: 0 },
+        diff: { newCharacters: ['Lynae'], updatedCharacters: [], newWeapons: [], removedCharacters: [] },
+      })
+      expect(okPayload.isError).toBe(false)
+      expect(okPayload.title).toContain('Sync Complete')
+      expect(okPayload.body).toContain('61 characters and 87 weapons')
+      expect(okPayload.body).toContain('+1 new character')
+
+      const errPayload = buildSyncNotificationPayload({ success: false, reason: 'No source reachable' })
+      expect(errPayload.isError).toBe(true)
+      expect(errPayload.title).toContain('Sync Failed')
+      expect(errPayload.body).toContain('No source reachable')
     })
   })
 })

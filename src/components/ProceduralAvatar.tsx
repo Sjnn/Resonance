@@ -68,7 +68,7 @@ export function ProceduralAvatar({
             {initial}
           </span>
           <span
-            className="text-[9px] font-bold opacity-80"
+            className="mt-0.5 flex items-center justify-center opacity-90"
             style={{ color: elementStyle.color }}
           >
             <ElementIcon element={element} size={10} />

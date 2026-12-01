@@ -175,7 +175,7 @@ export function BuildsPage({
                   key={el}
                   type="button"
                   onClick={() => setSelectedElement(isSelected ? 'ALL' : el)}
-                  className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
                     isSelected
                       ? 'shadow-sm'
                       : 'bg-surface-950/80 opacity-70 hover:opacity-100'
@@ -264,14 +264,15 @@ export function BuildsPage({
                         {char.name}
                       </h3>
                       <span
-                        className="px-1.5 py-px rounded text-[9px] font-bold border"
+                        className="inline-flex items-center gap-1 px-1.5 py-px rounded text-[9px] font-bold border"
                         style={{
                           backgroundColor: elementStyle.bg,
                           borderColor: elementStyle.border,
                           color: elementStyle.color,
                         }}
                       >
-                        {char.element}
+                        <ElementIcon element={char.element} size={11} />
+                        <span>{char.element}</span>
                       </span>
                     </div>
                     <span className="text-[11px] text-zinc-400 block truncate mt-0.5">

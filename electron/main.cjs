@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, shell, protocol, session } = require('electron')
+const { app, BrowserWindow, ipcMain, shell, protocol, session, Notification } = require('electron')
 const fs = require('fs')
 const path = require('path')
 const {
@@ -7,7 +7,7 @@ const {
   validateRosterPayload,
   isSenderOriginValid,
 } = require('./rosterStorage.cjs')
-const { getDataStatus } = require('./dataService.cjs')
+const { getDataStatus, buildSyncNotificationPayload } = require('./dataService.cjs')
 const { runSyncPipeline } = require('./pipeline/pipeline.cjs')
 const {
   loadUnifiedDataset,
@@ -87,6 +87,36 @@ if (!gotTheLock) {
 
 let mainWindow = null
 let isSyncing = false
+
+function sendToMainWindow(channel, payload) {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send(channel, payload)
+  }
+}
+
+function showDesktopSyncNotification(result, errorMessage = null) {
+  try {
+    if (!Notification || (typeof Notification.isSupported === 'function' && !Notification.isSupported())) {
+      return
+    }
+    const payload = buildSyncNotificationPayload(result, errorMessage)
+    const notification = new Notification({
+      title: payload.title,
+      body: payload.body,
+    })
+    notification.on('click', () => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        if (mainWindow.isMinimized()) mainWindow.restore()
+        mainWindow.show()
+        mainWindow.focus()
+        sendToMainWindow('data:open-sync-report')
+      }
+    })
+    notification.show()
+  } catch (notifyErr) {
+    console.warn('[DataService] Could not show desktop notification:', notifyErr.message)
+  }
+}
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -249,29 +279,50 @@ ipcMain.handle('data:sync', async (event) => {
   }
 
   isSyncing = true
+  sendToMainWindow('data:sync-progress', {
+    stage: 'starting',
+    message: 'Starting background sync...',
+    percent: 5,
+  })
   try {
     const userData = app.getPath('userData')
     const bundledRoots = [
       path.join(app.getAppPath(), 'dist'),
       ...(process.resourcesPath ? [process.resourcesPath] : []),
     ]
-    return await runSyncPipeline({
+    const result = await runSyncPipeline({
       userDataPath: userData,
       seedSnapshot,
       offlineOnly: false,
       bundledRoots,
-      onAssetsUpdated: () => {
-        if (mainWindow && !mainWindow.isDestroyed()) {
-          mainWindow.webContents.send('data:updated')
-        }
-      },
+      onAssetsUpdated: () => sendToMainWindow('data:updated'),
+      onProgress: (progress) => sendToMainWindow('data:sync-progress', progress),
     })
+    showDesktopSyncNotification(result)
+    return result
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Synchronization failed'
+    sendToMainWindow('data:sync-progress', {
+      stage: 'error',
+      message,
+      percent: 100,
+    })
+    const failureResult = {
+      success: false,
+      error: message,
+      timestamp: new Date().toISOString(),
+    }
+    showDesktopSyncNotification(failureResult, message)
+    return failureResult
   } finally {
     isSyncing = false
   }
 })
 
 app.whenReady().then(() => {
+  if (process.platform === 'win32') {
+    app.setAppUserModelId('com.resonance.app')
+  }
   session.defaultSession.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false))
   registerAssetProtocol()
   createWindow()
