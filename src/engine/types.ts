@@ -228,7 +228,7 @@ export interface CharacterBuild {
   skillPriority?: string[]
   rotationGuide?: RotationGuide
   ascensionMaterials?: AscensionMaterials
-  evidenceTier?: EvidenceTier
+  evidenceTier?: EvidenceTier | 'owner'
   dataSource: string
   lastUpdated: string
 }

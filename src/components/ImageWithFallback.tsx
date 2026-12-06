@@ -14,7 +14,6 @@ interface ImageWithFallbackProps {
 
 export function ImageWithFallback({
   imageUrl,
-  remoteImageUrl,
   fallbackImageUrl,
   entityIdOrSlug,
   alt,
@@ -23,15 +22,18 @@ export function ImageWithFallback({
   fallback,
 }: ImageWithFallbackProps) {
   const candidates = useMemo(
-    () => getImageCandidates(imageUrl, remoteImageUrl, fallbackImageUrl, entityIdOrSlug),
-    [imageUrl, remoteImageUrl, fallbackImageUrl, entityIdOrSlug]
+    () =>
+      getImageCandidates(imageUrl, undefined, fallbackImageUrl, entityIdOrSlug).filter(
+        (url) => !/^https?:\/\//i.test(url)
+      ),
+    [imageUrl, fallbackImageUrl, entityIdOrSlug]
   )
   const candidateKey = candidates.join('|')
   const [failedState, setFailedState] = useState({ key: '', index: 0 })
   const candidateIndex = failedState.key === candidateKey ? failedState.index : 0
 
   const currentUrl = candidates[candidateIndex]
-  if (!currentUrl) return <>{fallback}</>
+  if (!currentUrl || /^https?:\/\//i.test(currentUrl)) return <>{fallback}</>
 
   return (
     <img

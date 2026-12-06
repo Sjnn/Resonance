@@ -46,10 +46,10 @@ describe('Wuthering Waves Character Builds & Rotation Guides', () => {
     expect(jiyanBuild.statPriorities.cost1).toContain('ATK%')
     expect(jiyanBuild.statPriorities.substats.length).toBeGreaterThanOrEqual(3)
 
-    // Unverified/unprovided upstream fields are not fabricated
+    // Unverified/unprovided upstream fields are not fabricated; imported builds mark owner curation
     expect(jiyanBuild.skillPriority ?? []).toEqual([])
     expect(jiyanBuild.rotationGuide).toBeUndefined()
-    expect(jiyanBuild.evidenceTier).toBeUndefined()
+    expect(jiyanBuild.evidenceTier).toBe('owner')
   })
 
   it('exposes builds through wuwaAdapter matching all 61 resonators', () => {

@@ -61,7 +61,7 @@ export function WeaponSelectModal({
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200" />
         <Dialog.Content className="fixed left-1/2 top-1/2 z-[51] flex max-h-[90vh] w-[calc(100%-1.5rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-3xl border border-surface-700 bg-surface-900 shadow-2xl">
         {/* Header */}
-        <div className="p-5 sm:p-6 bg-gradient-to-r from-surface-950 via-surface-900 to-surface-950 border-b border-surface-800 flex items-start justify-between gap-4">
+        <div className="p-5 sm:p-6 bg-surface-950 border-b border-surface-800 flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-surface-950 border border-surface-700 flex items-center justify-center text-game-wuwa flex-shrink-0">
               <Sword size={22} />

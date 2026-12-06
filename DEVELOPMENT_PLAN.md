@@ -138,37 +138,24 @@
   - [x] D6: Full verification suite executed and `TEST_STATUS.md` regenerated with real suite and test counts (27 test files, 192 tests passing) ✅ Done
 
 ## External Sources Inventory
-The main-process data synchronization pipeline (`electron/pipeline/`) can contact the following external endpoints when triggered by the user (`data:sync`):
+The main-process data synchronization pipeline (`electron/pipeline/`) contacts only the owner-curated upstream repository (`Sjnn/resonance-data`) under a strict `https://raw.githubusercontent.com/Sjnn/resonance-data/` allowlist:
 
-| External URL | Purpose | Terms of Use Status |
+| External URL | Purpose | Integrity / Status |
 | :--- | :--- | :--- |
-| `https://wuwa.akademiya.app/en/characters` | Ingestion of character names, raw IDs, elements, weapon types, and rarities | NOT VERIFIED |
-| `https://wuwa.akademiya.app/en/weapons` | Ingestion of weapon names, rarities, weapon types, and stats | NOT VERIFIED |
-| `https://wuwa.akademiya.app/enemies` | Ingestion of enemy/boss catalog, categories, and monster IDs | NOT VERIFIED |
-| `https://arabwuwa.com/data/characters.json` | Secondary character verification, skill metadata, and ascension stats | Non-commercial only (per `SOURCE.txt` in repo) |
-| `https://arabwuwa.com/data/weapons.json` | Secondary weapon verification, base stats, and stat curve definitions | Non-commercial only (per `SOURCE.txt` in repo) |
-| `https://game8.co/games/Wuthering-Waves/archives/452489` | Tertiary character directory and build guides cross-verification | NOT VERIFIED |
-| `https://game8.co/games/Wuthering-Waves/archives/452490` | Tertiary weapon directory and stat curves cross-verification | NOT VERIFIED |
-| `https://game8.co/games/Wuthering-Waves/archives/572519` | Tertiary boss catalog and weekly hologram encounters cross-verification | NOT VERIFIED |
-| `https://raw.githubusercontent.com/yuhkix/wuwa-ids/main/characters.md` | Authoritative ID cross-verification table for Kuro rawId to canonical slug mapping | MIT License (per `electron/sources/wuwa-ids/LICENSE`) |
-| `https://raw.githubusercontent.com/yuhkix/wuwa-ids/main/weapons.md` | Authoritative ID cross-verification table for weapon IDs | MIT License (per `electron/sources/wuwa-ids/LICENSE`) |
-| `https://wuwa.akademiya.app/UIResources/...` | Remote character/boss icon asset caching (bounded sync only, downloaded to `userData/assets`) | NOT VERIFIED |
-| `https://assets.game8.jp/...` | Remote character/boss icon asset caching (bounded sync only, downloaded to `userData/assets`) | NOT VERIFIED |
+| `https://raw.githubusercontent.com/Sjnn/resonance-data/main/manifest.json` | Dataset version, entity counts, and expected SHA-256 checksum | Verified primary upstream |
+| `https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/dataset.json` | Structured characters, weapons, bosses, echoes, and builds | SHA-256 verified against manifest |
+| `https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/...` | Entity & element icon downloads cached locally to `userData/assets` | Strict host/repo allowlist |
 
 ## Open Blockers
-- **L-01 — ArabWuWa Non-Commercial Restriction:** ArabWuWa data is marked non-commercial only in `SOURCE.txt` (`"Use: non-commercial project only. Do not sell, rent, or monetize."`), which restricts commercial distribution and licensing.
-- **L-02 — Unverified Character Asset Provenance:** Bundled character PNG files in `public/images/wuwa/characters/` are community imports of unverified origin and provenance.
-- **L-03 — Scraped Web Sources Terms of Use:** Terms of use of scraped websites (`wuwa.akademiya.app`, `game8.co`) are unverified.
-- **B-24 — Wuthering Waves Element Resonance Verification:** Open design question regarding Wuthering Waves element team resonance synergy; synergy logic left untouched until verified against authoritative in-game mechanics.
+- **L-01 — Resolved (Phase 11):** Legacy ArabWuWa parser, fixtures, and `data/sources/arabwuwa` removed; `Sjnn/resonance-data` is the sole upstream data source.
+- **L-02 — Resolved (Phase 11):** Legacy unverified character asset bundle replaced by icons synced/packaged from `Sjnn/resonance-data`.
+- **L-03 — Resolved (Phase 11):** Legacy `wuwa.akademiya.app`, `game8.co`, and `wuwa-ids` scrapers and source caches removed.
+- **B-24 — Wuthering Waves Element Resonance Verification:** Open design question regarding Wuthering Waves element team resonance synergy; synergy logic uses documented game rules while keeping confidence transparent.
 
 ## Deferred / Noticed
 - **Desktop App Icon:** No app icon asset exists in the repository for electron-builder packaging (D1); packaging installer was neither executed nor verified.
-- **Dead Code Cleanup:** `electron/pipeline/assetManager.cjs` and `autoprefixer` cleaned up in Phase D (D3).
-- **Licensing Restrictions:**
-  - ArabWuWa data is marked non-commercial only in `SOURCE.txt`, which restricts commercial distribution (L-01).
-  - Bundled character PNG files are community imports of unverified origin (L-02).
-  - Terms of use of scraped websites (Akademiya, Game8) are unverified (L-03).
-- **Element Resonance Rule (B-24):** Open design question regarding Wuthering Waves element team resonance synergy; synergy logic left untouched.
+- **Legacy Cleanup Completed (Phase 11):** Removed `curatedEnrichment.json`, legacy scrapers/fixtures, `data/sources/`, `data/processed/`, and `electron/sources/wuwa-ids/`.
+- **Element Resonance Rule (B-24):** Open design question regarding Wuthering Waves element team resonance synergy.
 
 ## Open Questions / Future Considerations
 - **B-24 — Wuthering Waves Element Resonance verification:** Confirm the exact in-game

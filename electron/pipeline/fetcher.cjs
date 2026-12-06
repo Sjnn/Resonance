@@ -17,14 +17,20 @@ const MAX_RETRIES = 2
 const DEFAULT_REQUEST_TIMEOUT_MS = 8000
 const IMAGE_REQUEST_TIMEOUT_MS = 5000
 const RETRY_BACKOFF_MS = 300
-const WUWA_IDS_RAW_URLS = {
-  characters: 'https://raw.githubusercontent.com/yuhkix/wuwa-ids/main/characters.md',
-  weapons: 'https://raw.githubusercontent.com/yuhkix/wuwa-ids/main/weapons.md',
-}
-const GAME8_URLS = {
-  characters: 'https://game8.co/games/Wuthering-Waves/archives/452489',
-  weapons: 'https://game8.co/games/Wuthering-Waves/archives/452490',
-  bosses: 'https://game8.co/games/Wuthering-Waves/archives/572519',
+const ALLOWED_RAW_HOST = 'raw.githubusercontent.com'
+const ALLOWED_REPO_PREFIX = '/Sjnn/resonance-data/'
+
+function isAllowedResonanceDataUrl(urlStr) {
+  if (typeof urlStr !== 'string' || !urlStr || urlStr.includes('..')) return false
+  try {
+    const parsed = new URL(urlStr)
+    if (parsed.protocol !== 'https:') return false
+    if (parsed.hostname.toLowerCase() !== ALLOWED_RAW_HOST) return false
+    if (decodeURIComponent(parsed.pathname).includes('..')) return false
+    return parsed.pathname.startsWith(ALLOWED_REPO_PREFIX)
+  } catch {
+    return false
+  }
 }
 
 class PoliteFetcher {
@@ -78,6 +84,13 @@ class PoliteFetcher {
    * @returns {Promise<{ success: boolean, data?: any, status?: number, fromCache?: boolean, blocked?: boolean, error?: string }>}
    */
   async fetch(url, config = {}) {
+    if (!isAllowedResonanceDataUrl(url)) {
+      return {
+        success: false,
+        error: 'URL rejected by Resonance Data host allowlist',
+      }
+    }
+
     if (this.enableCache && this.cache.has(url)) {
       const entry = this.cache.get(url)
       if (Date.now() - entry.timestamp < this.cacheTtlMs) {
@@ -177,6 +190,9 @@ class PoliteFetcher {
    */
   async downloadImage(imageUrl, destinationFilePath) {
     try {
+      if (!isAllowedResonanceDataUrl(imageUrl)) {
+        return { success: false, error: 'Image URL rejected by Resonance Data host allowlist' }
+      }
       const parsedUrl = new URL(imageUrl)
       if (parsedUrl.protocol !== 'https:') {
         return { success: false, error: 'Only HTTPS image URLs are permitted' }
@@ -228,26 +244,9 @@ class PoliteFetcher {
     }
   }
 
-  async fetchWuWaIds() {
-    const [characters, weapons] = await Promise.all([
-      this.fetch(WUWA_IDS_RAW_URLS.characters),
-      this.fetch(WUWA_IDS_RAW_URLS.weapons),
-    ])
-    return { characters, weapons }
-  }
-
-  async fetchGame8() {
-    const [characters, weapons, bosses] = await Promise.all([
-      this.fetch(GAME8_URLS.characters),
-      this.fetch(GAME8_URLS.weapons),
-      this.fetch(GAME8_URLS.bosses),
-    ])
-    return { characters, weapons, bosses }
-  }
-
   clearCache() {
     this.cache.clear()
   }
 }
 
-module.exports = { PoliteFetcher, DEFAULT_USER_AGENT, WUWA_IDS_RAW_URLS, GAME8_URLS }
+module.exports = { PoliteFetcher, DEFAULT_USER_AGENT, isAllowedResonanceDataUrl }

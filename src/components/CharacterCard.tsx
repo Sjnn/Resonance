@@ -163,18 +163,11 @@ export function CharacterCard({
 
   return (
     <div
-      className={`group relative flex flex-col rounded-2xl border backdrop-blur-xl transition-all duration-300 overflow-hidden ${
+      className={`group relative flex flex-col rounded-2xl border backdrop-blur-xl transition-colors duration-200 overflow-hidden ${
         isOwned
-          ? 'bg-gradient-to-b from-surface-800/95 via-surface-850/90 to-surface-900/95 border-surface-600/90 shadow-xl hover:border-surface-500 hover:shadow-2xl hover:-translate-y-0.5'
-          : 'bg-surface-900/70 border-surface-700/60 hover:border-surface-600 hover:bg-surface-850/80 hover:-translate-y-0.5'
+          ? 'bg-surface-850 border-surface-600/90 shadow-lg hover:border-surface-500'
+          : 'bg-surface-900/70 border-surface-700/60 hover:border-surface-600 hover:bg-surface-850/80'
       }`}
-      style={{
-        boxShadow: isOwned
-          ? isS
-            ? '0 8px 28px rgba(251, 191, 36, 0.12)'
-            : '0 8px 28px rgba(168, 85, 247, 0.12)'
-          : undefined,
-      }}
     >
       {/* Top Banner with Element & Rarity */}
       <div className="relative h-44 w-full bg-surface-950 overflow-hidden flex items-center justify-center">
@@ -215,10 +208,10 @@ export function CharacterCard({
 
         {/* Rarity Badge (top-right) */}
         <div
-          className={`absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider shadow-md ${
+          className={`absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider shadow-sm ${
             isS
-              ? 'bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-amber-950 shadow-[0_0_12px_rgba(251,191,36,0.35)]'
-              : 'bg-gradient-to-r from-purple-500 via-indigo-500 to-purple-600 text-white shadow-[0_0_12px_rgba(168,85,247,0.35)]'
+              ? 'bg-amber-400 text-amber-950'
+              : 'bg-purple-600 text-white'
           }`}
         >
           {character.rarity}-RANK

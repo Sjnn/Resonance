@@ -1,5 +1,6 @@
 const fs = require('fs')
 const path = require('path')
+const crypto = require('crypto')
 const { PoliteFetcher } = require('./fetcher.cjs')
 const { transformResonanceDataset } = require('./datasetTransform.cjs')
 const {
@@ -324,6 +325,7 @@ function finalizeAndSaveCandidate({
   candidate,
   conflicts,
   sourceReports,
+  sourceSha256 = null,
   onAssetsUpdated,
   onProgress,
 }) {
@@ -384,6 +386,7 @@ function finalizeAndSaveCandidate({
     bosses: candidate.bosses,
     ...(Array.isArray(candidate.elements) ? { elements: candidate.elements } : {}),
     ...(candidate.builds ? { builds: candidate.builds } : {}),
+    ...(sourceSha256 ? { sourceSha256 } : {}),
   }
 
   const saveDatasetResult = saveUnifiedDataset(userDataPath, unifiedPayload)
@@ -478,10 +481,23 @@ async function runSyncPipeline({
 
   let manifest = null
   let rawDataset = null
+  let resolvedSha256 = null
 
   if (fixtures?.resonanceDataJson) {
     emitProgress(onProgress, 'dataset', 'Loading resonance-data fixture...', 25)
     manifest = parseJsonSafe(fixtures.resonanceManifestJson)
+    const expectedSha256 =
+      typeof manifest?.games?.wuwa?.sha256 === 'string' && manifest.games.wuwa.sha256.trim()
+        ? manifest.games.wuwa.sha256.trim().toLowerCase()
+        : null
+    const rawText = typeof fixtures.resonanceDataJson === 'string'
+      ? fixtures.resonanceDataJson
+      : JSON.stringify(fixtures.resonanceDataJson)
+    const actualSha256 = crypto.createHash('sha256').update(Buffer.from(rawText, 'utf8')).digest('hex')
+    if (expectedSha256 && actualSha256 !== expectedSha256) {
+      throw new Error(`Dataset integrity check failed: sha256 mismatch (expected ${expectedSha256}, got ${actualSha256})`)
+    }
+    resolvedSha256 = expectedSha256 || actualSha256
     rawDataset = parseJsonSafe(fixtures.resonanceDataJson)
     sourceReports.push({
       name: 'Resonance Data (Manifest)',
@@ -531,7 +547,6 @@ async function runSyncPipeline({
     if (manifestRes?.success) {
       manifest = parseJsonSafe(manifestRes.data)
       if (manifest) {
-        saveSourceCache(userDataPath, 'resonance-data-manifest', manifest)
         sourceReports.push({ name: 'Resonance Data (Manifest)', status: 'Success' })
       } else {
         sourceReports.push({ name: 'Resonance Data (Manifest)', status: 'Failed', error: 'Invalid manifest JSON' })
@@ -544,6 +559,41 @@ async function runSyncPipeline({
       })
     }
 
+    const expectedSha256 =
+      typeof manifest?.games?.wuwa?.sha256 === 'string' && manifest.games.wuwa.sha256.trim()
+        ? manifest.games.wuwa.sha256.trim().toLowerCase()
+        : null
+    const localSha256 =
+      typeof previousState.data?.sourceSha256 === 'string' && previousState.data.sourceSha256.trim()
+        ? previousState.data.sourceSha256.trim().toLowerCase()
+        : null
+    const activeDatasetExists = fs.existsSync(path.join(userDataPath, 'dataset.json'))
+
+    if (expectedSha256 && localSha256 && activeDatasetExists && expectedSha256 === localSha256) {
+      const entityTotal = prevChars.length + prevWeapons.length + prevBosses.length + prevEchoes.length
+      emitProgress(onProgress, 'complete', 'Dataset is already up to date.', 100)
+      return {
+        success: true,
+        upToDate: true,
+        timestamp,
+        sources: [
+          ...sourceReports,
+          { name: 'Resonance Data (GitHub)', status: 'Up to Date', count: entityTotal },
+        ],
+        summary: {
+          totalCharacters: prevChars.length,
+          totalWeapons: prevWeapons.length,
+          totalConflicts: 0,
+        },
+        diff: {
+          newCharacters: [],
+          updatedCharacters: [],
+          newWeapons: [],
+          removedCharacters: [],
+        },
+      }
+    }
+
     const relPath = manifest?.games?.wuwa?.path
     const safeRelPath =
       typeof relPath === 'string' && /^[a-z0-9/_-]+\.json$/i.test(relPath) && !relPath.includes('..')
@@ -554,8 +604,21 @@ async function runSyncPipeline({
     emitProgress(onProgress, 'dataset', 'Downloading game dataset from Sjnn/resonance-data...', 35)
     const datasetRes = await withDeadline(fetcher.fetch(datasetUrl), SOURCE_DEADLINE_MS)
     if (datasetRes?.success) {
+      const rawBuffer =
+        typeof datasetRes.data === 'string'
+          ? Buffer.from(datasetRes.data, 'utf8')
+          : Buffer.from(JSON.stringify(datasetRes.data), 'utf8')
+      const actualSha256 = crypto.createHash('sha256').update(rawBuffer).digest('hex')
+      if (expectedSha256 && actualSha256 !== expectedSha256) {
+        throw new Error(`Dataset integrity check failed: sha256 mismatch (expected ${expectedSha256}, got ${actualSha256})`)
+      }
+      resolvedSha256 = expectedSha256 || actualSha256
+
       rawDataset = parseJsonSafe(datasetRes.data)
       if (rawDataset) {
+        if (manifest) {
+          saveSourceCache(userDataPath, 'resonance-data-manifest', manifest)
+        }
         saveSourceCache(userDataPath, 'resonance-data-dataset', rawDataset)
         const entityTotal =
           (rawDataset.characters?.length || 0) +
@@ -645,6 +708,7 @@ async function runSyncPipeline({
     candidate,
     conflicts: [],
     sourceReports,
+    sourceSha256: resolvedSha256,
     onAssetsUpdated,
     onProgress,
   })

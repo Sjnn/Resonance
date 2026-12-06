@@ -24,12 +24,24 @@ describe('ImageWithFallback (Offline-First)', () => {
     expect(screen.getByText('procedural-avatar')).toBeInTheDocument()
   })
 
-  it('immediately renders procedural fallback when no bundled image is available', () => {
-    render(
+  it('immediately renders procedural fallback when no bundled image is available and ignores http/https URLs', () => {
+    const { rerender } = render(
       <ImageWithFallback
         imageUrl="https://cdn.example.test/unbundled.webp"
         remoteImageUrl="https://cdn.example.test/unbundled.webp"
-        alt="Unbundled"
+        alt="Unbundled HTTPS"
+        fallback={<span>procedural-avatar</span>}
+      />
+    )
+
+    expect(screen.queryByRole('img')).toBeNull()
+    expect(screen.getByText('procedural-avatar')).toBeInTheDocument()
+
+    rerender(
+      <ImageWithFallback
+        imageUrl="http://insecure.example.test/unbundled.png"
+        remoteImageUrl="https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/characters/jiyan/icon.png"
+        alt="Unbundled HTTP"
         fallback={<span>procedural-avatar</span>}
       />
     )

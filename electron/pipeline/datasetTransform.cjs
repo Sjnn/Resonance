@@ -239,7 +239,7 @@ function transformResonanceDataset(rawDataset, options = {}) {
       : undefined
     const evidenceTier = typeof b.evidenceTier === 'string' && b.evidenceTier.trim()
       ? b.evidenceTier.trim()
-      : undefined
+      : 'owner'
 
     builds[b.characterId] = {
       characterId: b.characterId,

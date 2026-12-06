@@ -37,6 +37,7 @@ export interface UnifiedDataset {
   updatedAt: string | null
   isSeed: boolean
   conflicts?: number
+  sourceSha256?: string
 }
 
 export interface LoadDataResult {
@@ -56,6 +57,7 @@ export interface SourceSyncReport {
 
 export interface SyncResult {
   success: boolean
+  upToDate?: boolean
   message?: string
   reason?: string
   error?: string

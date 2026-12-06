@@ -249,7 +249,7 @@ export function BossPage({
                       <h3 className="font-bold text-sm text-zinc-100 flex items-center gap-2 group-hover:text-white transition-colors truncate">
                         <span className="truncate">{boss.name}</span>
                         {isSelected && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-game-wuwa animate-ping flex-shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-game-wuwa flex-shrink-0" />
                         )}
                       </h3>
                       <ChevronRight
@@ -348,7 +348,7 @@ export function BossPage({
                 {onNavigateToBuilderWithBoss && (
                   <button
                     onClick={() => onNavigateToBuilderWithBoss(selectedBoss.id)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-game-wuwa/20 text-game-wuwa hover:bg-game-wuwa/30 border border-game-wuwa/40 transition-all cursor-pointer shadow-sm hover:shadow-[0_0_15px_rgba(78,205,196,0.3)]"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-game-wuwa/20 text-game-wuwa hover:bg-game-wuwa/30 border border-game-wuwa/40 transition-colors cursor-pointer"
                   >
                     <span>Open in Optimizer</span>
                     <ExternalLink size={13} />

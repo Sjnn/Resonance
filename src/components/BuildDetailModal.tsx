@@ -31,14 +31,8 @@ export function BuildDetailModal({
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200" />
         <Dialog.Content className="fixed left-1/2 top-1/2 z-[51] flex max-h-[92vh] w-[calc(100%-1.5rem)] max-w-3xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-3xl border border-surface-700 bg-surface-900 shadow-2xl">
         {/* Top Header */}
-        <div className="relative p-5 sm:p-6 bg-gradient-to-r from-surface-950 via-surface-900 to-surface-950 border-b border-surface-800 flex items-start justify-between gap-4">
-          {/* Accent glow */}
-          <div
-            className="absolute left-0 top-0 w-48 h-full opacity-15 pointer-events-none blur-2xl"
-            style={{ backgroundColor: elementStyle.color }}
-          />
-
-          <div className="flex items-center gap-4 relative z-10">
+        <div className="relative p-5 sm:p-6 bg-surface-950 border-b border-surface-800 flex items-start justify-between gap-4">
+          <div className="flex items-center gap-4">
             {/* Portrait / Avatar */}
             <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-surface-950 border-2 border-surface-700 flex-shrink-0 flex items-center justify-center shadow-lg">
               <ImageWithFallback
@@ -397,11 +391,15 @@ export function BuildDetailModal({
         {build && (
           <div className="px-6 py-3 bg-surface-950 border-t border-surface-800 flex items-center justify-between text-[11px] text-zinc-500">
             <div className="flex items-center gap-2">
-              {build.evidenceTier === 'community-consensus' && (
+              {build.evidenceTier === 'owner' ? (
+                <span className="px-1.5 py-px rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[9px] font-bold">
+                  Owner Curated
+                </span>
+              ) : build.evidenceTier === 'community-consensus' ? (
                 <span className="px-1.5 py-px rounded bg-sky-500/10 text-sky-400 border border-sky-500/30 text-[9px] font-bold">
                   Community Consensus
                 </span>
-              )}
+              ) : null}
               <span>Source: {build.dataSource}</span>
             </div>
             <span>Updated: {build.lastUpdated}</span>

@@ -61,6 +61,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Phlogiston",
       "weeklyBossMaterial": "Monument Bell"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -105,6 +106,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Polarizer",
       "weeklyBossMaterial": "Gold in Memory"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -153,6 +155,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Waveworn Residue",
       "weeklyBossMaterial": "When Irises Bloom"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -207,6 +210,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Helix",
       "weeklyBossMaterial": "Monument Bell"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -268,6 +272,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Metallic Drip",
       "weeklyBossMaterial": "The Netherworld"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -311,6 +316,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Helix",
       "weeklyBossMaterial": "Curse of the Abyss"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -366,6 +372,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Waveworn Residue",
       "weeklyBossMaterial": "Monument Bell"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -418,6 +425,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Metallic Drip",
       "weeklyBossMaterial": "Dreamless Feather"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -462,6 +470,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Helix",
       "weeklyBossMaterial": "When Irises Bloom"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -513,6 +522,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Phlogiston",
       "weeklyBossMaterial": "The Netherworld"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -570,6 +580,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Metallic Drip",
       "weeklyBossMaterial": "When Irises Bloom"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -621,6 +632,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Metallic Drip",
       "weeklyBossMaterial": "Sentinel's Dagger"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -669,6 +681,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Waveworn Residue",
       "weeklyBossMaterial": "When Irises Bloom"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -725,6 +738,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Phlogiston",
       "weeklyBossMaterial": "Monument Bell"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -780,6 +794,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Phlogiston",
       "weeklyBossMaterial": "When Irises Bloom"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -836,6 +851,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Metallic Drip",
       "weeklyBossMaterial": "Dreamless Feather"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -880,6 +896,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Spliced String",
       "weeklyBossMaterial": "We Who Question"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -931,6 +948,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Helix",
       "weeklyBossMaterial": "Dreamless Feather"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -979,6 +997,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Phlogiston",
       "weeklyBossMaterial": "Curse of the Abyss"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1023,6 +1042,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Polarizer",
       "weeklyBossMaterial": "We Who Question"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1067,6 +1087,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Spliced String",
       "weeklyBossMaterial": "Remnant of the Wheel"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1115,6 +1136,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Cadence Seed",
       "weeklyBossMaterial": "The Netherworld"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1164,6 +1186,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Cadence Seed",
       "weeklyBossMaterial": "Unending Destruction"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1206,6 +1229,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Carved Crystal",
       "weeklyBossMaterial": "Skyward Glazed Heart"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1258,6 +1282,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Waveworn Residue",
       "weeklyBossMaterial": "Sentinel's Dagger"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1309,6 +1334,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Waveworn Residue",
       "weeklyBossMaterial": "Monument Bell"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1352,6 +1378,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Incomplete Combustor",
       "weeklyBossMaterial": "Gold in Memory"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1412,6 +1439,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Cadence Seed",
       "weeklyBossMaterial": "Unending Destruction"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1456,6 +1484,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Spliced String",
       "weeklyBossMaterial": "We Who Question"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1508,6 +1537,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Incomplete Combustor",
       "weeklyBossMaterial": "Gold in Memory"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1569,6 +1599,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Waveworn Residue",
       "weeklyBossMaterial": "Sentinel"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1629,6 +1660,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Waveworn Residue",
       "weeklyBossMaterial": "The Netherworld"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1673,6 +1705,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Waveworn Shard",
       "weeklyBossMaterial": "Gold in Memory"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1717,6 +1750,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Incomplete Combustor",
       "weeklyBossMaterial": "Dreamless Feather"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1761,6 +1795,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Carved Crystal",
       "weeklyBossMaterial": "The Netherworld"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1811,6 +1846,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Phlogiston",
       "weeklyBossMaterial": "Monument Bell"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1871,6 +1907,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Helix",
       "weeklyBossMaterial": "Sentinel"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1919,6 +1956,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Helix",
       "weeklyBossMaterial": "The Netherworld"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -1963,6 +2001,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Polarizer",
       "weeklyBossMaterial": "We Who Question"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2011,6 +2050,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Metallic Drip",
       "weeklyBossMaterial": "Curse of the Abyss"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2062,6 +2102,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Incomplete Combustor",
       "weeklyBossMaterial": "We Who Question"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2122,6 +2163,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Cadence Seed",
       "weeklyBossMaterial": "The Netherworld"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2183,6 +2225,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Metallic Drip",
       "weeklyBossMaterial": "When Irises Bloom"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2227,6 +2270,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Metallic Drip",
       "weeklyBossMaterial": "Monument Bell"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2277,6 +2321,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Metallic Drip",
       "weeklyBossMaterial": "Dreamless Feather"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2336,6 +2381,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Metallic Drip",
       "weeklyBossMaterial": "Dreamless Feather"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2387,6 +2433,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Metallic Drip",
       "weeklyBossMaterial": "Monument Bell"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2437,6 +2484,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Helix",
       "weeklyBossMaterial": "Sentinel's Dagger"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2481,6 +2529,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Waveworn Shard",
       "weeklyBossMaterial": "Gold in Memory"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2524,6 +2573,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Spliced String",
       "weeklyBossMaterial": "Skyward Glazed Heart"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2568,6 +2618,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Polarizer",
       "weeklyBossMaterial": "Remnant of the Wheel"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2618,6 +2669,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Waveworn Residue",
       "weeklyBossMaterial": "Dreamless Feather"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2667,6 +2719,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Helix",
       "weeklyBossMaterial": "Monument Bell"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2718,6 +2771,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Cadence Seed",
       "weeklyBossMaterial": "Unending Destruction"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2774,6 +2828,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Metallic Drip",
       "weeklyBossMaterial": "Unending Destruction"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2818,6 +2873,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Metallic Drip",
       "weeklyBossMaterial": "Unending Destruction"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2873,6 +2929,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Helix",
       "weeklyBossMaterial": "Dreamless Feather"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2932,6 +2989,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Cadence Seed",
       "weeklyBossMaterial": "Monument Bell"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -2986,6 +3044,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Cadence Seed",
       "weeklyBossMaterial": "Unending Destruction"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -3042,6 +3101,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Cadence Seed",
       "weeklyBossMaterial": "The Netherworld"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   },
@@ -3102,6 +3162,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
       "forgeryMaterial": "Helix",
       "weeklyBossMaterial": "Monument Bell"
     },
+    "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
     "lastUpdated": "2026-12-06"
   }

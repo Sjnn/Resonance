@@ -8,7 +8,7 @@ import { wuwaBuilds } from './builds'
  * verified character builds. Only characters with documented ascensionMaterials
  * in builds.ts are included — no data is fabricated.
  *
- * Source: community consensus (Prydwen / WuWa Akademiya / 2026-10)
+ * Source: Sjnn/resonance-data
  */
 
 export interface MaterialRequirement {

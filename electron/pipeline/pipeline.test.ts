@@ -2,13 +2,14 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import fs from 'fs'
 import path from 'path'
 import os from 'os'
+import crypto from 'crypto'
 
 // @ts-expect-error CJS modules
-import { PoliteFetcher, DEFAULT_USER_AGENT } from './fetcher.cjs'
+import { PoliteFetcher, DEFAULT_USER_AGENT, isAllowedResonanceDataUrl } from './fetcher.cjs'
 // @ts-expect-error CJS modules
 import { saveSourceCache, loadSourceCache, saveUnifiedDataset, loadUnifiedDataset, saveConflicts } from './atomicStorage.cjs'
 // @ts-expect-error CJS modules
-import { runSyncPipeline, keepOnlyExistingBundledImages, validateCandidate } from './pipeline.cjs'
+import { runSyncPipeline, keepOnlyExistingBundledImages, validateCandidate, cacheRemoteAssets, RESONANCE_DATA_MANIFEST_URL, RESONANCE_DATA_DATASET_URL } from './pipeline.cjs'
 // @ts-expect-error CJS modules
 import { transformResonanceDataset } from './datasetTransform.cjs'
 // @ts-expect-error CJS modules
@@ -399,9 +400,211 @@ describe('Data Pipeline — End-to-End runSyncPipeline', () => {
       expect(saved.data.builds.jiyan.bestWeapons[0].name).toBe('Verdant Summit')
       expect(saved.data.builds.jiyan.skillPriority).toEqual([])
       expect(saved.data.builds.jiyan.rotationGuide).toBeUndefined()
-      expect(saved.data.builds.jiyan.evidenceTier).toBeUndefined()
+      expect(saved.data.builds.jiyan.evidenceTier).toBe('owner')
       expect(progressEvents.some((p) => p.stage === 'assets')).toBe(true)
       expect(progressEvents[progressEvents.length - 1]).toMatchObject({ stage: 'complete', percent: 100 })
+    })
+
+    it('enforces strict raw.githubusercontent.com/Sjnn/resonance-data allowlist in PoliteFetcher', async () => {
+      expect(isAllowedResonanceDataUrl('https://raw.githubusercontent.com/Sjnn/resonance-data/main/manifest.json')).toBe(true)
+      expect(isAllowedResonanceDataUrl('http://raw.githubusercontent.com/Sjnn/resonance-data/main/manifest.json')).toBe(false)
+      expect(isAllowedResonanceDataUrl('https://raw.githubusercontent.com/other/repo/main/dataset.json')).toBe(false)
+      expect(isAllowedResonanceDataUrl('https://game8.co/games/Wuthering-Waves')).toBe(false)
+      expect(isAllowedResonanceDataUrl('https://raw.githubusercontent.com/Sjnn/resonance-data/main/../secret')).toBe(false)
+
+      const fetcher = new PoliteFetcher()
+      const blockedFetch = await fetcher.fetch('https://example.com/evil.json')
+      expect(blockedFetch.success).toBe(false)
+      expect(blockedFetch.error).toContain('allowlist')
+
+      const blockedImg = await fetcher.downloadImage('https://cdn.example.com/icon.png', path.join(tempDir, 'icon.png'))
+      expect(blockedImg.success).toBe(false)
+      expect(blockedImg.error).toContain('allowlist')
+    })
+
+    it('verifies dataset sha256 against manifest and throws before touching disk on mismatch', async () => {
+      const datasetStr = JSON.stringify(SAMPLE_RESONANCE_DATA)
+      const validSha = crypto.createHash('sha256').update(Buffer.from(datasetStr, 'utf8')).digest('hex')
+      const badManifestStr = JSON.stringify({
+        schemaVersion: 1,
+        games: { wuwa: { path: 'wuwa/dataset.json', sha256: '0'.repeat(64) } },
+      })
+      const validManifestStr = JSON.stringify({
+        schemaVersion: 1,
+        games: { wuwa: { path: 'wuwa/dataset.json', sha256: validSha } },
+      })
+
+      const mismatchFetcher = {
+        fetch: vi.fn(async (url: string) => {
+          if (url === RESONANCE_DATA_MANIFEST_URL) return { success: true, data: badManifestStr }
+          if (url === RESONANCE_DATA_DATASET_URL) return { success: true, data: datasetStr }
+          return { success: false, error: 'Unexpected URL' }
+        }),
+      }
+
+      await expect(
+        runSyncPipeline({
+          userDataPath: tempDir,
+          offlineOnly: false,
+          fetcher: mismatchFetcher,
+        })
+      ).rejects.toThrow(/sha256 mismatch/i)
+
+      expect(fs.existsSync(path.join(tempDir, 'dataset.json'))).toBe(false)
+      expect(fs.existsSync(path.join(tempDir, 'sources', 'resonance-data-dataset-raw.json'))).toBe(false)
+
+      const validFetcher = {
+        fetch: vi.fn(async (url: string) => {
+          if (url === RESONANCE_DATA_MANIFEST_URL) return { success: true, data: validManifestStr }
+          if (url === RESONANCE_DATA_DATASET_URL) return { success: true, data: datasetStr }
+          return { success: false, error: 'Unexpected URL' }
+        }),
+      }
+
+      const okReport = await runSyncPipeline({
+        userDataPath: tempDir,
+        offlineOnly: false,
+        fetcher: validFetcher,
+      })
+      expect(okReport.success).toBe(true)
+      expect(okReport.upToDate).toBeUndefined()
+      expect(loadUnifiedDataset(tempDir).data.sourceSha256).toBe(validSha)
+    })
+
+    it('short-circuits with upToDate: true without downloading dataset or rewriting disk when sha256 matches', async () => {
+      const datasetStr = JSON.stringify(SAMPLE_RESONANCE_DATA)
+      const sha256 = crypto.createHash('sha256').update(Buffer.from(datasetStr, 'utf8')).digest('hex')
+      const manifestStr = JSON.stringify({
+        schemaVersion: 1,
+        games: { wuwa: { path: 'wuwa/dataset.json', sha256 } },
+      })
+
+      const initialFetcher = {
+        fetch: vi.fn(async (url: string) => {
+          if (url === RESONANCE_DATA_MANIFEST_URL) return { success: true, data: manifestStr }
+          if (url === RESONANCE_DATA_DATASET_URL) return { success: true, data: datasetStr }
+          return { success: false, error: 'Unexpected URL' }
+        }),
+      }
+
+      const firstRun = await runSyncPipeline({
+        userDataPath: tempDir,
+        offlineOnly: false,
+        fetcher: initialFetcher,
+      })
+      expect(firstRun.success).toBe(true)
+
+      const datasetPath = path.join(tempDir, 'dataset.json')
+      const beforeContent = fs.readFileSync(datasetPath, 'utf8')
+
+      const secondFetcher = {
+        fetch: vi.fn(async (url: string) => {
+          if (url === RESONANCE_DATA_MANIFEST_URL) return { success: true, data: manifestStr }
+          throw new Error(`Should not fetch ${url} when upToDate`)
+        }),
+      }
+
+      const secondRun = await runSyncPipeline({
+        userDataPath: tempDir,
+        offlineOnly: false,
+        fetcher: secondFetcher,
+      })
+
+      expect(secondRun.success).toBe(true)
+      expect(secondRun.upToDate).toBe(true)
+      expect(secondFetcher.fetch).toHaveBeenCalledTimes(1)
+      expect(secondFetcher.fetch).toHaveBeenCalledWith(RESONANCE_DATA_MANIFEST_URL)
+      expect(fs.readFileSync(datasetPath, 'utf8')).toBe(beforeContent)
+    })
+
+    it('maps successfully cached remote assets to resonance-asset URLs', async () => {
+      const records = [{
+        name: 'Jiyan',
+        imageUrl: 'https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/characters/jiyan/icon.webp',
+      }]
+      const normalized = [{ id: 'jiyan', name: 'Jiyan', imageUrl: '/images/wuwa/characters/jiyan.png' }]
+      const fetcher = {
+        downloadImage: async (_url: string, destination: string) => {
+          fs.mkdirSync(path.dirname(destination), { recursive: true })
+          fs.writeFileSync(destination, 'cached')
+          return { success: true, path: destination }
+        },
+      }
+
+      await cacheRemoteAssets(fetcher, tempDir, records, normalized, 'characters')
+      expect(normalized[0].imageUrl).toBe('resonance-asset://characters/jiyan.webp')
+    })
+
+    it('caches assets with bounded concurrency and skips files already on disk', async () => {
+      const records = Array.from({ length: 14 }, (_, index) => ({
+        name: `Character ${index}`,
+        imageUrl: `https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/characters/character-${index}/icon.webp`,
+      }))
+      const normalized: Array<{ id: string; name: string; imageUrl?: string }> = records.map((record, index) => ({
+        id: `character-${index}`,
+        name: record.name,
+      }))
+      const existingPath = path.join(tempDir, 'assets', 'characters', 'character-0.webp')
+      fs.mkdirSync(path.dirname(existingPath), { recursive: true })
+      fs.writeFileSync(existingPath, 'cached')
+
+      let active = 0
+      let peak = 0
+      const fetcher = {
+        downloadImage: async (_url: string, destination: string) => {
+          active += 1
+          peak = Math.max(peak, active)
+          await new Promise((resolve) => setTimeout(resolve, 1))
+          active -= 1
+          fs.mkdirSync(path.dirname(destination), { recursive: true })
+          fs.writeFileSync(destination, 'cached')
+          return { success: true, path: destination }
+        },
+      }
+
+      await cacheRemoteAssets(fetcher, tempDir, records, normalized, 'characters', 6)
+      expect(peak).toBeLessThanOrEqual(6)
+      expect(normalized.every((record) => record.imageUrl?.startsWith('resonance-asset://'))).toBe(true)
+    })
+
+    it('returns promptly when an image downloader stalls', async () => {
+      const records = [{
+        name: 'Jiyan',
+        imageUrl: 'https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/characters/jiyan/icon.webp',
+      }]
+      const normalized: Array<{ id: string; name: string; imageUrl?: string }> = [{ id: 'jiyan', name: 'Jiyan' }]
+      const fetcher = {
+        downloadImage: () => new Promise(() => undefined),
+      }
+      const startedAt = Date.now()
+
+      await cacheRemoteAssets(fetcher, tempDir, records, normalized, 'characters', 1, 10)
+      expect(Date.now() - startedAt).toBeLessThan(500)
+      expect(normalized[0].imageUrl).toBeUndefined()
+    })
+
+    it('restores seed weapons, echoes, and bosses when an active dataset has empty collections', () => {
+      const seedSnapshot = {
+        version: '1.0.0-seed',
+        data: {
+          characters: [{ id: 'jiyan', name: 'Jiyan' }],
+          weapons: [{ id: 'verdant-summit', name: 'Verdant Summit' }],
+          echoes: [{ id: 'sierra-gale', name: 'Sierra Gale' }],
+          bosses: [{ id: 'impermanence-heron', name: 'Impermanence Heron' }],
+        },
+      }
+      saveUnifiedDataset(tempDir, {
+        version: '1.1.0-synced',
+        characters: [{ id: 'jiyan', name: 'Jiyan' }],
+        weapons: [],
+        echoes: [],
+        bosses: [],
+      })
+
+      const loaded = loadUnifiedDataset(tempDir, seedSnapshot)
+      expect(loaded.data.weapons).toHaveLength(1)
+      expect(loaded.data.echoes).toHaveLength(1)
+      expect(loaded.data.bosses).toHaveLength(1)
     })
 
     it('sanitizes stray trailing backslashes and extra whitespace in ascensionMaterials', () => {
@@ -454,6 +657,15 @@ describe('Data Pipeline — End-to-End runSyncPipeline', () => {
       expect(okPayload.title).toContain('Sync Complete')
       expect(okPayload.body).toContain('61 characters and 87 weapons')
       expect(okPayload.body).toContain('+1 new character')
+
+      const upToDatePayload = buildSyncNotificationPayload({
+        success: true,
+        upToDate: true,
+        summary: { totalCharacters: 61, totalWeapons: 87, totalConflicts: 0 },
+      })
+      expect(upToDatePayload.isError).toBe(false)
+      expect(upToDatePayload.title).toContain('Up to Date')
+      expect(upToDatePayload.body).toContain('already up to date')
 
       const errPayload = buildSyncNotificationPayload({ success: false, reason: 'No source reachable' })
       expect(errPayload.isError).toBe(true)

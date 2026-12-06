@@ -60,12 +60,10 @@ describe('SyncModal Component', () => {
       success: true,
       timestamp: new Date().toISOString(),
       sources: [
-        { name: 'WuWa Akademiya', status: 'Success', count: 60 },
-        { name: 'ArabWuWa', status: 'Success', count: 61 },
-        { name: 'Game8', status: 'Success', count: 61 },
-        { name: 'Prydwen.gg', status: 'Blocked (403 Cloudflare - Skipped)' },
+        { name: 'Resonance Data (Manifest)', status: 'Success' },
+        { name: 'Resonance Data (GitHub)', status: 'Up to Date', count: 61 },
       ],
-      summary: { totalCharacters: 61, totalWeapons: 123, totalConflicts: 1 },
+      summary: { totalCharacters: 61, totalWeapons: 87, totalConflicts: 0 },
       diff: {
         newCharacters: ['Carlotta'],
         updatedCharacters: [],
@@ -78,7 +76,7 @@ describe('SyncModal Component', () => {
       isReady: true,
       lastSync: new Date().toISOString(),
       version: '1.1.0-synced',
-      entities: { characters: 61, weapons: 123, echoes: 9, bosses: 5 },
+      entities: { characters: 61, weapons: 87, echoes: 36, bosses: 38 },
     })
 
     const mockApi: ElectronAPI = {
@@ -98,12 +96,12 @@ describe('SyncModal Component', () => {
 
     await waitFor(() => {
       expect(mockSyncData).toHaveBeenCalledTimes(1)
-      expect(screen.getByText('WuWa Akademiya')).toBeDefined()
-      expect(screen.getByText('ArabWuWa')).toBeDefined()
-      expect(screen.getByText('Prydwen.gg')).toBeDefined()
+      expect(screen.getByText('Resonance Data (Manifest)')).toBeDefined()
+      expect(screen.getByText('Resonance Data (GitHub)')).toBeDefined()
+      expect(screen.getByText('Up to Date')).toBeDefined()
       expect(screen.getByText('+Carlotta')).toBeDefined()
       expect(screen.getByText('+Verdant Summit')).toBeDefined()
-      expect(screen.getByText('Conflicts: 1')).toBeDefined()
+      expect(screen.getByText('Conflicts: 0')).toBeDefined()
     })
   })
 

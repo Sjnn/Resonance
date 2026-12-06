@@ -69,9 +69,10 @@ function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
   }
 
   const renderSourceBadge = (source: SourceSyncReport) => {
-    const isSuccess = source.status.toLowerCase().includes('success')
-    const isBlocked = source.status.toLowerCase().includes('blocked')
-    const isCached = source.status.toLowerCase().includes('cached')
+    const lowerStatus = source.status.toLowerCase()
+    const isSuccess = lowerStatus.includes('success') || lowerStatus.includes('up to date')
+    const isBlocked = lowerStatus.includes('blocked')
+    const isCached = lowerStatus.includes('cached')
 
     let colorClass = 'bg-zinc-800 text-zinc-300 border-zinc-700'
     if (isSuccess) colorClass = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
@@ -107,7 +108,7 @@ function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200" />
         <Dialog.Content className="fixed left-1/2 top-1/2 z-[51] flex max-h-[90vh] w-[calc(100%-1.5rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-3xl border border-surface-700 bg-surface-900 shadow-2xl">
           {/* Top Header */}
-          <div className="p-5 sm:p-6 bg-gradient-to-r from-surface-950 via-surface-900 to-surface-950 border-b border-surface-800 flex items-center justify-between gap-4">
+          <div className="p-5 sm:p-6 bg-surface-950 border-b border-surface-800 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
                 <Database size={20} />
@@ -231,7 +232,11 @@ function SyncModalContent({ isOpen, onClose, onSyncComplete }: SyncModalProps) {
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
                     <CheckCircle2 size={15} className="text-emerald-400" />
-                    <span>Sync Report ({formatSyncTimestamp(syncResult.timestamp)})</span>
+                    <span>
+                      {syncResult.upToDate
+                        ? `Already up to date (${formatSyncTimestamp(syncResult.timestamp)})`
+                        : `Sync Report (${formatSyncTimestamp(syncResult.timestamp)})`}
+                    </span>
                   </h3>
                   <div className="flex items-center gap-3">
                     {syncResult.summary && (

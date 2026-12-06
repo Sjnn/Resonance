@@ -5,17 +5,18 @@ Under project policy, no test is reported as passing unless it executes and pass
 
 ## Test Summary
 - **Total Test Files / Suites:** 28
-- **Total Executed Tests:** 163
-- **Total Passed:** 163 (100%)
+- **Total Executed Tests:** 170
+- **Total Passed:** 170 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
 - **ESLint Errors:** 0 (`eslint .` clean, 0 errors, 0 warnings)
-- **Production Build:** Success (`npm run build` -> dist/ clean in ~1.00s)
+- **Production Build:** Success (`npm run build` -> dist/ clean in ~0.77s)
 
 ## Phase 11 Verification: Verified-Only Upstream Data (`resonance-data`)
-- [x] **Zero Fabricated / Derived Fallbacks:** Removed `ELEMENT_WEAKNESS_FALLBACK`, `curatedEnrichment.json`, `deriveSkillPriority`, `deriveRotationGuide`, synthetic `roleSummary`, and auto-`community-consensus` from `electron/pipeline/datasetTransform.cjs`.
-- [x] **Legacy Scrapers Removed:** Removed `akademiyaParser`, `arabwuwaParser`, `game8Parser`, `wuwaIdsParser`, `normalizer.cjs`, `mergeEngine.cjs`, and legacy fixtures from `electron/pipeline/`; `Sjnn/resonance-data` is the sole primary data source (`61` characters, `87` weapons, `38` bosses, `36` echoes, `61` builds).
-- [x] **Honest UI Fallbacks:** `BossPage`, `BuildsPage`, and `BuildDetailModal` render `"Data not available yet"` for any missing upstream fields.
+- [x] **Zero Fabricated / Derived Fallbacks:** Removed `ELEMENT_WEAKNESS_FALLBACK`, `curatedEnrichment.json`, `deriveSkillPriority`, `deriveRotationGuide`, synthetic `roleSummary`, and auto-`community-consensus` from `electron/pipeline/datasetTransform.cjs`; imported builds carry `evidenceTier: 'owner'` (`"Owner Curated"` badge in `BuildDetailModal`).
+- [x] **Legacy Scrapers & Directories Removed:** Removed `akademiyaParser`, `arabwuwaParser`, `game8Parser`, `wuwaIdsParser`, `normalizer.cjs`, `mergeEngine.cjs`, legacy fixtures, `data/sources/arabwuwa`, `data/sources/wuwa-ids`, `electron/sources/wuwa-ids`, and `data/processed`; `Sjnn/resonance-data` is the sole primary data source (`61` characters, `87` weapons, `38` bosses, `36` echoes, `61` builds).
+- [x] **Sync Security & Integrity:** `fetcher.cjs` enforces a strict `https://raw.githubusercontent.com/Sjnn/resonance-data/` allowlist; `pipeline.cjs` short-circuits `upToDate: true` when cached `sourceSha256` matches `manifest.json`, and aborts/throws before disk writes on `sha256` mismatch.
+- [x] **Honest UI Fallbacks & Offline-First Images:** `BossPage`, `BuildsPage`, and `BuildDetailModal` render `"Data not available yet"` for any missing upstream fields; `ImageWithFallback` ignores external `http:`/`https:` URLs cleanly.
 
 ## Phase D Verification: Build Config, Electron Test Types, Seed Script, and Attribution (D1 - D6)
 - [x] **D1: Electron-builder Packaging Exclusions:**
@@ -140,12 +141,12 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] **A8: Image Attribution Registry Updated:**
   - `src/assets/IMAGE_SOURCES.md` updated to document offline-first policy, unverified provenance of community PNGs, and procedural SVG placeholders.
 
-## Test Suite Inventory (28 Test Files, 163 Tests)
+## Test Suite Inventory (28 Test Files, 170 Tests)
 1. `electron/characters.test.ts` (1 test)
 2. `electron/csp.test.ts` (3 tests)
 3. `electron/ipcSecurity.test.ts` (21 tests)
 4. `electron/pipeline/crossVerification.test.ts` (3 tests)
-5. `electron/pipeline/pipeline.test.ts` (15 tests)
+5. `electron/pipeline/pipeline.test.ts` (22 tests)
 6. `electron/rosterStorage.test.ts` (7 tests)
 7. `scripts/exportSeed.test.ts` (1 test)
 8. `src/App.test.tsx` (1 test)

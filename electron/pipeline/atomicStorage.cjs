@@ -91,6 +91,11 @@ function normalizeDatasetShape(raw, isSeed = false) {
       ? raw.elements
       : undefined
 
+  const sourceSha256 =
+    typeof (raw.sourceSha256 ?? inner.sourceSha256) === 'string'
+      ? (raw.sourceSha256 ?? inner.sourceSha256)
+      : undefined
+
   return {
     schemaVersion: raw.schemaVersion ?? inner.schemaVersion ?? 1,
     characters: Array.isArray(inner.characters)
@@ -115,6 +120,7 @@ function normalizeDatasetShape(raw, isSeed = false) {
         : [],
     ...(elements ? { elements } : {}),
     ...(builds ? { builds } : {}),
+    ...(sourceSha256 ? { sourceSha256 } : {}),
     version: raw.version || inner.version || (isSeed ? '1.0.0-seed' : 'unknown'),
     updatedAt: raw.updatedAt || inner.updatedAt || null,
     isSeed,

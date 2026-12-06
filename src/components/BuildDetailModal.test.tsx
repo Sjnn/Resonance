@@ -54,8 +54,9 @@ describe('BuildDetailModal Component', () => {
     expect(screen.getByText('Waveworn Residue')).toBeInTheDocument()
     expect(screen.getByText('Monument Bell')).toBeInTheDocument()
 
-    // Combat rotation
+    // Combat rotation & Owner Curated badge
     expect(screen.getByText(/Combat Rotation Guide/i)).toBeInTheDocument()
+    expect(screen.getByText('Owner Curated')).toBeInTheDocument()
 
     // Close button
     const closeBtn = screen.getByRole('button', { name: /close modal/i })

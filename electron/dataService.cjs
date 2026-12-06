@@ -107,6 +107,13 @@ function buildSyncNotificationPayload(result, errorMessage = null) {
 
   const totalChars = result.summary?.totalCharacters ?? 0
   const totalWeapons = result.summary?.totalWeapons ?? 0
+  if (result.upToDate) {
+    return {
+      title: 'Resonance — Dataset Up to Date',
+      body: `Dataset is already up to date (${totalChars} characters, ${totalWeapons} weapons).`,
+      isError: false,
+    }
+  }
   const newChars = result.diff?.newCharacters?.length ?? 0
   const newWeapons = result.diff?.newWeapons?.length ?? 0
   const additions =
