@@ -51,21 +51,9 @@ describe('AboutModal', () => {
     // Data sources section
     expect(screen.getByText('Data sources')).toBeInTheDocument()
 
-    // Sources and license / term notices
-    expect(screen.getByText('WuWa Akademiya')).toBeInTheDocument()
-    const termsNotVerified = screen.getAllByText('Terms not verified')
-    expect(termsNotVerified.length).toBeGreaterThanOrEqual(2)
-
-    expect(screen.getByText('ArabWuWa')).toBeInTheDocument()
-    expect(screen.getByText('non-commercial only')).toBeInTheDocument()
-
-    expect(screen.getByText('Game8')).toBeInTheDocument()
-
-    expect(screen.getByText('yuhkix/wuwa-ids')).toBeInTheDocument()
-    expect(screen.getByText('MIT License')).toBeInTheDocument()
-    expect(
-      screen.getByText(/Copyright \(c\) 2025 Yuhki\. Released under the MIT License\./),
-    ).toBeInTheDocument()
+    // Primary upstream data source
+    expect(screen.getByText('Resonance Data (Sjnn/resonance-data)')).toBeInTheDocument()
+    expect(screen.getByText('Primary Upstream')).toBeInTheDocument()
   })
 
   it('calls onClose when close button is clicked', async () => {

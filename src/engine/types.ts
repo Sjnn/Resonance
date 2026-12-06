@@ -221,14 +221,14 @@ export interface AscensionMaterials {
 export interface CharacterBuild {
   characterId: string
   characterName: string
-  roleSummary: string
+  roleSummary?: string
   bestWeapons: WeaponRecommendation[]
   bestEchoSets: EchoSetRecommendation[]
   statPriorities: StatPriorities
-  skillPriority: string[]
-  rotationGuide: RotationGuide
+  skillPriority?: string[]
+  rotationGuide?: RotationGuide
   ascensionMaterials?: AscensionMaterials
-  evidenceTier: EvidenceTier
+  evidenceTier?: EvidenceTier
   dataSource: string
   lastUpdated: string
 }

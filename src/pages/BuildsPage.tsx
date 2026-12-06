@@ -289,7 +289,7 @@ export function BuildsPage({
                       <div className="min-w-0 truncate">
                         <strong className="text-zinc-300">Weapon: </strong>
                         <span className="text-zinc-400">
-                          {build.bestWeapons[0]?.name ?? 'Standard'}
+                          {build.bestWeapons[0]?.name ?? 'Data not available yet'}
                         </span>
                       </div>
                     </div>
@@ -299,7 +299,7 @@ export function BuildsPage({
                       <div className="min-w-0 truncate">
                         <strong className="text-zinc-300">Echo Set: </strong>
                         <span className="text-zinc-400">
-                          {build.bestEchoSets[0]?.setName ?? 'Universal'}
+                          {build.bestEchoSets[0]?.setName ?? 'Data not available yet'}
                         </span>
                       </div>
                     </div>
@@ -309,7 +309,7 @@ export function BuildsPage({
                       <div className="min-w-0 truncate">
                         <strong className="text-zinc-300">Main Echo: </strong>
                         <span className="text-zinc-400">
-                          {build.bestEchoSets[0]?.mainEchoSkill?.split('(')[0]?.trim() ?? 'Any'}
+                          {build.bestEchoSets[0]?.mainEchoSkill?.split('(')[0]?.trim() ?? 'Data not available yet'}
                         </span>
                       </div>
                     </div>

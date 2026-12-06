@@ -92,7 +92,7 @@ export function BuildDetailModal({
 
               {build && (
                 <p className="text-xs text-zinc-300 mt-1 max-w-lg leading-relaxed">
-                  {build.roleSummary}
+                  {build.roleSummary || 'Data not available yet'}
                 </p>
               )}
             </div>
@@ -119,46 +119,52 @@ export function BuildDetailModal({
                   <span>Weapon Recommendations</span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {build.bestWeapons.map((weapon, idx) => (
-                    <div
-                      key={weapon.name}
-                      className="p-3 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-col justify-between"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-mono font-bold text-zinc-500">
-                            #{idx + 1}
-                          </span>
-                          <strong className="text-xs font-bold text-zinc-100">
-                            {weapon.name}
-                          </strong>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          {weapon.isSignature && (
-                            <span className="px-1.5 py-px rounded text-[8px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">
-                              Signature
+                {build.bestWeapons.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {build.bestWeapons.map((weapon, idx) => (
+                      <div
+                        key={weapon.name}
+                        className="p-3 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-col justify-between"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-mono font-bold text-zinc-500">
+                              #{idx + 1}
                             </span>
-                          )}
-                          <span
-                            className={`px-1.5 py-px rounded text-[8px] font-bold ${
-                              weapon.rarity === 'S'
-                                ? 'bg-amber-400/10 text-amber-400'
-                                : 'bg-purple-400/10 text-purple-400'
-                            }`}
-                          >
-                            {weapon.rarity === 'S' ? '5★' : '4★'}
-                          </span>
+                            <strong className="text-xs font-bold text-zinc-100">
+                              {weapon.name}
+                            </strong>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            {weapon.isSignature && (
+                              <span className="px-1.5 py-px rounded text-[8px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">
+                                Signature
+                              </span>
+                            )}
+                            <span
+                              className={`px-1.5 py-px rounded text-[8px] font-bold ${
+                                weapon.rarity === 'S'
+                                  ? 'bg-amber-400/10 text-amber-400'
+                                  : 'bg-purple-400/10 text-purple-400'
+                              }`}
+                            >
+                              {weapon.rarity === 'S' ? '5★' : '4★'}
+                            </span>
+                          </div>
                         </div>
+                        {weapon.notes && (
+                          <p className="text-[11px] text-zinc-400 mt-1.5 leading-snug">
+                            {weapon.notes}
+                          </p>
+                        )}
                       </div>
-                      {weapon.notes && (
-                        <p className="text-[11px] text-zinc-400 mt-1.5 leading-snug">
-                          {weapon.notes}
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 text-xs text-zinc-500">
+                    Data not available yet
+                  </div>
+                )}
               </div>
 
               {/* Section 2: Echo Sonata Sets & Main Skill */}
@@ -168,37 +174,42 @@ export function BuildDetailModal({
                   <span>Echo Sonata Sets & Main Echo</span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {build.bestEchoSets.map((echo) => (
-                    <div
-                      key={echo.setName}
-                      className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-col justify-between gap-2"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <strong className="text-xs font-bold text-sky-300">
-                            {echo.setName}
-                          </strong>
-                          <span className="text-[10px] font-semibold text-zinc-500">
-                            Optimal Set
-                          </span>
+                {build.bestEchoSets.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {build.bestEchoSets.map((echo) => (
+                      <div
+                        key={echo.setName}
+                        className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-col justify-between gap-2"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <strong className="text-xs font-bold text-sky-300">
+                              {echo.setName}
+                            </strong>
+                            <span className="text-[10px] font-semibold text-zinc-500">
+                              Optimal Set
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-zinc-400 mt-1 leading-snug">
+                            {echo.description}
+                          </p>
                         </div>
-                        <p className="text-[11px] text-zinc-400 mt-1 leading-snug">
-                          {echo.description}
-                        </p>
-                      </div>
 
-                      {echo.mainEchoSkill && (
                         <div className="mt-2 pt-2 border-t border-surface-800/80 flex items-start gap-1.5 text-[11px]">
                           <Sparkles size={12} className="text-amber-400 flex-shrink-0 mt-0.5" />
                           <span className="text-zinc-300">
-                            <strong className="text-zinc-200">Main Echo:</strong> {echo.mainEchoSkill}
+                            <strong className="text-zinc-200">Main Echo:</strong>{' '}
+                            {echo.mainEchoSkill || 'Data not available yet'}
                           </span>
                         </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 text-xs text-zinc-500">
+                    Data not available yet
+                  </div>
+                )}
               </div>
 
               {/* Section 3: Stat & Substat Priorities (4-3-3-1-1) */}
@@ -214,7 +225,9 @@ export function BuildDetailModal({
                       4-Cost Main Stat
                     </span>
                     <span className="text-xs font-bold text-amber-300">
-                      {build.statPriorities.cost4.join(' / ')}
+                      {build.statPriorities.cost4.length > 0
+                        ? build.statPriorities.cost4.join(' / ')
+                        : 'Data not available yet'}
                     </span>
                   </div>
 
@@ -223,7 +236,9 @@ export function BuildDetailModal({
                       3-Cost Main Stats (x2)
                     </span>
                     <span className="text-xs font-bold text-teal-300">
-                      {build.statPriorities.cost3.join(' + ')}
+                      {build.statPriorities.cost3.length > 0
+                        ? build.statPriorities.cost3.join(' + ')
+                        : 'Data not available yet'}
                     </span>
                   </div>
 
@@ -232,7 +247,9 @@ export function BuildDetailModal({
                       1-Cost Main Stats (x2)
                     </span>
                     <span className="text-xs font-bold text-zinc-200">
-                      {build.statPriorities.cost1.join(' + ')}
+                      {build.statPriorities.cost1.length > 0
+                        ? build.statPriorities.cost1.join(' + ')
+                        : 'Data not available yet'}
                     </span>
                   </div>
                 </div>
@@ -243,49 +260,57 @@ export function BuildDetailModal({
                     Substat Priority Order
                   </span>
                   <div className="flex flex-wrap items-center gap-1.5 text-zinc-300">
-                    {build.statPriorities.substats.map((sub, i) => (
-                      <span key={sub} className="inline-flex items-center gap-1">
-                        <span className="px-2 py-0.5 rounded-md bg-surface-800 border border-surface-700 text-[11px] font-medium">
-                          {sub}
+                    {build.statPriorities.substats.length > 0 ? (
+                      build.statPriorities.substats.map((sub, i) => (
+                        <span key={sub} className="inline-flex items-center gap-1">
+                          <span className="px-2 py-0.5 rounded-md bg-surface-800 border border-surface-700 text-[11px] font-medium">
+                            {sub}
+                          </span>
+                          {i < build.statPriorities.substats.length - 1 && (
+                            <ArrowRight size={11} className="text-zinc-600" />
+                          )}
                         </span>
-                        {i < build.statPriorities.substats.length - 1 && (
-                          <ArrowRight size={11} className="text-zinc-600" />
-                        )}
-                      </span>
-                    ))}
+                      ))
+                    ) : (
+                      <span className="text-xs text-zinc-500">Data not available yet</span>
+                    )}
                   </div>
                 </div>
               </div>
 
               {/* Section 4: Skill Upgrade Priority */}
-              {build.skillPriority && build.skillPriority.length > 0 && (
-                <div>
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
-                    <ListOrdered size={14} className="text-emerald-400" />
-                    <span>Skill Level Priority</span>
-                  </div>
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
+                  <ListOrdered size={14} className="text-emerald-400" />
+                  <span>Skill Level Priority</span>
+                </div>
+                {build.skillPriority && build.skillPriority.length > 0 ? (
                   <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-wrap items-center gap-1.5 text-xs">
                     {build.skillPriority.map((skill, idx) => (
                       <span key={skill} className="inline-flex items-center gap-1.5">
                         <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold">
                           {idx + 1}. {skill}
                         </span>
-                        {idx < build.skillPriority.length - 1 && (
+                        {idx < build.skillPriority!.length - 1 && (
                           <ArrowRight size={12} className="text-zinc-600" />
                         )}
                       </span>
                     ))}
                   </div>
-                </div>
-              )}
+                ) : (
+                  <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 text-xs text-zinc-500">
+                    Data not available yet
+                  </div>
+                )}
+              </div>
 
               {/* Section 5: Ascension & Talent Progression Materials */}
-              {build.ascensionMaterials && (
-                <div>
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
-                    <Sparkles size={14} className="text-amber-400" />
-                    <span>Ascension & Progression Materials</span>
-                  </div>
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
+                  <Sparkles size={14} className="text-amber-400" />
+                  <span>Ascension & Progression Materials</span>
+                </div>
+                {build.ascensionMaterials ? (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     <div className="p-3 rounded-xl bg-surface-950/60 border border-surface-800">
                       <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1">
@@ -323,17 +348,20 @@ export function BuildDetailModal({
                       </span>
                     </div>
                   </div>
-                </div>
-              )}
+                ) : (
+                  <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 text-xs text-zinc-500">
+                    Data not available yet
+                  </div>
+                )}
+              </div>
 
               {/* Section 6: Combat Rotation Walkthrough */}
-              {build.rotationGuide && (build.rotationGuide.overview || build.rotationGuide.steps.length > 0) && (
-                <div>
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
-                    <Sparkles size={14} className="text-purple-400" />
-                    <span>Combat Rotation Guide</span>
-                  </div>
-
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
+                  <Sparkles size={14} className="text-purple-400" />
+                  <span>Combat Rotation Guide</span>
+                </div>
+                {build.rotationGuide && (build.rotationGuide.overview || build.rotationGuide.steps.length > 0) ? (
                   <div className="p-4 rounded-xl bg-surface-950/70 border border-surface-800 space-y-3">
                     {build.rotationGuide.overview && (
                       <p className="text-xs text-zinc-400 italic">
@@ -351,8 +379,12 @@ export function BuildDetailModal({
                       </ol>
                     )}
                   </div>
-                </div>
-              )}
+                ) : (
+                  <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 text-xs text-zinc-500">
+                    Data not available yet
+                  </div>
+                )}
+              </div>
             </>
           ) : (
             <div className="py-16 px-6 text-center flex flex-col items-center justify-center gap-2">
@@ -365,9 +397,11 @@ export function BuildDetailModal({
         {build && (
           <div className="px-6 py-3 bg-surface-950 border-t border-surface-800 flex items-center justify-between text-[11px] text-zinc-500">
             <div className="flex items-center gap-2">
-              <span className="px-1.5 py-px rounded bg-sky-500/10 text-sky-400 border border-sky-500/30 text-[9px] font-bold">
-                Community Consensus
-              </span>
+              {build.evidenceTier === 'community-consensus' && (
+                <span className="px-1.5 py-px rounded bg-sky-500/10 text-sky-400 border border-sky-500/30 text-[9px] font-bold">
+                  Community Consensus
+                </span>
+              )}
               <span>Source: {build.dataSource}</span>
             </div>
             <span>Updated: {build.lastUpdated}</span>

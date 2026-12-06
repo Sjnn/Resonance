@@ -41,7 +41,7 @@ describe('BuildDetailModal Component', () => {
 
     // Echo set
     expect(screen.getAllByText(/Sierra Gale/i).length).toBeGreaterThan(0)
-    expect(screen.getAllByText(/Feilian Beringal/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Data not available yet').length).toBeGreaterThan(0)
 
     // Stats
     expect(screen.getByText('Crit Rate / Crit DMG')).toBeInTheDocument()

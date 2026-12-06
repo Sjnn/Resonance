@@ -4,13 +4,18 @@ All tests below are verified with Vitest (`npx vitest run`), ESLint (`npx eslint
 Under project policy, no test is reported as passing unless it executes and passes.
 
 ## Test Summary
-- **Total Test Files / Suites:** 27
-- **Total Executed Tests:** 192
-- **Total Passed:** 192 (100%)
+- **Total Test Files / Suites:** 28
+- **Total Executed Tests:** 163
+- **Total Passed:** 163 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
-- **ESLint Errors:** 0 (`eslint src/ electron/` clean, 0 errors, 0 warnings)
-- **Production Build:** Success (`npm run build` -> dist/ clean in ~1.08s)
+- **ESLint Errors:** 0 (`eslint .` clean, 0 errors, 0 warnings)
+- **Production Build:** Success (`npm run build` -> dist/ clean in ~1.00s)
+
+## Phase 11 Verification: Verified-Only Upstream Data (`resonance-data`)
+- [x] **Zero Fabricated / Derived Fallbacks:** Removed `ELEMENT_WEAKNESS_FALLBACK`, `curatedEnrichment.json`, `deriveSkillPriority`, `deriveRotationGuide`, synthetic `roleSummary`, and auto-`community-consensus` from `electron/pipeline/datasetTransform.cjs`.
+- [x] **Legacy Scrapers Removed:** Removed `akademiyaParser`, `arabwuwaParser`, `game8Parser`, `wuwaIdsParser`, `normalizer.cjs`, `mergeEngine.cjs`, and legacy fixtures from `electron/pipeline/`; `Sjnn/resonance-data` is the sole primary data source (`61` characters, `87` weapons, `38` bosses, `36` echoes, `61` builds).
+- [x] **Honest UI Fallbacks:** `BossPage`, `BuildsPage`, and `BuildDetailModal` render `"Data not available yet"` for any missing upstream fields.
 
 ## Phase D Verification: Build Config, Electron Test Types, Seed Script, and Attribution (D1 - D6)
 - [x] **D1: Electron-builder Packaging Exclusions:**
@@ -135,30 +140,32 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] **A8: Image Attribution Registry Updated:**
   - `src/assets/IMAGE_SOURCES.md` updated to document offline-first policy, unverified provenance of community PNGs, and procedural SVG placeholders.
 
-## Test Suite Inventory (26 Test Files, 186 Tests)
+## Test Suite Inventory (28 Test Files, 163 Tests)
 1. `electron/characters.test.ts` (1 test)
 2. `electron/csp.test.ts` (3 tests)
 3. `electron/ipcSecurity.test.ts` (21 tests)
 4. `electron/pipeline/crossVerification.test.ts` (3 tests)
-5. `electron/pipeline/pipeline.test.ts` (52 tests)
+5. `electron/pipeline/pipeline.test.ts` (15 tests)
 6. `electron/rosterStorage.test.ts` (7 tests)
 7. `scripts/exportSeed.test.ts` (1 test)
 8. `src/App.test.tsx` (1 test)
-9. `src/components/BuildDetailModal.test.tsx` (3 tests)
-10. `src/components/CharacterCard.test.tsx` (7 tests)
-11. `src/components/ImageWithFallback.test.tsx` (2 tests)
-12. `src/components/SyncModal.test.tsx` (7 tests)
-13. `src/components/WeaponSelectModal.test.tsx` (4 tests)
-14. `src/engine/adapters/wuwa/builds.test.ts` (5 tests)
-15. `src/engine/adapters/wuwa/materials.test.ts` (7 tests)
-16. `src/engine/adapters/wuwa/synergy.test.ts` (8 tests)
-17. `src/engine/optimizer.test.ts` (4 tests)
-18. `src/pages/BossPage.test.tsx` (5 tests)
-19. `src/pages/BuildsPage.test.tsx` (4 tests)
-20. `src/pages/MaterialsPage.test.tsx` (6 tests)
-21. `src/pages/RosterPage.test.tsx` (5 tests)
-22. `src/pages/TeamsPage.test.tsx` (4 tests)
-23. `src/store/dataStore.test.ts` (3 tests)
-24. `src/store/rosterStorageAdapter.test.ts` (6 tests)
-25. `src/store/rosterStore.test.ts` (11 tests)
-26. `src/utils/imageUrl.test.ts` (6 tests)
+9. `src/components/AboutModal.test.tsx` (3 tests)
+10. `src/components/BuildDetailModal.test.tsx` (3 tests)
+11. `src/components/CharacterCard.test.tsx` (7 tests)
+12. `src/components/ElementIcon.test.tsx` (3 tests)
+13. `src/components/ImageWithFallback.test.tsx` (2 tests)
+14. `src/components/SyncModal.test.tsx` (7 tests)
+15. `src/components/WeaponSelectModal.test.tsx` (4 tests)
+16. `src/engine/adapters/wuwa/builds.test.ts` (6 tests)
+17. `src/engine/adapters/wuwa/materials.test.ts` (7 tests)
+18. `src/engine/adapters/wuwa/synergy.test.ts` (12 tests)
+19. `src/engine/optimizer.test.ts` (5 tests)
+20. `src/pages/BossPage.test.tsx` (5 tests)
+21. `src/pages/BuildsPage.test.tsx` (4 tests)
+22. `src/pages/MaterialsPage.test.tsx` (6 tests)
+23. `src/pages/RosterPage.test.tsx` (5 tests)
+24. `src/pages/TeamsPage.test.tsx` (5 tests)
+25. `src/store/dataStore.test.ts` (4 tests)
+26. `src/store/rosterStorageAdapter.test.ts` (6 tests)
+27. `src/store/rosterStore.test.ts` (11 tests)
+28. `src/utils/imageUrl.test.ts` (6 tests)

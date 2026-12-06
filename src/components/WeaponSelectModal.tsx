@@ -261,7 +261,7 @@ export function WeaponSelectModal({
         {/* Footer */}
         <div className="px-6 py-3 bg-surface-950 border-t border-surface-800 flex items-center justify-between text-[11px] text-zinc-500">
           <span>{filteredWeapons.length} compatible weapons available</span>
-          <span>Verified stats via Game8 & ArabWuWa</span>
+          <span>Source: Resonance Data (Sjnn/resonance-data)</span>
         </div>
         </Dialog.Content>
       </Dialog.Portal>

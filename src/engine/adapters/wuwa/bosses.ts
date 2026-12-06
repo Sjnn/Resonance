@@ -10,21 +10,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/bell-borne-geochelone.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/bell-borne-geochelone/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "fusion",
-      "electro"
-    ],
-    "resistances": [
-      "glacio"
-    ],
-    "description": "4-Cost Glacio Boss located at Tolling Stream, Gorges of Spirits · Sonata: Rejuvenating Glow.",
-    "tactics": [
-      "Resistant to Glacio — bring Fusion or Electro damage dealers.",
-      "Associated Sonata Set: Rejuvenating Glow (Healing Bonus +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Glacio",
     "cost": 4,
     "echoSetId": "rejuvenating-glow",
@@ -37,24 +25,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/crownless.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/crownless/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity",
-      "depths-of-illusive-realm"
-    ],
-    "weaknesses": [
-      "spectro",
-      "glacio"
-    ],
-    "resistances": [
-      "havoc"
-    ],
-    "description": "Relentless humanoid boss featuring aggressive spear thrusts, teleporting downward plunges, and winged Havoc sweeps.",
-    "tactics": [
-      "Parry window opens during his glowing spear charge sequence.",
-      "Highly resistant to Havoc damage - avoid bringing Havoc Rover or Danjin as primary DPS.",
-      "Vulnerable to Spectro and Glacio; Jinhsi, Sanhua, and Verina break his vibration shield rapidly.",
-      "When he sprouts wings in Phase 2, dodge sideways to avoid the high-velocity overhead dive."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Havoc",
     "cost": 4,
     "echoSetId": "havoc-eclipse",
@@ -67,21 +40,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/dragon-of-dirge.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/dragon-of-dirge/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "glacio",
-      "aero"
-    ],
-    "resistances": [
-      "fusion"
-    ],
-    "description": "4-Cost Fusion Boss located at Penitent End, Rinascita · Sonata: Tidebreaking Courage.",
-    "tactics": [
-      "Resistant to Fusion — bring Glacio or Aero damage dealers.",
-      "Associated Sonata Set: Tidebreaking Courage (Energy Regen +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Fusion",
     "cost": 4,
     "echoSetId": "tidebreaking-courage",
@@ -94,24 +55,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/dreamless.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/dreamless/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity",
-      "depths-of-illusive-realm"
-    ],
-    "weaknesses": [
-      "spectro",
-      "fusion"
-    ],
-    "resistances": [
-      "havoc"
-    ],
-    "description": "Colossal angelic arbiter wielding sweeping Havoc laser beams, dimensional rifts, and floating mirror projectiles.",
-    "tactics": [
-      "Weak against Spectro and Fusion damage; Changli, Jinhsi, and Encore deal amplified damage.",
-      "Save high-burst Liberations for when Dreamless crashes to the ground in a downed state.",
-      "Watch for the red telegraph circle indicating her full-arena shockwave burst.",
-      "Her Havoc laser barrage can be avoided by staying close underneath her model."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Havoc",
     "cost": 4,
     "echoSetId": "havoc-eclipse",
@@ -124,21 +70,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/fallacy-of-no-return.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/fallacy-of-no-return/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "electro",
-      "spectro"
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
     "resistances": [],
-    "description": "Dimensional boundary sentinel manipulating temporal stasis fields, cosmic pillars, and gravity shifts.",
-    "tactics": [
-      "Weak against Electro and Spectro; ideal for Yinlin, Calcharo, Jinhsi, and Shorekeeper.",
-      "No elemental resistances, making universal teams viable.",
-      "When the gravity field slows movement, use aerial dodge or grapple hook to reposition.",
-      "Breaking the hovering boundary anchors cancels his ultimate dimensional explosion."
-    ],
     "element": "Spectro",
     "cost": 4,
     "echoSetId": "rejuvenating-glow",
@@ -151,21 +85,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/feilian-beringal.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/feilian-beringal/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "fusion",
-      "havoc"
-    ],
-    "resistances": [
-      "aero"
-    ],
-    "description": "4-Cost Aero Boss located at Giant Banyan, Dim Forest · Sonata: Sierra Gale.",
-    "tactics": [
-      "Resistant to Aero — bring Fusion or Havoc damage dealers.",
-      "Associated Sonata Set: Sierra Gale (Aero DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Aero",
     "cost": 4,
     "echoSetId": "sierra-gale",
@@ -178,21 +100,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/fenrico.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/fenrico/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "spectro",
-      "aero"
-    ],
-    "resistances": [
-      "havoc"
-    ],
-    "description": "4-Cost Havoc Boss located at Fabricatorium of the Deep (Weekly) · Sonata: Midnight Veil.",
-    "tactics": [
-      "Resistant to Havoc — bring Spectro or Aero damage dealers.",
-      "Associated Sonata Set: Midnight Veil (Havoc DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Havoc",
     "cost": 4,
     "echoSetId": "midnight-veil",
@@ -205,21 +115,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/fleur-de-lis.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/fleur-de-lis/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "fusion",
-      "havoc"
-    ],
-    "resistances": [
-      "aero"
-    ],
-    "description": "4-Cost Aero Boss located at Avinoleum, Rinascita (Weekly) · Sonata: Gusts of Welkin.",
-    "tactics": [
-      "Resistant to Aero — bring Fusion or Havoc damage dealers.",
-      "Associated Sonata Set: Gusts of Welkin (Aero DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Aero",
     "cost": 4,
     "echoSetId": "gusts-of-welkin",
@@ -232,21 +130,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/hecate.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/hecate/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "spectro",
-      "aero"
-    ],
-    "resistances": [
-      "havoc"
-    ],
-    "description": "4-Cost Havoc Boss located at Rinascita (Weekly) · Sonata: Empyrean Anthem.",
-    "tactics": [
-      "Resistant to Havoc — bring Spectro or Aero damage dealers.",
-      "Associated Sonata Set: Empyrean Anthem (Energy Regen +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Havoc",
     "cost": 4,
     "echoSetId": "empyrean-anthem",
@@ -259,21 +145,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/hyvatia.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/hyvatia/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "havoc",
-      "electro"
-    ],
-    "resistances": [
-      "spectro"
-    ],
-    "description": "4-Cost Spectro Boss located at Lahai-Roi (Weekly) · Sonata: Halo of Starry Radiance.",
-    "tactics": [
-      "Resistant to Spectro — bring Havoc or Electro damage dealers.",
-      "Associated Sonata Set: Halo of Starry Radiance (Healing Bonus +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Spectro",
     "cost": 4,
     "echoSetId": "halo-of-starry-radiance",
@@ -286,21 +160,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/impermanence-heron.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/impermanence-heron/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "spectro",
-      "aero"
-    ],
-    "resistances": [
-      "havoc"
-    ],
-    "description": "4-Cost Havoc Boss located at Distribution Center, Desorock Highland · Sonata: Moonlit Clouds.",
-    "tactics": [
-      "Resistant to Havoc — bring Spectro or Aero damage dealers.",
-      "Associated Sonata Set: Moonlit Clouds (Energy Regen +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Havoc",
     "cost": 4,
     "echoSetId": "moonlit-clouds",
@@ -313,23 +175,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/inferno-rider.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/inferno-rider/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "glacio",
-      "electro"
-    ],
-    "resistances": [
-      "fusion"
-    ],
-    "description": "Fast mounted boss wielding a fiery greatsword, performing high-speed motorcycle charges and flame shockwaves.",
-    "tactics": [
-      "Weak against Glacio and Electro; Sanhua, Baizhi, Yinlin, and Calcharo excel here.",
-      "Heavily resists Fusion damage - Encore and Changli deal significantly reduced damage.",
-      "Dodge diagonally through his straight motorcycle charge to punish his recovery frames.",
-      "In Phase 3, he dismounts and gains wider sword swing arcs that require precise parrying."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Fusion",
     "cost": 4,
     "echoSetId": "molten-rift",
@@ -342,21 +190,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/jue.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/jue/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "havoc",
-      "electro"
-    ],
-    "resistances": [
-      "spectro"
-    ],
-    "description": "4-Cost Spectro Boss located at Mt. Firmament (Weekly) · Sonata: Celestial Light.",
-    "tactics": [
-      "Resistant to Spectro — bring Havoc or Electro damage dealers.",
-      "Associated Sonata Set: Celestial Light (Spectro DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Spectro",
     "cost": 4,
     "echoSetId": "celestial-light",
@@ -369,21 +205,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/kelpie.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/kelpie/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "fusion",
-      "havoc"
-    ],
-    "resistances": [
-      "aero"
-    ],
-    "description": "4-Cost Aero Boss located at Septimont, Rinascita · Sonata: Gusts of Welkin.",
-    "tactics": [
-      "Resistant to Aero — bring Fusion or Havoc damage dealers.",
-      "Associated Sonata Set: Gusts of Welkin (Aero DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Aero",
     "cost": 4,
     "echoSetId": "gusts-of-welkin",
@@ -396,21 +220,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/lady-of-the-sea.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/lady-of-the-sea/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "fusion",
-      "havoc"
-    ],
-    "resistances": [
-      "aero"
-    ],
-    "description": "4-Cost Aero Boss located at Sanguis Plateaus · Sonata: Crown of Valor.",
-    "tactics": [
-      "Resistant to Aero — bring Fusion or Havoc damage dealers.",
-      "Associated Sonata Set: Crown of Valor (ATK +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Aero",
     "cost": 4,
     "echoSetId": "crown-of-valor",
@@ -423,21 +235,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/lampylumen-myriad.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/lampylumen-myriad/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "fusion",
-      "electro"
-    ],
-    "resistances": [
-      "glacio"
-    ],
-    "description": "4-Cost Glacio Boss located at Tiger's Maw Mine · Sonata: Freezing Frost.",
-    "tactics": [
-      "Resistant to Glacio — bring Fusion or Electro damage dealers.",
-      "Associated Sonata Set: Freezing Frost (Glacio DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Glacio",
     "cost": 4,
     "echoSetId": "freezing-frost",
@@ -450,21 +250,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/leviathan.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/leviathan/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "spectro",
-      "aero"
-    ],
-    "resistances": [
-      "havoc"
-    ],
-    "description": "4-Cost Havoc Boss located at Rinascita (Weekly) · Sonata: Thread of Severed Fate.",
-    "tactics": [
-      "Resistant to Havoc — bring Spectro or Aero damage dealers.",
-      "Associated Sonata Set: Thread of Severed Fate (Havoc DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Havoc",
     "cost": 4,
     "echoSetId": "thread-of-severed-fate",
@@ -477,21 +265,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/lioness-of-glory.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/lioness-of-glory/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "glacio",
-      "aero"
-    ],
-    "resistances": [
-      "fusion"
-    ],
-    "description": "4-Cost Fusion Boss located at Septimont, Rinascita · Sonata: Flaming Clawprint.",
-    "tactics": [
-      "Resistant to Fusion — bring Glacio or Aero damage dealers.",
-      "Associated Sonata Set: Flaming Clawprint (Fusion DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Fusion",
     "cost": 4,
     "echoSetId": "flaming-clawprint",
@@ -504,21 +280,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/lorelei.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/lorelei/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "spectro",
-      "aero"
-    ],
-    "resistances": [
-      "havoc"
-    ],
-    "description": "4-Cost Havoc Boss located at Atrium of Reflections, Whisperwind Haven · Sonata: Midnight Veil.",
-    "tactics": [
-      "Resistant to Havoc — bring Spectro or Aero damage dealers.",
-      "Associated Sonata Set: Midnight Veil (Havoc DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Havoc",
     "cost": 4,
     "echoSetId": "midnight-veil",
@@ -531,21 +295,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/mech-abomination.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/mech-abomination/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "glacio",
-      "aero"
-    ],
-    "resistances": [
-      "electro"
-    ],
-    "description": "4-Cost Electro Boss located at Court of Savantae Ruins, Whining Aix's Mire · Sonata: Lingering Tunes.",
-    "tactics": [
-      "Resistant to Electro — bring Glacio or Aero damage dealers.",
-      "Associated Sonata Set: Lingering Tunes (ATK +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Electro",
     "cost": 4,
     "echoSetId": "lingering-tunes",
@@ -558,21 +310,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/mourning-aix.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/mourning-aix/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "havoc",
-      "electro"
-    ],
-    "resistances": [
-      "spectro"
-    ],
-    "description": "4-Cost Spectro Boss located at Fallen Grave, Whining Aix's Mire · Sonata: Celestial Light.",
-    "tactics": [
-      "Resistant to Spectro — bring Havoc or Electro damage dealers.",
-      "Associated Sonata Set: Celestial Light (Spectro DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Spectro",
     "cost": 4,
     "echoSetId": "celestial-light",
@@ -585,21 +325,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/nameless-explorer.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/nameless-explorer/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "havoc",
-      "electro"
-    ],
-    "resistances": [
-      "spectro"
-    ],
-    "description": "4-Cost Spectro Boss located at Lahai-Roi · Sonata: Rite of Gilded Revelation.",
-    "tactics": [
-      "Resistant to Spectro — bring Havoc or Electro damage dealers.",
-      "Associated Sonata Set: Rite of Gilded Revelation (Spectro DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Spectro",
     "cost": 4,
     "echoSetId": "rite-of-gilded-revelation",
@@ -612,21 +340,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/nightmare-crownless.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/nightmare-crownless/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "spectro",
-      "aero"
-    ],
-    "resistances": [
-      "havoc"
-    ],
-    "description": "4-Cost Havoc Boss located at Thessaleo Fells, Rinascita · Sonata: Havoc Eclipse.",
-    "tactics": [
-      "Resistant to Havoc — bring Spectro or Aero damage dealers.",
-      "Associated Sonata Set: Havoc Eclipse (Havoc DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Havoc",
     "cost": 4,
     "echoSetId": "havoc-eclipse",
@@ -639,21 +355,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/nightmare-feilian-beringal.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/nightmare-feilian-beringal/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "fusion",
-      "havoc"
-    ],
-    "resistances": [
-      "aero"
-    ],
-    "description": "4-Cost Aero Boss located at Hallowed Reach, Rinascita · Sonata: Sierra Gale.",
-    "tactics": [
-      "Resistant to Aero — bring Fusion or Havoc damage dealers.",
-      "Associated Sonata Set: Sierra Gale (Aero DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Aero",
     "cost": 4,
     "echoSetId": "sierra-gale",
@@ -666,21 +370,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/nightmare-impermanence-heron.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/nightmare-impermanence-heron/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "spectro",
-      "aero"
-    ],
-    "resistances": [
-      "havoc"
-    ],
-    "description": "4-Cost Havoc Boss located at Nimbus Sanctum, Rinascita · Sonata: Midnight Veil.",
-    "tactics": [
-      "Resistant to Havoc — bring Spectro or Aero damage dealers.",
-      "Associated Sonata Set: Midnight Veil (Havoc DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Havoc",
     "cost": 4,
     "echoSetId": "midnight-veil",
@@ -693,21 +385,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/nightmare-inferno-rider.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/nightmare-inferno-rider/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "glacio",
-      "aero"
-    ],
-    "resistances": [
-      "fusion"
-    ],
-    "description": "4-Cost Fusion Boss located at Nimbus Sanctum, Rinascita · Sonata: Molten Rift.",
-    "tactics": [
-      "Resistant to Fusion — bring Glacio or Aero damage dealers.",
-      "Associated Sonata Set: Molten Rift (Fusion DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Fusion",
     "cost": 4,
     "echoSetId": "molten-rift",
@@ -720,21 +400,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/nightmare-lampylumen-myriad.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/nightmare-lampylumen-myriad/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "fusion",
-      "electro"
-    ],
-    "resistances": [
-      "glacio"
-    ],
-    "description": "4-Cost Glacio Boss located at Huanglong · Sonata: Frosty Resolve.",
-    "tactics": [
-      "Resistant to Glacio — bring Fusion or Electro damage dealers.",
-      "Associated Sonata Set: Frosty Resolve (Resonance Skill DMG +12%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Glacio",
     "cost": 4,
     "echoSetId": "frosty-resolve",
@@ -747,21 +415,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/nightmare-mourning-aix.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/nightmare-mourning-aix/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "havoc",
-      "electro"
-    ],
-    "resistances": [
-      "spectro"
-    ],
-    "description": "4-Cost Spectro Boss located at Penitent End, Rinascita · Sonata: Eternal Radiance.",
-    "tactics": [
-      "Resistant to Spectro — bring Havoc or Electro damage dealers.",
-      "Associated Sonata Set: Eternal Radiance (Spectro DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Spectro",
     "cost": 4,
     "echoSetId": "eternal-radiance",
@@ -774,21 +430,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/nightmare-tempest-mephis.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/nightmare-tempest-mephis/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "glacio",
-      "aero"
-    ],
-    "resistances": [
-      "electro"
-    ],
-    "description": "4-Cost Electro Boss located at Thessaleo Fells, Rinascita · Sonata: Void Thunder.",
-    "tactics": [
-      "Resistant to Electro — bring Glacio or Aero damage dealers.",
-      "Associated Sonata Set: Void Thunder (Electro DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Electro",
     "cost": 4,
     "echoSetId": "void-thunder",
@@ -801,21 +445,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/nightmare-thundering-mephis.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/nightmare-thundering-mephis/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "glacio",
-      "aero"
-    ],
-    "resistances": [
-      "electro"
-    ],
-    "description": "4-Cost Electro Boss located at Whisperwind Haven, Rinascita · Sonata: Void Thunder.",
-    "tactics": [
-      "Resistant to Electro — bring Glacio or Aero damage dealers.",
-      "Associated Sonata Set: Void Thunder (Electro DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Electro",
     "cost": 4,
     "echoSetId": "void-thunder",
@@ -828,21 +460,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/reactor-husk.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/reactor-husk/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "havoc",
-      "electro"
-    ],
-    "resistances": [
-      "spectro"
-    ],
-    "description": "4-Cost Spectro Boss located at Lahai-Roi · Sonata: Pact of Neonlight Leap.",
-    "tactics": [
-      "Resistant to Spectro — bring Havoc or Electro damage dealers.",
-      "Associated Sonata Set: Pact of Neonlight Leap (Spectro DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Spectro",
     "cost": 4,
     "echoSetId": "pact-of-neonlight-leap",
@@ -855,21 +475,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/sentry-construct.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/sentry-construct/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "fusion",
-      "electro"
-    ],
-    "resistances": [
-      "glacio"
-    ],
-    "description": "4-Cost Glacio Boss located at Averardo Vault, Rinascita · Sonata: Frosty Resolve.",
-    "tactics": [
-      "Resistant to Glacio — bring Fusion or Electro damage dealers.",
-      "Associated Sonata Set: Frosty Resolve (Resonance Skill DMG +12%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Glacio",
     "cost": 4,
     "echoSetId": "frosty-resolve",
@@ -882,21 +490,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/sigillum.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/sigillum/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "fusion",
-      "havoc"
-    ],
-    "resistances": [
-      "aero"
-    ],
-    "description": "4-Cost Aero Boss located at Lahai-Roi (Weekly) · Sonata: Sound of True Name.",
-    "tactics": [
-      "Resistant to Aero — bring Fusion or Havoc damage dealers.",
-      "Associated Sonata Set: Sound of True Name (Aero DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Aero",
     "cost": 4,
     "echoSetId": "sound-of-true-name",
@@ -909,21 +505,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/tempest-mephis.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/tempest-mephis/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "glacio",
-      "aero"
-    ],
-    "resistances": [
-      "electro"
-    ],
-    "description": "4-Cost Electro Boss located at Central Plains · Sonata: Void Thunder.",
-    "tactics": [
-      "Resistant to Electro — bring Glacio or Aero damage dealers.",
-      "Associated Sonata Set: Void Thunder (Electro DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Electro",
     "cost": 4,
     "echoSetId": "void-thunder",
@@ -936,21 +520,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/the-false-sovereign.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/the-false-sovereign/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "glacio",
-      "aero"
-    ],
-    "resistances": [
-      "electro"
-    ],
-    "description": "4-Cost Electro Boss located at Sanguis Plateaus · Sonata: Crown of Valor.",
-    "tactics": [
-      "Resistant to Electro — bring Glacio or Aero damage dealers.",
-      "Associated Sonata Set: Crown of Valor (ATK +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Electro",
     "cost": 4,
     "echoSetId": "crown-of-valor",
@@ -963,23 +535,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/thundering-mephis.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/thundering-mephis/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "glacio",
-      "aero"
-    ],
-    "resistances": [
-      "electro"
-    ],
-    "description": "Rapid, agile Electro phantom with dual blades capable of creating clone afterimages and lightning pillars.",
-    "tactics": [
-      "Vulnerable to Glacio and Aero; Jiyan, Sanhua, and Zhezhi are top-tier counter choices.",
-      "Resistant to Electro - avoid Calcharo, Yinlin, and Xiangli Yao as primary carries.",
-      "Parry the second strike of his spinning dual-slash combo to stagger him instantly.",
-      "When he summons shadow clones, maintain distance until he finishes the coordinated slam."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Electro",
     "cost": 4,
     "echoSetId": "void-thunder",
@@ -992,21 +550,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/twin-nova-collapsar-blade.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/twin-nova-collapsar-blade/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "glacio",
-      "aero"
-    ],
-    "resistances": [
-      "fusion"
-    ],
-    "description": "4-Cost Fusion Boss located at Lahai-Roi · Sonata: Trailblazing Star.",
-    "tactics": [
-      "Resistant to Fusion — bring Glacio or Aero damage dealers.",
-      "Associated Sonata Set: Trailblazing Star (Fusion DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Fusion",
     "cost": 4,
     "echoSetId": "trailblazing-star",
@@ -1019,21 +565,9 @@ export const wuwaBosses: Boss[] = [
     "imageUrl": "/images/wuwa/bosses/twin-nova-nebula-cannon.png",
     "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/bosses/twin-nova-nebula-cannon/icon.png",
     "game": "wuwa",
-    "endgameModes": [
-      "tower-of-adversity"
-    ],
-    "weaknesses": [
-      "glacio",
-      "aero"
-    ],
-    "resistances": [
-      "fusion"
-    ],
-    "description": "4-Cost Fusion Boss located at Lahai-Roi · Sonata: Chromatic Foam.",
-    "tactics": [
-      "Resistant to Fusion — bring Glacio or Aero damage dealers.",
-      "Associated Sonata Set: Chromatic Foam (Fusion DMG +10%)."
-    ],
+    "endgameModes": [],
+    "weaknesses": [],
+    "resistances": [],
     "element": "Fusion",
     "cost": 4,
     "echoSetId": "chromatic-foam",

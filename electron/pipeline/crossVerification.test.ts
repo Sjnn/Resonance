@@ -129,7 +129,6 @@ describe('Cross-Verification — wuwa-ids & Seed Data Integrity', () => {
 
     let materialBuilds = 0
     for (const [charId, build] of Object.entries(wuwaBuilds)) {
-      expect(build.evidenceTier).toBe('community-consensus')
       expect(build.bestWeapons.length, `bestWeapons for ${charId}`).toBeGreaterThan(0)
       expect(build.bestEchoSets.length, `bestEchoSets for ${charId}`).toBeGreaterThan(0)
 
@@ -143,6 +142,6 @@ describe('Cross-Verification — wuwa-ids & Seed Data Integrity', () => {
       }
     }
 
-    expect(materialBuilds).toBe(60)
+    expect(materialBuilds).toBe(61)
   })
 })

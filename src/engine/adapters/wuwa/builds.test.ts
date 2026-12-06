@@ -39,7 +39,6 @@ describe('Wuthering Waves Character Builds & Rotation Guides', () => {
     // Echo sets
     expect(jiyanBuild.bestEchoSets.length).toBeGreaterThanOrEqual(1)
     expect(jiyanBuild.bestEchoSets[0].setName).toContain('Sierra Gale')
-    expect(jiyanBuild.bestEchoSets[0].mainEchoSkill).toContain('Feilian Beringal')
 
     // Stat priorities
     expect(jiyanBuild.statPriorities.cost4).toContain('Crit Rate')
@@ -47,10 +46,10 @@ describe('Wuthering Waves Character Builds & Rotation Guides', () => {
     expect(jiyanBuild.statPriorities.cost1).toContain('ATK%')
     expect(jiyanBuild.statPriorities.substats.length).toBeGreaterThanOrEqual(3)
 
-    // Rotation & Skill priorities
-    expect(jiyanBuild.skillPriority.length).toBeGreaterThanOrEqual(4)
-    expect(jiyanBuild.rotationGuide.steps.length).toBeGreaterThanOrEqual(4)
-    expect(jiyanBuild.evidenceTier).toBe('community-consensus')
+    // Unverified/unprovided upstream fields are not fabricated
+    expect(jiyanBuild.skillPriority ?? []).toEqual([])
+    expect(jiyanBuild.rotationGuide).toBeUndefined()
+    expect(jiyanBuild.evidenceTier).toBeUndefined()
   })
 
   it('exposes builds through wuwaAdapter matching all 61 resonators', () => {
@@ -77,14 +76,13 @@ describe('Wuthering Waves Character Builds & Rotation Guides', () => {
     expect(jinhsi.ascensionMaterials?.specialty).toBe("Loong's Pearl")
   })
 
-  it('provides complete build guides and clean ascension materials for all 61 resonators', () => {
+  it('provides verified builds and clean ascension materials for all 61 resonators', () => {
     const builds = Object.values(wuwaBuilds)
     expect(builds.length).toBe(61)
 
     for (const build of builds) {
-      expect(build.skillPriority.length).toBeGreaterThan(0)
-      expect(build.rotationGuide?.steps?.length ?? 0).toBeGreaterThan(0)
-      expect(build.bestEchoSets[0]?.mainEchoSkill).toBeTruthy()
+      expect(build.bestWeapons.length).toBeGreaterThan(0)
+      expect(build.bestEchoSets.length).toBeGreaterThan(0)
 
       const materials = build.ascensionMaterials
       if (materials) {

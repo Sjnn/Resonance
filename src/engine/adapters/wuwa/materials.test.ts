@@ -38,8 +38,8 @@ describe('WuWa Materials Aggregation', () => {
 
   it('identifies all characters with verified material data', () => {
     const chars = getCharactersWithMaterials()
-    // All 14 builds have ascension materials
-    expect(chars.length).toBe(60)
+    // All 61 resonators have verified ascension materials
+    expect(chars.length).toBe(61)
     expect(chars).toContain('jiyan')
     expect(chars).toContain('verina')
     expect(chars).toContain('shorekeeper')

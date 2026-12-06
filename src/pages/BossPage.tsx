@@ -280,7 +280,7 @@ export function BossPage({
                           )
                         })
                       ) : (
-                        <span className="text-[10px] text-zinc-500">Neutral / Adaptive</span>
+                        <span className="text-[10px] text-zinc-500">Data not available yet</span>
                       )}
 
                       {resistances.length > 0 && (
@@ -339,7 +339,7 @@ export function BossPage({
                       </span>
                     </div>
                     <p className="text-xs text-zinc-400 mt-1 max-w-xl leading-relaxed">
-                      {(selectedBoss.description || 'No encounter description is available for this synced record.')
+                      {(selectedBoss.description || 'Data not available yet')
                         .replace(/<[^>]+>/g, '')}
                     </p>
                   </div>
@@ -356,12 +356,12 @@ export function BossPage({
                 )}
               </div>
 
-              {Array.isArray(selectedBoss.tactics) && selectedBoss.tactics.length > 0 && (
-                <div className="p-4 rounded-xl bg-surface-950/80 border border-surface-800 space-y-2.5">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
-                    <Info size={13} className="text-sky-400" />
-                    <span>Tactical Strategy & Encounter Mechanics</span>
-                  </div>
+              <div className="p-4 rounded-xl bg-surface-950/80 border border-surface-800 space-y-2.5">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
+                  <Info size={13} className="text-sky-400" />
+                  <span>Tactical Strategy & Encounter Mechanics</span>
+                </div>
+                {Array.isArray(selectedBoss.tactics) && selectedBoss.tactics.length > 0 ? (
                   <ul className="space-y-1.5 text-xs text-zinc-300 list-disc list-inside">
                     {selectedBoss.tactics.map((tip, i) => (
                       <li key={i} className="leading-snug pl-0.5">
@@ -369,8 +369,10 @@ export function BossPage({
                       </li>
                     ))}
                   </ul>
-                </div>
-              )}
+                ) : (
+                  <p className="text-xs text-zinc-500">Data not available yet</p>
+                )}
+              </div>
             </div>
 
             <div className="flex flex-col gap-3">
@@ -382,7 +384,9 @@ export function BossPage({
                   </h3>
                 </div>
                 <span className="text-xs text-zinc-400">
-                  Optimized for {selectedBoss.name} weaknesses
+                  {Array.isArray(selectedBoss.weaknesses) && selectedBoss.weaknesses.length > 0
+                    ? `Optimized for ${selectedBoss.name} weaknesses`
+                    : 'Weakness data not available yet'}
                 </span>
               </div>
 

@@ -95,17 +95,30 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
   })
 
   it('evaluates boss weakness match and provides bonus', () => {
-    // Crownless is weak to Spectro and Glacio, resists Havoc
     const spectroTeam = wuwaCharacters.filter((c) => ['jinhsi', 'rover-spectro', 'verina'].includes(c.id))
-    const scoreWithBoss = wuwaAdapter.scoreTeam(spectroTeam, {
+    const adapterWithBoss = {
+      ...wuwaAdapter,
+      bosses: [
+        {
+          id: 'test-spectro-weak-boss',
+          name: 'Test Spectro-Weak Boss',
+          game: 'wuwa' as const,
+          endgameModes: [],
+          weaknesses: ['spectro', 'glacio'],
+          resistances: ['havoc'],
+          dataSource: 'test',
+        },
+      ],
+    }
+    const scoreWithBoss = adapterWithBoss.scoreTeam(spectroTeam, {
       game: 'wuwa',
       teamCount: 1,
       allowOverlap: false,
       planningMode: false,
-      bossId: 'crownless',
+      bossId: 'test-spectro-weak-boss',
     })
 
-    const scoreWithoutBoss = wuwaAdapter.scoreTeam(spectroTeam, {
+    const scoreWithoutBoss = adapterWithBoss.scoreTeam(spectroTeam, {
       game: 'wuwa',
       teamCount: 1,
       allowOverlap: false,

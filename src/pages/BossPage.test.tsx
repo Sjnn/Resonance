@@ -31,11 +31,11 @@ describe('BossPage Component', () => {
     expect(screen.getByText('Thundering Mephis')).toBeInTheDocument()
   })
 
-  it('displays tactical strategy for selected boss', () => {
+  it('displays tactical strategy section with honest fallback when upstream tactics are unavailable', () => {
     render(<BossPage adapter={wuwaAdapter} />)
     fireEvent.click(screen.getByRole('button', { name: /^Crownless/i }))
     expect(screen.getByText(/Tactical Strategy & Encounter Mechanics/i)).toBeInTheDocument()
-    expect(screen.getByText(/Relentless humanoid boss/i)).toBeInTheDocument()
+    expect(screen.getAllByText('Data not available yet').length).toBeGreaterThan(0)
   })
 
   it('switches active boss on click', () => {
@@ -43,7 +43,7 @@ describe('BossPage Component', () => {
     const dreamlessBtn = screen.getByRole('button', { name: /Dreamless/i })
     fireEvent.click(dreamlessBtn)
 
-    expect(screen.getByText(/Colossal angelic arbiter/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Dreamless' })).toBeInTheDocument()
   })
 
   it('triggers navigation to builder with boss setup', () => {
@@ -75,6 +75,6 @@ describe('BossPage Component', () => {
 
     expect(() => render(<BossPage adapter={partialAdapter} />)).not.toThrow()
     expect(screen.getAllByText('Partial Boss').length).toBeGreaterThan(0)
-    expect(screen.getByText(/No encounter description is available/i)).toBeInTheDocument()
+    expect(screen.getAllByText('Data not available yet').length).toBeGreaterThan(0)
   })
 })

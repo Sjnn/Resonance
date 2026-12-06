@@ -70,41 +70,11 @@ export function AboutModal({ isOpen, dataset, onClose }: AboutModalProps) {
               <div className="space-y-2 text-[11px] text-zinc-400">
                 <div className="rounded-xl border border-surface-800 bg-surface-950/70 p-3">
                   <div className="flex items-center justify-between font-medium text-zinc-200">
-                    <span>WuWa Akademiya</span>
-                    <span className="font-mono text-[10px] text-amber-400/90">Terms not verified</span>
+                    <span>Resonance Data (Sjnn/resonance-data)</span>
+                    <span className="font-mono text-[10px] text-emerald-400/90">Primary Upstream</span>
                   </div>
                   <p className="mt-1 text-[10px] text-zinc-400">
-                    Character catalog, weapon directory, stats, and raw IDs. Terms not verified.
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-surface-800 bg-surface-950/70 p-3">
-                  <div className="flex items-center justify-between font-medium text-zinc-200">
-                    <span>ArabWuWa</span>
-                    <span className="font-mono text-[10px] text-amber-400/90">non-commercial only</span>
-                  </div>
-                  <p className="mt-1 text-[10px] text-zinc-400">
-                    Secondary verification of characters, weapons, and stat curve definitions. Licensed for non-commercial only (per SOURCE.txt).
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-surface-800 bg-surface-950/70 p-3">
-                  <div className="flex items-center justify-between font-medium text-zinc-200">
-                    <span>Game8</span>
-                    <span className="font-mono text-[10px] text-amber-400/90">Terms not verified</span>
-                  </div>
-                  <p className="mt-1 text-[10px] text-zinc-400">
-                    Cross-verification of character builds, weapons, and boss encounter strategies. Terms not verified.
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-surface-800 bg-surface-950/70 p-3">
-                  <div className="flex items-center justify-between font-medium text-zinc-200">
-                    <span>yuhkix/wuwa-ids</span>
-                    <span className="font-mono text-[10px] text-emerald-400/90">MIT License</span>
-                  </div>
-                  <p className="mt-1 text-[10px] text-zinc-400">
-                    Canonical ID cross-verification table. Copyright (c) 2025 Yuhki. Released under the MIT License.
+                    Structured dataset for characters, weapons, bosses, echo sets, builds, and official element/entity icons.
                   </p>
                 </div>
               </div>
