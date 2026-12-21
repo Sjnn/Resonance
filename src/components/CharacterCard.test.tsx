@@ -135,4 +135,18 @@ describe('CharacterCard Component', () => {
     )
     expect(screen.getByRole('img')).toHaveAttribute('src', './images/wuwa/characters/Changli.png')
   })
+
+  it('renders Unknown weapon safely when equippedWeaponId is not found in weapons catalog', () => {
+    render(
+      <CharacterCard
+        character={mockCharacter}
+        isOwned={true}
+        equippedWeapon={undefined}
+        equippedWeaponId="removed-weapon-id"
+        onEquipWeapon={vi.fn()}
+      />
+    )
+
+    expect(screen.getByText('Unknown weapon')).toBeInTheDocument()
+  })
 })

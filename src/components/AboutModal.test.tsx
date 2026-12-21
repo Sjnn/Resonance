@@ -41,7 +41,7 @@ describe('AboutModal', () => {
     // Header & Info
     expect(screen.getByText('About Resonance')).toBeInTheDocument()
     expect(
-      screen.getByText('Resonance is not affiliated with, endorsed by, or sponsored by Kuro Games.'),
+      screen.getByText(/Resonance is not affiliated with, endorsed by, or sponsored by Kuro Games\./),
     ).toBeInTheDocument()
 
     // Dataset info

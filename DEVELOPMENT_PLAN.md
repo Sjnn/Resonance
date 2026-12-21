@@ -151,6 +151,7 @@ The main-process data synchronization pipeline (`electron/pipeline/`) contacts o
 - **L-02 — Resolved (Phase 11):** Legacy unverified character asset bundle replaced by icons synced/packaged from `Sjnn/resonance-data`.
 - **L-03 — Resolved (Phase 11):** Legacy `wuwa.akademiya.app`, `game8.co`, and `wuwa-ids` scrapers and source caches removed.
 - **B-24 — Wuthering Waves Element Resonance Verification:** Open design question regarding Wuthering Waves element team resonance synergy; synergy logic uses documented game rules while keeping confidence transparent.
+- **Release Readiness (Pending T1–T8):** Do NOT mark release-ready until manual verification checks T1–T8 are executed and confirmed in the packaged Electron app.
 
 ## Deferred / Noticed
 - **Desktop App Icon:** No app icon asset exists in the repository for electron-builder packaging (D1); packaging installer was neither executed nor verified.

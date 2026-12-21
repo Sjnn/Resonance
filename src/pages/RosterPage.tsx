@@ -371,6 +371,7 @@ export function RosterPage({
                 isOwned={isOwned}
                 sequences={sequences}
                 equippedWeapon={equippedWeapon}
+                equippedWeaponId={entry?.weaponId}
                 onToggleOwned={() => toggleOwned(activeGame, char.id)}
                 onChangeSequences={(seq) => setSequences(activeGame, char.id, seq)}
                 onViewBuild={onViewBuild ? () => onViewBuild(char) : undefined}

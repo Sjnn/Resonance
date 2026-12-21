@@ -3,7 +3,6 @@ import { getImageCandidates } from '@/utils/imageUrl'
 
 interface ImageWithFallbackProps {
   imageUrl?: string
-  remoteImageUrl?: string
   fallbackImageUrl?: string
   entityIdOrSlug?: string
   alt: string

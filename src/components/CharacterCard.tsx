@@ -26,6 +26,7 @@ interface CharacterCardProps {
   isOwned?: boolean
   sequences?: number
   equippedWeapon?: Weapon
+  equippedWeaponId?: string
   compact?: boolean
   onToggleOwned?: () => void
   onChangeSequences?: (next: number) => void
@@ -38,6 +39,7 @@ export function CharacterCard({
   isOwned = false,
   sequences = 0,
   equippedWeapon,
+  equippedWeaponId,
   compact = false,
   onToggleOwned,
   onChangeSequences,
@@ -294,6 +296,11 @@ export function CharacterCard({
                       {equippedWeapon.rarity === 'S' ? '5★' : '4★'} {equippedWeapon.type}
                     </span>
                   </div>
+                </div>
+              ) : equippedWeaponId ? (
+                <div className="flex items-center gap-1.5 text-amber-300 text-[11px] font-medium py-0.5 min-w-0">
+                  <Sword size={12} className="text-amber-400 flex-shrink-0" />
+                  <span className="truncate">Unknown weapon</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-1.5 text-zinc-400 group-hover/wep:text-zinc-200 text-[11px] font-medium py-0.5">

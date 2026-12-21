@@ -5,18 +5,19 @@ Under project policy, no test is reported as passing unless it executes and pass
 
 ## Test Summary
 - **Total Test Files / Suites:** 28
-- **Total Executed Tests:** 170
-- **Total Passed:** 170 (100%)
+- **Total Executed Tests:** 172
+- **Total Passed:** 172 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
-- **ESLint Errors:** 0 (`eslint .` clean, 0 errors, 0 warnings)
-- **Production Build:** Success (`npm run build` -> dist/ clean in ~0.77s)
+- **ESLint Errors:** 0 (`eslint src/ electron/` clean, 0 errors, 0 warnings)
+- **Production Build:** Success (`npm run build` -> dist/ clean)
+- **Release Status:** Pending manual verification checks T1–T8 (not marked release-ready yet)
 
 ## Phase 11 Verification: Verified-Only Upstream Data (`resonance-data`)
 - [x] **Zero Fabricated / Derived Fallbacks:** Removed `ELEMENT_WEAKNESS_FALLBACK`, `curatedEnrichment.json`, `deriveSkillPriority`, `deriveRotationGuide`, synthetic `roleSummary`, and auto-`community-consensus` from `electron/pipeline/datasetTransform.cjs`; imported builds carry `evidenceTier: 'owner'` (`"Owner Curated"` badge in `BuildDetailModal`).
 - [x] **Legacy Scrapers & Directories Removed:** Removed `akademiyaParser`, `arabwuwaParser`, `game8Parser`, `wuwaIdsParser`, `normalizer.cjs`, `mergeEngine.cjs`, legacy fixtures, `data/sources/arabwuwa`, `data/sources/wuwa-ids`, `electron/sources/wuwa-ids`, and `data/processed`; `Sjnn/resonance-data` is the sole primary data source (`61` characters, `87` weapons, `38` bosses, `36` echoes, `61` builds).
-- [x] **Sync Security & Integrity:** `fetcher.cjs` enforces a strict `https://raw.githubusercontent.com/Sjnn/resonance-data/` allowlist; `pipeline.cjs` short-circuits `upToDate: true` when cached `sourceSha256` matches `manifest.json`, and aborts/throws before disk writes on `sha256` mismatch.
-- [x] **Honest UI Fallbacks & Offline-First Images:** `BossPage`, `BuildsPage`, and `BuildDetailModal` render `"Data not available yet"` for any missing upstream fields; `ImageWithFallback` ignores external `http:`/`https:` URLs cleanly.
+- [x] **Sync Security & Integrity:** `fetcher.cjs` enforces a strict `https://raw.githubusercontent.com/Sjnn/resonance-data/` allowlist; `pipeline.cjs` requires a valid upstream `manifest.json` with a 64-char hex `sha256` (fail-closed abort on missing/malformed manifest or `sha256` mismatch before any disk write) and short-circuits `upToDate: true` when cached `sourceSha256` matches.
+- [x] **Honest UI Fallbacks & Offline-First Images:** `BossPage`, `BuildsPage`, and `BuildDetailModal` render `"Data not available yet"` for any missing upstream fields; `CharacterCard` renders `"Unknown weapon"` for unknown `weaponId`; `ImageWithFallback` rejects external `http:`/`https:` URLs cleanly.
 
 ## Phase D Verification: Build Config, Electron Test Types, Seed Script, and Attribution (D1 - D6)
 - [x] **D1: Electron-builder Packaging Exclusions:**
@@ -141,18 +142,18 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] **A8: Image Attribution Registry Updated:**
   - `src/assets/IMAGE_SOURCES.md` updated to document offline-first policy, unverified provenance of community PNGs, and procedural SVG placeholders.
 
-## Test Suite Inventory (28 Test Files, 170 Tests)
+## Test Suite Inventory (28 Test Files, 172 Tests)
 1. `electron/characters.test.ts` (1 test)
 2. `electron/csp.test.ts` (3 tests)
 3. `electron/ipcSecurity.test.ts` (21 tests)
 4. `electron/pipeline/crossVerification.test.ts` (3 tests)
-5. `electron/pipeline/pipeline.test.ts` (22 tests)
+5. `electron/pipeline/pipeline.test.ts` (23 tests)
 6. `electron/rosterStorage.test.ts` (7 tests)
 7. `scripts/exportSeed.test.ts` (1 test)
 8. `src/App.test.tsx` (1 test)
 9. `src/components/AboutModal.test.tsx` (3 tests)
 10. `src/components/BuildDetailModal.test.tsx` (3 tests)
-11. `src/components/CharacterCard.test.tsx` (7 tests)
+11. `src/components/CharacterCard.test.tsx` (8 tests)
 12. `src/components/ElementIcon.test.tsx` (3 tests)
 13. `src/components/ImageWithFallback.test.tsx` (2 tests)
 14. `src/components/SyncModal.test.tsx` (7 tests)

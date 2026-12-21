@@ -471,6 +471,50 @@ describe('Data Pipeline — End-to-End runSyncPipeline', () => {
       expect(loadUnifiedDataset(tempDir).data.sourceSha256).toBe(validSha)
     })
 
+    it('aborts without downloading dataset or writing to disk when manifest is missing or sha256 is invalid (P0-A1)', async () => {
+      const missingManifestFetcher = {
+        fetch: vi.fn(async () => ({ success: false, error: 'Manifest 404' })),
+      }
+
+      const missingReport = await runSyncPipeline({
+        userDataPath: tempDir,
+        offlineOnly: false,
+        fetcher: missingManifestFetcher,
+      })
+
+      expect(missingReport.success).toBe(false)
+      expect(missingReport.reason).toBe('No source reachable; dataset unchanged')
+      expect(missingReport.sources[0]?.error).toContain('Manifest 404')
+      expect(missingManifestFetcher.fetch).toHaveBeenCalledTimes(1)
+      expect(fs.existsSync(path.join(tempDir, 'dataset.json'))).toBe(false)
+
+      const invalidShaFetcher = {
+        fetch: vi.fn(async (url: string) => {
+          if (url === RESONANCE_DATA_MANIFEST_URL) {
+            return {
+              success: true,
+              data: JSON.stringify({
+                schemaVersion: 1,
+                games: { wuwa: { path: 'wuwa/dataset.json', sha256: 'not-a-valid-sha256' } },
+              }),
+            }
+          }
+          throw new Error(`Should not fetch ${url} when manifest sha256 is malformed`)
+        }),
+      }
+
+      const invalidShaReport = await runSyncPipeline({
+        userDataPath: tempDir,
+        offlineOnly: false,
+        fetcher: invalidShaFetcher,
+      })
+
+      expect(invalidShaReport.success).toBe(false)
+      expect(invalidShaReport.reason).toContain('valid 64-char sha256')
+      expect(invalidShaFetcher.fetch).toHaveBeenCalledTimes(1)
+      expect(fs.existsSync(path.join(tempDir, 'dataset.json'))).toBe(false)
+    })
+
     it('short-circuits with upToDate: true without downloading dataset or rewriting disk when sha256 matches', async () => {
       const datasetStr = JSON.stringify(SAMPLE_RESONANCE_DATA)
       const sha256 = crypto.createHash('sha256').update(Buffer.from(datasetStr, 'utf8')).digest('hex')

@@ -40,5 +40,6 @@ describe('Seed Snapshot Validator (Read-Only)', () => {
     expect(electronContent.data.weapons.length).toBe(dataContent.data.weapons.length)
     expect(electronContent.data.echoes.length).toBe(dataContent.data.echoes.length)
     expect(electronContent.data.bosses.length).toBe(dataContent.data.bosses.length)
+    expect(electronContent).toEqual(dataContent)
   })
 })

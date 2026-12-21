@@ -43,7 +43,7 @@ export function AboutModal({ isOpen, dataset, onClose }: AboutModalProps) {
               compositions from bundled, cited datasets.
             </p>
             <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-amber-200">
-              Resonance is not affiliated with, endorsed by, or sponsored by Kuro Games.
+              Resonance is not affiliated with, endorsed by, or sponsored by Kuro Games. Wuthering Waves and all related characters, names, marks, and game assets are trademarks and intellectual property of Kuro Games.
             </p>
             <div className="grid grid-cols-2 gap-2">
               <div className="rounded-xl border border-surface-800 bg-surface-950/70 p-3">
