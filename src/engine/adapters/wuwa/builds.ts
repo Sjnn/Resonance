@@ -63,7 +63,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "aemeath": {
     "characterId": "aemeath",
@@ -108,7 +108,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "augusta": {
     "characterId": "augusta",
@@ -157,7 +157,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "baizhi": {
     "characterId": "baizhi",
@@ -212,7 +212,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "brant": {
     "characterId": "brant",
@@ -274,7 +274,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "buling": {
     "characterId": "buling",
@@ -318,7 +318,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "calcharo": {
     "characterId": "calcharo",
@@ -374,7 +374,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "camellya": {
     "characterId": "camellya",
@@ -427,7 +427,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "cantarella": {
     "characterId": "cantarella",
@@ -472,7 +472,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "carlotta": {
     "characterId": "carlotta",
@@ -524,7 +524,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "cartethyia": {
     "characterId": "cartethyia",
@@ -582,7 +582,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "changli": {
     "characterId": "changli",
@@ -634,7 +634,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "chisa": {
     "characterId": "chisa",
@@ -683,7 +683,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "chixia": {
     "characterId": "chixia",
@@ -740,7 +740,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "ciaccona": {
     "characterId": "ciaccona",
@@ -796,7 +796,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "danjin": {
     "characterId": "danjin",
@@ -853,7 +853,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "denia": {
     "characterId": "denia",
@@ -898,7 +898,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "encore": {
     "characterId": "encore",
@@ -950,7 +950,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "galbrena": {
     "characterId": "galbrena",
@@ -999,7 +999,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "hiyuki": {
     "characterId": "hiyuki",
@@ -1044,7 +1044,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "hsin": {
     "characterId": "hsin",
@@ -1089,7 +1089,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "iuno": {
     "characterId": "iuno",
@@ -1138,7 +1138,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "jianxin": {
     "characterId": "jianxin",
@@ -1188,7 +1188,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "jingran": {
     "characterId": "jingran",
@@ -1231,7 +1231,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "jinhsi": {
     "characterId": "jinhsi",
@@ -1284,7 +1284,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "jiyan": {
     "characterId": "jiyan",
@@ -1336,7 +1336,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "lily": {
     "characterId": "lily",
@@ -1380,7 +1380,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "lingyang": {
     "characterId": "lingyang",
@@ -1441,7 +1441,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "lucilla": {
     "characterId": "lucilla",
@@ -1486,7 +1486,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "lucy": {
     "characterId": "lucy",
@@ -1539,7 +1539,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "lumi": {
     "characterId": "lumi",
@@ -1601,7 +1601,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "lupa": {
     "characterId": "lupa",
@@ -1662,7 +1662,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "luuk-herssen": {
     "characterId": "luuk-herssen",
@@ -1707,7 +1707,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "lynae": {
     "characterId": "lynae",
@@ -1752,7 +1752,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "mornye": {
     "characterId": "mornye",
@@ -1797,7 +1797,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "mortefi": {
     "characterId": "mortefi",
@@ -1848,7 +1848,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "phoebe": {
     "characterId": "phoebe",
@@ -1909,7 +1909,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "phrolova": {
     "characterId": "phrolova",
@@ -1958,7 +1958,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "qingxiao": {
     "characterId": "qingxiao",
@@ -2003,7 +2003,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "qiuyuan": {
     "characterId": "qiuyuan",
@@ -2052,7 +2052,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "rebecca": {
     "characterId": "rebecca",
@@ -2104,7 +2104,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "roccia": {
     "characterId": "roccia",
@@ -2165,7 +2165,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "rover-aero": {
     "characterId": "rover-aero",
@@ -2227,7 +2227,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "rover-electro": {
     "characterId": "rover-electro",
@@ -2272,7 +2272,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "rover-havoc": {
     "characterId": "rover-havoc",
@@ -2323,7 +2323,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "rover-spectro": {
     "characterId": "rover-spectro",
@@ -2383,7 +2383,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "sanhua": {
     "characterId": "sanhua",
@@ -2435,7 +2435,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "shorekeeper": {
     "characterId": "shorekeeper",
@@ -2486,7 +2486,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "sigrika": {
     "characterId": "sigrika",
@@ -2531,7 +2531,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "suisui": {
     "characterId": "suisui",
@@ -2575,7 +2575,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "suoming": {
     "characterId": "suoming",
@@ -2620,7 +2620,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "taoqi": {
     "characterId": "taoqi",
@@ -2671,7 +2671,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "verina": {
     "characterId": "verina",
@@ -2721,7 +2721,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "xiangli-yao": {
     "characterId": "xiangli-yao",
@@ -2773,7 +2773,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "yangyang": {
     "characterId": "yangyang",
@@ -2830,7 +2830,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "yangyang-xuanling": {
     "characterId": "yangyang-xuanling",
@@ -2875,7 +2875,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "yinlin": {
     "characterId": "yinlin",
@@ -2931,7 +2931,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "youhu": {
     "characterId": "youhu",
@@ -2991,7 +2991,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "yuanwu": {
     "characterId": "yuanwu",
@@ -3046,7 +3046,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "zani": {
     "characterId": "zani",
@@ -3103,7 +3103,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   },
   "zhezhi": {
     "characterId": "zhezhi",
@@ -3164,7 +3164,7 @@ export const wuwaBuilds: Record<string, CharacterBuild> = {
     },
     "evidenceTier": "owner",
     "dataSource": "Resonance Data (Sjnn/resonance-data)",
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-27"
   }
 }
 

@@ -25,6 +25,19 @@ export const wuwaCharacters: Character[] = [
       "aero"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "aero-dmg"
+    ],
+    "needsTags": [
+      "aero-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T2",
+    "bestPartners": [
+      "jiyan",
+      "verina"
+    ],
     "stats": {
       "hp": 9850,
       "atk": 262,
@@ -54,6 +67,19 @@ export const wuwaCharacters: Character[] = [
       "fusion"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "fusion-dmg",
+      "tune-rupture",
+      "fusion-burst",
+      "all-dmg-amp",
+      "crit-buff"
+    ],
+    "bestPartners": [
+      "mornye",
+      "denia",
+      "lynae"
+    ],
     "stats": {
       "hp": 10450,
       "atk": 450,
@@ -82,6 +108,19 @@ export const wuwaCharacters: Character[] = [
       "electro"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "electro-dmg",
+      "heavy-attack",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T0",
+    "bestPartners": [
+      "iuno",
+      "mortefi",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 10300,
       "atk": 462,
@@ -112,6 +151,19 @@ export const wuwaCharacters: Character[] = [
       "glacio"
     ],
     "rotationType": "quickswap",
+    "scaling": "HP",
+    "providesTags": [
+      "universal-buffer",
+      "healing",
+      "atk-buff",
+      "all-dmg-amp"
+    ],
+    "metaTier": "T1.5",
+    "bestPartners": [
+      "jiyan",
+      "encore",
+      "camellya"
+    ],
     "stats": {
       "hp": 12812,
       "atk": 212,
@@ -144,6 +196,24 @@ export const wuwaCharacters: Character[] = [
       "fusion"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "fusion-dmg",
+      "skill-dmg",
+      "healing",
+      "shield"
+    ],
+    "needsTags": [
+      "fusion-dmg",
+      "basic-attack",
+      "atk-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "changli",
+      "lupa",
+      "galbrena"
+    ],
     "stats": {
       "hp": 11675,
       "atk": 387,
@@ -202,6 +272,19 @@ export const wuwaCharacters: Character[] = [
       "electro"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "electro-dmg",
+      "liberation-dmg",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T2",
+    "bestPartners": [
+      "yinlin",
+      "jianxin",
+      "verina"
+    ],
     "stats": {
       "hp": 10500,
       "atk": 437,
@@ -230,6 +313,20 @@ export const wuwaCharacters: Character[] = [
       "havoc"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "havoc-dmg",
+      "basic-attack",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "roccia",
+      "sanhua",
+      "shorekeeper",
+      "verina"
+    ],
     "stats": {
       "hp": 10325,
       "atk": 450,
@@ -261,6 +358,23 @@ export const wuwaCharacters: Character[] = [
       "havoc"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "havoc-dmg",
+      "skill-dmg",
+      "coordinated-attack",
+      "healing"
+    ],
+    "needsTags": [
+      "havoc-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "phrolova",
+      "jinhsi",
+      "roccia"
+    ],
     "stats": {
       "hp": 11600,
       "atk": 400,
@@ -289,6 +403,19 @@ export const wuwaCharacters: Character[] = [
       "glacio"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "needsTags": [
+      "glacio-dmg",
+      "skill-dmg",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T0",
+    "bestPartners": [
+      "zhezhi",
+      "shorekeeper",
+      "verina"
+    ],
     "stats": {
       "hp": 12450,
       "atk": 462,
@@ -317,6 +444,19 @@ export const wuwaCharacters: Character[] = [
       "aero"
     ],
     "rotationType": "sustained",
+    "scaling": "HP",
+    "needsTags": [
+      "aero-dmg",
+      "basic-attack",
+      "hp-scaling",
+      "crit-buff"
+    ],
+    "metaTier": "T0",
+    "bestPartners": [
+      "ciaccona",
+      "rover-aero",
+      "chisa"
+    ],
     "stats": {
       "hp": 14800,
       "atk": 312,
@@ -348,6 +488,23 @@ export const wuwaCharacters: Character[] = [
       "fusion"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "fusion-dmg",
+      "liberation-dmg"
+    ],
+    "needsTags": [
+      "fusion-dmg",
+      "skill-dmg",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "brant",
+      "lupa",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 10387,
       "atk": 462,
@@ -379,6 +536,23 @@ export const wuwaCharacters: Character[] = [
       "havoc"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "havoc-bane",
+      "def-shred",
+      "healing",
+      "negative-status"
+    ],
+    "needsTags": [
+      "havoc-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "yangyang-xuanling",
+      "cartethyia",
+      "zani"
+    ],
     "stats": {
       "hp": 11200,
       "atk": 388,
@@ -407,6 +581,17 @@ export const wuwaCharacters: Character[] = [
       "fusion"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "fusion-dmg",
+      "skill-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T2",
+    "bestPartners": [
+      "changli",
+      "verina"
+    ],
     "stats": {
       "hp": 9087,
       "atk": 300,
@@ -436,6 +621,21 @@ export const wuwaCharacters: Character[] = [
       "aero"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "aero-dmg",
+      "atk-buff"
+    ],
+    "needsTags": [
+      "aero-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "cartethyia",
+      "rover-aero",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 12237,
       "atk": 375,
@@ -466,6 +666,21 @@ export const wuwaCharacters: Character[] = [
       "havoc"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "havoc-dmg"
+    ],
+    "needsTags": [
+      "havoc-dmg",
+      "heavy-attack",
+      "atk-buff"
+    ],
+    "metaTier": "T1.5",
+    "bestPartners": [
+      "mortefi",
+      "rover-havoc",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 9437,
       "atk": 262,
@@ -494,6 +709,18 @@ export const wuwaCharacters: Character[] = [
       "fusion"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "fusion-burst"
+    ],
+    "needsTags": [
+      "fusion-dmg",
+      "atk-buff"
+    ],
+    "bestPartners": [
+      "aemeath",
+      "mornye"
+    ],
     "stats": {
       "hp": 10650,
       "atk": 412,
@@ -522,6 +749,20 @@ export const wuwaCharacters: Character[] = [
       "fusion"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "fusion-dmg",
+      "basic-attack",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T1",
+    "bestPartners": [
+      "sanhua",
+      "lupa",
+      "shorekeeper",
+      "verina"
+    ],
     "stats": {
       "hp": 10512,
       "atk": 425,
@@ -551,6 +792,21 @@ export const wuwaCharacters: Character[] = [
       "fusion"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "fusion-dmg",
+      "echo-skill",
+      "heavy-attack",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "qiuyuan",
+      "lupa",
+      "brant",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 10300,
       "atk": 462,
@@ -579,6 +835,17 @@ export const wuwaCharacters: Character[] = [
       "glacio"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "glacio-dmg",
+      "glacio-chafe",
+      "negative-status",
+      "crit-buff"
+    ],
+    "bestPartners": [
+      "lucilla",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 10550,
       "atk": 440,
@@ -638,6 +905,22 @@ export const wuwaCharacters: Character[] = [
       "aero"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "heavy-attack",
+      "shield"
+    ],
+    "needsTags": [
+      "aero-dmg",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "augusta",
+      "jingran",
+      "jiyan"
+    ],
     "stats": {
       "hp": 10525,
       "atk": 425,
@@ -669,6 +952,22 @@ export const wuwaCharacters: Character[] = [
       "aero"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "liberation-dmg",
+      "healing",
+      "shield"
+    ],
+    "needsTags": [
+      "aero-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T1.5",
+    "bestPartners": [
+      "xiangli-yao",
+      "calcharo",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 14112,
       "atk": 337,
@@ -698,6 +997,19 @@ export const wuwaCharacters: Character[] = [
       "fusion"
     ],
     "rotationType": "sustained",
+    "scaling": "HP",
+    "needsTags": [
+      "fusion-dmg",
+      "heavy-attack",
+      "hp-scaling",
+      "crit-buff",
+      "all-dmg-amp"
+    ],
+    "bestPartners": [
+      "iuno",
+      "mornye",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 12400,
       "atk": 360,
@@ -726,6 +1038,21 @@ export const wuwaCharacters: Character[] = [
       "spectro"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "needsTags": [
+      "spectro-dmg",
+      "skill-dmg",
+      "coordinated-attack",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "zhezhi",
+      "cantarella",
+      "verina",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 10825,
       "atk": 412,
@@ -754,6 +1081,20 @@ export const wuwaCharacters: Character[] = [
       "aero"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "aero-dmg",
+      "heavy-attack",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T1",
+    "bestPartners": [
+      "mortefi",
+      "iuno",
+      "shorekeeper",
+      "verina"
+    ],
     "stats": {
       "hp": 10488,
       "atk": 438,
@@ -812,6 +1153,19 @@ export const wuwaCharacters: Character[] = [
       "glacio"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "glacio-dmg",
+      "basic-attack",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T2",
+    "bestPartners": [
+      "zhezhi",
+      "sanhua",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 10387,
       "atk": 437,
@@ -841,6 +1195,19 @@ export const wuwaCharacters: Character[] = [
       "glacio"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "glacio-chafe",
+      "negative-status"
+    ],
+    "needsTags": [
+      "glacio-dmg",
+      "atk-buff"
+    ],
+    "bestPartners": [
+      "hiyuki",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 10800,
       "atk": 405,
@@ -898,6 +1265,19 @@ export const wuwaCharacters: Character[] = [
       "electro"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "skill-dmg"
+    ],
+    "needsTags": [
+      "electro-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T2",
+    "bestPartners": [
+      "carlotta",
+      "jinhsi"
+    ],
     "stats": {
       "hp": 8500,
       "atk": 337,
@@ -928,6 +1308,22 @@ export const wuwaCharacters: Character[] = [
       "fusion"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "fusion-dmg",
+      "basic-attack"
+    ],
+    "needsTags": [
+      "fusion-dmg",
+      "liberation-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "brant",
+      "changli",
+      "galbrena"
+    ],
     "stats": {
       "hp": 11912,
       "atk": 387,
@@ -987,6 +1383,20 @@ export const wuwaCharacters: Character[] = [
       "spectro"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "tune-break",
+      "all-dmg-amp"
+    ],
+    "needsTags": [
+      "spectro-dmg",
+      "atk-buff"
+    ],
+    "bestPartners": [
+      "aemeath",
+      "mornye",
+      "qingxiao"
+    ],
     "stats": {
       "hp": 10650,
       "atk": 412,
@@ -1018,6 +1428,18 @@ export const wuwaCharacters: Character[] = [
       "fusion"
     ],
     "rotationType": "quickswap",
+    "scaling": "DEF",
+    "providesTags": [
+      "healing",
+      "tune-rupture",
+      "all-dmg-amp"
+    ],
+    "metaTier": "T0",
+    "bestPartners": [
+      "aemeath",
+      "jingran",
+      "lynae"
+    ],
     "stats": {
       "hp": 11800,
       "atk": 325,
@@ -1048,6 +1470,23 @@ export const wuwaCharacters: Character[] = [
       "fusion"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "heavy-attack",
+      "coordinated-attack",
+      "atk-buff"
+    ],
+    "needsTags": [
+      "fusion-dmg",
+      "liberation-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T1",
+    "bestPartners": [
+      "jiyan",
+      "augusta",
+      "danjin"
+    ],
     "stats": {
       "hp": 10025,
       "atk": 250,
@@ -1078,6 +1517,21 @@ export const wuwaCharacters: Character[] = [
       "spectro"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "spectro-dmg"
+    ],
+    "needsTags": [
+      "spectro-dmg",
+      "heavy-attack",
+      "atk-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "zani",
+      "rover-spectro",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 10825,
       "atk": 412,
@@ -1107,6 +1561,20 @@ export const wuwaCharacters: Character[] = [
       "havoc"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "havoc-dmg",
+      "echo-skill",
+      "skill-dmg",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T0",
+    "bestPartners": [
+      "cantarella",
+      "qiuyuan",
+      "roccia"
+    ],
     "stats": {
       "hp": 10775,
       "atk": 438,
@@ -1135,6 +1603,16 @@ export const wuwaCharacters: Character[] = [
       "aero"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "aero-dmg",
+      "tune-strain",
+      "crit-buff"
+    ],
+    "bestPartners": [
+      "lynae",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 10450,
       "atk": 450,
@@ -1165,6 +1643,21 @@ export const wuwaCharacters: Character[] = [
       "aero"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "echo-skill",
+      "crit-dmg-buff"
+    ],
+    "needsTags": [
+      "aero-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "galbrena",
+      "phrolova",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 10775,
       "atk": 412,
@@ -1224,6 +1717,24 @@ export const wuwaCharacters: Character[] = [
       "havoc"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "havoc-dmg",
+      "basic-attack",
+      "atk-buff"
+    ],
+    "needsTags": [
+      "havoc-dmg",
+      "heavy-attack",
+      "atk-buff"
+    ],
+    "metaTier": "T1",
+    "bestPartners": [
+      "camellya",
+      "phrolova",
+      "cantarella",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 12250,
       "atk": 375,
@@ -1253,6 +1764,20 @@ export const wuwaCharacters: Character[] = [
       "aero"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "aero-dmg",
+      "healing"
+    ],
+    "needsTags": [
+      "aero-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T1",
+    "bestPartners": [
+      "cartethyia",
+      "ciaccona"
+    ],
     "stats": {
       "hp": 11675,
       "atk": 387,
@@ -1310,6 +1835,19 @@ export const wuwaCharacters: Character[] = [
       "havoc"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "needsTags": [
+      "havoc-dmg",
+      "liberation-dmg",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T1.5",
+    "bestPartners": [
+      "danjin",
+      "roccia",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 10825,
       "atk": 412,
@@ -1339,6 +1877,20 @@ export const wuwaCharacters: Character[] = [
       "spectro"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "healing"
+    ],
+    "needsTags": [
+      "spectro-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T1",
+    "bestPartners": [
+      "zani",
+      "phoebe",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 11400,
       "atk": 375,
@@ -1368,6 +1920,22 @@ export const wuwaCharacters: Character[] = [
       "glacio"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "basic-attack",
+      "atk-buff"
+    ],
+    "needsTags": [
+      "glacio-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "camellya",
+      "encore",
+      "shorekeeper",
+      "verina"
+    ],
     "stats": {
       "hp": 10062,
       "atk": 275,
@@ -1399,6 +1967,22 @@ export const wuwaCharacters: Character[] = [
       "spectro"
     ],
     "rotationType": "quickswap",
+    "scaling": "HP",
+    "providesTags": [
+      "universal-buffer",
+      "healing",
+      "crit-buff",
+      "all-dmg-amp",
+      "atk-buff"
+    ],
+    "metaTier": "T0",
+    "bestPartners": [
+      "camellya",
+      "carlotta",
+      "jinhsi",
+      "jiyan",
+      "jingran"
+    ],
     "stats": {
       "hp": 16712,
       "atk": 287,
@@ -1516,6 +2100,17 @@ export const wuwaCharacters: Character[] = [
       "havoc"
     ],
     "rotationType": "quickswap",
+    "scaling": "DEF",
+    "providesTags": [
+      "skill-dmg",
+      "shield",
+      "healing"
+    ],
+    "metaTier": "T2",
+    "bestPartners": [
+      "carlotta",
+      "jinhsi"
+    ],
     "stats": {
       "hp": 8950,
       "atk": 225,
@@ -1547,6 +2142,22 @@ export const wuwaCharacters: Character[] = [
       "spectro"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "universal-buffer",
+      "healing",
+      "atk-buff",
+      "all-dmg-amp",
+      "coordinated-attack"
+    ],
+    "metaTier": "T0",
+    "bestPartners": [
+      "jinhsi",
+      "camellya",
+      "carlotta",
+      "jiyan",
+      "encore"
+    ],
     "stats": {
       "hp": 14237,
       "atk": 337,
@@ -1575,6 +2186,20 @@ export const wuwaCharacters: Character[] = [
       "electro"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "needsTags": [
+      "electro-dmg",
+      "liberation-dmg",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T1",
+    "bestPartners": [
+      "yinlin",
+      "jianxin",
+      "shorekeeper",
+      "verina"
+    ],
     "stats": {
       "hp": 10625,
       "atk": 425,
@@ -1604,6 +2229,21 @@ export const wuwaCharacters: Character[] = [
       "aero"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "energy-buff",
+      "atk-buff"
+    ],
+    "needsTags": [
+      "aero-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T1.5",
+    "bestPartners": [
+      "xiangli-yao",
+      "calcharo",
+      "changli"
+    ],
     "stats": {
       "hp": 10200,
       "atk": 250,
@@ -1632,6 +2272,17 @@ export const wuwaCharacters: Character[] = [
       "havoc"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "havoc-dmg",
+      "havoc-bane",
+      "negative-status",
+      "crit-buff"
+    ],
+    "bestPartners": [
+      "chisa",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 10500,
       "atk": 445,
@@ -1662,6 +2313,22 @@ export const wuwaCharacters: Character[] = [
       "electro"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "electro-dmg",
+      "liberation-dmg",
+      "coordinated-attack"
+    ],
+    "needsTags": [
+      "electro-dmg",
+      "atk-buff"
+    ],
+    "metaTier": "T1",
+    "bestPartners": [
+      "xiangli-yao",
+      "calcharo",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 11000,
       "atk": 400,
@@ -1691,6 +2358,16 @@ export const wuwaCharacters: Character[] = [
       "glacio"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "coordinated-attack",
+      "healing"
+    ],
+    "metaTier": "T2",
+    "bestPartners": [
+      "jinhsi",
+      "zhezhi"
+    ],
     "stats": {
       "hp": 9975,
       "atk": 262,
@@ -1720,6 +2397,16 @@ export const wuwaCharacters: Character[] = [
       "electro"
     ],
     "rotationType": "quickswap",
+    "scaling": "DEF",
+    "providesTags": [
+      "coordinated-attack",
+      "def-buff"
+    ],
+    "metaTier": "T1.5",
+    "bestPartners": [
+      "jinhsi",
+      "verina"
+    ],
     "stats": {
       "hp": 8525,
       "atk": 225,
@@ -1748,6 +2435,19 @@ export const wuwaCharacters: Character[] = [
       "spectro"
     ],
     "rotationType": "sustained",
+    "scaling": "ATK",
+    "needsTags": [
+      "spectro-dmg",
+      "heavy-attack",
+      "atk-buff",
+      "crit-buff"
+    ],
+    "metaTier": "T0",
+    "bestPartners": [
+      "phoebe",
+      "rover-spectro",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 10775,
       "atk": 437,
@@ -1778,6 +2478,23 @@ export const wuwaCharacters: Character[] = [
       "glacio"
     ],
     "rotationType": "quickswap",
+    "scaling": "ATK",
+    "providesTags": [
+      "glacio-dmg",
+      "skill-dmg",
+      "coordinated-attack"
+    ],
+    "needsTags": [
+      "glacio-dmg",
+      "basic-attack",
+      "atk-buff"
+    ],
+    "metaTier": "T0.5",
+    "bestPartners": [
+      "carlotta",
+      "jinhsi",
+      "shorekeeper"
+    ],
     "stats": {
       "hp": 12250,
       "atk": 375,

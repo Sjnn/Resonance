@@ -44,6 +44,27 @@ const AboutModal = lazy(() =>
 const games = getAllGames()
 export const ROSTER_HYDRATION_TIMEOUT_MS = 3000
 
+function formatDatasetVersionLabel(version: string): string {
+  if (version.startsWith('synced-')) {
+    const rawIso = version.slice('synced-'.length)
+    const parsed = new Date(rawIso)
+    if (!Number.isNaN(parsed.getTime())) {
+      const datePart = new Intl.DateTimeFormat(undefined, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      }).format(parsed)
+      const timePart = new Intl.DateTimeFormat(undefined, {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(parsed)
+      return `Synced ${datePart} · ${timePart}`
+    }
+  }
+  return `DATA ${version}`
+}
+
 type TabKey = 'teams' | 'roster' | 'bosses' | 'builds' | 'materials'
 
 const TAB_SHORTCUTS: Record<string, TabKey> = {
@@ -425,12 +446,12 @@ export default function App() {
             </button>
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span title={dataError ?? undefined}>
+              <span title={dataError ?? dataset.version}>
                 {dataLoading
                   ? 'LOADING DATA'
                   : dataError
                     ? 'DATA ERROR'
-                    : `DATA ${dataset.version}`}
+                    : formatDatasetVersionLabel(dataset.version)}
               </span>
             </div>
           </div>
@@ -513,7 +534,7 @@ export default function App() {
           <footer className="page-footer mt-12 pt-6 border-t border-surface-800/80 flex items-center justify-between text-xs text-zinc-500">
             <span>RESONANCE <span className="footer-separator">/</span> SMART GACHA COMPANION</span>
             <span className="flex items-center gap-1.5">
-              <Code2 size={14} /> DATA {dataset.version} · {dataset.characters.length} CHARACTERS · {dataset.weapons.length} WEAPONS · {rosterHydrated ? 'ROSTER READY' : 'ROSTER HYDRATING'}
+              <Code2 size={14} /> {formatDatasetVersionLabel(dataset.version)} · {dataset.characters.length} CHARACTERS · {dataset.weapons.length} WEAPONS · {rosterHydrated ? 'ROSTER READY' : 'ROSTER HYDRATING'}
             </span>
             <button
               type="button"

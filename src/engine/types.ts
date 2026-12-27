@@ -75,6 +75,10 @@ export type Rarity = 'S' | 'A'
 
 export type RotationType = 'quickswap' | 'sustained' | 'hybrid'
 
+export type StatScaling = 'HP' | 'ATK' | 'DEF'
+
+export type MetaTier = 'T0' | 'T0.5' | 'T1' | 'T1.5' | 'T2'
+
 export interface Character {
   id: string
   name: string
@@ -97,6 +101,16 @@ export interface Character {
    */
   elementTags: string[]
   rotationType?: RotationType
+  /** Primary damage/kit stat scaling from verified dataset. */
+  scaling?: StatScaling
+  /** Directed synergy tags this character provides to teammates. */
+  providesTags?: string[]
+  /** Directed synergy tags this character benefits from receiving. */
+  needsTags?: string[]
+  /** Optional community meta tier rating (omitted for unranked/newer resonators). */
+  metaTier?: MetaTier
+  /** Verified synergistic partner character IDs. */
+  bestPartners?: string[]
   /** Optional base level-90 stats from verified dataset. */
   stats?: {
     hp: number

@@ -1,4 +1,13 @@
-import type { Character, CharacterBuild, ModuleScore, OptimizeContext, Role, RotationType, TeamScore } from '../../types'
+import type {
+  Character,
+  CharacterBuild,
+  MetaTier,
+  ModuleScore,
+  OptimizeContext,
+  Role,
+  RotationType,
+  TeamScore,
+} from '../../types'
 import { getEffectiveRoles } from '../../optimizer'
 import { wuwaBuilds } from './builds'
 import { wuwaWeights } from './weights'
@@ -44,8 +53,60 @@ const NEGATIVE_STATUS_TAGS = [
   'glacio-chafe',
 ]
 
+/** Tags that represent non-generic damage-type / element / mechanic carry matches. */
+const CARRY_DIRECTED_LABELS: Record<string, string> = {
+  'aero-dmg': 'Aero DMG Synergy',
+  'fusion-dmg': 'Fusion DMG Synergy',
+  'electro-dmg': 'Electro DMG Synergy',
+  'glacio-dmg': 'Glacio DMG Synergy',
+  'spectro-dmg': 'Spectro DMG Synergy',
+  'havoc-dmg': 'Havoc DMG Synergy',
+  'basic-attack': 'Basic Attack Amp',
+  'heavy-attack': 'Heavy Attack Amp',
+  'skill-dmg': 'Resonance Skill Amp',
+  'liberation-dmg': 'Resonance Liberation Amp',
+  'echo-skill': 'Echo Skill Amp',
+  'coordinated-attack': 'Coordinated Attack Synergy',
+  'fusion-burst': 'Fusion Burst Synergy',
+  'electro-flare': 'Electro Flare Synergy',
+  'havoc-bane': 'Havoc Bane Synergy',
+  'glacio-chafe': 'Glacio Chafe Synergy',
+  'negative-status': 'Negative Status Synergy',
+  'tune-break': 'Tune Mechanic synergy',
+  'tune-rupture': 'Tune Mechanic synergy',
+  'tune-strain': 'Tune Mechanic synergy',
+}
+
+const UNIVERSAL_AMP_TAGS = new Set([
+  'all-dmg-amp',
+  'universal-buffer',
+  'crit-buff',
+  'crit-dmg-buff',
+])
+
+const GENERIC_UTILITY_CAP = 18
+
+const META_TIER_SCORE: Record<MetaTier, number> = {
+  T0: 82,
+  'T0.5': 74,
+  T1: 66,
+  'T1.5': 56,
+  T2: 46,
+}
+
+const UNRANKED_META_TIER_SCORE = 70
+
 function hasAnyTag(tagSet: Set<string>, candidates: string[]): boolean {
   return candidates.some((tag) => tagSet.has(tag))
+}
+
+function isHpOrDefScaling(character: Character, tags: Set<string>): boolean {
+  return (
+    character.scaling === 'HP' ||
+    character.scaling === 'DEF' ||
+    tags.has('hp-scaling') ||
+    tags.has('def-scaling')
+  )
 }
 
 /**
@@ -97,6 +158,74 @@ export function getEffectiveRotationType(character: Character): RotationType {
   return 'quickswap'
 }
 
+/**
+ * Detects supports whose ONLY offensive buff contribution is ATK-based when paired
+ * with an HP- or DEF-scaling Main DPS carry.
+ * Providers that also bring `all-dmg-amp`, `crit-buff`, `crit-dmg-buff`, `hp-scaling`,
+ * or `def-buff` are NOT flagged as mismatched (e.g. Shorekeeper still buffs HP carries).
+ */
+export function getAtkBuffMismatchWarnings(team: Character[]): string[] {
+  const hpDefCarries = team.filter((c) => {
+    const roles = getEffectiveRoles(c)
+    if (!roles.includes('main-dps')) return false
+    const tags = new Set(getEffectiveSynergyTags(c))
+    return isHpOrDefScaling(c, tags)
+  })
+  if (hpDefCarries.length === 0) return []
+
+  const carryLabel = hpDefCarries.map((c) => `${c.name} (${c.scaling ?? 'HP/DEF'})`).join(', ')
+  const warnings: string[] = []
+
+  for (const member of team) {
+    if (hpDefCarries.some((c) => c.id === member.id)) continue
+    const provided = new Set(
+      member.providesTags && member.providesTags.length > 0
+        ? member.providesTags
+        : getEffectiveSynergyTags(member)
+    )
+    const givesAtkBuff = provided.has('atk-buff')
+    const hasNonAtkAmp =
+      provided.has('all-dmg-amp') ||
+      provided.has('universal-buffer') ||
+      provided.has('crit-buff') ||
+      provided.has('crit-dmg-buff') ||
+      provided.has('hp-scaling') ||
+      provided.has('def-buff')
+    if (givesAtkBuff && !hasNonAtkAmp) {
+      warnings.push(`${member.name}'s ATK buff has reduced value for ${carryLabel}`)
+    }
+  }
+
+  return warnings
+}
+
+/**
+ * Summarizes verified `bestPartners` links inside a team.
+ */
+export function getPartnerSynergySummary(team: Character[]): {
+  mutualCount: number
+  oneWayCount: number
+  isMetaCore: boolean
+} {
+  let mutualCount = 0
+  let oneWayCount = 0
+  for (let i = 0; i < team.length; i++) {
+    const aPartners = new Set(team[i].bestPartners ?? [])
+    for (let j = i + 1; j < team.length; j++) {
+      const bPartners = new Set(team[j].bestPartners ?? [])
+      const aToB = aPartners.has(team[j].id)
+      const bToA = bPartners.has(team[i].id)
+      if (aToB && bToA) mutualCount += 1
+      else if (aToB || bToA) oneWayCount += 1
+    }
+  }
+  return {
+    mutualCount,
+    oneWayCount,
+    isMetaCore: mutualCount >= 1 || oneWayCount >= 2,
+  }
+}
+
 // ─── Scoring Modules ──────────────────────────────────────────────────────────
 
 /**
@@ -138,6 +267,8 @@ export function scoreRoleCoverage(team: Character[]): ModuleScore {
     explanation: notes.join(' · '),
   }
 }
+
+// ─── Sonata / Build Set Synergy ───────────────────────────────────────────────
 
 /**
  * Sonata / Build Set Synergy rules derived from actual Echo Sonata descriptions in `wuwaEchoSets`.
@@ -184,10 +315,22 @@ function computeMemberSonataInfo(characterId: string, builds: Record<string, Cha
   return { hasBuild: true, sonataMask }
 }
 
-function getMemberActiveSonataMask(provider: PreparedMember, teammateA: PreparedMember, teammateB: PreparedMember): number {
+function getMemberActiveSonataMask(
+  provider: PreparedMember,
+  teammateA: PreparedMember,
+  teammateB: PreparedMember
+): number {
   const pMask = provider.sonataMask
   if (pMask === 0) return 0
-  const hasAtkCarry = teammateA.isAtkCarry || teammateB.isAtkCarry
+  // ATK-only Sonata buffs activate only when a teammate is an ATK-scaling carry
+  // (never credited to HP/DEF-scaling main DPS).
+  const hasAtkMainCarry =
+    (teammateA.hasMainDps && teammateA.isAtkCarry) ||
+    (teammateB.hasMainDps && teammateB.isAtkCarry)
+  const hasAtkCarry =
+    hasAtkMainCarry ||
+    (teammateA.isAtkCarry && !teammateB.hasMainDps && !teammateA.hasMainDps) ||
+    (teammateB.isAtkCarry && !teammateA.hasMainDps && !teammateB.hasMainDps)
   const hasDmgDealer = teammateA.isDmgDealer || teammateB.isDmgDealer
   const hasEchoOrDmg =
     hasDmgDealer || teammateA.tags.has('echo-skill') || teammateB.tags.has('echo-skill')
@@ -216,7 +359,7 @@ function getMemberActiveSonataMask(provider: PreparedMember, teammateA: Prepared
 }
 
 /**
- * Module 2: Sonata / Build Set Synergy
+ * Module 4: Sonata / Build Set Synergy
  * Evidence: community-consensus — leverages verified Echo Sonata sets from `builds`.
  * Rewards unique team-buffing sets (avoiding duplicate stacking) and healer+buffer set coverage.
  */
@@ -270,71 +413,89 @@ export function scoreSonataSynergy(
   }
 }
 
+// ─── Directed Buff/Debuff Rules ───────────────────────────────────────────────
+
 interface DirectedRule {
   id: string
   providerTags: string[]
   receiverTags: string[]
   label: string
-  isHighValue: boolean
+  carryPoints: number
+  subPoints: number
+  isGeneric: boolean
 }
 
 const DIRECTED_BUFF_RULES: DirectedRule[] = [
   // Elemental Outro Amps
-  { id: 'aero-amp', providerTags: ['aero-buff'], receiverTags: ['aero-dmg'], label: 'Aero DMG Outro Amp', isHighValue: true },
-  { id: 'fusion-amp', providerTags: ['fusion-buff'], receiverTags: ['fusion-dmg'], label: 'Fusion DMG Outro Amp', isHighValue: true },
-  { id: 'electro-amp', providerTags: ['electro-buff'], receiverTags: ['electro-dmg'], label: 'Electro DMG Outro Amp', isHighValue: true },
-  { id: 'glacio-amp', providerTags: ['glacio-buff'], receiverTags: ['glacio-dmg'], label: 'Glacio DMG Outro Amp', isHighValue: true },
-  { id: 'spectro-amp', providerTags: ['spectro-buff'], receiverTags: ['spectro-dmg'], label: 'Spectro DMG Outro Amp', isHighValue: true },
-  { id: 'havoc-amp', providerTags: ['havoc-buff'], receiverTags: ['havoc-dmg'], label: 'Havoc DMG Outro Amp', isHighValue: true },
+  { id: 'aero-amp', providerTags: ['aero-buff'], receiverTags: ['aero-dmg'], label: 'Aero DMG Outro Amp', carryPoints: 18, subPoints: 10, isGeneric: false },
+  { id: 'fusion-amp', providerTags: ['fusion-buff'], receiverTags: ['fusion-dmg'], label: 'Fusion DMG Outro Amp', carryPoints: 18, subPoints: 10, isGeneric: false },
+  { id: 'electro-amp', providerTags: ['electro-buff'], receiverTags: ['electro-dmg'], label: 'Electro DMG Outro Amp', carryPoints: 18, subPoints: 10, isGeneric: false },
+  { id: 'glacio-amp', providerTags: ['glacio-buff'], receiverTags: ['glacio-dmg'], label: 'Glacio DMG Outro Amp', carryPoints: 18, subPoints: 10, isGeneric: false },
+  { id: 'spectro-amp', providerTags: ['spectro-buff'], receiverTags: ['spectro-dmg'], label: 'Spectro DMG Outro Amp', carryPoints: 18, subPoints: 10, isGeneric: false },
+  { id: 'havoc-amp', providerTags: ['havoc-buff'], receiverTags: ['havoc-dmg'], label: 'Havoc DMG Outro Amp', carryPoints: 18, subPoints: 10, isGeneric: false },
   // Damage Archetype Outro Amps
   {
     id: 'basic-amp',
     providerTags: ['basic-attack-buff', 'basic-attack-amp'],
     receiverTags: ['basic-attack', 'basic-atk-chain'],
     label: 'Basic Attack Amp',
-    isHighValue: true,
+    carryPoints: 18,
+    subPoints: 10,
+    isGeneric: false,
   },
   {
     id: 'heavy-amp',
     providerTags: ['heavy-attack-amp', 'heavy-attack-buff'],
     receiverTags: ['heavy-attack'],
     label: 'Heavy Attack Amp',
-    isHighValue: true,
+    carryPoints: 18,
+    subPoints: 10,
+    isGeneric: false,
   },
   {
     id: 'skill-amp',
     providerTags: ['resonance-skill-amp', 'skill-buff', 'skill-dmg-buff'],
     receiverTags: ['skill-dmg', 'resonance-skill', 'resonance-skill-dmg'],
     label: 'Resonance Skill Amp',
-    isHighValue: true,
+    carryPoints: 18,
+    subPoints: 10,
+    isGeneric: false,
   },
   {
     id: 'liberation-amp',
     providerTags: ['liberation-buff', 'liberation-amp'],
     receiverTags: ['liberation-dmg', 'resonance-liberation-dmg', 'death-messenger'],
     label: 'Resonance Liberation Amp',
-    isHighValue: true,
+    carryPoints: 18,
+    subPoints: 10,
+    isGeneric: false,
   },
   {
     id: 'echo-amp',
     providerTags: ['echo-skill-amp'],
     receiverTags: ['echo-skill'],
     label: 'Echo Skill Amp',
-    isHighValue: true,
+    carryPoints: 18,
+    subPoints: 10,
+    isGeneric: false,
   },
   {
     id: 'coord-amp',
     providerTags: ['coordinated-attack-buff'],
     receiverTags: ['coordinated-attack'],
     label: 'Coordinated Attack Buff',
-    isHighValue: true,
+    carryPoints: 16,
+    subPoints: 10,
+    isGeneric: false,
   },
   {
     id: 'coord-skill',
     providerTags: ['coordinated-attack'],
     receiverTags: ['skill-dmg', 'resonance-skill', 'resonance-skill-dmg'],
     label: 'Coordinated Attacks + Skill DPS',
-    isHighValue: false,
+    carryPoints: 14,
+    subPoints: 8,
+    isGeneric: false,
   },
   // Stat Scaling
   {
@@ -342,15 +503,19 @@ const DIRECTED_BUFF_RULES: DirectedRule[] = [
     providerTags: ['def-buff'],
     receiverTags: ['def-scaling'],
     label: 'DEF Buff + DEF Scaling',
-    isHighValue: true,
+    carryPoints: 16,
+    subPoints: 12,
+    isGeneric: false,
   },
-  // Energy
+  // Energy (generic utility)
   {
     id: 'energy-support',
     providerTags: ['energy-buff', 'energy-regen'],
     receiverTags: ['liberation-dmg', 'resonance-liberation-dmg', 'skill-dmg', 'resonance-skill'],
     label: 'Resonance Energy Support',
-    isHighValue: false,
+    carryPoints: 6,
+    subPoints: 4,
+    isGeneric: true,
   },
 ]
 
@@ -369,12 +534,20 @@ interface PreparedMember {
   roles: Role[]
   roleMask: number
   tags: Set<string>
+  providesSet: Set<string>
+  needsSet: Set<string>
+  hasExplicitProvides: boolean
+  hasExplicitNeeds: boolean
   rotationType: RotationType
   isFiveStar: boolean
   explicitTagCount: number
   isDmgDealer: boolean
   isAtkCarry: boolean
+  isHpOrDefCarry: boolean
+  givesAtkOnlyBuff: boolean
   elKey: string
+  metaTierScore: number
+  bestPartnerSet: Set<string>
   hasMainDps: boolean
   hasSubDps: boolean
   hasBuffer: boolean
@@ -396,131 +569,187 @@ function popcountBits(mask: number): number {
   return count
 }
 
-function computeMemberBuffRoleInfo(roles: Role[], tags: Set<string>) {
+function computeMemberBuffRoleInfo(character: Character, roles: Role[], tags: Set<string>) {
   const isDmgDealer =
     roles.includes('main-dps') ||
     roles.includes('sub-dps') ||
     hasAnyTag(tags, DMG_ELEMENT_TAGS) ||
     hasAnyTag(tags, DAMAGE_ARCHETYPE_TAGS)
-  const isAtkCarry = isDmgDealer && !tags.has('hp-scaling') && !tags.has('def-scaling')
-  return { isDmgDealer, isAtkCarry }
+  const hpOrDef = isHpOrDefScaling(character, tags)
+  const isAtkCarry = isDmgDealer && !hpOrDef
+  const isHpOrDefCarry = roles.includes('main-dps') && hpOrDef
+  return { isDmgDealer, isAtkCarry, isHpOrDefCarry }
 }
 
 /**
  * Single source of truth for directed buff/debuff matches (provider -> receiver).
- * Used by both `scoreBuffSynergy` (with description emission) and
- * `prepareWuwaTeamScorer` (with fast integer counters).
+ * Prefers verified `providesTags → needsTags` matching when present and falls back
+ * cleanly to legacy `synergyTags` rules for unannotated characters.
  */
 function forEachDirectedMatch(
   provider: PreparedMember,
   receiver: PreparedMember,
-  onMatch: (key: string, description: string, isHighValue: boolean) => void
+  onMatch: (key: string, description: string, points: number, isGeneric: boolean) => void
 ): void {
   const pTags = provider.tags
   const rTags = receiver.tags
-  const elKey = provider.elKey
-  let matchedSameElAmp = false
+  const receiverIsCarry = receiver.hasMainDps
+  let matchedElement = false
+  const coveredCarryTags = new Set<string>()
 
+  // 1. Verified directed `providesTags → needsTags` matching
+  if (provider.hasExplicitProvides && receiver.hasExplicitNeeds) {
+    for (const tag of provider.providesSet) {
+      if (!receiver.needsSet.has(tag)) continue
+      if (tag in CARRY_DIRECTED_LABELS) {
+        if (DMG_ELEMENT_TAGS.includes(tag)) matchedElement = true
+        coveredCarryTags.add(tag)
+        const pts = receiverIsCarry ? 18 : 10
+        onMatch(
+          `pn:${tag}:${provider.character.id}->${receiver.character.id}`,
+          `${CARRY_DIRECTED_LABELS[tag]} (${provider.character.name} → ${receiver.character.name})`,
+          pts,
+          false
+        )
+      }
+    }
+  }
+
+  // 2. Classic Outro / synergyTags rules (skips tags already matched via provides→needs)
   for (const rule of DIRECTED_BUFF_RULES) {
+    if (rule.id === 'energy-support' && provider.hasExplicitProvides) continue
     if (hasAnyTag(pTags, rule.providerTags) && hasAnyTag(rTags, rule.receiverTags)) {
-      if (elKey && rule.id === `${elKey}-amp`) matchedSameElAmp = true
+      if (provider.elKey && rule.id === `${provider.elKey}-amp`) matchedElement = true
+      const alreadyCovered = rule.receiverTags.some((t) => coveredCarryTags.has(t))
+      if (alreadyCovered) continue
+      const pts = receiverIsCarry ? rule.carryPoints : rule.subPoints
       onMatch(
         `${rule.id}:${provider.character.id}->${receiver.character.id}`,
         `${rule.label} (${provider.character.name} → ${receiver.character.name})`,
-        rule.isHighValue
+        pts,
+        rule.isGeneric
       )
     }
   }
 
-  // ATK Buff applies ONLY to non-HP/non-DEF scaling carries
-  if (pTags.has('atk-buff') && receiver.isAtkCarry) {
+  // 3. ATK Buff applies ONLY to non-HP/non-DEF scaling carries (generic low weight)
+  const providesAtk = provider.hasExplicitProvides
+    ? provider.providesSet.has('atk-buff')
+    : pTags.has('atk-buff')
+  if (providesAtk && receiver.isAtkCarry) {
     onMatch(
       `atk-buff:${provider.character.id}->${receiver.character.id}`,
       `ATK Buff (${provider.character.name} → ${receiver.character.name})`,
-      false
+      receiverIsCarry ? 6 : 3,
+      true
     )
   }
 
-  // Universal / All-DMG / Crit / DEF Shred amplifiers apply to any damage dealer
+  // 4. Universal / All-DMG / Crit / DEF Shred amplifiers
   if (receiver.isDmgDealer) {
-    if (pTags.has('all-dmg-amp')) {
+    const pAllDmg = provider.hasExplicitProvides
+      ? provider.providesSet.has('all-dmg-amp')
+      : pTags.has('all-dmg-amp')
+    const pUniversal = provider.hasExplicitProvides
+      ? provider.providesSet.has('universal-buffer')
+      : pTags.has('universal-buffer')
+    const pCrit = provider.hasExplicitProvides
+      ? provider.providesSet.has('crit-buff') || provider.providesSet.has('crit-dmg-buff')
+      : pTags.has('crit-buff') || pTags.has('crit-dmg-buff')
+    const pDefShred = provider.hasExplicitProvides
+      ? provider.providesSet.has('def-shred')
+      : pTags.has('def-shred')
+
+    if (pAllDmg) {
       onMatch(
         `all-dmg-amp:${provider.character.id}->${receiver.character.id}`,
         `All-DMG Deepen (${provider.character.name} → ${receiver.character.name})`,
-        true
+        receiverIsCarry ? 14 : 7,
+        false
       )
-    } else if (pTags.has('universal-buffer')) {
+    } else if (pUniversal) {
       onMatch(
         `universal-buffer:${provider.character.id}->${receiver.character.id}`,
         `Universal DMG Buff (${provider.character.name} → ${receiver.character.name})`,
-        true
+        receiverIsCarry ? 11 : 6,
+        false
       )
     }
 
-    if (pTags.has('crit-buff') || pTags.has('crit-dmg-buff')) {
+    if (pCrit) {
       onMatch(
         `crit-buff:${provider.character.id}->${receiver.character.id}`,
         `Team Crit Buff (${provider.character.name} → ${receiver.character.name})`,
+        receiverIsCarry ? 14 : 7,
         false
       )
     }
 
-    if (pTags.has('def-shred')) {
+    if (pDefShred) {
       onMatch(
         `def-shred:${provider.character.id}->${receiver.character.id}`,
         `DEF Shred (${provider.character.name} → ${receiver.character.name})`,
-        false
+        receiverIsCarry ? 6 : 3,
+        true
       )
     }
   }
 
-  // Newer Sub-DPS sharing the same element as a Main DPS provide elemental resonance & energy synergy
+  // 5. Same-element Sub-DPS pairing (only when not already covered by elemental match)
   if (
     provider.character.element &&
     provider.character.element === receiver.character.element &&
     provider.hasSubDps &&
     receiver.hasMainDps &&
-    !matchedSameElAmp
+    !matchedElement
   ) {
     onMatch(
       `same-el-subdps:${provider.character.id}->${receiver.character.id}`,
       `${provider.character.element} Sub-DPS Pairing (${provider.character.name} → ${receiver.character.name})`,
-      false
+      6,
+      true
     )
   }
 
-  // Debuffers amplify damage dealers even outside Def-Shred-tagged kits
-  if (provider.hasDebuffer && receiver.isDmgDealer && !pTags.has('def-shred')) {
+  // 6. Generic utility lines (capped together under GENERIC_UTILITY_CAP)
+  const pDefShredAny = provider.hasExplicitProvides
+    ? provider.providesSet.has('def-shred')
+    : pTags.has('def-shred')
+  if (provider.hasDebuffer && receiver.isDmgDealer && !pDefShredAny) {
     onMatch(
       `debuffer-amp:${provider.character.id}->${receiver.character.id}`,
       `Debuff Amplification (${provider.character.name} → ${receiver.character.name})`,
-      false
+      5,
+      true
     )
   }
 
-  // Shielders protect on-field Main DPS carries
-  if (pTags.has('shield') && receiver.hasMainDps) {
+  const pShield = provider.hasExplicitProvides
+    ? provider.providesSet.has('shield')
+    : pTags.has('shield')
+  if (pShield && receiver.hasMainDps) {
     onMatch(
       `shield-protect:${provider.character.id}->${receiver.character.id}`,
       `Shield Protection (${provider.character.name} → ${receiver.character.name})`,
-      false
+      4,
+      true
     )
   }
 
-  // Support/Buffer characters without universal/ATK tags still provide team utility to Main DPS
-  if (
-    provider.hasBuffer &&
-    receiver.hasMainDps &&
-    !pTags.has('universal-buffer') &&
-    !pTags.has('all-dmg-amp') &&
-    !pTags.has('atk-buff') &&
-    !pTags.has('crit-buff') &&
-    !pTags.has('crit-dmg-buff')
-  ) {
+  const hasStrongBuff =
+    hasAnyTag(provider.providesSet, Array.from(UNIVERSAL_AMP_TAGS)) ||
+    provider.providesSet.has('atk-buff') ||
+    pTags.has('universal-buffer') ||
+    pTags.has('all-dmg-amp') ||
+    pTags.has('atk-buff') ||
+    pTags.has('crit-buff') ||
+    pTags.has('crit-dmg-buff')
+  if (provider.hasBuffer && receiver.hasMainDps && !hasStrongBuff && !provider.hasExplicitProvides) {
     onMatch(
       `buffer-utility:${provider.character.id}->${receiver.character.id}`,
       `Support Buff Utility (${provider.character.name} → ${receiver.character.name})`,
-      false
+      4,
+      true
     )
   }
 }
@@ -531,26 +760,31 @@ function forEachDirectedMatch(
 function forEachSymmetricMatch(
   a: PreparedMember,
   b: PreparedMember,
-  onMatch: (key: string, description: string, isHighValue: boolean) => void
+  onMatch: (key: string, description: string, points: number, isGeneric: boolean) => void
 ): void {
   const pairKey = `${a.character.id}+${b.character.id}`
 
-  // HP Scaling carry pairs well with healing / HP sustain partners (deduped across directions)
+  // HP Scaling carry pairs well with healing / HP sustain partners (non-ATK-only)
   const aReceivesHpSustain =
-    b.tags.has('hp-scaling') && !a.tags.has('atk-buff') && (a.tags.has('healing') || a.tags.has('hp-scaling'))
+    (b.tags.has('hp-scaling') || b.character.scaling === 'HP') &&
+    !a.givesAtkOnlyBuff &&
+    (a.tags.has('healing') || a.providesSet.has('healing') || a.tags.has('hp-scaling'))
   const bReceivesHpSustain =
-    a.tags.has('hp-scaling') && !b.tags.has('atk-buff') && (b.tags.has('healing') || b.tags.has('hp-scaling'))
+    (a.tags.has('hp-scaling') || a.character.scaling === 'HP') &&
+    !b.givesAtkOnlyBuff &&
+    (b.tags.has('healing') || b.providesSet.has('healing') || b.tags.has('hp-scaling'))
   if (aReceivesHpSustain || bReceivesHpSustain) {
     const provider = aReceivesHpSustain ? a.character : b.character
     const receiver = aReceivesHpSustain ? b.character : a.character
     onMatch(
       `hp-sustain:${[provider.id, receiver.id].sort().join('+')}`,
       `HP Scaling + Sustain (${provider.name} & ${receiver.name})`,
-      false
+      6,
+      true
     )
   }
 
-  // Same specific Negative Status or one partner triggers Negative Status
+  // Negative Status synergy
   for (const negTag of NEGATIVE_STATUS_TAGS) {
     const aMatches = a.tags.has(negTag)
     const bMatches = b.tags.has(negTag)
@@ -562,7 +796,8 @@ function forEachSymmetricMatch(
       onMatch(
         `neg-status:${negTag}:${pairKey}`,
         `${label} synergy (${a.character.name} + ${b.character.name})`,
-        true
+        14,
+        false
       )
     }
   }
@@ -570,7 +805,8 @@ function forEachSymmetricMatch(
     onMatch(
       `neg-status:generic:${pairKey}`,
       `Negative Status synergy (${a.character.name} + ${b.character.name})`,
-      true
+      12,
+      false
     )
   }
 
@@ -579,7 +815,8 @@ function forEachSymmetricMatch(
     onMatch(
       `tune:${pairKey}`,
       `Tune Mechanic synergy (${a.character.name} + ${b.character.name})`,
-      true
+      16,
+      false
     )
   }
 
@@ -588,6 +825,7 @@ function forEachSymmetricMatch(
     onMatch(
       `unison:${pairKey}`,
       `Unison synergy (${a.character.name} + ${b.character.name})`,
+      14,
       false
     )
   }
@@ -602,8 +840,24 @@ function prepareMember(
   let roleMask = 0
   for (const r of roles) roleMask |= ROLE_BIT[r] ?? 0
   const tags = new Set(getEffectiveSynergyTags(character))
-  const { isDmgDealer, isAtkCarry } = computeMemberBuffRoleInfo(roles, tags)
+  const hasExplicitProvides = Boolean(character.providesTags && character.providesTags.length > 0)
+  const hasExplicitNeeds = Boolean(character.needsTags && character.needsTags.length > 0)
+  const providesSet = new Set(hasExplicitProvides ? character.providesTags! : [])
+  const needsSet = new Set(hasExplicitNeeds ? character.needsTags! : [])
+
+  const { isDmgDealer, isAtkCarry, isHpOrDefCarry } = computeMemberBuffRoleInfo(character, roles, tags)
+  const effectiveProvided = hasExplicitProvides ? providesSet : tags
+  const givesAtkOnlyBuff =
+    effectiveProvided.has('atk-buff') &&
+    !effectiveProvided.has('all-dmg-amp') &&
+    !effectiveProvided.has('universal-buffer') &&
+    !effectiveProvided.has('crit-buff') &&
+    !effectiveProvided.has('crit-dmg-buff') &&
+    !effectiveProvided.has('hp-scaling') &&
+    !effectiveProvided.has('def-buff')
+
   const { hasBuild, sonataMask } = computeMemberSonataInfo(character.id, builds)
+  const metaTierScore = character.metaTier ? META_TIER_SCORE[character.metaTier] : UNRANKED_META_TIER_SCORE
   let bossWeaknessMatches = 0
   if (bossWeaknessSet) {
     for (const tag of character.elementTags) {
@@ -615,12 +869,20 @@ function prepareMember(
     roles,
     roleMask,
     tags,
+    providesSet,
+    needsSet,
+    hasExplicitProvides,
+    hasExplicitNeeds,
     rotationType: getEffectiveRotationType(character),
     isFiveStar: character.rarity === 'S',
     explicitTagCount: character.synergyTags?.length ?? 0,
     isDmgDealer,
     isAtkCarry,
+    isHpOrDefCarry,
+    givesAtkOnlyBuff,
     elKey: character.element ? character.element.toLowerCase() : '',
+    metaTierScore,
+    bestPartnerSet: new Set(character.bestPartners ?? []),
     hasMainDps: (roleMask & ROLE_BIT['main-dps']) !== 0,
     hasSubDps: (roleMask & ROLE_BIT['sub-dps']) !== 0,
     hasBuffer: (roleMask & ROLE_BIT.buffer) !== 0,
@@ -633,19 +895,51 @@ function prepareMember(
   }
 }
 
+function finalizeBuffScore(
+  specificPts: number,
+  genericPts: number,
+  atkMismatchCount: number
+): number {
+  const cappedGeneric = Math.min(GENERIC_UTILITY_CAP, genericPts)
+  const penalty = atkMismatchCount * 8
+  return Math.max(0, Math.min(100, 25 + specificPts + cappedGeneric - penalty))
+}
+
+function countAtkMismatchPairs(a: PreparedMember, b: PreparedMember, c: PreparedMember): number {
+  const hasHpDefCarry = a.isHpOrDefCarry || b.isHpOrDefCarry || c.isHpOrDefCarry
+  if (!hasHpDefCarry) return 0
+  let count = 0
+  if (!a.isHpOrDefCarry && a.givesAtkOnlyBuff) count += 1
+  if (!b.isHpOrDefCarry && b.givesAtkOnlyBuff) count += 1
+  if (!c.isHpOrDefCarry && c.givesAtkOnlyBuff) count += 1
+  return count
+}
+
 /**
- * Module 3: Buff/Debuff Synergy
- * Evidence: community-consensus — Outro amplifiers and combat mechanics across distinct teammates.
+ * Module 2: Buff/Debuff Synergy (Carry-Directed Fit + Scaling Compatibility)
+ * Evidence: community-consensus — directed `providesTags → needsTags`, Outro amplifiers,
+ * combat mechanics, and scaling mismatch penalties across distinct teammates.
  */
 export function scoreBuffSynergy(team: Character[]): ModuleScore {
   const members = team.map((character) => prepareMember(character, null))
-  const matches = new Map<string, string>()
-  let highValueCount = 0
-  const emit = (key: string, description: string, isHighValue: boolean) => {
-    if (!matches.has(key)) {
-      matches.set(key, description)
-      if (isHighValue) highValueCount += 1
-    }
+  const seenKeys = new Set<string>()
+  const descriptions: Array<{ desc: string; priority: number }> = []
+  let specificPts = 0
+  let genericPts = 0
+
+  const emit = (key: string, description: string, points: number, isGeneric: boolean) => {
+    if (seenKeys.has(key)) return
+    seenKeys.add(key)
+    if (isGeneric) genericPts += points
+    else specificPts += points
+    const priority = isGeneric
+      ? description.startsWith('ATK Buff (')
+        ? 3
+        : 2
+      : description.startsWith('All-DMG Deepen (') || description.startsWith('Universal DMG Buff (')
+        ? 1
+        : 0
+    descriptions.push({ desc: description, priority })
   }
 
   for (let i = 0; i < members.length; i++) {
@@ -661,28 +955,66 @@ export function scoreBuffSynergy(team: Character[]): ModuleScore {
     }
   }
 
-  const priority = (desc: string) => {
-    if (desc.startsWith('ATK Buff (')) return 2
-    if (desc.startsWith('All-DMG Deepen (') || desc.startsWith('Universal DMG Buff (')) return 1
-    return 0
-  }
-  const matchedDescriptions = Array.from(matches.values()).sort((a, b) => priority(a) - priority(b))
-  const matchCount = matchedDescriptions.length
-  const value = Math.min(
-    100,
-    matchCount === 0 ? 20 : 40 + matchCount * 11 + Math.min(highValueCount, 3) * 4
-  )
+  const mismatchWarnings = getAtkBuffMismatchWarnings(team)
+  const atkMismatchCount = mismatchWarnings.length
+  const value = finalizeBuffScore(specificPts, genericPts, atkMismatchCount)
 
-  const explanation =
+  descriptions.sort((a, b) => a.priority - b.priority)
+  const matchCount = descriptions.length
+  let explanation =
     matchCount > 0
-      ? `Outro & mechanic synergies: ${matchedDescriptions.slice(0, 3).join('; ')}${matchCount > 3 ? ` (+${matchCount - 3} more)` : ''}`
+      ? `Outro & mechanic synergies: ${descriptions
+          .slice(0, 3)
+          .map((d) => d.desc)
+          .join('; ')}${matchCount > 3 ? ` (+${matchCount - 3} more)` : ''}`
       : 'No strong Outro or mechanic synergy detected between teammates'
+  if (atkMismatchCount > 0) {
+    explanation += ` · ⚠ ${mismatchWarnings[0]}`
+  }
 
   return {
     moduleId: 'buffDebuffSynergy',
     value,
     confidence: wuwaWeights.buffDebuffSynergy.evidence,
     explanation,
+  }
+}
+
+/**
+ * Module 3: Meta Alignment & Partner Fit
+ * Evidence: community-consensus — verified `bestPartners` links + `metaTier` ratings.
+ * Omitted `metaTier` values are scored neutrally so newer unranked resonators are never penalized.
+ */
+export function scoreMetaAlignment(team: Character[]): ModuleScore {
+  if (team.length === 0) {
+    return {
+      moduleId: 'metaAlignment',
+      value: 0,
+      confidence: 'placeholder',
+      explanation: 'Meta alignment not scored — empty team',
+    }
+  }
+
+  let tierSum = 0
+  for (const c of team) {
+    tierSum += c.metaTier ? META_TIER_SCORE[c.metaTier] : UNRANKED_META_TIER_SCORE
+  }
+  const avgTier = tierSum / team.length
+  const { mutualCount, oneWayCount } = getPartnerSynergySummary(team)
+  const partnerPts = Math.min(45, mutualCount * 16 + oneWayCount * 10)
+  const value = Math.min(100, Math.round(avgTier * 0.70) + partnerPts)
+
+  const tierLabels = team.map((c) => `${c.name} (${c.metaTier ?? 'unranked'})`).join(', ')
+  const partnerSummary =
+    mutualCount > 0 || oneWayCount > 0
+      ? `${mutualCount} mutual + ${oneWayCount} directional best-partner link(s)`
+      : 'No verified best-partner links in this lineup'
+
+  return {
+    moduleId: 'metaAlignment',
+    value,
+    confidence: wuwaWeights.metaAlignment.evidence,
+    explanation: `${partnerSummary} · Tiers: ${tierLabels}`,
   }
 }
 
@@ -695,7 +1027,6 @@ export function scoreBuffSynergy(team: Character[]): ModuleScore {
 export function scoreRotationCompatibility(team: Character[]): ModuleScore {
   const types = team.map((c) => getEffectiveRotationType(c)).filter(Boolean)
 
-  // If fewer than 2 chars have rotation data, skip
   if (types.length < 2) {
     return {
       moduleId: 'rotationCompatibility',
@@ -738,20 +1069,17 @@ export function scoreRotationCompatibility(team: Character[]): ModuleScore {
 /**
  * Module 5: Boss Weakness Match
  * Evidence: community-consensus — weakness data from community observation.
- * Returns 0-contribution if no boss context is provided (not an error).
  */
 export function scoreBossMatch(team: Character[], context: OptimizeContext): ModuleScore {
   if (!context.bossId) {
     return {
       moduleId: 'bossWeaknessMatch',
-      value: 50, // neutral when no boss selected
+      value: 50,
       confidence: 'community-consensus',
       explanation: 'No specific boss selected — general team score applied',
     }
   }
 
-  // Boss data lookup happens in the adapter's scoreTeam method
-  // which passes pre-resolved weakness tags via context
   const weaknessTags: string[] = (context as OptimizeContext & { _bossWeaknesses?: string[] })
     ._bossWeaknesses ?? []
 
@@ -784,6 +1112,7 @@ export function computeWuwaScore(
   const modules = [
     scoreRoleCoverage(team),
     scoreBuffSynergy(team),
+    scoreMetaAlignment(team),
     scoreRotationCompatibility(team),
     scoreSonataSynergy(team, builds),
     scoreBossMatch(team, context),
@@ -792,12 +1121,12 @@ export function computeWuwaScore(
   const weights: Record<string, number> = {
     roleCoverage: wuwaWeights.roleCoverage.weight,
     buffDebuffSynergy: wuwaWeights.buffDebuffSynergy.weight,
+    metaAlignment: wuwaWeights.metaAlignment.weight,
     rotationCompatibility: wuwaWeights.rotationCompatibility.weight,
     sonataSynergy: wuwaWeights.sonataSynergy.weight,
     bossWeaknessMatch: wuwaWeights.bossWeaknessMatch.weight,
   }
 
-  // Exclude placeholder modules; redistribute their weight proportionally
   const activeModules = modules.filter((m) => m.confidence !== 'placeholder')
   const activeWeightSum = activeModules.reduce((sum, m) => sum + weights[m.moduleId], 0)
 
@@ -808,7 +1137,6 @@ export function computeWuwaScore(
     }
   }
 
-  // Overall confidence = worst tier of active modules
   const tierOrder: Record<string, number> = {
     'game-mechanic': 3,
     'community-consensus': 2,
@@ -820,7 +1148,7 @@ export function computeWuwaScore(
     'game-mechanic' as string
   )
 
-  const CORE_MODULE_IDS = new Set(['roleCoverage', 'buffDebuffSynergy', 'sonataSynergy'])
+  const CORE_MODULE_IDS = new Set(['roleCoverage', 'buffDebuffSynergy', 'metaAlignment', 'sonataSynergy'])
   const coreModulesReliable = activeModules
     .filter((m) => CORE_MODULE_IDS.has(m.moduleId))
     .every((m) => tierOrder[m.confidence] >= 2)
@@ -837,10 +1165,11 @@ export function computeWuwaScore(
 
 export interface PreparedWuwaScorer {
   members: PreparedMember[]
-  dirCount: Uint8Array
-  dirHigh: Uint8Array
-  symCount: Uint8Array
-  symHigh: Uint8Array
+  dirSpecific: Uint16Array
+  dirGeneric: Uint16Array
+  symSpecific: Uint16Array
+  symGeneric: Uint16Array
+  partnerPts: Uint8Array
   hasBoss: boolean
   scoreTriple: (a: number, b: number, c: number) => number
   getTieBreakerTuple: (a: number, b: number, c: number) => {
@@ -852,9 +1181,9 @@ export interface PreparedWuwaScorer {
 }
 
 /**
- * Precomputes roles, synergy tags, boss weakness counts, and pairwise buff counts
- * once per candidate pool so `generateTeams()` can evaluate thousands of triples
- * without string formatting or Set allocations in the inner loop.
+ * Precomputes roles, synergy tags, directed/symmetric buff points, partner links,
+ * boss weakness counts, and Sonata bitmasks once per candidate pool so `generateTeams()`
+ * evaluates thousands of triples with zero allocations in the inner loop.
  *
  * Produces scores mathematically identical to `computeWuwaScore()`.
  */
@@ -868,45 +1197,45 @@ export function prepareWuwaTeamScorer(
   const bossWeaknessSet = hasBoss ? new Set(context._bossWeaknesses ?? []) : null
   const members = candidates.map((c) => prepareMember(c, bossWeaknessSet, builds))
 
-  const dirCount = new Uint8Array(n * n)
-  const dirHigh = new Uint8Array(n * n)
-  const symCount = new Uint8Array(n * n)
-  const symHigh = new Uint8Array(n * n)
+  const dirSpecific = new Uint16Array(n * n)
+  const dirGeneric = new Uint16Array(n * n)
+  const symSpecific = new Uint16Array(n * n)
+  const symGeneric = new Uint16Array(n * n)
+  const partnerPts = new Uint8Array(n * n)
 
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < n; j++) {
       if (i === j) continue
       const idx = i * n + j
-      let count = 0
-      let high = 0
-      forEachDirectedMatch(members[i], members[j], (_key, _desc, isHighValue) => {
-        count += 1
-        if (isHighValue) high += 1
+      let specific = 0
+      let generic = 0
+      forEachDirectedMatch(members[i], members[j], (_key, _desc, points, isGeneric) => {
+        if (isGeneric) generic += points
+        else specific += points
       })
-      dirCount[idx] = count
-      dirHigh[idx] = high
+      dirSpecific[idx] = specific
+      dirGeneric[idx] = generic
     }
   }
 
   for (let i = 0; i < n; i++) {
     for (let j = i + 1; j < n; j++) {
       const idx = i * n + j
-      let count = 0
-      let high = 0
-      forEachSymmetricMatch(members[i], members[j], (_key, _desc, isHighValue) => {
-        count += 1
-        if (isHighValue) high += 1
+      let specific = 0
+      let generic = 0
+      forEachSymmetricMatch(members[i], members[j], (_key, _desc, points, isGeneric) => {
+        if (isGeneric) generic += points
+        else specific += points
       })
-      symCount[idx] = count
-      symHigh[idx] = high
+      symSpecific[idx] = specific
+      symGeneric[idx] = generic
+
+      const aToB = members[i].bestPartnerSet.has(members[j].character.id)
+      const bToA = members[j].bestPartnerSet.has(members[i].character.id)
+      partnerPts[idx] = aToB && bToA ? 16 : aToB || bToA ? 10 : 0
     }
   }
 
-  // Partition indices into 4 disjoint buckets:
-  // 0 = neither main-dps nor sustain
-  // 1 = main-dps only
-  // 2 = sustain only
-  // 3 = both main-dps and sustain
   const partitionBuckets: [number[], number[], number[], number[]] = [[], [], [], []]
   for (let i = 0; i < n; i++) {
     const m = members[i]
@@ -916,18 +1245,19 @@ export function prepareWuwaTeamScorer(
 
   const wRole = wuwaWeights.roleCoverage.weight
   const wBuff = wuwaWeights.buffDebuffSynergy.weight
+  const wMeta = wuwaWeights.metaAlignment.weight
   const wRot = wuwaWeights.rotationCompatibility.weight
   const wSonata = wuwaWeights.sonataSynergy.weight
   const wBoss = wuwaWeights.bossWeaknessMatch.weight
-  const weightSumFull = wRole + wBuff + wRot + wSonata + wBoss
-  const weightSumNoSonata = wRole + wBuff + wRot + wBoss
+  const weightSumFull = wRole + wBuff + wMeta + wRot + wSonata + wBoss
+  const weightSumNoSonata = wRole + wBuff + wMeta + wRot + wBoss
 
   const scoreTriple = (a: number, b: number, c: number): number => {
     const ma = members[a]
     const mb = members[b]
     const mc = members[c]
 
-    // Role coverage (matches scoreRoleCoverage)
+    // Role coverage
     const combinedMask = ma.roleMask | mb.roleMask | mc.roleMask
     let roleVal = 0
     if (combinedMask & ROLE_BIT['main-dps']) roleVal += 40
@@ -939,25 +1269,28 @@ export function prepareWuwaTeamScorer(
       (mc.hasMainDps && !mc.hasQuickswap ? 1 : 0)
     if (sustainedCarryCount >= 2) roleVal = Math.max(0, roleVal - 8)
 
-    // Buff/debuff synergy (matches scoreBuffSynergy via precomputed pairwise counts)
+    // Buff/debuff synergy (directed + symmetric + generic cap + scaling mismatch penalty)
     const ab = a * n + b
     const ba = b * n + a
     const ac = a * n + c
     const ca = c * n + a
     const bc = b * n + c
     const cb = c * n + b
-    const matchCount =
-      dirCount[ab] + dirCount[ba] + dirCount[ac] + dirCount[ca] + dirCount[bc] + dirCount[cb] +
-      symCount[ab] + symCount[ac] + symCount[bc]
-    const highValueCount =
-      dirHigh[ab] + dirHigh[ba] + dirHigh[ac] + dirHigh[ca] + dirHigh[bc] + dirHigh[cb] +
-      symHigh[ab] + symHigh[ac] + symHigh[bc]
-    const buffVal = Math.min(
-      100,
-      matchCount === 0 ? 20 : 40 + matchCount * 11 + Math.min(highValueCount, 3) * 4
-    )
+    const specificTotal =
+      dirSpecific[ab] + dirSpecific[ba] + dirSpecific[ac] + dirSpecific[ca] + dirSpecific[bc] + dirSpecific[cb] +
+      symSpecific[ab] + symSpecific[ac] + symSpecific[bc]
+    const genericTotal =
+      dirGeneric[ab] + dirGeneric[ba] + dirGeneric[ac] + dirGeneric[ca] + dirGeneric[bc] + dirGeneric[cb] +
+      symGeneric[ab] + symGeneric[ac] + symGeneric[bc]
+    const atkMismatchCount = countAtkMismatchPairs(ma, mb, mc)
+    const buffVal = finalizeBuffScore(specificTotal, genericTotal, atkMismatchCount)
 
-    // Rotation harmony (matches scoreRotationCompatibility)
+    // Meta alignment (avg tier * 0.70 + capped partner links)
+    const avgTier = (ma.metaTierScore + mb.metaTierScore + mc.metaTierScore) / 3
+    const totalPartnerPts = Math.min(45, partnerPts[ab] + partnerPts[ac] + partnerPts[bc])
+    const metaVal = Math.min(100, Math.round(avgTier * 0.70) + totalPartnerPts)
+
+    // Rotation harmony
     const sustainedCount = (ma.hasQuickswap ? 0 : 1) + (mb.hasQuickswap ? 0 : 1) + (mc.hasQuickswap ? 0 : 1)
     const rotVal =
       sustainedCount === 1
@@ -968,7 +1301,7 @@ export function prepareWuwaTeamScorer(
             ? 55
             : 35
 
-    // Sonata / build set synergy (matches scoreSonataSynergy)
+    // Sonata / build set synergy
     const hasAnyBuild = ma.hasBuild || mb.hasBuild || mc.hasBuild
     let sonataContribution = 0
     let denom = weightSumNoSonata
@@ -985,12 +1318,19 @@ export function prepareWuwaTeamScorer(
       denom = weightSumFull
     }
 
-    // Boss weakness match (matches scoreBossMatch)
+    // Boss weakness match
     const bossVal = hasBoss
       ? Math.min(100, 30 + (ma.bossWeaknessMatches + mb.bossWeaknessMatches + mc.bossWeaknessMatches) * 35)
       : 50
 
-    const total = (roleVal * wRole + buffVal * wBuff + rotVal * wRot + sonataContribution + bossVal * wBoss) / denom
+    const total =
+      (roleVal * wRole +
+        buffVal * wBuff +
+        metaVal * wMeta +
+        rotVal * wRot +
+        sonataContribution +
+        bossVal * wBoss) /
+      denom
     return Math.round(total)
   }
 
@@ -1007,10 +1347,11 @@ export function prepareWuwaTeamScorer(
 
   return {
     members,
-    dirCount,
-    dirHigh,
-    symCount,
-    symHigh,
+    dirSpecific,
+    dirGeneric,
+    symSpecific,
+    symGeneric,
+    partnerPts,
     hasBoss,
     scoreTriple,
     getTieBreakerTuple,

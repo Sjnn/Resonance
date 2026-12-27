@@ -1,5 +1,6 @@
-import { Sparkles, Swords, Heart } from 'lucide-react'
+import { Sparkles, Swords, Heart, Trophy, AlertTriangle } from 'lucide-react'
 import type { TeamResult, Element, Character } from '@/engine/types'
+import { getAtkBuffMismatchWarnings, getPartnerSynergySummary } from '@/engine/adapters/wuwa/synergy'
 import { CharacterCard } from './CharacterCard'
 import { ScoreBar } from './ScoreBar'
 import { getElementStyle } from './elementUtils'
@@ -31,6 +32,9 @@ export function TeamCard({ teamResult, ownedIds, onToggleOwned, onViewBuild }: T
     .filter(([, count]) => count >= 2)
     .map(([el, count]) => ({ el, count }))
 
+  const partnerSummary = getPartnerSynergySummary(characters)
+  const atkMismatchWarnings = getAtkBuffMismatchWarnings(characters)
+
   return (
     <div className="relative flex flex-col rounded-2xl bg-surface-800/80 border border-surface-700/80 overflow-hidden shadow-xl transition-all duration-200 hover:border-surface-600">
       {/* Team Top Header */}
@@ -40,10 +44,30 @@ export function TeamCard({ teamResult, ownedIds, onToggleOwned, onViewBuild }: T
             0{teamIndex + 1}
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h3 className="font-bold text-sm tracking-wide text-zinc-100 uppercase">
                 Team {teamIndex + 1}
               </h3>
+              {partnerSummary.isMetaCore && (
+                <span
+                  data-testid="meta-core-badge"
+                  title={`${partnerSummary.mutualCount} mutual + ${partnerSummary.oneWayCount} directional best-partner link(s)`}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold border bg-amber-500/15 text-amber-300 border-amber-400/40"
+                >
+                  <Trophy size={11} />
+                  <span>Meta Core</span>
+                </span>
+              )}
+              {atkMismatchWarnings.length > 0 && (
+                <span
+                  data-testid="atk-mismatch-warning"
+                  title={atkMismatchWarnings.join(' · ')}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-400/35"
+                >
+                  <AlertTriangle size={11} />
+                  <span>ATK Buff Mismatch</span>
+                </span>
+              )}
               {sharedElements.map(({ el, count }) => {
                 const elStyle = getElementStyle(el as Element)
                 return (

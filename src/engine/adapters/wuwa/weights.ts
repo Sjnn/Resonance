@@ -23,6 +23,7 @@ export interface WeightEntry {
 export interface WuwaWeightConfig {
   roleCoverage: WeightEntry
   buffDebuffSynergy: WeightEntry
+  metaAlignment: WeightEntry
   rotationCompatibility: WeightEntry
   sonataSynergy: WeightEntry
   bossWeaknessMatch: WeightEntry
@@ -30,18 +31,24 @@ export interface WuwaWeightConfig {
 
 export const wuwaWeights: WuwaWeightConfig = {
   roleCoverage: {
-    weight: 0.30,
+    weight: 0.25,
     evidence: 'game-mechanic',
     description: 'Team has required roles (main-dps + sustain minimum)',
   },
   buffDebuffSynergy: {
-    weight: 0.40,
+    weight: 0.35,
     evidence: 'community-consensus',
     description:
-      'Buff-to-carry fit: Outro amplifiers, damage-type/element buffs, Negative Status, and Tune mechanics',
+      'Carry-directed buff fit: providesTags → needsTags, Outro/damage-type amps, Negative Status, Tune mechanics, and scaling compatibility',
+  },
+  metaAlignment: {
+    weight: 0.15,
+    evidence: 'community-consensus',
+    description:
+      'Verified bestPartners pairings and community metaTier strength (unranked characters scored neutrally)',
   },
   rotationCompatibility: {
-    weight: 0.15,
+    weight: 0.10,
     evidence: 'estimate',
     description:
       'Field-time and rotation harmony (1 sustained carry + quickswap supports scores highest)',

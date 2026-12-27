@@ -6,6 +6,15 @@ const STANDARD_5_STAR_WEAPONS = new Set([
   'cosmic-ripples',
 ])
 
+const VALID_SCALINGS = new Set(['HP', 'ATK', 'DEF'])
+const VALID_META_TIERS = new Set(['T0', 'T0.5', 'T1', 'T1.5', 'T2'])
+
+function filterStringArray(value) {
+  if (!Array.isArray(value)) return undefined
+  const items = value.filter((item) => typeof item === 'string' && item.trim()).map((item) => item.trim())
+  return items.length > 0 ? items : undefined
+}
+
 function mapRarity(rarity) {
   if (rarity === 5 || rarity === 'S') return 'S'
   if (rarity === 4 || rarity === 'A') return 'A'
@@ -93,6 +102,11 @@ function transformResonanceDataset(rawDataset, options = {}) {
     const ext = getExtFromRemoteUrl(c.remoteImageUrl)
     const imageUrl = bundledImages.characters?.[c.id] || `/images/wuwa/characters/${c.id}${ext}`
     const element = c.element
+    const scaling = typeof c.scaling === 'string' && VALID_SCALINGS.has(c.scaling) ? c.scaling : undefined
+    const providesTags = filterStringArray(c.providesTags)
+    const needsTags = filterStringArray(c.needsTags)
+    const metaTier = typeof c.metaTier === 'string' && VALID_META_TIERS.has(c.metaTier) ? c.metaTier : undefined
+    const bestPartners = filterStringArray(c.bestPartners)
     return {
       id: c.id,
       name: c.name,
@@ -106,6 +120,11 @@ function transformResonanceDataset(rawDataset, options = {}) {
       synergyTags: Array.isArray(c.synergyTags) ? c.synergyTags : [],
       elementTags: element ? [String(element).toLowerCase()] : [],
       ...(c.rotationType ? { rotationType: c.rotationType } : {}),
+      ...(scaling ? { scaling } : {}),
+      ...(providesTags ? { providesTags } : {}),
+      ...(needsTags ? { needsTags } : {}),
+      ...(metaTier ? { metaTier } : {}),
+      ...(bestPartners ? { bestPartners } : {}),
       ...(c.stats ? { stats: c.stats } : {}),
       dataComplete: c.dataComplete !== false,
       dataSource,

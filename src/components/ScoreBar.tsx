@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp, ShieldCheck, Users, Zap, RotateCcw, Crosshair, AlertCircle, Sparkles } from 'lucide-react'
+import { ChevronDown, ChevronUp, ShieldCheck, Users, Zap, RotateCcw, Crosshair, AlertCircle, Sparkles, Trophy } from 'lucide-react'
 import type { TeamScore, EvidenceTier } from '@/engine/types'
 
 interface ScoreBarProps {
@@ -41,6 +41,8 @@ function getModuleIcon(id: string) {
   switch (id) {
     case 'roleCoverage':
       return <Users size={14} className="text-emerald-400" />
+    case 'metaAlignment':
+      return <Trophy size={14} className="text-amber-400" />
     case 'sonataSynergy':
       return <Sparkles size={14} className="text-amber-400" />
     case 'buffDebuffSynergy':

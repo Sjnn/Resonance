@@ -289,7 +289,7 @@ export function TeamsPage({
                       : 'bg-surface-950 text-zinc-400 border-surface-800 hover:text-white'
                   }`}
                 >
-                  {mode.name} ({mode.maxTeams} Teams)
+                  {mode.name} ({mode.maxTeams} {mode.maxTeams === 1 ? 'Team' : 'Teams'})
                 </button>
               )
             })}
