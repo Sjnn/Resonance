@@ -27,3 +27,6 @@ data/reference/
 
 
 /release
+*.exe
+.env
+.env.*
