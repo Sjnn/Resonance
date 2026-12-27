@@ -3,6 +3,10 @@ import fs from 'fs'
 import path from 'path'
 import os from 'os'
 import crypto from 'crypto'
+import { createRequire } from 'module'
+
+const cjsRequire = createRequire(import.meta.url)
+const cjsAxios = cjsRequire('axios').default || cjsRequire('axios')
 
 // @ts-expect-error CJS modules
 import { PoliteFetcher, DEFAULT_USER_AGENT, isAllowedResonanceDataUrl } from './fetcher.cjs'
@@ -420,6 +424,39 @@ describe('Data Pipeline — End-to-End runSyncPipeline', () => {
       const blockedImg = await fetcher.downloadImage('https://cdn.example.com/icon.png', path.join(tempDir, 'icon.png'))
       expect(blockedImg.success).toBe(false)
       expect(blockedImg.error).toContain('allowlist')
+    })
+
+    it('rejects HTTP redirects in PoliteFetcher so allowlist cannot be bypassed', async () => {
+      const getSpy = vi.spyOn(cjsAxios, 'get').mockResolvedValue({
+        status: 302,
+        headers: { location: 'https://evil.example.com/payload.json' },
+        data: '',
+      })
+
+      try {
+        const fetcher = new PoliteFetcher({ enableCache: false })
+        const res = await fetcher.fetch('https://raw.githubusercontent.com/Sjnn/resonance-data/main/manifest.json')
+        expect(res.success).toBe(false)
+        expect(res.status).toBe(302)
+        expect(res.error).toMatch(/redirect/i)
+        expect(getSpy).toHaveBeenCalledWith(
+          expect.any(String),
+          expect.objectContaining({ maxRedirects: 0 })
+        )
+
+        getSpy.mockRejectedValue(new Error('Request failed with status code 302'))
+        const imgRes = await fetcher.downloadImage(
+          'https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/characters/jiyan/icon.png',
+          path.join(tempDir, 'jiyan.png')
+        )
+        expect(imgRes.success).toBe(false)
+        expect(getSpy).toHaveBeenLastCalledWith(
+          expect.any(String),
+          expect.objectContaining({ maxRedirects: 0 })
+        )
+      } finally {
+        getSpy.mockRestore()
+      }
     })
 
     it('verifies dataset sha256 against manifest and throws before touching disk on mismatch', async () => {

@@ -123,9 +123,19 @@ class PoliteFetcher {
           signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout
             ? AbortSignal.timeout(config.timeout || DEFAULT_REQUEST_TIMEOUT_MS)
             : undefined,
+          maxRedirects: 0,
           responseType: config.responseType || 'text',
-          validateStatus: (status) => status < 500, // handle 4xx without throwing immediately
+          validateStatus: (status) => status < 500, // handle 4xx/3xx without throwing immediately
         })
+
+        // Reject HTTP redirects so they cannot escape the host allowlist
+        if (response.status >= 300 && response.status < 400) {
+          return {
+            success: false,
+            status: response.status,
+            error: `HTTP redirect (${response.status}) rejected by Resonance Data host allowlist`,
+          }
+        }
 
         // Check for Cloudflare bot challenge or 403
         const isCfChallenge = response.headers['cf-mitigated'] === 'challenge' ||
@@ -217,7 +227,7 @@ class PoliteFetcher {
             signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout
               ? AbortSignal.timeout(IMAGE_REQUEST_TIMEOUT_MS)
               : undefined,
-            maxRedirects: 5,
+            maxRedirects: 0,
             maxContentLength: 10 * 1024 * 1024,
             maxBodyLength: 10 * 1024 * 1024,
             validateStatus: (status) => status === 200,

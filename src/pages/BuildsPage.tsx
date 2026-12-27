@@ -95,7 +95,7 @@ export function BuildsPage({
         <div>
           <div className="flex items-center gap-2 text-xs font-bold text-game-wuwa tracking-wider uppercase">
             <BookOpen size={14} />
-            <span>Community Consensus Guides</span>
+            <span>Owner Curated Guides</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-white mt-1">
             Character Builds & Combat Rotations
@@ -218,122 +218,146 @@ export function BuildsPage({
       </section>
 
       {/* Builds Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {filteredCharacters.map((char) => {
-          const build = builds[char.id]
-          const elementStyle = getElementStyle(char.element)
-          const isS = char.rarity === 'S'
+      {filteredCharacters.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filteredCharacters.map((char) => {
+            const build = builds[char.id]
+            const elementStyle = getElementStyle(char.element)
+            const isS = char.rarity === 'S'
 
-          return (
-            <div
-              key={char.id}
-              className="p-4 rounded-2xl bg-surface-800/90 border border-surface-700/80 flex flex-col justify-between gap-3 hover:border-surface-600 hover:-translate-y-0.5 transition-all duration-300 shadow-md hover:shadow-xl group backdrop-blur-xl"
-            >
-              <div>
-                {/* Header */}
-                <div className="flex items-center gap-3 pb-3 border-b border-surface-700/60">
-                  <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-950 border border-surface-700 flex-shrink-0 flex items-center justify-center shadow-inner">
-                    <ImageWithFallback
-                      imageUrl={char.imageUrl}
-                      fallbackImageUrl={`/images/wuwa/characters/${char.id}.svg`}
-                      entityIdOrSlug={char.id}
-                      alt={char.name}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      fallback={(
-                        <ProceduralAvatar
-                          name={char.name}
-                          element={char.element}
-                          rarity={char.rarity}
-                          size="sm"
-                          showLabel={false}
-                        />
-                      )}
-                    />
-                    <span
-                      className={`absolute top-0.5 right-0.5 px-1 rounded text-[7px] font-black uppercase shadow-sm ${
-                        isS ? 'bg-amber-400 text-amber-950' : 'bg-purple-500 text-white'
-                      }`}
-                    >
-                      {char.rarity}
-                    </span>
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-bold text-sm text-zinc-100 truncate group-hover:text-white transition-colors">
-                        {char.name}
-                      </h3>
+            return (
+              <div
+                key={char.id}
+                className="p-4 rounded-2xl bg-surface-800/90 border border-surface-700/80 flex flex-col justify-between gap-3 hover:border-surface-600 transition-colors shadow-md group backdrop-blur-xl"
+              >
+                <div>
+                  {/* Header */}
+                  <div className="flex items-center gap-3 pb-3 border-b border-surface-700/60">
+                    <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-950 border border-surface-700 flex-shrink-0 flex items-center justify-center shadow-inner">
+                      <ImageWithFallback
+                        imageUrl={char.imageUrl}
+                        fallbackImageUrl={`/images/wuwa/characters/${char.id}.svg`}
+                        entityIdOrSlug={char.id}
+                        alt={char.name}
+                        className="w-full h-full object-cover"
+                        fallback={(
+                          <ProceduralAvatar
+                            name={char.name}
+                            element={char.element}
+                            rarity={char.rarity}
+                            size="sm"
+                            showLabel={false}
+                          />
+                        )}
+                      />
                       <span
-                        className="inline-flex items-center gap-1 px-1.5 py-px rounded text-[9px] font-bold border"
-                        style={{
-                          backgroundColor: elementStyle.bg,
-                          borderColor: elementStyle.border,
-                          color: elementStyle.color,
-                        }}
+                        className={`absolute top-0.5 right-0.5 px-1 rounded text-[7px] font-black uppercase shadow-sm ${
+                          isS ? 'bg-amber-400 text-amber-950' : 'bg-purple-500 text-white'
+                        }`}
                       >
-                        <ElementIcon element={char.element} size={16} />
-                        <span>{char.element}</span>
+                        {char.rarity}
                       </span>
                     </div>
-                    <span className="text-[11px] text-zinc-400 block truncate mt-0.5">
-                      {char.roles.join(' · ').replace(/-/g, ' ')}
-                    </span>
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <h3 className="font-bold text-sm text-zinc-100 truncate group-hover:text-white transition-colors">
+                          {char.name}
+                        </h3>
+                        <span
+                          className="inline-flex items-center gap-1 px-1.5 py-px rounded text-[9px] font-bold border"
+                          style={{
+                            backgroundColor: elementStyle.bg,
+                            borderColor: elementStyle.border,
+                            color: elementStyle.color,
+                          }}
+                        >
+                          <ElementIcon element={char.element} size={16} />
+                          <span>{char.element}</span>
+                        </span>
+                      </div>
+                      <span className="text-[11px] text-zinc-400 block truncate mt-0.5">
+                        {char.roles.join(' · ').replace(/-/g, ' ')}
+                      </span>
+                    </div>
                   </div>
+
+                  {/* Build Summary Preview */}
+                  {build ? (
+                    <div className="mt-3 space-y-2 text-xs">
+                      <div className="flex items-start gap-2 text-[11px]">
+                        <Sword size={13} className="text-game-wuwa flex-shrink-0 mt-0.5" />
+                        <div className="min-w-0 truncate">
+                          <strong className="text-zinc-300">Weapon: </strong>
+                          <span className="text-zinc-400">
+                            {build.bestWeapons[0]?.name ?? 'Data not available yet'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-start gap-2 text-[11px]">
+                        <Shield size={13} className="text-sky-400 flex-shrink-0 mt-0.5" />
+                        <div className="min-w-0 truncate">
+                          <strong className="text-zinc-300">Echo Set: </strong>
+                          <span className="text-zinc-400">
+                            {build.bestEchoSets[0]?.setName ?? 'Data not available yet'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-start gap-2 text-[11px]">
+                        <Sparkles size={13} className="text-yellow-400 flex-shrink-0 mt-0.5" />
+                        <div className="min-w-0 truncate">
+                          <strong className="text-zinc-300">Main Echo: </strong>
+                          <span className="text-zinc-400">
+                            {build.bestEchoSets[0]?.mainEchoSkill?.split('(')[0]?.trim() ?? 'Data not available yet'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-3 p-3 rounded-xl bg-surface-950/60 border border-surface-800 text-center">
+                      <p className="text-xs text-zinc-500 font-medium">Guide not available yet</p>
+                    </div>
+                  )}
                 </div>
 
-                {/* Build Summary Preview */}
-                {build ? (
-                  <div className="mt-3 space-y-2 text-xs">
-                    <div className="flex items-start gap-2 text-[11px]">
-                      <Sword size={13} className="text-game-wuwa flex-shrink-0 mt-0.5" />
-                      <div className="min-w-0 truncate">
-                        <strong className="text-zinc-300">Weapon: </strong>
-                        <span className="text-zinc-400">
-                          {build.bestWeapons[0]?.name ?? 'Data not available yet'}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-2 text-[11px]">
-                      <Shield size={13} className="text-sky-400 flex-shrink-0 mt-0.5" />
-                      <div className="min-w-0 truncate">
-                        <strong className="text-zinc-300">Echo Set: </strong>
-                        <span className="text-zinc-400">
-                          {build.bestEchoSets[0]?.setName ?? 'Data not available yet'}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-2 text-[11px]">
-                      <Sparkles size={13} className="text-yellow-400 flex-shrink-0 mt-0.5" />
-                      <div className="min-w-0 truncate">
-                        <strong className="text-zinc-300">Main Echo: </strong>
-                        <span className="text-zinc-400">
-                          {build.bestEchoSets[0]?.mainEchoSkill?.split('(')[0]?.trim() ?? 'Data not available yet'}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="mt-3 p-3 rounded-xl bg-surface-950/60 border border-surface-800 text-center">
-                    <p className="text-xs text-zinc-500 font-medium">Guide not available yet</p>
-                  </div>
-                )}
+                {/* Action Button */}
+                <button
+                  type="button"
+                  onClick={() => onSelectCharacterBuild(char)}
+                  className="w-full py-2 px-3 rounded-xl text-xs font-bold bg-surface-950 hover:bg-game-wuwa hover:text-surface-950 text-zinc-200 border border-surface-700 hover:border-game-wuwa transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+                >
+                  <BookOpen size={13} />
+                  <span>View Full Build & Rotation</span>
+                </button>
               </div>
-
-              {/* Action Button */}
-              <button
-                type="button"
-                onClick={() => onSelectCharacterBuild(char)}
-                className="w-full py-2 px-3 rounded-xl text-xs font-bold bg-surface-950 hover:bg-game-wuwa hover:text-surface-950 text-zinc-200 border border-surface-700 hover:border-game-wuwa transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
-              >
-                <BookOpen size={13} />
-                <span>View Full Build & Rotation</span>
-              </button>
-            </div>
-          )
-        })}
-      </div>
+            )
+          })}
+        </div>
+      ) : (
+        <div className="flex flex-col items-center justify-center p-12 rounded-2xl bg-surface-900/60 border border-dashed border-surface-700 text-center">
+          <BookOpen size={28} className="text-zinc-500 mb-2" />
+          <h3 className="font-bold text-sm text-zinc-300">No Build Guides Found</h3>
+          <p className="text-xs text-zinc-500 mt-1 max-w-sm">
+            No resonators matched your current search or filter criteria.
+          </p>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch('')
+                setSelectedElement('ALL')
+                setSelectedRole('ALL')
+              }}
+              className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface-800 hover:bg-surface-700 text-zinc-200 border border-surface-600 transition-colors cursor-pointer"
+            >
+              <RotateCcw size={12} />
+              <span>Reset filters</span>
+            </button>
+          )}
+        </div>
+      )}
     </div>
   )
 }

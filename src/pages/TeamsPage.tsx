@@ -246,11 +246,18 @@ export function TeamsPage({
               className="bg-surface-950 border border-surface-700 text-zinc-200 text-xs rounded-xl px-3 py-2 outline-none focus:border-game-wuwa cursor-pointer"
             >
               <option value="">General (No Boss Weakness)</option>
-              {adapter.bosses.map((boss) => (
-                <option key={boss.id} value={boss.id}>
-                  {boss.name} (Weak: {boss.weaknesses.join(', ')})
-                </option>
-              ))}
+              {activeAdapter.bosses.map((boss) => {
+                const weaknesses = Array.isArray(boss.weaknesses) ? boss.weaknesses.filter(Boolean) : []
+                const detail =
+                  weaknesses.length > 0
+                    ? `Weak: ${weaknesses.join(', ')}`
+                    : boss.element || ''
+                return (
+                  <option key={boss.id} value={boss.id}>
+                    {detail ? `${boss.name} (${detail})` : boss.name}
+                  </option>
+                )
+              })}
             </select>
             <span className="text-[10px] text-zinc-500">
               Boosts scores matching elemental weaknesses

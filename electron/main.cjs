@@ -43,15 +43,34 @@ function registerAssetProtocol() {
     return 'application/octet-stream'
   }
 
+  const allowedAssetCategories = new Set(['characters', 'weapons', 'bosses', 'echoes', 'elements'])
+  const hasControlChars = (value) => {
+    for (let i = 0; i < value.length; i += 1) {
+      const code = value.charCodeAt(i)
+      if (code <= 0x1f || code === 0x7f) return true
+    }
+    return false
+  }
+
   protocol.handle('resonance-asset', async (request) => {
     try {
+      if (hasControlChars(request.url)) {
+        return new Response('Bad request', { status: 400 })
+      }
       const assetRoot = path.resolve(app.getPath('userData'), 'assets')
       const parsedUrl = new URL(request.url)
+      const category = parsedUrl.hostname.toLowerCase()
+      if (!allowedAssetCategories.has(category)) {
+        return new Response('Forbidden', { status: 403 })
+      }
       const pathSegments = parsedUrl.pathname
         .split('/')
         .filter(Boolean)
         .map((segment) => decodeURIComponent(segment))
-      const relativePath = path.join(parsedUrl.hostname, ...pathSegments)
+      if (pathSegments.length === 0 || pathSegments.some((segment) => hasControlChars(segment) || segment.includes('..'))) {
+        return new Response('Forbidden', { status: 403 })
+      }
+      const relativePath = path.join(category, ...pathSegments)
       const assetPath = path.resolve(assetRoot, relativePath)
       const relativeToRoot = path.relative(assetRoot, assetPath)
 
@@ -59,7 +78,7 @@ function registerAssetProtocol() {
         return new Response('Forbidden', { status: 403 })
       }
 
-      if (!fs.existsSync(assetPath)) {
+      if (!fs.existsSync(assetPath) || !fs.statSync(assetPath).isFile()) {
         return new Response('Not found', { status: 404 })
       }
 

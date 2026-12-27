@@ -82,4 +82,23 @@ describe('BuildsPage Component', () => {
     )
     expect(screen.getAllByText('Guide not available yet').length).toBeGreaterThan(0)
   })
+
+  it('shows Owner Curated Guides header and empty-search state with reset action', () => {
+    render(
+      <BuildsPage
+        adapter={wuwaAdapter}
+        onSelectCharacterBuild={vi.fn()}
+      />
+    )
+
+    expect(screen.getByText('Owner Curated Guides')).toBeInTheDocument()
+
+    const searchInput = screen.getByPlaceholderText(/Search by resonator name/i)
+    fireEvent.change(searchInput, { target: { value: 'zzzz-no-such-resonator' } })
+
+    expect(screen.getByText('No Build Guides Found')).toBeInTheDocument()
+    const resetBtn = screen.getAllByRole('button', { name: /Reset filters/i })[0]
+    fireEvent.click(resetBtn)
+    expect(screen.getByText('Jiyan')).toBeInTheDocument()
+  })
 })

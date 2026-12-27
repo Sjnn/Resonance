@@ -452,9 +452,9 @@ export function scoreBuffSynergy(team: Character[]): ModuleScore {
     (k) =>
       k.includes('-amp:') ||
       k.startsWith('tune:') ||
-      k.startsWith('neg:') ||
-      k.startsWith('all-deepen:') ||
-      k.startsWith('uni-buff:')
+      k.startsWith('neg-status:') ||
+      k.startsWith('all-dmg-amp:') ||
+      k.startsWith('universal-buffer:')
   ).length
   const value = Math.min(
     100,

@@ -77,4 +77,19 @@ describe('BossPage Component', () => {
     expect(screen.getAllByText('Partial Boss').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Data not available yet').length).toBeGreaterThan(0)
   })
+
+  it('displays real boss metadata instead of Calamity Class and shows empty-search state', () => {
+    render(<BossPage adapter={wuwaAdapter} />)
+    fireEvent.click(screen.getByRole('button', { name: /^Crownless/i }))
+
+    expect(screen.queryByText('Calamity Class')).toBeNull()
+    expect(screen.getByText(/Cost 4/i)).toBeInTheDocument()
+
+    const searchInput = screen.getByPlaceholderText(/Search bosses/i)
+    fireEvent.change(searchInput, { target: { value: 'zzzz-no-such-boss' } })
+
+    expect(screen.getByText('No Bosses Found')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Clear search/i }))
+    expect(screen.getAllByText('Crownless').length).toBeGreaterThan(0)
+  })
 })

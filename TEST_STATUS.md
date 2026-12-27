@@ -5,8 +5,8 @@ Under project policy, no test is reported as passing unless it executes and pass
 
 ## Test Summary
 - **Total Test Files / Suites:** 28
-- **Total Executed Tests:** 172
-- **Total Passed:** 172 (100%)
+- **Total Executed Tests:** 175
+- **Total Passed:** 175 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
 - **ESLint Errors:** 0 (`eslint src/ electron/` clean, 0 errors, 0 warnings)
@@ -142,12 +142,12 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] **A8: Image Attribution Registry Updated:**
   - `src/assets/IMAGE_SOURCES.md` updated to document offline-first policy, unverified provenance of community PNGs, and procedural SVG placeholders.
 
-## Test Suite Inventory (28 Test Files, 172 Tests)
+## Test Suite Inventory (28 Test Files, 175 Tests)
 1. `electron/characters.test.ts` (1 test)
 2. `electron/csp.test.ts` (3 tests)
 3. `electron/ipcSecurity.test.ts` (21 tests)
 4. `electron/pipeline/crossVerification.test.ts` (3 tests)
-5. `electron/pipeline/pipeline.test.ts` (23 tests)
+5. `electron/pipeline/pipeline.test.ts` (24 tests)
 6. `electron/rosterStorage.test.ts` (7 tests)
 7. `scripts/exportSeed.test.ts` (1 test)
 8. `src/App.test.tsx` (1 test)
@@ -162,8 +162,8 @@ Under project policy, no test is reported as passing unless it executes and pass
 17. `src/engine/adapters/wuwa/materials.test.ts` (7 tests)
 18. `src/engine/adapters/wuwa/synergy.test.ts` (12 tests)
 19. `src/engine/optimizer.test.ts` (5 tests)
-20. `src/pages/BossPage.test.tsx` (5 tests)
-21. `src/pages/BuildsPage.test.tsx` (4 tests)
+20. `src/pages/BossPage.test.tsx` (6 tests)
+21. `src/pages/BuildsPage.test.tsx` (5 tests)
 22. `src/pages/MaterialsPage.test.tsx` (6 tests)
 23. `src/pages/RosterPage.test.tsx` (5 tests)
 24. `src/pages/TeamsPage.test.tsx` (5 tests)

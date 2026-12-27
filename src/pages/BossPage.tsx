@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   ExternalLink,
   Search,
+  RotateCcw,
 } from 'lucide-react'
 import type { GameAdapter } from '@/engine/GameAdapter'
 import { wuwaAdapter } from '@/engine/adapters/wuwa'
@@ -21,41 +22,6 @@ import { ImageWithFallback } from '@/components/ImageWithFallback'
 import { getElementStyle } from '@/components/elementUtils'
 import { ElementIcon } from '@/components/ElementIcon'
 import { ProceduralBossAvatar } from '@/components/ProceduralBossAvatar'
-
-const NON_BOSS_NAMES = new Set([
-  'jiyan', 'jinhsi', 'changli', 'calcharo', 'encore', 'yinlin', 'zhezhi',
-  'verina', 'shorekeeper', 'camellya', 'xiangli yao', 'xiangli-yao',
-  'lingyang', 'jianxin', 'rover', 'rover: spectro', 'rover: havoc',
-  'rover: aero', 'rover: electro', 'rover-spectro', 'rover-havoc',
-  'rover-aero', 'rover-electro', 'male rover', 'female rover',
-  'mortefi', 'sanhua', 'baizhi', 'danjin', 'chixia', 'yangyang',
-  'taoqi', 'aalto', 'yuanwu', 'youhu', 'lumi', 'carlotta', 'roccia',
-  'phoebe', 'brant', 'cantarella', 'ciaccona', 'cartethyia', 'lupa',
-  'phrolova', 'augusta', 'iuno', 'galbrena', 'qiuyuan', 'chisa',
-  'buling', 'mornye', 'luuk herssen', 'luuk-herssen', 'aemeath',
-  'sigrika', 'hiyuki', 'denia', 'lily', 'suoming', 'souming', 'hsin',
-  'lucy', 'lucilla', 'rebecca', 'suisui', 'qingxiao', 'jingran',
-  'xuanling', 'yangyang xuanling', 'lynae',
-])
-
-const JUNK_BOSS_PATTERN = /\b(?:chest|mimic|enhancement|bastion|buff|boost|material|potion|astrite|lunite|tier\s*list|guide)\b/i
-
-function isCleanBoss(boss: Boss): boolean {
-  if (!boss?.name) return false
-  const raw = boss.name.trim().toLowerCase()
-  const base = raw
-    .replace(/[^a-z0-9]+/g, ' ')
-    .replace(/^(?:nightmare|reminiscence|phantom|threnodian)\s+/g, '')
-    .trim()
-
-  if (NON_BOSS_NAMES.has(raw) || NON_BOSS_NAMES.has(base) || NON_BOSS_NAMES.has(boss.id)) {
-    return false
-  }
-  if (JUNK_BOSS_PATTERN.test(boss.name)) {
-    return false
-  }
-  return true
-}
 
 interface BossPageProps {
   adapter: GameAdapter
@@ -101,25 +67,20 @@ export function BossPage({
     return adapter
   }, [adapter, characters, bosses])
 
-  const cleanBosses = useMemo(
-    () => bosses.filter(isCleanBoss),
-    [bosses]
-  )
-
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [selectedBossId, setSelectedBossId] = useState<string>(
-    cleanBosses[0]?.id ?? ''
+    bosses[0]?.id ?? ''
   )
   const [planningMode, setPlanningMode] = useState<boolean>(false)
 
   const filteredBosses = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
-    if (!q) return cleanBosses
-    return cleanBosses.filter((b) => b.name.toLowerCase().includes(q))
-  }, [cleanBosses, searchQuery])
+    if (!q) return bosses
+    return bosses.filter((b) => b.name.toLowerCase().includes(q))
+  }, [bosses, searchQuery])
 
   const selectedBoss: Boss | undefined =
-    cleanBosses.find((b) => b.id === selectedBossId) ?? filteredBosses[0] ?? cleanBosses[0]
+    bosses.find((b) => b.id === selectedBossId) ?? filteredBosses[0] ?? bosses[0]
 
   const bossElement = selectedBoss?.weaknesses
     ?.map((weakness) => weakness.charAt(0).toUpperCase() + weakness.slice(1))
@@ -209,100 +170,120 @@ export function BossPage({
           </div>
 
           <div className="flex flex-col gap-2.5 max-h-[68vh] overflow-y-auto pr-1">
-            {filteredBosses.map((boss) => {
-              const isSelected = boss.id === selectedBoss?.id
-              const weaknesses = Array.isArray(boss.weaknesses) ? boss.weaknesses : []
-              const resistances = Array.isArray(boss.resistances) ? boss.resistances : []
-              const firstWeakness = weaknesses[0]
-                ? (weaknesses[0].charAt(0).toUpperCase() + weaknesses[0].slice(1) as Element)
-                : undefined
+            {filteredBosses.length > 0 ? (
+              filteredBosses.map((boss) => {
+                const isSelected = boss.id === selectedBoss?.id
+                const weaknesses = Array.isArray(boss.weaknesses) ? boss.weaknesses : []
+                const resistances = Array.isArray(boss.resistances) ? boss.resistances : []
+                const firstWeakness = weaknesses[0]
+                  ? (weaknesses[0].charAt(0).toUpperCase() + weaknesses[0].slice(1) as Element)
+                  : undefined
 
-              return (
-                <button
-                  key={boss.id}
-                  onClick={() => setSelectedBossId(boss.id)}
-                  className={`group p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-center gap-3.5 ${
-                    isSelected
-                      ? 'bg-gradient-to-r from-surface-800 via-surface-850 to-surface-800 border-game-wuwa shadow-lg ring-1 ring-game-wuwa/30'
-                      : 'bg-surface-900/80 border-surface-700/70 hover:border-surface-600 hover:bg-surface-850'
-                  }`}
-                >
-                  <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-950 border border-surface-700 flex-shrink-0 flex items-center justify-center shadow-inner">
-                    <ImageWithFallback
-                      imageUrl={boss.imageUrl}
-                      fallbackImageUrl={`/images/wuwa/bosses/${boss.id}.svg`}
-                      entityIdOrSlug={boss.id}
-                      alt={boss.name}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      fallback={(
-                        <ProceduralBossAvatar
-                          name={boss.name}
-                          element={firstWeakness}
-                          size="sm"
-                        />
-                      )}
-                    />
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-bold text-sm text-zinc-100 flex items-center gap-2 group-hover:text-white transition-colors truncate">
-                        <span className="truncate">{boss.name}</span>
-                        {isSelected && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-game-wuwa flex-shrink-0" />
+                return (
+                  <button
+                    key={boss.id}
+                    onClick={() => setSelectedBossId(boss.id)}
+                    className={`group p-3.5 rounded-2xl border text-left transition-colors duration-200 cursor-pointer flex items-center gap-3.5 ${
+                      isSelected
+                        ? 'bg-surface-800 border-game-wuwa shadow-lg ring-1 ring-game-wuwa/30'
+                        : 'bg-surface-900/80 border-surface-700/70 hover:border-surface-600 hover:bg-surface-850'
+                    }`}
+                  >
+                    <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-950 border border-surface-700 flex-shrink-0 flex items-center justify-center shadow-inner">
+                      <ImageWithFallback
+                        imageUrl={boss.imageUrl}
+                        fallbackImageUrl={`/images/wuwa/bosses/${boss.id}.svg`}
+                        entityIdOrSlug={boss.id}
+                        alt={boss.name}
+                        className="w-full h-full object-cover"
+                        fallback={(
+                          <ProceduralBossAvatar
+                            name={boss.name}
+                            element={firstWeakness}
+                            size="sm"
+                          />
                         )}
-                      </h3>
-                      <ChevronRight
-                        size={15}
-                        className={isSelected ? 'text-game-wuwa flex-shrink-0' : 'text-zinc-600 group-hover:text-zinc-400 flex-shrink-0'}
                       />
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
-                      <span className="text-[10px] font-bold text-zinc-500 uppercase mr-0.5">
-                        Weak:
-                      </span>
-                      {weaknesses.length > 0 ? (
-                        weaknesses.map((w) => {
-                          const elStyle = getElementStyle(w.charAt(0).toUpperCase() + w.slice(1) as Element)
-                          return (
-                            <span
-                              key={w}
-                              className="inline-flex items-center gap-1 px-1.5 py-px rounded text-[9px] font-bold border"
-                              style={{
-                                backgroundColor: elStyle.bg,
-                                borderColor: elStyle.border,
-                                color: elStyle.color,
-                              }}
-                            >
-                              <ElementIcon element={w.charAt(0).toUpperCase() + w.slice(1)} size={16} /> {w}
-                            </span>
-                          )
-                        })
-                      ) : (
-                        <span className="text-[10px] text-zinc-500">Data not available yet</span>
-                      )}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-bold text-sm text-zinc-100 flex items-center gap-2 group-hover:text-white transition-colors truncate">
+                          <span className="truncate">{boss.name}</span>
+                          {isSelected && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-game-wuwa flex-shrink-0" />
+                          )}
+                        </h3>
+                        <ChevronRight
+                          size={15}
+                          className={isSelected ? 'text-game-wuwa flex-shrink-0' : 'text-zinc-600 group-hover:text-zinc-400 flex-shrink-0'}
+                        />
+                      </div>
 
-                      {resistances.length > 0 && (
-                        <>
-                          <span className="text-[10px] font-bold text-zinc-500 uppercase ml-1.5 mr-0.5">
-                            Resist:
-                          </span>
-                          {resistances.map((r) => (
-                            <span
-                              key={r}
-                              className="px-1.5 py-px rounded text-[9px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 uppercase"
-                            >
-                              ✕ {r}
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
+                        <span className="text-[10px] font-bold text-zinc-500 uppercase mr-0.5">
+                          Weak:
+                        </span>
+                        {weaknesses.length > 0 ? (
+                          weaknesses.map((w) => {
+                            const elStyle = getElementStyle(w.charAt(0).toUpperCase() + w.slice(1) as Element)
+                            return (
+                              <span
+                                key={w}
+                                className="inline-flex items-center gap-1 px-1.5 py-px rounded text-[9px] font-bold border"
+                                style={{
+                                  backgroundColor: elStyle.bg,
+                                  borderColor: elStyle.border,
+                                  color: elStyle.color,
+                                }}
+                              >
+                                <ElementIcon element={w.charAt(0).toUpperCase() + w.slice(1)} size={16} /> {w}
+                              </span>
+                            )
+                          })
+                        ) : (
+                          <span className="text-[10px] text-zinc-500">Data not available yet</span>
+                        )}
+
+                        {resistances.length > 0 && (
+                          <>
+                            <span className="text-[10px] font-bold text-zinc-500 uppercase ml-1.5 mr-0.5">
+                              Resist:
                             </span>
-                          ))}
-                        </>
-                      )}
+                            {resistances.map((r) => (
+                              <span
+                                key={r}
+                                className="px-1.5 py-px rounded text-[9px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 uppercase"
+                              >
+                                ✕ {r}
+                              </span>
+                            ))}
+                          </>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </button>
-              )
-            })}
+                  </button>
+                )
+              })
+            ) : (
+              <div className="flex flex-col items-center justify-center p-8 rounded-2xl bg-surface-900/60 border border-dashed border-surface-700 text-center">
+                <Swords size={24} className="text-zinc-500 mb-2" />
+                <h3 className="font-bold text-sm text-zinc-300">No Bosses Found</h3>
+                <p className="text-xs text-zinc-500 mt-1">
+                  No bosses matched &ldquo;{searchQuery.trim()}&rdquo;.
+                </p>
+                {searchQuery.trim() !== '' && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-800 hover:bg-surface-700 text-zinc-200 border border-surface-600 transition-colors cursor-pointer"
+                  >
+                    <RotateCcw size={12} />
+                    <span>Clear search</span>
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
 
@@ -330,14 +311,37 @@ export function BossPage({
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-xl sm:text-2xl font-black text-white">
                         {selectedBoss.name}
                       </h2>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-700 border border-surface-600 text-zinc-300">
-                        Calamity Class
-                      </span>
+                      {selectedBoss.element && (() => {
+                        const elStyle = getElementStyle(selectedBoss.element)
+                        return (
+                          <span
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold border"
+                            style={{
+                              backgroundColor: elStyle.bg,
+                              borderColor: elStyle.border,
+                              color: elStyle.color,
+                            }}
+                          >
+                            <ElementIcon element={selectedBoss.element} size={14} />
+                            <span>{selectedBoss.element}</span>
+                          </span>
+                        )
+                      })()}
+                      {typeof selectedBoss.cost === 'number' && (
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-700 border border-surface-600 text-zinc-300">
+                          Cost {selectedBoss.cost}
+                        </span>
+                      )}
                     </div>
+                    {selectedBoss.location && (
+                      <p className="text-[11px] text-zinc-400 mt-1">
+                        Location: <span className="text-zinc-300">{selectedBoss.location}</span>
+                      </p>
+                    )}
                     <p className="text-xs text-zinc-400 mt-1 max-w-xl leading-relaxed">
                       {(selectedBoss.description || 'Data not available yet')
                         .replace(/<[^>]+>/g, '')}
