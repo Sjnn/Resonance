@@ -237,7 +237,7 @@ export function TeamsPage({
                 const detail =
                   weaknesses.length > 0
                     ? `Weak: ${weaknesses.join(', ')}`
-                    : boss.element || ''
+                    : boss.element ? `${boss.element} RES` : ''
                 return (
                   <option key={boss.id} value={boss.id}>
                     {detail ? `${boss.name} (${detail})` : boss.name}
@@ -246,7 +246,7 @@ export function TeamsPage({
               })}
             </select>
             <span className="text-[10px] text-zinc-500">
-              Boosts scores matching elemental weaknesses
+              Penalizes Main DPS matching boss element RES (or boosts weaknesses)
             </span>
           </div>
         </div>

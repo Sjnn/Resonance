@@ -563,4 +563,81 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
     expect(unranked.value).toBeGreaterThanOrEqual(45)
     expect(unranked.confidence).toBe('community-consensus')
   })
+
+  it('infers boss elemental RES from boss.element when weaknesses/resistances are empty and keeps neutral without boss', () => {
+    const pick = (id: string) => wuwaCharacters.find((c) => c.id === id)!
+    const fusionTeam = ['galbrena', 'lupa', 'brant'].map(pick)
+    const nonFusionTeam = ['phrolova', 'cantarella', 'shorekeeper'].map(pick)
+
+    const adapterWithFusionBoss = {
+      ...wuwaAdapter,
+      bosses: [
+        {
+          id: 'inferno-rider-test',
+          name: 'Inferno Rider',
+          game: 'wuwa' as const,
+          element: 'Fusion' as const,
+          endgameModes: [],
+          weaknesses: [],
+          resistances: [],
+          dataSource: 'test',
+        },
+      ],
+    }
+
+    // 1. No boss selected -> bossWeaknessMatch stays neutral at 50
+    const noBossScore = adapterWithFusionBoss.scoreTeam(fusionTeam, {
+      game: 'wuwa',
+      teamCount: 1,
+      allowOverlap: false,
+      planningMode: false,
+    })!
+    expect(noBossScore.modules.find((m) => m.moduleId === 'bossWeaknessMatch')!.value).toBe(50)
+
+    // 2. Fusion boss selected -> Fusion Main DPS team drops sharply below non-Fusion team
+    const fusionVsBoss = adapterWithFusionBoss.scoreTeam(fusionTeam, {
+      game: 'wuwa',
+      bossId: 'inferno-rider-test',
+      teamCount: 1,
+      allowOverlap: false,
+      planningMode: false,
+    })!
+    const nonFusionVsBoss = adapterWithFusionBoss.scoreTeam(nonFusionTeam, {
+      game: 'wuwa',
+      bossId: 'inferno-rider-test',
+      teamCount: 1,
+      allowOverlap: false,
+      planningMode: false,
+    })!
+
+    const fusionBossMod = fusionVsBoss.modules.find((m) => m.moduleId === 'bossWeaknessMatch')!
+    const nonFusionBossMod = nonFusionVsBoss.modules.find((m) => m.moduleId === 'bossWeaknessMatch')!
+    expect(fusionBossMod.value).toBe(15)
+    expect(fusionBossMod.confidence).toBe('estimate')
+    expect(fusionBossMod.explanation).toContain('Inferno Rider has Fusion RES')
+    expect(fusionBossMod.explanation).toContain('Main DPS penalized')
+    expect(nonFusionBossMod.value).toBe(75)
+    expect(fusionVsBoss.total).toBeLessThan(nonFusionVsBoss.total)
+
+    // 3. prepareWuwaTeamScorer matches scoreTeam exactly with Fusion RES boss active
+    const genResult = adapterWithFusionBoss.generateTeams({
+      game: 'wuwa',
+      bossId: 'inferno-rider-test',
+      teamCount: 3,
+      allowOverlap: false,
+      planningMode: true,
+      ownedCharacterIds: new Set(),
+    })
+    for (const t of genResult.teams) {
+      expect(t.score!.total).toBe(
+        adapterWithFusionBoss.scoreTeam(t.characters, {
+          game: 'wuwa',
+          bossId: 'inferno-rider-test',
+          teamCount: 3,
+          allowOverlap: false,
+          planningMode: true,
+        })!.total
+      )
+    }
+  })
 })

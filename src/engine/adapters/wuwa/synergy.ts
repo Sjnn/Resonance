@@ -367,7 +367,7 @@ export function scoreSonataSynergy(
   team: Character[],
   builds: Record<string, CharacterBuild> = wuwaBuilds
 ): ModuleScore {
-  const members = team.map((c) => prepareMember(c, null, builds))
+  const members = team.map((c) => prepareMember(c, null, null, builds))
   const hasAnyBuild = members.some((m) => m.hasBuild)
 
   if (!hasAnyBuild) {
@@ -557,6 +557,7 @@ interface PreparedMember {
   hasBuild: boolean
   sonataMask: number
   bossWeaknessMatches: number
+  bossResMatches: number
 }
 
 function popcountBits(mask: number): number {
@@ -834,6 +835,7 @@ function forEachSymmetricMatch(
 function prepareMember(
   character: Character,
   bossWeaknessSet: Set<string> | null,
+  bossResistanceSet: Set<string> | null = null,
   builds: Record<string, CharacterBuild> = wuwaBuilds
 ): PreparedMember {
   const roles = getEffectiveRoles(character)
@@ -864,6 +866,12 @@ function prepareMember(
       if (bossWeaknessSet.has(tag)) bossWeaknessMatches += 1
     }
   }
+  let bossResMatches = 0
+  if (bossResistanceSet) {
+    for (const tag of character.elementTags) {
+      if (bossResistanceSet.has(tag)) bossResMatches += 1
+    }
+  }
   return {
     character,
     roles,
@@ -892,6 +900,7 @@ function prepareMember(
     hasBuild,
     sonataMask,
     bossWeaknessMatches,
+    bossResMatches,
   }
 }
 
@@ -1066,9 +1075,18 @@ export function scoreRotationCompatibility(team: Character[]): ModuleScore {
   }
 }
 
+export type WuwaOptimizeContext = OptimizeContext & {
+  _bossName?: string
+  _bossElement?: string
+  _bossWeaknesses?: string[]
+  _bossResistances?: string[]
+}
+
 /**
- * Module 5: Boss Weakness Match
- * Evidence: community-consensus — weakness data from community observation.
+ * Module 5: Boss Weakness & Elemental RES Match
+ * Uses explicit `weaknesses` / `resistances` when present. When both are empty
+ * (current `resonance-data`), infers elemental RES from `boss.element` and marks
+ * the score as `'estimate'`.
  */
 export function scoreBossMatch(team: Character[], context: OptimizeContext): ModuleScore {
   if (!context.bossId) {
@@ -1080,21 +1098,90 @@ export function scoreBossMatch(team: Character[], context: OptimizeContext): Mod
     }
   }
 
-  const weaknessTags: string[] = (context as OptimizeContext & { _bossWeaknesses?: string[] })
-    ._bossWeaknesses ?? []
+  const ctx = context as WuwaOptimizeContext
+  const weaknessTags = (ctx._bossWeaknesses ?? []).map((t) => t.toLowerCase())
+  const explicitResTags = (ctx._bossResistances ?? []).map((t) => t.toLowerCase())
+  const hasExplicitWeak = weaknessTags.length > 0
+  const hasExplicitRes = explicitResTags.length > 0
 
-  const teamElements = team.flatMap((c) => c.elementTags)
-  const matches = teamElements.filter((t) => weaknessTags.includes(t))
-  const value = Math.min(100, 30 + matches.length * 35)
+  if (hasExplicitWeak || hasExplicitRes) {
+    const teamElements = team.flatMap((c) => c.elementTags)
+    const weakMatches = teamElements.filter((t) => weaknessTags.includes(t))
+    let value = hasExplicitWeak ? Math.min(100, 30 + weakMatches.length * 35) : 50
+
+    const resDpsNames: string[] = []
+    const resOtherNames: string[] = []
+    if (hasExplicitRes) {
+      for (const c of team) {
+        if (!c.elementTags.some((t) => explicitResTags.includes(t))) continue
+        if (getEffectiveRoles(c).includes('main-dps')) resDpsNames.push(c.name)
+        else resOtherNames.push(c.name)
+      }
+      if (resDpsNames.length > 0) value = Math.max(0, value - 35)
+      else if (resOtherNames.length > 0) value = Math.max(0, value - 10)
+    }
+
+    const parts: string[] = []
+    if (hasExplicitWeak) {
+      parts.push(
+        weakMatches.length > 0
+          ? `${weakMatches.length} element(s) match boss weakness: ${weakMatches.join(', ')}`
+          : 'No team elements match boss weaknesses'
+      )
+    }
+    if (resDpsNames.length > 0) parts.push(`Main DPS resisted: ${resDpsNames.join(', ')}`)
+    else if (resOtherNames.length > 0) parts.push(`Support/sub-DPS resisted: ${resOtherNames.join(', ')}`)
+
+    return {
+      moduleId: 'bossWeaknessMatch',
+      value,
+      confidence: wuwaWeights.bossWeaknessMatch.evidence,
+      explanation: parts.join(' · '),
+    }
+  }
+
+  // Fallback: infer high elemental RES from boss.element when weaknesses/resistances are empty
+  const bossElement = ctx._bossElement?.trim()
+  if (bossElement) {
+    const resEl = bossElement.toLowerCase()
+    const bossLabel = ctx._bossName || 'Selected boss'
+    const resDpsNames: string[] = []
+    const resOtherNames: string[] = []
+    for (const c of team) {
+      if (!c.elementTags.includes(resEl)) continue
+      if (getEffectiveRoles(c).includes('main-dps')) resDpsNames.push(c.name)
+      else resOtherNames.push(c.name)
+    }
+
+    if (resDpsNames.length > 0) {
+      return {
+        moduleId: 'bossWeaknessMatch',
+        value: 15,
+        confidence: 'estimate',
+        explanation: `${bossLabel} has ${bossElement} RES — ${resDpsNames.join(', ')} Main DPS penalized (estimate)`,
+      }
+    }
+    if (resOtherNames.length > 0) {
+      return {
+        moduleId: 'bossWeaknessMatch',
+        value: 40,
+        confidence: 'estimate',
+        explanation: `${bossLabel} has ${bossElement} RES — ${resOtherNames.join(', ')} support/sub-DPS resisted (estimate)`,
+      }
+    }
+    return {
+      moduleId: 'bossWeaknessMatch',
+      value: 75,
+      confidence: 'estimate',
+      explanation: `No team elements resisted by ${bossLabel} (${bossElement} RES) (estimate)`,
+    }
+  }
 
   return {
     moduleId: 'bossWeaknessMatch',
-    value,
-    confidence: wuwaWeights.bossWeaknessMatch.evidence,
-    explanation:
-      matches.length > 0
-        ? `${matches.length} element(s) match boss weakness: ${matches.join(', ')}`
-        : 'No team elements match boss weaknesses',
+    value: 50,
+    confidence: 'community-consensus',
+    explanation: 'No boss weakness or element data available — neutral score applied',
   }
 }
 
@@ -1189,13 +1276,25 @@ export interface PreparedWuwaScorer {
  */
 export function prepareWuwaTeamScorer(
   candidates: Character[],
-  context: OptimizeContext & { _bossWeaknesses?: string[] },
+  context: WuwaOptimizeContext,
   builds: Record<string, CharacterBuild> = wuwaBuilds
 ): PreparedWuwaScorer {
   const n = candidates.length
   const hasBoss = Boolean(context.bossId)
-  const bossWeaknessSet = hasBoss ? new Set(context._bossWeaknesses ?? []) : null
-  const members = candidates.map((c) => prepareMember(c, bossWeaknessSet, builds))
+  const weaknessTags = (context._bossWeaknesses ?? []).map((t) => t.toLowerCase())
+  const explicitResTags = (context._bossResistances ?? []).map((t) => t.toLowerCase())
+  const hasExplicitWeak = hasBoss && weaknessTags.length > 0
+  const hasExplicitRes = hasBoss && explicitResTags.length > 0
+  const hasInferredElementRes =
+    hasBoss && !hasExplicitWeak && !hasExplicitRes && Boolean(context._bossElement?.trim())
+
+  const bossWeaknessSet = hasExplicitWeak ? new Set(weaknessTags) : null
+  const bossResistanceSet = hasExplicitRes
+    ? new Set(explicitResTags)
+    : hasInferredElementRes
+      ? new Set([context._bossElement!.trim().toLowerCase()])
+      : null
+  const members = candidates.map((c) => prepareMember(c, bossWeaknessSet, bossResistanceSet, builds))
 
   const dirSpecific = new Uint16Array(n * n)
   const dirGeneric = new Uint16Array(n * n)
@@ -1318,10 +1417,28 @@ export function prepareWuwaTeamScorer(
       denom = weightSumFull
     }
 
-    // Boss weakness match
-    const bossVal = hasBoss
-      ? Math.min(100, 30 + (ma.bossWeaknessMatches + mb.bossWeaknessMatches + mc.bossWeaknessMatches) * 35)
-      : 50
+    // Boss weakness & elemental RES match (mirrors scoreBossMatch exactly)
+    let bossVal = 50
+    if (hasBoss) {
+      const anyDpsRes =
+        (ma.hasMainDps && ma.bossResMatches > 0) ||
+        (mb.hasMainDps && mb.bossResMatches > 0) ||
+        (mc.hasMainDps && mc.bossResMatches > 0)
+      const anyOtherRes =
+        ma.bossResMatches > 0 || mb.bossResMatches > 0 || mc.bossResMatches > 0
+
+      if (hasExplicitWeak || hasExplicitRes) {
+        bossVal = hasExplicitWeak
+          ? Math.min(100, 30 + (ma.bossWeaknessMatches + mb.bossWeaknessMatches + mc.bossWeaknessMatches) * 35)
+          : 50
+        if (hasExplicitRes) {
+          if (anyDpsRes) bossVal = Math.max(0, bossVal - 35)
+          else if (anyOtherRes) bossVal = Math.max(0, bossVal - 10)
+        }
+      } else if (hasInferredElementRes) {
+        bossVal = anyDpsRes ? 15 : anyOtherRes ? 40 : 75
+      }
+    }
 
     const total =
       (roleVal * wRole +

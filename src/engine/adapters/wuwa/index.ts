@@ -15,8 +15,26 @@ import { wuwaEchoSets } from './echoes'
 import { wuwaBosses, wuwaEndgameModes } from './bosses'
 import { wuwaBuilds } from './builds'
 import { computeWuwaScore, prepareWuwaTeamScorer } from './synergy'
+import type { WuwaOptimizeContext } from './synergy'
 
 const TEAM_SIZE = 3
+
+function enrichBossContext(
+  bosses: GameAdapter['bosses'],
+  context: OptimizeContext
+): WuwaOptimizeContext {
+  const enrichedContext: WuwaOptimizeContext = { ...context }
+  if (context.bossId) {
+    const boss = bosses.find((b) => b.id === context.bossId)
+    if (boss) {
+      enrichedContext._bossName = boss.name
+      enrichedContext._bossElement = boss.element
+      enrichedContext._bossWeaknesses = Array.isArray(boss.weaknesses) ? boss.weaknesses : []
+      enrichedContext._bossResistances = Array.isArray(boss.resistances) ? boss.resistances : []
+    }
+  }
+  return enrichedContext
+}
 
 const meta: GameMeta = {
   id: 'wuwa',
@@ -48,13 +66,7 @@ export const wuwaAdapter: GameAdapter = {
   scoreTeam(team: Character[], context: OptimizeContext): TeamScore | null {
     if (team.length !== TEAM_SIZE) return null
 
-    // Inject boss weaknesses into context for the boss module
-    const enrichedContext = { ...context } as OptimizeContext & { _bossWeaknesses?: string[] }
-    if (context.bossId) {
-      const boss = this.bosses.find((b) => b.id === context.bossId)
-      if (boss) enrichedContext._bossWeaknesses = Array.isArray(boss.weaknesses) ? boss.weaknesses : []
-    }
-
+    const enrichedContext = enrichBossContext(this.bosses, context)
     return computeWuwaScore(team, enrichedContext, this.builds)
   },
 
@@ -95,12 +107,8 @@ export const wuwaAdapter: GameAdapter = {
       }
     }
 
-    // 2. Precompute effective roles, synergy tags, boss weakness counts, and pairwise buff counts
-    const enrichedContext = { ...opts } as OptimizeContext & { _bossWeaknesses?: string[] }
-    if (opts.bossId) {
-      const boss = this.bosses.find((b) => b.id === opts.bossId)
-      if (boss) enrichedContext._bossWeaknesses = Array.isArray(boss.weaknesses) ? boss.weaknesses : []
-    }
+    // 2. Precompute effective roles, synergy tags, boss weakness/RES counts, and pairwise buff counts
+    const enrichedContext = enrichBossContext(this.bosses, opts)
     const scorer = prepareWuwaTeamScorer(candidates, enrichedContext, this.builds)
     const buckets = scorer.partitionBuckets
 
