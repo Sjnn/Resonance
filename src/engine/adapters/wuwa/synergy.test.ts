@@ -3,7 +3,13 @@ import { wuwaAdapter, hasBuild } from './index'
 import { wuwaCharacters } from './characters'
 import { wuwaWeights } from './weights'
 import { combinations, compareTeamTieBreakers, meetsRoleMinimums } from '../../optimizer'
-import { computeWuwaScore, getEffectiveSynergyTags, scoreBuffSynergy } from './synergy'
+import {
+  computeWuwaScore,
+  getEffectiveSynergyTags,
+  scoreBuffSynergy,
+  scoreRotationCompatibility,
+  scoreSonataSynergy,
+} from './synergy'
 import type { Character } from '../../types'
 
 describe('Wuthering Waves Adapter & Synergy Engine', () => {
@@ -144,6 +150,8 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
     })
 
     expect(score.modules.length).toBe(5)
+    expect(score.modules.find((m) => m.moduleId === 'elementResonance')).toBeUndefined()
+    expect(score.modules.find((m) => m.moduleId === 'sonataSynergy')?.confidence).toBe('community-consensus')
     // Check that roleCoverage is game-mechanic tier
     const roleMod = score.modules.find((m) => m.moduleId === 'roleCoverage')
     expect(roleMod?.confidence).toBe('game-mechanic')
@@ -159,10 +167,95 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
 
   it('keeps scoring weights isolated in weights config', () => {
     expect(wuwaWeights.roleCoverage.weight).toBe(0.30)
-    expect(wuwaWeights.elementResonance.weight).toBe(0.20)
-    expect(wuwaWeights.buffDebuffSynergy.weight).toBe(0.30)
-    expect(wuwaWeights.rotationCompatibility.weight).toBe(0.10)
+    expect(wuwaWeights.buffDebuffSynergy.weight).toBe(0.40)
+    expect(wuwaWeights.rotationCompatibility.weight).toBe(0.15)
+    expect(wuwaWeights.sonataSynergy.weight).toBe(0.05)
     expect(wuwaWeights.bossWeaknessMatch.weight).toBe(0.10)
+    expect('elementResonance' in wuwaWeights).toBe(false)
+    const totalWeight =
+      wuwaWeights.roleCoverage.weight +
+      wuwaWeights.buffDebuffSynergy.weight +
+      wuwaWeights.rotationCompatibility.weight +
+      wuwaWeights.sonataSynergy.weight +
+      wuwaWeights.bossWeaknessMatch.weight
+    expect(totalWeight).toBeCloseTo(1.0, 6)
+  })
+
+  it('scores field-time rotation harmony favoring 1 sustained carry + 2 quickswap supports over all-sustained', () => {
+    const makeChar = (id: string, rotationType: Character['rotationType']): Character => ({
+      id,
+      name: id,
+      game: 'wuwa',
+      element: 'Aero',
+      weaponType: 'Sword',
+      rarity: 'S',
+      roles: rotationType === 'sustained' ? ['main-dps'] : ['sub-dps'],
+      synergyTags: [],
+      elementTags: ['aero'],
+      rotationType,
+      dataComplete: true,
+      dataSource: 'test',
+    })
+
+    const ideal = scoreRotationCompatibility([
+      makeChar('carry', 'sustained'),
+      makeChar('sub', 'quickswap'),
+      makeChar('sup', 'quickswap'),
+    ])
+    const allQuickswap = scoreRotationCompatibility([
+      makeChar('q1', 'quickswap'),
+      makeChar('q2', 'quickswap'),
+      makeChar('q3', 'quickswap'),
+    ])
+    const twoSustained = scoreRotationCompatibility([
+      makeChar('s1', 'sustained'),
+      makeChar('s2', 'sustained'),
+      makeChar('q1', 'quickswap'),
+    ])
+    const allSustained = scoreRotationCompatibility([
+      makeChar('s1', 'sustained'),
+      makeChar('s2', 'sustained'),
+      makeChar('s3', 'sustained'),
+    ])
+
+    expect(ideal.value).toBeGreaterThan(allQuickswap.value)
+    expect(allQuickswap.value).toBeGreaterThan(twoSustained.value)
+    expect(twoSustained.value).toBeGreaterThan(allSustained.value)
+    expect(ideal.explanation).toContain('1 sustained carry')
+    expect(allSustained.explanation).toContain('conflict')
+  })
+
+  it('scores Sonata / build set synergy from Echo sets and marks unbuilt teams as placeholder', () => {
+    const pick = (id: string) => wuwaCharacters.find((c) => c.id === id)!
+
+    // Jiyan + Mortefi + Verina: Rejuvenating Glow + Empyrean Anthem + Moonlit Clouds
+    const jiyanSonata = scoreSonataSynergy([pick('jiyan'), pick('mortefi'), pick('verina')])
+    expect(jiyanSonata.confidence).toBe('community-consensus')
+    expect(jiyanSonata.value).toBeGreaterThanOrEqual(90)
+    expect(jiyanSonata.explanation).toContain('Rejuvenating Glow')
+    expect(jiyanSonata.explanation).toContain('Moonlit Clouds')
+    expect(jiyanSonata.explanation).toContain('Empyrean Anthem')
+
+    // Havoc team with Midnight Veil
+    const havocSonata = scoreSonataSynergy([pick('camellya'), pick('roccia'), pick('shorekeeper')])
+    expect(havocSonata.value).toBe(100)
+    expect(havocSonata.explanation).toContain('Midnight Veil')
+
+    // Custom characters with no builds -> placeholder (excluded from weight sum)
+    const unbuilt: Character[] = ['u1', 'u2', 'u3'].map((id) => ({
+      id,
+      name: id,
+      game: 'wuwa',
+      element: 'Glacio',
+      weaponType: 'Sword',
+      rarity: 'S',
+      roles: ['main-dps'],
+      synergyTags: [],
+      elementTags: ['glacio'],
+      dataComplete: false,
+      dataSource: 'test',
+    }))
+    expect(scoreSonataSynergy(unbuilt).confidence).toBe('placeholder')
   })
 
   it('includes characters from the 61-character roster and custom non-build characters in team recommendations', () => {

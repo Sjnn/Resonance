@@ -55,7 +55,7 @@ export const wuwaAdapter: GameAdapter = {
       if (boss) enrichedContext._bossWeaknesses = Array.isArray(boss.weaknesses) ? boss.weaknesses : []
     }
 
-    return computeWuwaScore(team, enrichedContext)
+    return computeWuwaScore(team, enrichedContext, this.builds)
   },
 
   generateTeams(opts: GenerateOptions): OptimizerResult {
@@ -101,7 +101,7 @@ export const wuwaAdapter: GameAdapter = {
       const boss = this.bosses.find((b) => b.id === opts.bossId)
       if (boss) enrichedContext._bossWeaknesses = Array.isArray(boss.weaknesses) ? boss.weaknesses : []
     }
-    const scorer = prepareWuwaTeamScorer(candidates, enrichedContext)
+    const scorer = prepareWuwaTeamScorer(candidates, enrichedContext, this.builds)
     const buckets = scorer.partitionBuckets
 
     // 3. Enumerate only valid triples via disjoint role buckets:

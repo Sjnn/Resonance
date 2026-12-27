@@ -1,5 +1,6 @@
-import type { Character, ModuleScore, OptimizeContext, Role, RotationType, TeamScore } from '../../types'
+import type { Character, CharacterBuild, ModuleScore, OptimizeContext, Role, RotationType, TeamScore } from '../../types'
 import { getEffectiveRoles } from '../../optimizer'
+import { wuwaBuilds } from './builds'
 import { wuwaWeights } from './weights'
 
 /**
@@ -139,40 +140,132 @@ export function scoreRoleCoverage(team: Character[]): ModuleScore {
 }
 
 /**
- * Module 2: Element Resonance
- * Evidence: game-mechanic — resonance bonuses are directly readable in-game.
- * Wuthering Waves: having 2 chars of the same element triggers a resonance bonus.
+ * Sonata / Build Set Synergy rules derived from actual Echo Sonata descriptions in `wuwaEchoSets`.
+ * Bits 0–1 are healer team-buff sets; bits 2–9 are buffer / Outro / elemental team-buff sets.
  */
-export function scoreElementResonance(team: Character[]): ModuleScore {
-  const elementCounts: Record<string, number> = {}
-  for (const c of team) {
-    elementCounts[c.element] = (elementCounts[c.element] ?? 0) + 1
+interface SonataRule {
+  bit: number
+  setKey: string
+  label: string
+  category: 'healer' | 'buffer'
+  requirement: 'atk-carry' | 'dmg-dealer' | 'echo-or-dmg' | 'havoc' | 'fusion' | 'aero'
+}
+
+const SONATA_RULES: SonataRule[] = [
+  { bit: 1 << 0, setKey: 'rejuvenating glow', label: 'Rejuvenating Glow', category: 'healer', requirement: 'atk-carry' },
+  { bit: 1 << 1, setKey: 'halo of starry radiance', label: 'Halo of Starry Radiance', category: 'healer', requirement: 'dmg-dealer' },
+  { bit: 1 << 2, setKey: 'moonlit clouds', label: 'Moonlit Clouds', category: 'buffer', requirement: 'atk-carry' },
+  { bit: 1 << 3, setKey: 'empyrean anthem', label: 'Empyrean Anthem', category: 'buffer', requirement: 'atk-carry' },
+  { bit: 1 << 4, setKey: 'pact of neonlight leap', label: 'Pact of Neonlight Leap', category: 'buffer', requirement: 'dmg-dealer' },
+  { bit: 1 << 5, setKey: 'law of harmony', label: 'Law of Harmony', category: 'buffer', requirement: 'echo-or-dmg' },
+  { bit: 1 << 6, setKey: 'midnight veil', label: 'Midnight Veil', category: 'buffer', requirement: 'havoc' },
+  { bit: 1 << 7, setKey: 'flaming clawprint', label: 'Flaming Clawprint', category: 'buffer', requirement: 'fusion' },
+  { bit: 1 << 8, setKey: 'gusts of welkin', label: 'Gusts of Welkin', category: 'buffer', requirement: 'aero' },
+  { bit: 1 << 9, setKey: 'chromatic foam', label: 'Chromatic Foam', category: 'buffer', requirement: 'fusion' },
+]
+
+const SONATA_HEALER_MASK = (1 << 0) | (1 << 1)
+const SONATA_BUFFER_MASK = (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5) | (1 << 6) | (1 << 7) | (1 << 8) | (1 << 9)
+
+function computeMemberSonataInfo(characterId: string, builds: Record<string, CharacterBuild>) {
+  const build = builds[characterId]
+  if (!build || build.bestEchoSets.length === 0) {
+    return { hasBuild: false, sonataMask: 0 }
+  }
+  let sonataMask = 0
+  for (const echoSet of build.bestEchoSets) {
+    const key = echoSet.setName.trim().toLowerCase()
+    for (const rule of SONATA_RULES) {
+      if (rule.setKey === key) {
+        sonataMask |= rule.bit
+      }
+    }
+  }
+  return { hasBuild: true, sonataMask }
+}
+
+function getMemberActiveSonataMask(provider: PreparedMember, teammateA: PreparedMember, teammateB: PreparedMember): number {
+  const pMask = provider.sonataMask
+  if (pMask === 0) return 0
+  const hasAtkCarry = teammateA.isAtkCarry || teammateB.isAtkCarry
+  const hasDmgDealer = teammateA.isDmgDealer || teammateB.isDmgDealer
+  const hasEchoOrDmg =
+    hasDmgDealer || teammateA.tags.has('echo-skill') || teammateB.tags.has('echo-skill')
+  const hasHavoc =
+    (teammateA.elKey === 'havoc' && teammateA.isDmgDealer) ||
+    (teammateB.elKey === 'havoc' && teammateB.isDmgDealer)
+  const hasFusion =
+    (teammateA.elKey === 'fusion' && teammateA.isDmgDealer) ||
+    (teammateB.elKey === 'fusion' && teammateB.isDmgDealer)
+  const hasAero =
+    (teammateA.elKey === 'aero' && teammateA.isDmgDealer) ||
+    (teammateB.elKey === 'aero' && teammateB.isDmgDealer)
+
+  let active = 0
+  if ((pMask & (1 << 0)) && hasAtkCarry) active |= 1 << 0
+  if ((pMask & (1 << 1)) && hasDmgDealer) active |= 1 << 1
+  if ((pMask & (1 << 2)) && hasAtkCarry) active |= 1 << 2
+  if ((pMask & (1 << 3)) && hasAtkCarry) active |= 1 << 3
+  if ((pMask & (1 << 4)) && hasDmgDealer) active |= 1 << 4
+  if ((pMask & (1 << 5)) && hasEchoOrDmg) active |= 1 << 5
+  if ((pMask & (1 << 6)) && hasHavoc) active |= 1 << 6
+  if ((pMask & (1 << 7)) && hasFusion) active |= 1 << 7
+  if ((pMask & (1 << 8)) && hasAero) active |= 1 << 8
+  if ((pMask & (1 << 9)) && hasFusion) active |= 1 << 9
+  return active
+}
+
+/**
+ * Module 2: Sonata / Build Set Synergy
+ * Evidence: community-consensus — leverages verified Echo Sonata sets from `builds`.
+ * Rewards unique team-buffing sets (avoiding duplicate stacking) and healer+buffer set coverage.
+ */
+export function scoreSonataSynergy(
+  team: Character[],
+  builds: Record<string, CharacterBuild> = wuwaBuilds
+): ModuleScore {
+  const members = team.map((c) => prepareMember(c, null, builds))
+  const hasAnyBuild = members.some((m) => m.hasBuild)
+
+  if (!hasAnyBuild) {
+    return {
+      moduleId: 'sonataSynergy',
+      value: 0,
+      confidence: 'placeholder',
+      explanation: 'Sonata set synergy not scored — build data not available yet',
+    }
   }
 
-  const resonatingElements = Object.entries(elementCounts)
-    .filter(([, count]) => count >= 2)
-    .map(([el]) => el)
+  let activeMask = 0
+  if (members.length === 3) {
+    activeMask =
+      getMemberActiveSonataMask(members[0], members[1], members[2]) |
+      getMemberActiveSonataMask(members[1], members[0], members[2]) |
+      getMemberActiveSonataMask(members[2], members[0], members[1])
+  } else {
+    for (let i = 0; i < members.length; i++) {
+      for (let j = 0; j < members.length; j++) {
+        if (i === j) continue
+        activeMask |= getMemberActiveSonataMask(members[i], members[j], members[j])
+      }
+    }
+  }
 
-  const maxSameElement = Math.max(0, ...Object.values(elementCounts))
-  const distinctElements = Object.keys(elementCounts).length
-  const value =
-    maxSameElement >= 3
-      ? 95
-      : resonatingElements.length > 0
-        ? 80
-        : distinctElements === 3
-          ? 35
-          : 30
+  const activeSetCount = popcountBits(activeMask)
+  const hasDualSupportSets =
+    (activeMask & SONATA_HEALER_MASK) !== 0 && (activeMask & SONATA_BUFFER_MASK) !== 0
+  const value = Math.min(100, 40 + activeSetCount * 18 + (hasDualSupportSets ? 15 : 0))
 
+  const activeNames = SONATA_RULES.filter((r) => (activeMask & r.bit) !== 0).map((r) => r.label)
   const explanation =
-    resonatingElements.length > 0
-      ? `Element resonance active: ${resonatingElements.join(', ')}`
-      : 'No element resonance (mixed elements — still viable but no bonus)'
+    activeNames.length > 0
+      ? `Team-buffing Sonata sets active: ${activeNames.join(', ')}${hasDualSupportSets ? ' (healer + buffer set pairing)' : ''}`
+      : 'No team-buffing Sonata sets detected (personal DPS sets only)'
 
   return {
-    moduleId: 'elementResonance',
+    moduleId: 'sonataSynergy',
     value,
-    confidence: wuwaWeights.elementResonance.evidence,
+    confidence: wuwaWeights.sonataSynergy.evidence,
     explanation,
   }
 }
@@ -288,10 +381,12 @@ interface PreparedMember {
   hasDebuffer: boolean
   hasSustain: boolean
   hasQuickswap: boolean
+  hasBuild: boolean
+  sonataMask: number
   bossWeaknessMatches: number
 }
 
-function popcount6(mask: number): number {
+function popcountBits(mask: number): number {
   let m = mask
   let count = 0
   while (m !== 0) {
@@ -498,12 +593,17 @@ function forEachSymmetricMatch(
   }
 }
 
-function prepareMember(character: Character, bossWeaknessSet: Set<string> | null): PreparedMember {
+function prepareMember(
+  character: Character,
+  bossWeaknessSet: Set<string> | null,
+  builds: Record<string, CharacterBuild> = wuwaBuilds
+): PreparedMember {
   const roles = getEffectiveRoles(character)
   let roleMask = 0
   for (const r of roles) roleMask |= ROLE_BIT[r] ?? 0
   const tags = new Set(getEffectiveSynergyTags(character))
   const { isDmgDealer, isAtkCarry } = computeMemberBuffRoleInfo(roles, tags)
+  const { hasBuild, sonataMask } = computeMemberSonataInfo(character.id, builds)
   let bossWeaknessMatches = 0
   if (bossWeaknessSet) {
     for (const tag of character.elementTags) {
@@ -527,6 +627,8 @@ function prepareMember(character: Character, bossWeaknessSet: Set<string> | null
     hasDebuffer: (roleMask & ROLE_BIT.debuffer) !== 0,
     hasSustain: (roleMask & ROLE_BIT.sustain) !== 0,
     hasQuickswap: getEffectiveRotationType(character) === 'quickswap',
+    hasBuild,
+    sonataMask,
     bossWeaknessMatches,
   }
 }
@@ -585,8 +687,10 @@ export function scoreBuffSynergy(team: Character[]): ModuleScore {
 }
 
 /**
- * Module 4: Rotation Compatibility
+ * Module 4: Field-Time / Rotation Harmony
  * Evidence: estimate — rotation types are community-classified, not official.
+ * Wuthering Waves favors 1 sustained carry + quickswap supports or all-quickswap teams,
+ * while multiple sustained carries compete for field time.
  */
 export function scoreRotationCompatibility(team: Character[]): ModuleScore {
   const types = team.map((c) => getEffectiveRotationType(c)).filter(Boolean)
@@ -601,21 +705,33 @@ export function scoreRotationCompatibility(team: Character[]): ModuleScore {
     }
   }
 
-  const allQuickswap = types.every((t) => t === 'quickswap')
-  const allSustained = types.every((t) => t === 'sustained')
-  const mixed = !allQuickswap && !allSustained
+  const sustainedCount = types.filter((t) => t === 'sustained').length
+  const quickswapCount = types.filter((t) => t === 'quickswap').length
 
-  const value = allQuickswap ? 85 : allSustained ? 75 : mixed ? 55 : 50
+  let value: number
+  let explanation: string
+  if (sustainedCount === 1 && quickswapCount === 2) {
+    value = 95
+    explanation = 'Ideal field-time balance: 1 sustained carry + 2 quickswap supports (estimate)'
+  } else if (sustainedCount === 0) {
+    value = 88
+    explanation = 'All quickswap — fluid rotations expected (estimate)'
+  } else if (sustainedCount === 1) {
+    value = 90
+    explanation = 'Balanced field time: 1 sustained carry + quickswap support (estimate)'
+  } else if (sustainedCount === 2) {
+    value = 55
+    explanation = 'Multiple sustained carries compete for field time (estimate)'
+  } else {
+    value = 35
+    explanation = 'All sustained — heavy field-time conflict (estimate)'
+  }
 
   return {
     moduleId: 'rotationCompatibility',
     value,
     confidence: wuwaWeights.rotationCompatibility.evidence,
-    explanation: allQuickswap
-      ? 'All quickswap — fluid rotations expected (estimate)'
-      : allSustained
-        ? 'All sustained — straightforward rotations (estimate)'
-        : 'Mixed rotation types — may require more practice (estimate)',
+    explanation,
   }
 }
 
@@ -660,20 +776,24 @@ export function scoreBossMatch(team: Character[], context: OptimizeContext): Mod
  * Compute the full TeamScore for a WuWa team.
  * Placeholder-confidence modules are excluded from the total.
  */
-export function computeWuwaScore(team: Character[], context: OptimizeContext): TeamScore {
+export function computeWuwaScore(
+  team: Character[],
+  context: OptimizeContext,
+  builds: Record<string, CharacterBuild> = wuwaBuilds
+): TeamScore {
   const modules = [
     scoreRoleCoverage(team),
-    scoreElementResonance(team),
     scoreBuffSynergy(team),
     scoreRotationCompatibility(team),
+    scoreSonataSynergy(team, builds),
     scoreBossMatch(team, context),
   ]
 
   const weights: Record<string, number> = {
     roleCoverage: wuwaWeights.roleCoverage.weight,
-    elementResonance: wuwaWeights.elementResonance.weight,
     buffDebuffSynergy: wuwaWeights.buffDebuffSynergy.weight,
     rotationCompatibility: wuwaWeights.rotationCompatibility.weight,
+    sonataSynergy: wuwaWeights.sonataSynergy.weight,
     bossWeaknessMatch: wuwaWeights.bossWeaknessMatch.weight,
   }
 
@@ -700,7 +820,7 @@ export function computeWuwaScore(team: Character[], context: OptimizeContext): T
     'game-mechanic' as string
   )
 
-  const CORE_MODULE_IDS = new Set(['roleCoverage', 'elementResonance', 'buffDebuffSynergy'])
+  const CORE_MODULE_IDS = new Set(['roleCoverage', 'buffDebuffSynergy', 'sonataSynergy'])
   const coreModulesReliable = activeModules
     .filter((m) => CORE_MODULE_IDS.has(m.moduleId))
     .every((m) => tierOrder[m.confidence] >= 2)
@@ -740,12 +860,13 @@ export interface PreparedWuwaScorer {
  */
 export function prepareWuwaTeamScorer(
   candidates: Character[],
-  context: OptimizeContext & { _bossWeaknesses?: string[] }
+  context: OptimizeContext & { _bossWeaknesses?: string[] },
+  builds: Record<string, CharacterBuild> = wuwaBuilds
 ): PreparedWuwaScorer {
   const n = candidates.length
   const hasBoss = Boolean(context.bossId)
   const bossWeaknessSet = hasBoss ? new Set(context._bossWeaknesses ?? []) : null
-  const members = candidates.map((c) => prepareMember(c, bossWeaknessSet))
+  const members = candidates.map((c) => prepareMember(c, bossWeaknessSet, builds))
 
   const dirCount = new Uint8Array(n * n)
   const dirHigh = new Uint8Array(n * n)
@@ -794,11 +915,12 @@ export function prepareWuwaTeamScorer(
   }
 
   const wRole = wuwaWeights.roleCoverage.weight
-  const wEl = wuwaWeights.elementResonance.weight
   const wBuff = wuwaWeights.buffDebuffSynergy.weight
   const wRot = wuwaWeights.rotationCompatibility.weight
+  const wSonata = wuwaWeights.sonataSynergy.weight
   const wBoss = wuwaWeights.bossWeaknessMatch.weight
-  const weightSum = wRole + wEl + wBuff + wRot + wBoss
+  const weightSumFull = wRole + wBuff + wRot + wSonata + wBoss
+  const weightSumNoSonata = wRole + wBuff + wRot + wBoss
 
   const scoreTriple = (a: number, b: number, c: number): number => {
     const ma = members[a]
@@ -816,12 +938,6 @@ export function prepareWuwaTeamScorer(
       (mb.hasMainDps && !mb.hasQuickswap ? 1 : 0) +
       (mc.hasMainDps && !mc.hasQuickswap ? 1 : 0)
     if (sustainedCarryCount >= 2) roleVal = Math.max(0, roleVal - 8)
-
-    // Element resonance (matches scoreElementResonance)
-    const ea = ma.character.element
-    const eb = mb.character.element
-    const ec = mc.character.element
-    const elVal = ea === eb && eb === ec ? 95 : ea === eb || ea === ec || eb === ec ? 80 : 35
 
     // Buff/debuff synergy (matches scoreBuffSynergy via precomputed pairwise counts)
     const ab = a * n + b
@@ -841,16 +957,40 @@ export function prepareWuwaTeamScorer(
       matchCount === 0 ? 20 : 40 + matchCount * 11 + Math.min(highValueCount, 3) * 4
     )
 
-    // Rotation compatibility (matches scoreRotationCompatibility)
-    const qsCount = (ma.hasQuickswap ? 1 : 0) + (mb.hasQuickswap ? 1 : 0) + (mc.hasQuickswap ? 1 : 0)
-    const rotVal = qsCount === 3 ? 85 : qsCount === 0 ? 75 : 55
+    // Rotation harmony (matches scoreRotationCompatibility)
+    const sustainedCount = (ma.hasQuickswap ? 0 : 1) + (mb.hasQuickswap ? 0 : 1) + (mc.hasQuickswap ? 0 : 1)
+    const rotVal =
+      sustainedCount === 1
+        ? 95
+        : sustainedCount === 0
+          ? 88
+          : sustainedCount === 2
+            ? 55
+            : 35
+
+    // Sonata / build set synergy (matches scoreSonataSynergy)
+    const hasAnyBuild = ma.hasBuild || mb.hasBuild || mc.hasBuild
+    let sonataContribution = 0
+    let denom = weightSumNoSonata
+    if (hasAnyBuild) {
+      const activeMask =
+        getMemberActiveSonataMask(ma, mb, mc) |
+        getMemberActiveSonataMask(mb, ma, mc) |
+        getMemberActiveSonataMask(mc, ma, mb)
+      const activeSetCount = popcountBits(activeMask)
+      const hasDualSupportSets =
+        (activeMask & SONATA_HEALER_MASK) !== 0 && (activeMask & SONATA_BUFFER_MASK) !== 0
+      const sonataVal = Math.min(100, 40 + activeSetCount * 18 + (hasDualSupportSets ? 15 : 0))
+      sonataContribution = sonataVal * wSonata
+      denom = weightSumFull
+    }
 
     // Boss weakness match (matches scoreBossMatch)
     const bossVal = hasBoss
       ? Math.min(100, 30 + (ma.bossWeaknessMatches + mb.bossWeaknessMatches + mc.bossWeaknessMatches) * 35)
       : 50
 
-    const total = (roleVal * wRole + elVal * wEl + buffVal * wBuff + rotVal * wRot + bossVal * wBoss) / weightSum
+    const total = (roleVal * wRole + buffVal * wBuff + rotVal * wRot + sonataContribution + bossVal * wBoss) / denom
     return Math.round(total)
   }
 
@@ -860,7 +1000,7 @@ export function prepareWuwaTeamScorer(
     const mc = members[c]
     return {
       fiveStars: (ma.isFiveStar ? 1 : 0) + (mb.isFiveStar ? 1 : 0) + (mc.isFiveStar ? 1 : 0),
-      distinctRoles: popcount6(ma.roleMask | mb.roleMask | mc.roleMask),
+      distinctRoles: popcountBits(ma.roleMask | mb.roleMask | mc.roleMask),
       tagCount: ma.explicitTagCount + mb.explicitTagCount + mc.explicitTagCount,
     }
   }

@@ -22,9 +22,9 @@ export interface WeightEntry {
 
 export interface WuwaWeightConfig {
   roleCoverage: WeightEntry
-  elementResonance: WeightEntry
   buffDebuffSynergy: WeightEntry
   rotationCompatibility: WeightEntry
+  sonataSynergy: WeightEntry
   bossWeaknessMatch: WeightEntry
 }
 
@@ -34,20 +34,23 @@ export const wuwaWeights: WuwaWeightConfig = {
     evidence: 'game-mechanic',
     description: 'Team has required roles (main-dps + sustain minimum)',
   },
-  elementResonance: {
-    weight: 0.20,
-    evidence: 'game-mechanic',
-    description: 'Team element composition enables resonance set bonuses',
-  },
   buffDebuffSynergy: {
-    weight: 0.30,
+    weight: 0.40,
     evidence: 'community-consensus',
-    description: 'Characters have complementary synergy tags (buffers + DPS + debuffers)',
+    description:
+      'Buff-to-carry fit: Outro amplifiers, damage-type/element buffs, Negative Status, and Tune mechanics',
   },
   rotationCompatibility: {
-    weight: 0.10,
+    weight: 0.15,
     evidence: 'estimate',
-    description: 'Characters share compatible rotation timing types',
+    description:
+      'Field-time and rotation harmony (1 sustained carry + quickswap supports scores highest)',
+  },
+  sonataSynergy: {
+    weight: 0.05,
+    evidence: 'community-consensus',
+    description:
+      'Equipped Echo Sonata set synergy (e.g. Moonlit Clouds, Rejuvenating Glow, Empyrean Anthem, Midnight Veil)',
   },
   bossWeaknessMatch: {
     weight: 0.10,

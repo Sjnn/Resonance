@@ -22,14 +22,14 @@ export function TeamCard({ teamResult, ownedIds, onToggleOwned, onViewBuild }: T
     (c) => c.roles.includes('sub-dps') || c.roles.includes('buffer') || c.roles.includes('debuffer')
   )
 
-  // Detect element resonance (>= 2 characters of same element)
+  // Detect shared elements (informational only — WuWa has no Element Resonance stat bonus)
   const elementCounts: Record<string, number> = {}
   characters.forEach((c) => {
     elementCounts[c.element] = (elementCounts[c.element] ?? 0) + 1
   })
-  const resonatingElements = Object.entries(elementCounts)
+  const sharedElements = Object.entries(elementCounts)
     .filter(([, count]) => count >= 2)
-    .map(([el]) => el)
+    .map(([el, count]) => ({ el, count }))
 
   return (
     <div className="relative flex flex-col rounded-2xl bg-surface-800/80 border border-surface-700/80 overflow-hidden shadow-xl transition-all duration-200 hover:border-surface-600">
@@ -44,11 +44,12 @@ export function TeamCard({ teamResult, ownedIds, onToggleOwned, onViewBuild }: T
               <h3 className="font-bold text-sm tracking-wide text-zinc-100 uppercase">
                 Team {teamIndex + 1}
               </h3>
-              {resonatingElements.map((el) => {
+              {sharedElements.map(({ el, count }) => {
                 const elStyle = getElementStyle(el as Element)
                 return (
                   <span
                     key={el}
+                    title="Informational badge: Wuthering Waves does not grant an Element Resonance stat bonus"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold border"
                     style={{
                       backgroundColor: elStyle.bg,
@@ -57,7 +58,7 @@ export function TeamCard({ teamResult, ownedIds, onToggleOwned, onViewBuild }: T
                     }}
                   >
                     <ElementIcon element={el} size={16} />
-                    <span>{el} Resonance</span>
+                    <span>{count >= 3 ? `Mono ${el}` : `Same Element (${el} ×${count})`}</span>
                   </span>
                 )
               })}
