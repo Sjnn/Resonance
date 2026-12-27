@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { wuwaAdapter, hasBuild } from './index'
 import { wuwaCharacters } from './characters'
 import { wuwaWeights } from './weights'
+import { combinations, compareTeamTieBreakers, meetsRoleMinimums } from '../../optimizer'
 import { computeWuwaScore, getEffectiveSynergyTags, scoreBuffSynergy } from './synergy'
 import type { Character } from '../../types'
 
@@ -199,7 +200,7 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
     // 1. In Planning Mode: team generator recommends valid teams incorporating characters without builds
     const planningResult = adapterWithExpandedRoster.generateTeams({
       game: 'wuwa',
-      teamCount: 3,
+      teamCount: 3 as const,
       allowOverlap: false,
       planningMode: true,
       ownedCharacterIds: new Set(),
@@ -324,7 +325,7 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
   it('breaks ties without alphabetical bias and avoids flat 90-score ties in planning mode', () => {
     const result = wuwaAdapter.generateTeams({
       game: 'wuwa',
-      teamCount: 3,
+      teamCount: 3 as const,
       allowOverlap: false,
       planningMode: true,
       ownedCharacterIds: new Set(),
@@ -339,5 +340,75 @@ describe('Wuthering Waves Adapter & Synergy Engine', () => {
     const allMemberIds = result.teams.flatMap((t) => t.characters.map((c) => c.id))
     const hasLaterAlphabetMember = allMemberIds.some((id) => id.charCodeAt(0) > 'c'.charCodeAt(0))
     expect(hasLaterAlphabetMember).toBe(true)
+  })
+
+  it('precomputed optimizer matches brute-force scoring and tie-breaking exactly', () => {
+    // Pick 20 diverse characters covering all 4 role buckets (neither, main-dps, sustain, both)
+    const slice = wuwaCharacters.slice(0, 20)
+    const adapterSlice = { ...wuwaAdapter, characters: slice }
+    const ctx = {
+      game: 'wuwa' as const,
+      teamCount: 3 as const,
+      allowOverlap: false,
+      planningMode: true,
+      ownedCharacterIds: new Set<string>(),
+    }
+
+    // Brute-force reference
+    const runReference = (allowOverlap: boolean) => {
+      const valid = combinations(slice, 3).filter((team) => meetsRoleMinimums(team, ['main-dps', 'sustain']))
+      const ranked = valid
+        .map((team) => ({
+          team,
+          score: computeWuwaScore(team, ctx),
+        }))
+        .sort((a, b) => {
+          if (b.score.total !== a.score.total) return b.score.total - a.score.total
+          return compareTeamTieBreakers(a.team, b.team)
+        })
+
+      const picked: Array<{ ids: string[]; total: number }> = []
+      const used = new Set<string>()
+      for (const entry of ranked) {
+        if (picked.length >= ctx.teamCount) break
+        if (!allowOverlap && entry.team.some((c) => used.has(c.id))) continue
+        picked.push({
+          ids: entry.team.map((c) => c.id).sort(),
+          total: entry.score.total,
+        })
+        if (!allowOverlap) entry.team.forEach((c) => used.add(c.id))
+      }
+      return picked
+    }
+
+    for (const allowOverlap of [false, true]) {
+      const fastResult = adapterSlice.generateTeams({ ...ctx, allowOverlap })
+      const fastSummary = fastResult.teams.map((t) => ({
+        ids: t.characters.map((c) => c.id).sort(),
+        total: t.score?.total ?? -1,
+      }))
+      expect(fastSummary).toEqual(runReference(allowOverlap))
+    }
+
+    // Confirm full 61-character Planning Mode completes cleanly and produces valid scores
+    const fullResult = wuwaAdapter.generateTeams({
+      game: 'wuwa',
+      teamCount: 3 as const,
+      allowOverlap: false,
+      planningMode: true,
+      ownedCharacterIds: new Set(),
+    })
+    expect(fullResult.teams).toHaveLength(3)
+    for (const t of fullResult.teams) {
+      expect(t.score).not.toBeNull()
+      expect(t.score!.total).toBe(
+        computeWuwaScore(t.characters, {
+          game: 'wuwa',
+          teamCount: 3 as const,
+          allowOverlap: false,
+          planningMode: true,
+        }).total
+      )
+    }
   })
 })

@@ -77,6 +77,30 @@ const emptyGameRoster = (): Record<GameId, Record<string, OwnedEntry>> => ({
   nte: {},
 })
 
+function sanitizeOwnedMap(rawOwned: unknown): Record<GameId, Record<string, OwnedEntry>> {
+  const sanitized = emptyGameRoster()
+  if (!isRecord(rawOwned)) return sanitized
+
+  for (const gameKey of gameIds) {
+    const gameData = rawOwned[gameKey]
+    if (!isRecord(gameData)) continue
+    for (const [charId, rawEntry] of Object.entries(gameData)) {
+      if (!isRecord(rawEntry)) continue
+      sanitized[gameKey][charId] = {
+        characterId: typeof rawEntry.characterId === 'string' ? rawEntry.characterId : charId,
+        sequences:
+          typeof rawEntry.sequences === 'number'
+            ? Math.max(0, Math.min(6, Math.floor(rawEntry.sequences)))
+            : 0,
+        planningOnly: Boolean(rawEntry.planningOnly),
+        weaponId: typeof rawEntry.weaponId === 'string' ? rawEntry.weaponId : undefined,
+      }
+    }
+  }
+
+  return sanitized
+}
+
 export const useRosterStore = create<RosterState>()(
   persist(
     (set, get) => ({
@@ -208,36 +232,11 @@ export const useRosterStore = create<RosterState>()(
       migrate: (persistedState: unknown, version: number) => {
         if (version === 0 || !version) {
           const state = (persistedState as Partial<RosterState>) || {}
-          const migratedOwned = emptyGameRoster()
-          const rawOwned = state.owned as Record<string, Record<string, Record<string, unknown>>> | undefined
-
-          if (rawOwned && typeof rawOwned === 'object' && !Array.isArray(rawOwned)) {
-            for (const gameKey of ['wuwa', 'zzz', 'endfield', 'nte'] as const) {
-              const gameData = rawOwned[gameKey]
-              if (gameData && typeof gameData === 'object' && !Array.isArray(gameData)) {
-                for (const [charId, rawEntry] of Object.entries(gameData)) {
-                  if (rawEntry && typeof rawEntry === 'object' && !Array.isArray(rawEntry)) {
-                    const entry = rawEntry as Record<string, unknown>
-                    migratedOwned[gameKey][charId] = {
-                      characterId: typeof entry.characterId === 'string' ? entry.characterId : charId,
-                      sequences:
-                        typeof entry.sequences === 'number'
-                          ? Math.max(0, Math.min(6, Math.floor(entry.sequences)))
-                          : 0,
-                      planningOnly: Boolean(entry.planningOnly),
-                      weaponId: typeof entry.weaponId === 'string' ? entry.weaponId : undefined,
-                    }
-                  }
-                }
-              }
-            }
-          }
-
           return {
             ...state,
-            owned: migratedOwned,
+            owned: sanitizeOwnedMap(state.owned),
             activeGame:
-              state.activeGame && ['wuwa', 'zzz', 'endfield', 'nte'].includes(state.activeGame)
+              state.activeGame && gameIds.includes(state.activeGame)
                 ? state.activeGame
                 : 'wuwa',
           }
@@ -246,39 +245,14 @@ export const useRosterStore = create<RosterState>()(
       },
       merge: (persistedState: unknown, currentState: RosterState) => {
         const persisted = (persistedState as Partial<RosterState>) || {}
-        const mergedOwned = emptyGameRoster()
-
-        const rawOwned = persisted.owned as Record<string, Record<string, Record<string, unknown>>> | undefined
-        if (rawOwned && typeof rawOwned === 'object' && !Array.isArray(rawOwned)) {
-          for (const gameKey of ['wuwa', 'zzz', 'endfield', 'nte'] as const) {
-            const gameData = rawOwned[gameKey]
-            if (gameData && typeof gameData === 'object' && !Array.isArray(gameData)) {
-              for (const [charId, rawEntry] of Object.entries(gameData)) {
-                if (rawEntry && typeof rawEntry === 'object' && !Array.isArray(rawEntry)) {
-                  const entry = rawEntry as Record<string, unknown>
-                  mergedOwned[gameKey][charId] = {
-                    characterId: typeof entry.characterId === 'string' ? entry.characterId : charId,
-                    sequences:
-                      typeof entry.sequences === 'number'
-                        ? Math.max(0, Math.min(6, Math.floor(entry.sequences)))
-                        : 0,
-                    planningOnly: Boolean(entry.planningOnly),
-                    weaponId: typeof entry.weaponId === 'string' ? entry.weaponId : undefined,
-                  }
-                }
-              }
-            }
-          }
-        }
-
         const validActiveGame =
-          persisted.activeGame && ['wuwa', 'zzz', 'endfield', 'nte'].includes(persisted.activeGame)
+          persisted.activeGame && gameIds.includes(persisted.activeGame)
             ? persisted.activeGame
             : currentState.activeGame
 
         return {
           ...currentState,
-          owned: mergedOwned,
+          owned: sanitizeOwnedMap(persisted.owned),
           activeGame: validActiveGame,
         }
       },

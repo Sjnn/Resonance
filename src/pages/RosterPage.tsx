@@ -11,7 +11,6 @@ import {
 import type { GameAdapter } from '@/engine/GameAdapter'
 import type { Character, Element, Rarity, Role } from '@/engine/types'
 import { useRosterStore } from '@/store/rosterStore'
-import { useDataStore } from '@/store/dataStore'
 import { CharacterCard } from '@/components/CharacterCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { WeaponSelectModal } from '@/components/WeaponSelectModal'
@@ -50,8 +49,7 @@ export function RosterPage({
   const [importError, setImportError] = useState<string | null>(null)
   const importInputRef = useRef<HTMLInputElement>(null)
 
-  const storeCharacters = useDataStore((state) => state.dataset.characters)
-  const characters = adapter.meta.id === 'wuwa' && storeCharacters.length > 0 ? storeCharacters : adapter.characters
+  const characters = adapter.characters
 
   const ownedCount = Object.keys(ownedRoster).length
   const totalCharacters = characters.length

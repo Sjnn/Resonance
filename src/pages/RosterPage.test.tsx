@@ -58,7 +58,12 @@ describe('RosterPage Component', () => {
   })
 
   it('updates dynamically when a new dataset is applied without touching filters (C5 reactivity)', () => {
-    render(<RosterPage adapter={wuwaAdapter} />)
+    function ReactiveRosterHost() {
+      const characters = useDataStore((state) => state.dataset.characters)
+      return <RosterPage adapter={{ ...wuwaAdapter, characters }} />
+    }
+
+    render(<ReactiveRosterHost />)
     expect(screen.queryByText('New Resonator Test')).toBeNull()
 
     const currentDataset = useDataStore.getState().dataset

@@ -13,7 +13,6 @@ import {
 import type { GameAdapter } from '@/engine/GameAdapter'
 import type { Character, Element } from '@/engine/types'
 import { useRosterStore } from '@/store/rosterStore'
-import { useDataStore } from '@/store/dataStore'
 import { TeamCard } from '@/components/TeamCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { getElementStyle } from '@/components/elementUtils'
@@ -48,21 +47,8 @@ export function TeamsPage({
   const [selectedBossId, setSelectedBossId] = useState<string>(initialBossId)
   const [selectedModeId, setSelectedModeId] = useState<string>('')
 
-  const storeCharacters = useDataStore((state) => state.dataset.characters)
-  const storeBosses = useDataStore((state) => state.dataset.bosses)
-  const characters = adapter.meta.id === 'wuwa' && storeCharacters.length > 0 ? storeCharacters : adapter.characters
-  const bosses = adapter.meta.id === 'wuwa' && storeBosses.length > 0 ? storeBosses : adapter.bosses
-
-  const activeAdapter = useMemo(() => {
-    if (adapter.meta.id === 'wuwa') {
-      return {
-        ...adapter,
-        characters,
-        bosses,
-      }
-    }
-    return adapter
-  }, [adapter, characters, bosses])
+  const characters = adapter.characters
+  const activeAdapter = adapter
 
   // Run the optimizer
   const optimizerResult = useMemo(() => {

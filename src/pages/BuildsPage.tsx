@@ -11,13 +11,11 @@ import {
 import type { GameAdapter } from '@/engine/GameAdapter'
 import type { Character, Element, Role } from '@/engine/types'
 import { useRosterStore } from '@/store/rosterStore'
-import { useDataStore } from '@/store/dataStore'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ELEMENT_STYLES, getElementStyle } from '@/components/elementUtils'
 import { ElementIcon } from '@/components/ElementIcon'
 import { ImageWithFallback } from '@/components/ImageWithFallback'
 import { ProceduralAvatar } from '@/components/ProceduralAvatar'
-import { wuwaAdapter } from '@/engine/adapters/wuwa'
 
 interface BuildsPageProps {
   adapter: GameAdapter
@@ -34,15 +32,8 @@ export function BuildsPage({
   const [selectedElement, setSelectedElement] = useState<Element | 'ALL'>('ALL')
   const [selectedRole, setSelectedRole] = useState<Role | 'ALL'>('ALL')
 
-  const storeCharacters = useDataStore((state) => state.dataset.characters)
-  const storeBuilds = useDataStore((state) => state.dataset.builds)
-  const characters = adapter.meta.id === 'wuwa' && storeCharacters.length > 0 ? storeCharacters : adapter.characters
-  const builds =
-    adapter.builds !== wuwaAdapter.builds
-      ? adapter.builds ?? {}
-      : storeBuilds && Object.keys(storeBuilds).length > 0
-        ? storeBuilds
-        : adapter.builds ?? {}
+  const characters = adapter.characters
+  const builds = adapter.builds ?? {}
 
   const filteredCharacters = useMemo(() => {
     if (adapter.meta.status !== 'ACTIVE') return []

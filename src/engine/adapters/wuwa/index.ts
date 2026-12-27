@@ -8,13 +8,13 @@ import type {
   TeamResult,
   TeamScore,
 } from '../../types'
-import { combinations, compareTeamTieBreakers, filterByOwnership, meetsRoleMinimums } from '../../optimizer'
+import { filterByOwnership, hashTeamIds } from '../../optimizer'
 import { wuwaCharacters } from './characters'
 import { wuwaWeapons } from './weapons'
 import { wuwaEchoSets } from './echoes'
 import { wuwaBosses, wuwaEndgameModes } from './bosses'
 import { wuwaBuilds } from './builds'
-import { computeWuwaScore } from './synergy'
+import { computeWuwaScore, prepareWuwaTeamScorer } from './synergy'
 
 const TEAM_SIZE = 3
 
@@ -95,48 +95,123 @@ export const wuwaAdapter: GameAdapter = {
       }
     }
 
-    // 2. Generate all valid TEAM_SIZE combinations
-    const allCombos = combinations(candidates, TEAM_SIZE)
+    // 2. Precompute effective roles, synergy tags, boss weakness counts, and pairwise buff counts
+    const enrichedContext = { ...opts } as OptimizeContext & { _bossWeaknesses?: string[] }
+    if (opts.bossId) {
+      const boss = this.bosses.find((b) => b.id === opts.bossId)
+      if (boss) enrichedContext._bossWeaknesses = Array.isArray(boss.weaknesses) ? boss.weaknesses : []
+    }
+    const scorer = prepareWuwaTeamScorer(candidates, enrichedContext)
+    const buckets = scorer.partitionBuckets
 
-    // 3. Filter by role minimums
-    const validCombos = allCombos.filter((team) => meetsRoleMinimums(team))
-    if (validCombos.length === 0) {
+    // 3. Enumerate only valid triples via disjoint role buckets:
+    //    0 = neither, 1 = main-dps only, 2 = sustain only, 3 = both main-dps & sustain
+    interface ScoredTriple {
+      a: number
+      b: number
+      c: number
+      total: number
+      fiveStars: number
+      distinctRoles: number
+      tagCount: number
+      hash: number
+    }
+
+    const scored: ScoredTriple[] = []
+    const pushTriple = (i: number, j: number, k: number) => {
+      // Sort (i, j, k) ascending so symmetric table lookups always satisfy a < b < c
+      let a = i
+      let b = j
+      let c = k
+      if (a > b) { const t = a; a = b; b = t }
+      if (b > c) { const t = b; b = c; c = t }
+      if (a > b) { const t = a; a = b; b = t }
+
+      const total = scorer.scoreTriple(a, b, c)
+      const tie = scorer.getTieBreakerTuple(a, b, c)
+      scored.push({
+        a,
+        b,
+        c,
+        total,
+        fiveStars: tie.fiveStars,
+        distinctRoles: tie.distinctRoles,
+        tagCount: tie.tagCount,
+        hash: -1, // computed lazily only when primary score & tie tuple match
+      })
+    }
+
+    for (let bi = 0; bi < 4; bi++) {
+      const listI = buckets[bi]
+      if (listI.length === 0) continue
+      for (let bj = bi; bj < 4; bj++) {
+        const listJ = buckets[bj]
+        if (listJ.length === 0) continue
+        for (let bk = bj; bk < 4; bk++) {
+          const listK = buckets[bk]
+          if (listK.length === 0) continue
+          const hasDps = bi === 1 || bi === 3 || bj === 1 || bj === 3 || bk === 1 || bk === 3
+          const hasSustain = bi === 2 || bi === 3 || bj === 2 || bj === 3 || bk === 2 || bk === 3
+          if (!hasDps || !hasSustain) continue
+
+          for (let ii = 0; ii < listI.length; ii++) {
+            const jStart = bi === bj ? ii + 1 : 0
+            for (let jj = jStart; jj < listJ.length; jj++) {
+              const kStart = bj === bk ? jj + 1 : 0
+              for (let kk = kStart; kk < listK.length; kk++) {
+                pushTriple(listI[ii], listJ[jj], listK[kk])
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (scored.length === 0) {
       warnings.push(
         'No valid teams found - your roster may be missing a sustain or main DPS character.'
       )
       return { teams: [], warnings, excludedModules }
     }
 
-    // 4. Score all valid combinations and break ties without alphabetical bias
-    const scored = validCombos
-      .map((team) => {
-        const score = this.scoreTeam(team, opts)
-        return { team, score }
-      })
-      .sort((a, b) => {
-        const aTotal = a.score?.total ?? -1
-        const bTotal = b.score?.total ?? -1
-        if (bTotal !== aTotal) return bTotal - aTotal
-        return compareTeamTieBreakers(a.team, b.team)
-      })
-
-    // 5. Track excluded placeholder modules from the top result
-    if (scored[0]?.score) {
-      const placeholders = scored[0].score.modules
-        .filter((m) => m.confidence === 'placeholder')
-        .map((m) => m.moduleId)
-      excludedModules.push(...placeholders)
+    const ensureHash = (entry: ScoredTriple): number => {
+      if (entry.hash === -1) {
+        entry.hash = hashTeamIds([
+          candidates[entry.a],
+          candidates[entry.b],
+          candidates[entry.c],
+        ])
+      }
+      return entry.hash
     }
 
-    // 6. Build team results (no-overlap or allow-overlap)
+    // 4. Sort scored triples without alphabetical bias (lazy ID hash)
+    scored.sort((x, y) => {
+      if (y.total !== x.total) return y.total - x.total
+      if (y.fiveStars !== x.fiveStars) return y.fiveStars - x.fiveStars
+      if (y.distinctRoles !== x.distinctRoles) return y.distinctRoles - x.distinctRoles
+      if (y.tagCount !== x.tagCount) return y.tagCount - x.tagCount
+      return ensureHash(y) - ensureHash(x)
+    })
+
+    // 5. Select final teams and compute detailed explanations only for selected teams
     const teams: TeamResult[] = []
     const usedIds = new Set<string>()
 
-    for (const { team, score } of scored) {
+    for (const entry of scored) {
       if (teams.length >= opts.teamCount) break
 
+      const team = [candidates[entry.a], candidates[entry.b], candidates[entry.c]]
       if (!opts.allowOverlap) {
         if (team.some((c) => usedIds.has(c.id))) continue
+      }
+
+      const score = this.scoreTeam(team, opts)
+      if (teams.length === 0 && score) {
+        const placeholders = score.modules
+          .filter((m) => m.confidence === 'placeholder')
+          .map((m) => m.moduleId)
+        excludedModules.push(...placeholders)
       }
 
       const label = makeLabel(score)

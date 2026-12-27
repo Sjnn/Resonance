@@ -12,10 +12,8 @@ import {
   RotateCcw,
 } from 'lucide-react'
 import type { GameAdapter } from '@/engine/GameAdapter'
-import { wuwaAdapter } from '@/engine/adapters/wuwa'
 import type { Boss, Character, Element } from '@/engine/types'
 import { useRosterStore } from '@/store/rosterStore'
-import { useDataStore } from '@/store/dataStore'
 import { TeamCard } from '@/components/TeamCard'
 import { ComingSoonPage } from '@/components/ComingSoonPage'
 import { ImageWithFallback } from '@/components/ImageWithFallback'
@@ -41,31 +39,8 @@ export function BossPage({
 
   const ownedIds = useMemo(() => new Set(Object.keys(ownedMap)), [ownedMap])
 
-  const storeBosses = useDataStore((state) => state.dataset.bosses)
-  const storeCharacters = useDataStore((state) => state.dataset.characters)
-  const bosses =
-    adapter.bosses !== wuwaAdapter.bosses
-      ? adapter.bosses
-      : storeBosses.length > 0
-        ? storeBosses
-        : adapter.bosses
-  const characters =
-    adapter.characters !== wuwaAdapter.characters
-      ? adapter.characters
-      : storeCharacters.length > 0
-        ? storeCharacters
-        : adapter.characters
-
-  const activeAdapter = useMemo(() => {
-    if (adapter.meta.id === 'wuwa') {
-      return {
-        ...adapter,
-        characters,
-        bosses,
-      }
-    }
-    return adapter
-  }, [adapter, characters, bosses])
+  const bosses = adapter.bosses
+  const activeAdapter = adapter
 
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [selectedBossId, setSelectedBossId] = useState<string>(
