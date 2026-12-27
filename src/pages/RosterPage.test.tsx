@@ -91,4 +91,39 @@ describe('RosterPage Component', () => {
 
     expect(screen.getByText('New Resonator Test')).toBeInTheDocument()
   })
+
+  it('surfaces orphaned characterIds without auto-deleting and removes them only on explicit click', () => {
+    useRosterStore.setState({
+      owned: {
+        wuwa: {
+          jiyan: { characterId: 'jiyan', sequences: 1, planningOnly: false },
+          'legacy-removed-id': { characterId: 'legacy-removed-id', sequences: 0, planningOnly: false },
+          'old-deleted-char': { characterId: 'old-deleted-char', sequences: 2, planningOnly: false },
+        },
+        zzz: {},
+        endfield: {},
+        nte: {},
+      },
+      activeGame: 'wuwa',
+    })
+
+    render(<RosterPage adapter={wuwaAdapter} />)
+
+    const notice = screen.getByTestId('orphaned-roster-notice')
+    expect(notice).toHaveTextContent(/2 saved roster entries are not in the current dataset/i)
+    expect(notice).toHaveTextContent('legacy-removed-id')
+    expect(notice).toHaveTextContent('old-deleted-char')
+
+    // Entries are preserved automatically before user action (K2)
+    expect(Object.keys(useRosterStore.getState().owned.wuwa)).toEqual([
+      'jiyan',
+      'legacy-removed-id',
+      'old-deleted-char',
+    ])
+
+    fireEvent.click(screen.getByRole('button', { name: /Remove obsolete entries/i }))
+
+    expect(Object.keys(useRosterStore.getState().owned.wuwa)).toEqual(['jiyan'])
+    expect(screen.queryByTestId('orphaned-roster-notice')).toBeNull()
+  })
 })

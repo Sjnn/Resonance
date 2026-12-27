@@ -150,7 +150,7 @@ export function BuildsPage({
             <button
               type="button"
               onClick={() => setSelectedElement('ALL')}
-              className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
+              className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer ${
                 selectedElement === 'ALL'
                   ? 'bg-surface-600 text-white border-surface-500 shadow-sm'
                   : 'bg-surface-950/80 text-zinc-400 border-surface-800 hover:text-zinc-200'
@@ -166,7 +166,7 @@ export function BuildsPage({
                   key={el}
                   type="button"
                   onClick={() => setSelectedElement(isSelected ? 'ALL' : el)}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer ${
                     isSelected
                       ? 'shadow-sm'
                       : 'bg-surface-950/80 opacity-70 hover:opacity-100'
@@ -194,7 +194,7 @@ export function BuildsPage({
                   key={role.id}
                   type="button"
                   onClick={() => setSelectedRole(isSelected ? 'ALL' : role.id)}
-                  className={`px-2 py-0.5 rounded-lg text-[10px] font-medium border transition-all cursor-pointer ${
+                  className={`px-2 py-0.5 rounded-lg text-[10px] font-medium border transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-game-wuwa/20 text-game-wuwa border-game-wuwa/40 shadow-sm'
                       : 'bg-surface-950/80 text-zinc-400 border-surface-800 hover:text-white'

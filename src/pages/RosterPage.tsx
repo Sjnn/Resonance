@@ -33,6 +33,7 @@ export function RosterPage({
   const setActiveGame = useRosterStore((state) => state.setActiveGame)
   const ownedRoster = useRosterStore((state) => state.owned[activeGame] ?? {})
   const toggleOwned = useRosterStore((state) => state.toggleOwned)
+  const setUnowned = useRosterStore((state) => state.setUnowned)
   const setSequences = useRosterStore((state) => state.setSequences)
   const setEquippedWeapon = useRosterStore((state) => state.setEquippedWeapon)
   const clearRoster = useRosterStore((state) => state.clearRoster)
@@ -54,6 +55,15 @@ export function RosterPage({
   const ownedCount = Object.keys(ownedRoster).length
   const totalCharacters = characters.length
   const verifiedCharacters = characters.filter((char) => char.dataComplete).length
+
+  const knownCharacterIds = useMemo(
+    () => new Set(characters.map((char) => char.id)),
+    [characters]
+  )
+  const orphanedCharacterIds = useMemo(
+    () => Object.keys(ownedRoster).filter((id) => !knownCharacterIds.has(id)),
+    [ownedRoster, knownCharacterIds]
+  )
 
   const filteredCharacters = useMemo(() => {
     if (adapter.meta.status !== 'ACTIVE') return []
@@ -181,14 +191,14 @@ export function RosterPage({
             <button
               type="button"
               onClick={handleExport}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold border border-surface-700 text-zinc-300 hover:bg-surface-800 hover:text-white"
+              className="px-3 py-1.5 rounded-xl text-xs font-semibold border border-surface-700 text-zinc-300 hover:bg-surface-800 hover:text-white cursor-pointer"
             >
               Export
             </button>
             <button
               type="button"
               onClick={() => importInputRef.current?.click()}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold border border-surface-700 text-zinc-300 hover:bg-surface-800 hover:text-white"
+              className="px-3 py-1.5 rounded-xl text-xs font-semibold border border-surface-700 text-zinc-300 hover:bg-surface-800 hover:text-white cursor-pointer"
             >
               Import
             </button>
@@ -201,8 +211,9 @@ export function RosterPage({
             />
             {onNavigateToBuilder && (
               <button
+                type="button"
                 onClick={onNavigateToBuilder}
-                className="px-4 py-1.5 rounded-xl text-xs font-bold bg-game-wuwa text-surface-950 hover:bg-game-wuwa/90 transition-all shadow-md cursor-pointer"
+                className="px-4 py-1.5 rounded-xl text-xs font-bold bg-game-wuwa text-surface-950 hover:bg-game-wuwa/90 transition-colors shadow-md cursor-pointer"
               >
                 Build Teams
               </button>
@@ -217,6 +228,42 @@ export function RosterPage({
         </div>
       )}
 
+      {orphanedCharacterIds.length > 0 && (
+        <div
+          role="status"
+          data-testid="orphaned-roster-notice"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200"
+        >
+          <div className="flex items-start gap-2 min-w-0">
+            <ShieldAlert size={15} className="text-amber-400 flex-shrink-0 mt-0.5" />
+            <div className="min-w-0">
+              <strong className="font-semibold text-amber-100">
+                {orphanedCharacterIds.length} saved roster{' '}
+                {orphanedCharacterIds.length === 1 ? 'entry is' : 'entries are'} not in the current dataset
+              </strong>
+              <p className="text-[11px] text-amber-200/80 mt-0.5 break-words">
+                Kept automatically to protect your saved data:{' '}
+                <span className="font-mono">
+                  {orphanedCharacterIds.slice(0, 5).join(', ')}
+                  {orphanedCharacterIds.length > 5 ? ` (+${orphanedCharacterIds.length - 5} more)` : ''}
+                </span>
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              for (const id of orphanedCharacterIds) {
+                setUnowned(activeGame, id)
+              }
+            }}
+            className="px-3 py-1.5 rounded-lg text-[11px] font-semibold border border-amber-400/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-100 transition-colors cursor-pointer flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70"
+          >
+            Remove obsolete entries
+          </button>
+        </div>
+      )}
+
       {/* Filter and Search Bar */}
       <section className="bg-surface-800/90 rounded-2xl border border-surface-700/80 p-4 shadow-lg flex flex-col gap-3.5">
         <div className="flex flex-col sm:flex-row items-center gap-3">
@@ -227,6 +274,7 @@ export function RosterPage({
             />
             <input
               type="text"
+              data-search-input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by resonator name or weapon type..."
@@ -237,7 +285,7 @@ export function RosterPage({
           <button
             type="button"
             onClick={() => setOwnedOnly(!ownedOnly)}
-            className={`px-3 py-2 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition-all w-full sm:w-auto justify-center cursor-pointer ${
+            className={`px-3 py-2 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition-colors w-full sm:w-auto justify-center cursor-pointer ${
               ownedOnly
                 ? 'bg-game-wuwa/20 text-game-wuwa border-game-wuwa/40'
                 : 'bg-surface-950 text-zinc-400 border-surface-700 hover:text-white'
@@ -251,7 +299,7 @@ export function RosterPage({
             <button
               type="button"
               onClick={resetFilters}
-              className="px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white bg-surface-950 border border-surface-700 flex items-center gap-1.5 transition-all cursor-pointer"
+              className="px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white bg-surface-950 border border-surface-700 flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Reset all filters"
             >
               <RotateCcw size={13} />
@@ -270,7 +318,7 @@ export function RosterPage({
             <button
               type="button"
               onClick={() => setSelectedElement('ALL')}
-              className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
+              className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer ${
                 selectedElement === 'ALL'
                   ? 'bg-surface-600 text-white border-surface-500'
                   : 'bg-surface-950/80 text-zinc-400 border-surface-800 hover:text-zinc-200'
@@ -286,7 +334,7 @@ export function RosterPage({
                   key={el}
                   type="button"
                   onClick={() => setSelectedElement(isSelected ? 'ALL' : el)}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer ${
                     isSelected
                       ? 'shadow-sm'
                       : 'bg-surface-950/80 opacity-70 hover:opacity-100'
@@ -313,7 +361,7 @@ export function RosterPage({
                   key={rarity}
                   type="button"
                   onClick={() => setSelectedRarity(isSelected ? 'ALL' : rarity)}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer ${
                     isSelected
                       ? rarity === 'S'
                         ? 'bg-amber-400/20 text-amber-300 border-amber-400/50'
@@ -337,7 +385,7 @@ export function RosterPage({
                   key={role.id}
                   type="button"
                   onClick={() => setSelectedRole(isSelected ? 'ALL' : role.id)}
-                  className={`px-2 py-0.5 rounded-lg text-[10px] font-medium border transition-all cursor-pointer ${
+                  className={`px-2 py-0.5 rounded-lg text-[10px] font-medium border transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-game-wuwa/20 text-game-wuwa border-game-wuwa/40'
                       : 'bg-surface-950/80 text-zinc-400 border-surface-800 hover:text-white'
@@ -388,7 +436,7 @@ export function RosterPage({
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-4 px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-800 text-zinc-300 hover:bg-surface-700 border border-surface-700 transition-all cursor-pointer"
+            className="mt-4 px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-800 text-zinc-300 hover:bg-surface-700 border border-surface-700 transition-colors cursor-pointer"
           >
             Reset Filters
           </button>

@@ -36,7 +36,7 @@ function MaterialCard({ material }: { material: MaterialRequirement }) {
 
   return (
     <div
-      className={`p-3.5 rounded-xl ${config.bgClass} border ${config.borderClass} flex flex-col gap-2 transition-all hover:border-opacity-60`}
+      className={`p-3.5 rounded-xl ${config.bgClass} border ${config.borderClass} flex flex-col gap-2 transition-colors`}
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">

@@ -5,8 +5,8 @@ Under project policy, no test is reported as passing unless it executes and pass
 
 ## Test Summary
 - **Total Test Files / Suites:** 28
-- **Total Executed Tests:** 176
-- **Total Passed:** 176 (100%)
+- **Total Executed Tests:** 178
+- **Total Passed:** 178 (100%)
 - **Total Failed:** 0
 - **Type Check Errors:** 0 (`tsc --noEmit` clean, 0 errors)
 - **ESLint Errors:** 0 (`eslint src/ electron/` clean, 0 errors, 0 warnings)
@@ -142,7 +142,7 @@ Under project policy, no test is reported as passing unless it executes and pass
 - [x] **A8: Image Attribution Registry Updated:**
   - `src/assets/IMAGE_SOURCES.md` updated to document offline-first policy, unverified provenance of community PNGs, and procedural SVG placeholders.
 
-## Test Suite Inventory (28 Test Files, 176 Tests)
+## Test Suite Inventory (28 Test Files, 178 Tests)
 1. `electron/characters.test.ts` (1 test)
 2. `electron/csp.test.ts` (3 tests)
 3. `electron/ipcSecurity.test.ts` (21 tests)
@@ -152,7 +152,7 @@ Under project policy, no test is reported as passing unless it executes and pass
 7. `scripts/exportSeed.test.ts` (1 test)
 8. `src/App.test.tsx` (1 test)
 9. `src/components/AboutModal.test.tsx` (3 tests)
-10. `src/components/BuildDetailModal.test.tsx` (3 tests)
+10. `src/components/BuildDetailModal.test.tsx` (4 tests)
 11. `src/components/CharacterCard.test.tsx` (8 tests)
 12. `src/components/ElementIcon.test.tsx` (3 tests)
 13. `src/components/ImageWithFallback.test.tsx` (2 tests)
@@ -165,7 +165,7 @@ Under project policy, no test is reported as passing unless it executes and pass
 20. `src/pages/BossPage.test.tsx` (6 tests)
 21. `src/pages/BuildsPage.test.tsx` (5 tests)
 22. `src/pages/MaterialsPage.test.tsx` (6 tests)
-23. `src/pages/RosterPage.test.tsx` (5 tests)
+23. `src/pages/RosterPage.test.tsx` (6 tests)
 24. `src/pages/TeamsPage.test.tsx` (5 tests)
 25. `src/store/dataStore.test.ts` (4 tests)
 26. `src/store/rosterStorageAdapter.test.ts` (6 tests)

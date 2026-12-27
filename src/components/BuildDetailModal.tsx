@@ -1,4 +1,4 @@
-import { X, Sword, Shield, Zap, Sparkles, ArrowRight, ListOrdered } from 'lucide-react'
+import { X, Sword, Shield, Zap, Sparkles, ArrowRight, ListOrdered, Info } from 'lucide-react'
 import * as Dialog from '@radix-ui/react-dialog'
 import type { Character, CharacterBuild } from '@/engine/types'
 import { getElementStyle } from './elementUtils'
@@ -24,6 +24,24 @@ export function BuildDetailModal({
   const elementStyle = getElementStyle(character.element)
   const isS = character.rarity === 'S'
   const guideAvailable = Boolean(build)
+
+  const hasRoleSummary = Boolean(build?.roleSummary?.trim())
+  const hasAnyMainEchoSkill = Boolean(
+    build?.bestEchoSets.some((echo) => Boolean(echo.mainEchoSkill?.trim()))
+  )
+  const hasSkillPriority = Boolean(build?.skillPriority && build.skillPriority.length > 0)
+  const hasRotationGuide = Boolean(
+    build?.rotationGuide &&
+      (build.rotationGuide.overview?.trim() || build.rotationGuide.steps.length > 0)
+  )
+
+  const missingOptionalFields: string[] = []
+  if (build) {
+    if (!hasRoleSummary) missingOptionalFields.push('role summary')
+    if (!hasAnyMainEchoSkill) missingOptionalFields.push('main echo skill')
+    if (!hasSkillPriority) missingOptionalFields.push('skill priority')
+    if (!hasRotationGuide) missingOptionalFields.push('rotation guide')
+  }
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
@@ -84,9 +102,9 @@ export function BuildDetailModal({
                 <span className="capitalize">{character.roles.join(', ').replace(/-/g, ' ')}</span>
               </div>
 
-              {build && (
+              {build && hasRoleSummary && (
                 <p className="text-xs text-zinc-300 mt-1 max-w-lg leading-relaxed">
-                  {build.roleSummary || 'Data not available yet'}
+                  {build.roleSummary}
                 </p>
               )}
             </div>
@@ -189,13 +207,15 @@ export function BuildDetailModal({
                           </p>
                         </div>
 
-                        <div className="mt-2 pt-2 border-t border-surface-800/80 flex items-start gap-1.5 text-[11px]">
-                          <Sparkles size={12} className="text-amber-400 flex-shrink-0 mt-0.5" />
-                          <span className="text-zinc-300">
-                            <strong className="text-zinc-200">Main Echo:</strong>{' '}
-                            {echo.mainEchoSkill || 'Data not available yet'}
-                          </span>
-                        </div>
+                        {echo.mainEchoSkill?.trim() && (
+                          <div className="mt-2 pt-2 border-t border-surface-800/80 flex items-start gap-1.5 text-[11px]">
+                            <Sparkles size={12} className="text-amber-400 flex-shrink-0 mt-0.5" />
+                            <span className="text-zinc-300">
+                              <strong className="text-zinc-200">Main Echo:</strong>{' '}
+                              {echo.mainEchoSkill}
+                            </span>
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -272,13 +292,13 @@ export function BuildDetailModal({
                 </div>
               </div>
 
-              {/* Section 4: Skill Upgrade Priority */}
-              <div>
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
-                  <ListOrdered size={14} className="text-emerald-400" />
-                  <span>Skill Level Priority</span>
-                </div>
-                {build.skillPriority && build.skillPriority.length > 0 ? (
+              {/* Section 4: Skill Upgrade Priority (rendered only when available) */}
+              {hasSkillPriority && build.skillPriority && (
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
+                    <ListOrdered size={14} className="text-emerald-400" />
+                    <span>Skill Level Priority</span>
+                  </div>
                   <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 flex flex-wrap items-center gap-1.5 text-xs">
                     {build.skillPriority.map((skill, idx) => (
                       <span key={skill} className="inline-flex items-center gap-1.5">
@@ -291,12 +311,8 @@ export function BuildDetailModal({
                       </span>
                     ))}
                   </div>
-                ) : (
-                  <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 text-xs text-zinc-500">
-                    Data not available yet
-                  </div>
-                )}
-              </div>
+                </div>
+              )}
 
               {/* Section 5: Ascension & Talent Progression Materials */}
               <div>
@@ -349,13 +365,13 @@ export function BuildDetailModal({
                 )}
               </div>
 
-              {/* Section 6: Combat Rotation Walkthrough */}
-              <div>
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
-                  <Sparkles size={14} className="text-purple-400" />
-                  <span>Combat Rotation Guide</span>
-                </div>
-                {build.rotationGuide && (build.rotationGuide.overview || build.rotationGuide.steps.length > 0) ? (
+              {/* Section 6: Combat Rotation Walkthrough (rendered only when available) */}
+              {hasRotationGuide && build.rotationGuide && (
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
+                    <Sparkles size={14} className="text-purple-400" />
+                    <span>Combat Rotation Guide</span>
+                  </div>
                   <div className="p-4 rounded-xl bg-surface-950/70 border border-surface-800 space-y-3">
                     {build.rotationGuide.overview && (
                       <p className="text-xs text-zinc-400 italic">
@@ -373,12 +389,22 @@ export function BuildDetailModal({
                       </ol>
                     )}
                   </div>
-                ) : (
-                  <div className="p-3.5 rounded-xl bg-surface-950/70 border border-surface-800 text-xs text-zinc-500">
-                    Data not available yet
-                  </div>
-                )}
-              </div>
+                </div>
+              )}
+
+              {/* Compact missing optional details notice */}
+              {missingOptionalFields.length > 0 && (
+                <div
+                  data-testid="missing-optional-fields-notice"
+                  className="flex items-start gap-2 px-3.5 py-2.5 rounded-xl bg-surface-950/60 border border-surface-800 text-[11px] text-zinc-400"
+                >
+                  <Info size={13} className="text-zinc-500 flex-shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-zinc-300">Data not available yet:</strong>{' '}
+                    {missingOptionalFields.join(', ')}.
+                  </span>
+                </div>
+              )}
             </>
           ) : (
             <div className="py-16 px-6 text-center flex flex-col items-center justify-center gap-2">

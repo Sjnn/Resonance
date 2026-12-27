@@ -41,7 +41,6 @@ describe('BuildDetailModal Component', () => {
 
     // Echo set
     expect(screen.getAllByText(/Sierra Gale/i).length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Data not available yet').length).toBeGreaterThan(0)
 
     // Stats
     expect(screen.getByText('Crit Rate / Crit DMG')).toBeInTheDocument()
@@ -54,14 +53,55 @@ describe('BuildDetailModal Component', () => {
     expect(screen.getByText('Waveworn Residue')).toBeInTheDocument()
     expect(screen.getByText('Monument Bell')).toBeInTheDocument()
 
-    // Combat rotation & Owner Curated badge
-    expect(screen.getByText(/Combat Rotation Guide/i)).toBeInTheDocument()
+    // Missing optional fields collapsed into a single compact notice line
+    const notice = screen.getByTestId('missing-optional-fields-notice')
+    expect(notice).toHaveTextContent(/Data not available yet/i)
+    expect(notice).toHaveTextContent(/role summary/i)
+    expect(notice).toHaveTextContent(/main echo skill/i)
+    expect(notice).toHaveTextContent(/skill priority/i)
+    expect(notice).toHaveTextContent(/rotation guide/i)
+    expect(screen.queryByText(/Skill Level Priority/i)).toBeNull()
+    expect(screen.queryByText(/Combat Rotation Guide/i)).toBeNull()
+
+    // Owner Curated badge
     expect(screen.getByText('Owner Curated')).toBeInTheDocument()
 
     // Close button
     const closeBtn = screen.getByRole('button', { name: /close modal/i })
     fireEvent.click(closeBtn)
     expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('renders individual optional sections when data is present and hides compact notice', () => {
+    render(
+      <BuildDetailModal
+        character={character}
+        build={{
+          ...build,
+          roleSummary: 'Primary Aero Heavy Attack carry.',
+          bestEchoSets: [
+            {
+              setName: 'Sierra Gale',
+              description: '2pc Aero DMG +10%',
+              mainEchoSkill: 'Feilian Beringal (Aero DMG)',
+            },
+          ],
+          skillPriority: ['Resonance Liberation', 'Forte Circuit'],
+          rotationGuide: {
+            overview: 'Build Concerto then unleash Liberation.',
+            steps: ['Intro into Jiyan', 'Cast Liberation'],
+          },
+        }}
+        isOpen={true}
+        onClose={vi.fn()}
+      />
+    )
+
+    expect(screen.queryByTestId('missing-optional-fields-notice')).toBeNull()
+    expect(screen.getByText('Primary Aero Heavy Attack carry.')).toBeInTheDocument()
+    expect(screen.getByText('Feilian Beringal (Aero DMG)')).toBeInTheDocument()
+    expect(screen.getByText(/Skill Level Priority/i)).toBeInTheDocument()
+    expect(screen.getByText(/Combat Rotation Guide/i)).toBeInTheDocument()
   })
 
   it('renders "Guide not available yet" and no weapon/echo/stat/rotation sections when build is undefined (C6)', () => {
